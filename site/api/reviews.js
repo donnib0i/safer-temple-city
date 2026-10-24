@@ -13,6 +13,7 @@
 // Local dev without Supabase: REVIEWS_DEV_FILE=cache/reviews_dev.json (see scripts/api_dev.js).
 'use strict';
 const crypto = require('crypto');
+const net = require('net');
 const fs = require('fs');
 
 const LANGS = { en: '', 'zh-hant': 'zh-hant/', 'zh-hans': 'zh-hans/', vi: 'vi/', es: 'es/' };
@@ -46,6 +47,20 @@ function clean(value, max, maxLines = MAX_LINES) {
   return Array.from(s).slice(0, max).join('').replace(/\p{Cs}/gu, '').trim();  // no half emoji at the cut
 }
 const letters = (s) => (s.match(/[\p{L}\p{N}]/gu) || []).length;
+
+// The sender's address for the rate limit, taken only from a hop the client can't write:
+// Vercel's own header, else the entry the nearest proxy appended (rightmost X-Forwarded-For), else the socket.
+// Anything that isn't a valid IP literal is ignored.
+function clientIp(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean);
+  const candidates = [String(req.headers['x-vercel-forwarded-for'] || '').split(',')[0], xff[xff.length - 1],
+                      req.socket && req.socket.remoteAddress];
+  for (const c of candidates) {
+    const ip = String(c || '').trim().replace(/^\[|\](:\d+)?$/g, '').split('%')[0];
+    if (net.isIP(ip)) return ip;
+  }
+  return 'unknown';
+}
 
 // IPv6 users usually get a whole /64, so rate-limit by that rather than by single address.
 function ipKey(ip) {
@@ -185,8 +200,7 @@ module.exports = async function handler(req, res) {
 
   const salt = process.env.REVIEW_SALT;
   if (!db || !salt) { console.error('reviews: storage or REVIEW_SALT not configured'); back('error'); return; }
-  const ip = String(req.headers['x-real-ip'] || String(req.headers['x-forwarded-for'] || '').split(',')[0] || req.socket.remoteAddress || '').trim();
-  const ipHash = crypto.createHash('sha256').update(`${salt}:${ipKey(ip)}`).digest('hex');
+  const ipHash = crypto.createHash('sha256').update(`${salt}:${ipKey(clientIp(req))}`).digest('hex');
   try {
     back(await db.submit({ name, role, text, lang, ip_hash: ipHash }) === 'ok' ? 'thanks' : 'limit');
   } catch (e) {
