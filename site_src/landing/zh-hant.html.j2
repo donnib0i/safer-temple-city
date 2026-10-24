@@ -1,0 +1,163 @@
+{% extends "base.html.j2" %}
+{# 繁體中文。翻譯自英文版 (en.html.j2)。只修改標籤之間的文字，保留 {{ ... }} 數字。 #}
+{% block skip %}跳至主要內容{% endblock %}
+{% block home_label %}Safer Temple City 首頁{% endblock %}
+{% block nav_label %}頁面章節{% endblock %}
+{% block nav %}
+      <a href="#parents">家長須知</a>
+      <a href="#seniors">長者須知</a>
+      <a href="#why">我為何製作這個網站</a>
+      <a class="cta" href="map/">車禍地圖</a>
+{% endblock %}
+{% block main %}
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">加州天普市（Temple City）</p>
+      <h1>放學後的三個小時，是車禍最多的時段。</h1>
+      <p class="lede num">{{ period_long }}期間，平日下午3點至6點共發生 {{ a.after_school }} 宗有人受傷的車禍，比一週內任何其他三個小時都多。我把每一宗車禍都標在地圖上，讓家庭和年長的鄰居知道哪裡需要格外小心。</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">在地圖上查看放學後的車禍</a>
+        <a class="btn quiet" href="#why">我為何製作這個網站</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>平日每小時有人受傷的車禍數</b>
+          <span class="num">{{ period_short }}，共 {{ weekday_total }} 宗</span>
+        </figcaption>
+        {{ chart }}
+        <p class="note num">下午3點至6點只佔一週時數的 {{ a_pct_hours }}，卻佔所有車禍的 {{ a_pct_crashes }}。第二多的三個小時是{{ next_label }}，共 {{ a.next_window[1] }} 宗。</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">家長須知</p>
+        <h2 id="parents-h">如果您的孩子步行或騎單車放學回家</h2>
+        <ol class="steps">
+          <li><div><b>在地圖上選擇「放學後」</b><span>只顯示平日下午3點至6點的車禍，學校以綠色標示。</span></div></li>
+          <li><div><b>找到學校和回家的路線</b><span>放大孩子實際步行或騎車經過的街道。</span></div></li>
+          <li><div><b>留意大的圓圈</b><span>在「放學後」檢視中，圓圈越大，代表該路口在放學時段發生的車禍越多。</span></div></li>
+          <li><div><b>陪孩子走一次</b><span>指出車多的路口，並約定在哪裡過馬路。</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">打開放學後地圖</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>{{ kid_peak }}</b><span>是平日17歲或以下兒童在車禍中受傷最多的一個小時。</span></li>
+          <li><b>{{ a.kids.after_school }}</b><span>名兒童在平日下午3點至6點的車禍中受傷。有記錄時間的受傷兒童共 {{ a.kids.hurt_timed }} 名。</span></li>
+          <li><b>{{ a.kids.walk_bike_after_school }}</b><span>名兒童在同樣這三個小時內步行或騎單車時被撞。有記錄時間的步行或騎單車被撞兒童共 {{ a.kids.walk_bike_timed }} 名。</span></li>
+        </ul>
+        {% if a.hotspots %}
+        <table class="hot-list num">
+          <caption>學校附近放學後車禍最多的路口</caption>
+          <thead><tr><th scope="col">路口</th><th scope="col" class="ft">全日</th><th scope="col" class="n">下午3–6點</th></tr></thead>
+          <tbody>{% for s in a.hotspots %}
+            <tr><td>{{ s.name }}<small>距 {{ s.school }} {{ s.school_ft }} 英尺</small></td><td class="ft">{{ s.total }}</td><td class="n">{{ s.after_school }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="caveat">車禍較少不代表街道就安全。車多的街道車禍較多，部分原因是使用的人較多，所以請把地圖當作提醒您哪裡需要格外小心的參考。</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">長者及照顧者須知</p>
+        <h2 id="seniors-h">長者步行或騎單車被撞時，更常死亡或重傷</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>65歲或以上的長者並不是在放學時段最容易出事：在有記錄時間的 {{ a.seniors.walk_bike_timed }} 名步行或騎單車被撞的長者中，只有 {{ a.seniors.walk_bike_after_school }} 名是在平日下午3點至6點被撞。但長者一旦被撞，傷勢往往更嚴重。由於人數不多，請把這些數字當作警號，而不是精確的比率。</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">顯示有65歲以上長者受傷的車禍</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ a.seniors.walk_bike_ksi }} / {{ a.seniors.walk_bike }}</b><span>名65歲或以上步行或騎單車被撞的長者死亡或重傷（{{ sr_pct }}）。所有年齡層的比例是 {{ all_pct }}，兒童是 {{ kid_pct }}。其中 {{ a.seniors.walk_bike_killed }} 人死亡。</span></li>
+        <li><b>{{ a.seniors.walk_bike_daytime }}</b><span>名（有記錄時間的 {{ a.seniors.walk_bike_timed }} 名中）是在上午7點至下午3點之間被撞。</span></li>
+        <li><b>{{ a.seniors.walk_bike_dark }}</b><span>名是在天黑後被撞。</span></li>
+        <li><b>{{ a.seniors.hurt }}</b><span>名65歲或以上長者在各類車禍中受傷，其中 {{ a.seniors.killed }} 人死亡。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">關於我</p>
+        <h2 id="why-h">我為何製作這個網站</h2>
+      </div>
+      <div class="prose">
+        <p>我是 Dante Fernandez。我一直住在天普市，在加州州立大學洛杉磯分校（Cal State LA）修讀電腦科學，也在市政府的公園及康樂部門工作。不過，這是我利用私人時間做的個人項目，並不是市政府的項目。</p>
+        <p>我為步行放學回家的家庭，以及年長的鄰居和照顧他們的人製作了這個網站。如果您知道車禍經常在哪裡發生，就可以避開這些地方，也可以要求市政府改善。下一步，我打算把這份分析提供給市政府，支持市府的道路安全工作。</p>
+        <p>加州每一宗有人受傷的車禍都會寫進警方報告，並收錄在全州資料庫中。這些紀錄是公開的，但大多數人從來不會打開存放這些資料的研究工具。我整理了{{ period_long }}天普市的所有紀錄，把每宗車禍對應到最近的路口，並把我的統計與加州大學柏克萊分校公布的數字核對。</p>
+        <p class="byline">Dante Fernandez<span>天普市居民</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">留言</p>
+        <h2 id="reviews-h">鄰居怎麼說</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>用過這個地圖規劃回家的路，或有任何想法嗎？歡迎留下簡短留言。每則留言我都會先看過才公開，所以可能要幾天後才會出現。</p>
+        </div>
+        <ul class="quotes" id="reviews-list" hidden data-anon="匿名" data-r-parent="家長或監護人" data-r-caregiver="照顧者" data-r-older-adult="長者" data-r-neighbor="鄰居"></ul>
+      </div>
+      <form class="review-form" method="post" action="/api/reviews">
+        <input type="hidden" name="lang" value="zh-hant">
+        <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">謝謝！您的留言已送出，我看過後就會顯示在這裡。</p>
+        <p class="form-msg err" id="review-error" role="alert" tabindex="-1">留言沒有送出。留言至少需要5個字，其中至少3個是文字或數字；如果已經符合，請稍後再試。</p>
+        <p class="form-msg err" id="review-limit" role="alert" tabindex="-1">這個網路連線在過去一小時內送出的留言太多，請稍後再試。</p>
+        <label for="rv-text">您的留言</label>
+        <textarea id="rv-text" name="text" rows="5" minlength="5" maxlength="600" required></textarea>
+        <label for="rv-name">名字 <span>（可不填，只寫名字也可以）</span></label>
+        <input id="rv-name" name="name" maxlength="40" autocomplete="given-name">
+        <label for="rv-role">我是</label>
+        <select id="rv-role" name="role">
+          <option value="parent">家長或監護人</option>
+          <option value="caregiver">照顧者</option>
+          <option value="older-adult">長者</option>
+          <option value="neighbor">鄰居</option>
+          <option value="other">其他</option>
+        </select>
+        <div class="hp" aria-hidden="true"><label for="rv-website">請留空</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="caveat">請不要寫出任何人的全名、地址，或某宗車禍的細節。您的留言會以您提供的名字顯示，沒有填寫則顯示為「匿名」。</p>
+        <p class="caveat privacy">會儲存的資料：您的留言、名字、身分和語言，以及一組由您的網路連線產生、無法還原的代碼。代碼只用來防止垃圾留言，一天後就會刪除。留言會保留到被移除為止；如想撤下您的留言，請再送出一則留言說明是哪一則。</p>
+        <button class="btn go" type="submit">送出留言</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">資料</p>
+        <h2 id="data-h">{{ h.n_s }} 宗有人受傷的車禍，{{ period_short }}</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>資料來源：加州大學柏克萊分校 SafeTREC 的交通傷亡地圖系統（TIMS），根據加州全州的警方車禍報告建立，涵蓋有人受傷或死亡的車禍。{{ last_year }} 年的資料截至{{ last_month }}。</p>
+          <p>總數包括傷亡紀錄中的每一個人。其中 {{ untimed }} 人所屬的車禍報告沒有記錄時間或地點，所以與時段有關的數字只計算車禍時間已知的人。</p>
+          <p>為保護當事人，地圖只顯示每宗車禍的年份、月份和時段，不顯示報告編號。</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ h.killed }}</b><span>人死亡</span></li>
+        <li><b>{{ h.serious }}</b><span>人重傷</span></li>
+        <li><b>{{ h.lt_pct }}</b><span>的車禍發生在 Las Tunas Dr。全市車禍最多的三個路口都在這條路上。</span></li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block footer %}
+    <a class="sign" href="map/">打開車禍地圖</a>
+    <span>由 Dante Fernandez 製作。車禍資料：加州大學柏克萊分校 SafeTREC（TIMS）。與天普市政府無關。</span>
+    <p class="mt-note">本頁由英文原文翻譯，翻譯過程使用了 AI 輔助。如有不清楚的地方，請參閱<a href="/" lang="en" hreflang="en">英文版</a>。</p>
+{% endblock %}

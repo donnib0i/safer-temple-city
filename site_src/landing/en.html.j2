@@ -1,0 +1,159 @@
+{% extends "base.html.j2" %}
+{# English is the original. Edit the text between the tags; keep the {{ ... }} numbers. #}
+{% block nav %}
+      <a href="#parents">For parents</a>
+      <a href="#seniors">For older adults</a>
+      <a href="#why">Why I made this</a>
+      <a class="cta" href="map/">Crash map</a>
+{% endblock %}
+{% block main %}
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">Temple City, California</p>
+      <h1>The three hours with the most crashes start when school lets out.</h1>
+      <p class="lede num">From {{ period_long }}, {{ a.after_school }} injury crashes happened on weekdays between 3 and 6 PM, more than in any other three hours of the week. I mapped every crash so families and older neighbors can see where to take extra care.</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">See after-school crashes on the map</a>
+        <a class="btn quiet" href="#why">Why I made this</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>Weekday injury crashes by hour</b>
+          <span class="num">{{ period_short }}, {{ weekday_total }} crashes</span>
+        </figcaption>
+        {{ chart }}
+        <p class="note num">3 to 6 PM is {{ a_pct_hours }} of the week's hours and {{ a_pct_crashes }} of all crashes. The busiest other three hours, {{ next_label }}, had {{ a.next_window[1] }}.</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">For parents</p>
+        <h2 id="parents-h">If your kid walks or bikes home from school</h2>
+        <ol class="steps">
+          <li><div><b>Open the map on After school</b><span>It shows only crashes on weekdays from 3 to 6 PM, with schools marked in green.</span></div></li>
+          <li><div><b>Find the school and the way home</b><span>Zoom in on the streets your kid actually walks or rides.</span></div></li>
+          <li><div><b>Look for the large circles</b><span>In the after-school view, a circle's size shows how many after-school crashes happened at that intersection.</span></div></li>
+          <li><div><b>Walk it together once</b><span>Point out the busy crossings and agree on where to cross.</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">Open the after-school map</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>{{ kid_peak }}</b><span>is the worst hour of the weekday for kids 17 and under hurt in crashes.</span></li>
+          <li><b>{{ a.kids.after_school }}</b><span>of the {{ a.kids.hurt_timed }} kids hurt in Temple City crashes with a recorded time were hurt on a weekday between 3 and 6 PM.</span></li>
+          <li><b>{{ a.kids.walk_bike_after_school }}</b><span>of the {{ a.kids.walk_bike_timed }} kids hit while walking or biking, with a recorded time, were hit in those same three hours.</span></li>
+        </ul>
+        {% if a.hotspots %}
+        <table class="hot-list num">
+          <caption>Near schools, the most after-school crashes</caption>
+          <thead><tr><th scope="col">Intersection</th><th scope="col" class="ft">All hours</th><th scope="col" class="n">3–6 PM</th></tr></thead>
+          <tbody>{% for s in a.hotspots %}
+            <tr><td>{{ s.name }}<small>{{ s.school_ft }} ft from {{ s.school }}</small></td><td class="ft">{{ s.total }}</td><td class="n">{{ s.after_school }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="caveat">Fewer crashes doesn't make a street safe. Busy streets have more crashes partly because more people use them, so treat the map as a guide to where to take extra care.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">For older adults and caregivers</p>
+        <h2 id="seniors-h">Older adults hit while walking or biking were more often killed or seriously hurt</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>The after-school rush isn't the pattern for people 65 and older: only {{ a.seniors.walk_bike_after_school }} of the {{ a.seniors.walk_bike_timed }} with a recorded time were hit while walking or biking on a weekday from 3 to 6 PM. When they were hit, the injuries were more often severe. The numbers are small, so read them as a warning sign rather than a precise rate.</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">Show crashes that hurt someone 65+</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ a.seniors.walk_bike_ksi }} of {{ a.seniors.walk_bike }}</b><span>people 65+ hit while walking or biking were killed or seriously hurt ({{ sr_pct }}). For all ages it was {{ all_pct }}, and for kids {{ kid_pct }}. {{ a.seniors.walk_bike_killed }} of them died.</span></li>
+        <li><b>{{ a.seniors.walk_bike_daytime }}</b><span>of the {{ a.seniors.walk_bike_timed }} with a recorded time were hit between 7 AM and 3 PM.</span></li>
+        <li><b>{{ a.seniors.walk_bike_dark }}</b><span>were hit after dark.</span></li>
+        <li><b>{{ a.seniors.hurt }}</b><span>people 65+ were hurt in crashes of all kinds, including {{ a.seniors.killed }} who were killed.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Who I am</p>
+        <h2 id="why-h">Why I made this</h2>
+      </div>
+      <div class="prose">
+        <p>I'm Dante Fernandez. I have lived in Temple City my whole life, I study computer science at Cal State LA, and also work for the city's Parks and Recreation department, but this is a personal project on my own time, not a city project.</p>
+        <p>I made this for families walking home from school, and for older neighbors and the people who look after them. If you know where crashes keep happening, you can plan around them, and you can ask the city to fix them. Next, I plan to share the analysis with the city to support its street-safety work. </p>
+        <p>Every injury crash in California goes into a police report and a statewide database. The records are public, but most people will never open the research tool they sit in. I pulled every Temple City record from {{ period_long }}, matched each crash to the nearest intersection, and checked my counts against the ones UC Berkeley publishes.</p>
+        <p class="byline">Dante Fernandez<span>Temple City resident</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Reviews</p>
+        <h2 id="reviews-h">What neighbors say</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Used the map to plan a walk home, or have a thought about it? Leave a short note. I read every one before it goes up, so yours may take a few days to appear.</p>
+        </div>
+        <ul class="quotes" id="reviews-list" hidden data-anon="Anonymous" data-r-parent="Parent or guardian" data-r-caregiver="Caregiver" data-r-older-adult="Older adult" data-r-neighbor="Neighbor"></ul>
+      </div>
+      <form class="review-form" method="post" action="/api/reviews">
+        <input type="hidden" name="lang" value="en">
+        <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">Thanks. Your note was sent and will show up here after I read it.</p>
+        <p class="form-msg err" id="review-error" role="alert" tabindex="-1">Your note didn't send. Notes need at least 10 characters, including at least 5 letters or numbers. If yours had that, please try again later.</p>
+        <p class="form-msg err" id="review-limit" role="alert" tabindex="-1">Too many notes came from this connection in the last hour. Please try again later.</p>
+        <label for="rv-text">Your note</label>
+        <textarea id="rv-text" name="text" rows="5" minlength="10" maxlength="600" required></textarea>
+        <label for="rv-name">Name <span>(optional, a first name is fine)</span></label>
+        <input id="rv-name" name="name" maxlength="40" autocomplete="given-name">
+        <label for="rv-role">I'm a</label>
+        <select id="rv-role" name="role">
+          <option value="parent">Parent or guardian</option>
+          <option value="caregiver">Caregiver</option>
+          <option value="older-adult">Older adult</option>
+          <option value="neighbor">Neighbor</option>
+          <option value="other">Other</option>
+        </select>
+        <div class="hp" aria-hidden="true"><label for="rv-website">Leave this empty</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="caveat">Please don't include anyone's full name or address, or details of a specific crash. Your note is shown with the name you give, or as Anonymous.</p>
+        <p class="caveat privacy">What's saved: your note, name, role and language, plus a one-way code made from your internet connection. The code is only used to stop spam and is erased after a day. Notes stay up until they're removed; to have yours taken down, send another note saying which one.</p>
+        <button class="btn go" type="submit">Send for review</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">The data</p>
+        <h2 id="data-h">{{ h.n_s }} injury crashes, {{ period_short }}</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Source: UC Berkeley SafeTREC's Transportation Injury Mapping System (TIMS), built from California's statewide police crash reports. It covers crashes where someone was hurt or killed. {{ last_year }} runs through {{ last_month }}.</p>
+          <p>Totals count every person in the victim records. {{ untimed }} of them are on crash reports with no time or place recorded, so figures about time of day count only people whose crash time is known.</p>
+          <p>To protect the people involved, the map shows only the month, year and hour of each crash, with no report numbers.</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ h.killed }}</b><span>people killed</span></li>
+        <li><b>{{ h.serious }}</b><span>people seriously injured</span></li>
+        <li><b>{{ h.lt_pct }}</b><span>of all crashes were on Las Tunas Dr, home to the three intersections with the most crashes in the city.</span></li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block footer %}
+    <a class="sign" href="map/">Open the crash map</a>
+    <span>Built by Dante Fernandez. Crash data: UC Berkeley SafeTREC (TIMS). Not affiliated with the City of Temple City.</span>
+{% endblock %}

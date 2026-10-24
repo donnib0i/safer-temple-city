@@ -1,0 +1,13 @@
+# Python 3.11
+pandas==3.0.6
+pyarrow==26.0.0
+numpy==2.4.6
+geopandas==1.2.0
+shapely==2.2.0
+pyproj==3.7.2
+osmnx==2.1.1
+networkx==3.6.1
+folium==0.20.0
+branca==0.8.2
+Jinja2==3.1.6
+requests==2.34.2

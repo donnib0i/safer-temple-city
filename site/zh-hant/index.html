@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safer Temple City · 天普市道路安全</title>
+<style>@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+
+<meta name="description" content="天普市（2015年1月–2026年6月）平日下午3點至6點共發生 201 宗有人受傷的車禍，比一週內任何其他三個小時都多。Dante Fernandez 為家庭和長者製作的車禍地圖。">
+<meta name="author" content="Dante Fernandez">
+<meta property="og:title" content="Safer Temple City · 天普市道路安全">
+<meta property="og:description" content="天普市（2015年1月–2026年6月）平日下午3點至6點共發生 201 宗有人受傷的車禍，比一週內任何其他三個小時都多。Dante Fernandez 為家庭和長者製作的車禍地圖。">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b2e33">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{
+  --concrete:#e7e8e3; --concrete-2:#dcded7; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
+  --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
+  --sans:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --wrap:1120px; --gutter:clamp(16px,4vw,40px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--sign)}
+a:hover{color:var(--sign-2)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--paint);padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+
+/* street-name sign wordmark */
+.sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 15px/1 var(--sans);
+  letter-spacing:.01em;padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.sign:hover{color:#fff;background:var(--sign-2);box-shadow:inset 0 0 0 2px var(--sign-2),inset 0 0 0 3.5px #fff}
+
+header.top{padding:20px 0}
+header.top .wrap{display:flex;align-items:center;gap:24px}
+header.top nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px}
+header.top nav a{color:var(--ink);text-decoration:none}
+header.top nav a:hover{color:var(--sign)}
+header.top nav a.cta{color:#fff;background:var(--asphalt);padding:9px 16px 7px;border-radius:999px}
+header.top nav a.cta:hover{background:var(--asphalt-2)}
+
+/* hero */
+.hero{padding:clamp(40px,8vw,96px) 0 clamp(32px,5vw,56px)}
+.place{font-weight:600;color:var(--muted);margin:0 0 16px}
+h1{font:800 clamp(2.4rem,6.2vw,4.75rem)/1.02 var(--sans);letter-spacing:-.03em;margin:0;max-width:15ch;text-wrap:balance}
+.lede{font:400 clamp(1.1rem,1.6vw,1.3rem)/1.55 var(--serif);max-width:38em;margin:24px 0 0;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--sans);text-decoration:none;padding:15px 22px 13px;border-radius:999px;
+  transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--sign);color:#fff}
+.btn.go:hover{background:var(--sign-2);color:#fff}
+.btn.quiet{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.quiet:hover{background:var(--ink);color:var(--concrete)}
+
+/* the road: weekday crashes by hour, painted like crosswalk stripes */
+.road{background:var(--asphalt);color:#e9eaec;padding:clamp(28px,4vw,48px) 0 clamp(20px,3vw,32px);position:relative;overflow:hidden}
+.road::before,.road::after{content:"";position:absolute;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--zone) 0 44px,transparent 44px 72px);opacity:.9}
+.road::before{top:0}.road::after{bottom:0}
+.road figure{margin:0}
+.road figcaption{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.road figcaption b{font:700 clamp(1.05rem,1.6vw,1.25rem)/1.3 var(--sans)}
+.road figcaption span{font-size:14px;color:#b9bcc2}
+.chart{display:block;width:100%;height:auto}
+.chart .bar{fill:#f4f4f2;transform-box:fill-box;transform-origin:50% 100%;animation:paint .7s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+.chart .bar.hot{fill:var(--zone);animation-name:paint,glow;animation-duration:.7s,.9s;animation-delay:calc(var(--i) * 45ms + 150ms),1.45s}
+.chart text{fill:#b9bcc2;font:600 13px var(--sans)}
+.chart text.hot{fill:var(--zone)}
+.chart .count{fill:var(--asphalt);font:800 14px var(--sans)}
+.chart .count,.chart text.hot{animation:fade .5s var(--ease) both;animation-delay:1.45s}
+@keyframes paint{from{transform:scaleY(0)}}
+@keyframes glow{from{fill:#f4f4f2}}
+@keyframes fade{from{opacity:0}}
+.road .note{margin:16px 0 0;font-size:14px;color:#b9bcc2;max-width:60em}
+
+/* sections */
+section.block{padding:clamp(56px,9vw,112px) 0;border-top:1px solid var(--concrete-2)}
+section.block:first-of-type{border-top:0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:start}
+.kicker{font-weight:700;color:var(--sign);margin:0 0 12px}
+h2{font:800 clamp(1.9rem,3.6vw,2.75rem)/1.08 var(--sans);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.prose{font:400 1.08rem/1.7 var(--serif);max-width:36em}
+.prose p{margin:0 0 1.1em}
+.prose p:last-child{margin-bottom:0}
+
+/* figures: big number + plain sentence, no cards */
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.facts li{display:grid;grid-template-columns:minmax(5.5ch,auto) 1fr;gap:20px;align-items:baseline;padding-bottom:28px;border-bottom:2px dashed var(--concrete-2)}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts b{font:800 clamp(2.2rem,4vw,3.25rem)/1 var(--sans);letter-spacing:-.03em}
+.facts span{font-size:1.02rem;line-height:1.5}
+.facts .alert b{color:var(--alert)}
+
+/* steps (a real sequence) */
+.steps{counter-reset:s;list-style:none;margin:32px 0 0;padding:0;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--asphalt);color:#fff;font:800 17px/1 var(--sans);padding-top:3px}
+.steps b{display:block;font-weight:700;margin-top:6px}
+.steps span{display:block;color:var(--muted);font-size:16px}
+
+.hot-list{margin:40px 0 0;border-collapse:collapse;width:100%;font-size:16px}
+.hot-list caption{text-align:left;font-weight:700;margin-bottom:12px;font-size:17px}
+.hot-list th,.hot-list td{text-align:left;padding:12px 8px 10px 0;border-bottom:1px solid var(--concrete-2);vertical-align:baseline}
+.hot-list th{font-size:14px;color:var(--muted);font-weight:600}
+.hot-list td.n{text-align:right;font-weight:800;font-size:18px;padding-right:0}
+.hot-list th.n{text-align:right;padding-right:0}
+.hot-list small{display:block;color:var(--muted);font-size:14px}
+.caveat{margin:16px 0 0;font-size:15px;color:var(--muted);max-width:40em}
+
+.seniors{background:var(--paint)}
+.seniors .facts li{border-bottom-color:var(--concrete)}
+
+/* why */
+.why .split{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.why .prose{font-size:1.15rem}
+.why .byline{margin-top:28px;font-weight:700}
+.why .byline span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+
+.data{background:var(--asphalt);color:#e9eaec}
+.data h2{color:#fff}
+.data .kicker{color:var(--zone)}
+.data .facts li{border-bottom-color:var(--asphalt-2)}
+.data .facts .alert b{color:#ff8a8a}
+.data .prose{color:#d6d8db}
+.data a{color:var(--zone)}
+
+/* reviews */
+[hidden]{display:none!important}
+.quotes{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:24px;max-width:36em}
+.quotes li{border-left:4px solid var(--zone);padding:2px 0 2px 16px;overflow:hidden}
+.quotes blockquote{margin:0;font:400 1.12rem/1.65 var(--serif);white-space:pre-line;overflow-wrap:anywhere;overflow:hidden;max-height:30em}
+.quotes .by{margin:8px 0 0;font-size:14px;font-weight:600;color:var(--muted);overflow-wrap:anywhere}
+.review-form{display:grid;gap:6px;max-width:34em;align-content:start}
+.review-form label{font-weight:700;font-size:15px;margin-top:12px}
+.review-form label span{font-weight:400;color:var(--muted)}
+.review-form textarea,.review-form input,.review-form select{width:100%;font:400 16px/1.5 var(--sans);color:var(--ink);background:var(--paint);
+  border:2px solid var(--concrete-2);border-radius:10px;padding:11px 14px 9px;transition:border-color .2s var(--ease)}
+.review-form textarea{resize:vertical;min-height:8.5em}
+.review-form textarea:focus,.review-form input:focus,.review-form select:focus{border-color:var(--sign)}
+.review-form .caveat{margin-top:12px}
+.review-form .caveat.privacy{margin-top:4px;font-size:14px}
+.review-form .btn{justify-self:start;margin-top:16px;border:0;cursor:pointer}
+.hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-msg{display:none;margin:0 0 4px;padding:12px 16px 10px;border-radius:10px;font-weight:600;scroll-margin-top:16px}
+.form-msg:focus{outline:3px solid currentColor;outline-offset:2px}
+.form-msg:target{display:block}
+.form-msg.ok{background:#dcebe2;color:var(--sign-2)}
+.form-msg.err{background:#f4e1e5;color:var(--alert)}
+
+footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer .sign{font-size:13px}
+
+/* language bar */
+.langs{background:var(--asphalt);color:#e9eaec;font-size:14px}
+.langs .wrap{display:flex;align-items:center;gap:6px 4px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.langs svg{width:16px;height:16px;flex:none;margin-right:6px;color:var(--zone)}
+.langs ul{display:flex;flex-wrap:wrap;gap:2px;list-style:none;margin:0;padding:0}
+.langs a{display:block;color:#e9eaec;text-decoration:none;padding:6px 10px 4px;border-radius:999px;line-height:1.3;transition:background .2s var(--ease)}
+.langs a:hover{background:var(--asphalt-2);color:#fff}
+.langs a[aria-current]{background:var(--zone);color:var(--asphalt);font-weight:700}
+.langs a:focus-visible{outline:2px solid var(--zone);outline-offset:2px}
+.mt-note{font-size:13px;margin:0;flex-basis:100%}
+@media (max-width:480px){
+  .langs svg{display:none}
+  .langs .wrap{padding-left:8px;padding-right:8px}
+  .langs ul{flex-wrap:nowrap;justify-content:space-between;width:100%;overflow-x:auto;scrollbar-width:none}
+  .langs a{padding:6px 7px 4px;font-size:13px;white-space:nowrap}
+}
+
+/* Chinese: system CJK fonts after Overpass (Latin and numbers stay in Overpass); no serif body */
+html:lang(zh-Hant){--sans:"Overpass","PingFang TC","Noto Sans TC","Microsoft JhengHei",-apple-system,sans-serif}
+html:lang(zh-Hans){--sans:"Overpass","PingFang SC","Noto Sans SC","Microsoft YaHei",-apple-system,sans-serif}
+html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
+:lang(zh) h1{letter-spacing:0;max-width:12em;line-height:1.15}
+:lang(zh) h2{letter-spacing:0;line-height:1.25}
+:lang(zh) .lede,:lang(zh) .prose{line-height:1.85}
+:lang(zh) .facts b{letter-spacing:0}
+/* Vietnamese: room for stacked accents */
+:lang(vi) h1{line-height:1.14;max-width:17ch}
+:lang(vi) h2{line-height:1.2}
+:lang(vi) .btn{line-height:1.3;padding-top:12px;padding-bottom:10px}
+:lang(es) h1{max-width:17ch}
+
+@media (max-width:820px){
+  header.top nav a:not(.cta){display:none}
+  .split,.why .split{grid-template-columns:1fr}
+  .facts li{grid-template-columns:1fr;gap:6px}
+  .chart text{font-size:30px}
+  .chart .count{display:none}
+  .hot-list th.ft,.hot-list td.ft{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  .road{background:#fff;color:#000}.chart .bar{fill:#999}.chart .bar.hot{fill:#000}
+  header.top nav,.actions{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳至主要內容</a>
+<nav class="langs" aria-label="Language · 語言 · 语言 · Ngôn ngữ · Idioma">
+  <div class="wrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
+    <ul>
+      <li><a href="/" lang="en" hreflang="en">English</a></li>
+      <li><a href="/zh-hant/" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a></li>
+      <li><a href="/zh-hans/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li>
+      <li><a href="/vi/" lang="vi" hreflang="vi">Tiếng Việt</a></li>
+      <li><a href="/es/" lang="es" hreflang="es">Español</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="top">
+  <div class="wrap">
+    <a class="sign" href="./" aria-label="Safer Temple City 首頁">Safer Temple City</a>
+    <nav aria-label="頁面章節">
+      
+      <a href="#parents">家長須知</a>
+      <a href="#seniors">長者須知</a>
+      <a href="#why">我為何製作這個網站</a>
+      <a class="cta" href="map/">車禍地圖</a>
+
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">加州天普市（Temple City）</p>
+      <h1>放學後的三個小時，是車禍最多的時段。</h1>
+      <p class="lede num">2015年1月至2026年6月期間，平日下午3點至6點共發生 201 宗有人受傷的車禍，比一週內任何其他三個小時都多。我把每一宗車禍都標在地圖上，讓家庭和年長的鄰居知道哪裡需要格外小心。</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">在地圖上查看放學後的車禍</a>
+        <a class="btn quiet" href="#why">我為何製作這個網站</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>平日每小時有人受傷的車禍數</b>
+          <span class="num">2015年1月–2026年6月，共 778 宗</span>
+        </figcaption>
+        <svg class="chart" viewBox="0 0 960 256" role="img" aria-label="平日每小時有人受傷的車禍數。下午3點至6點每小時分別有 73、53、75 宗，共 201 宗，是一週中車禍最多的三個小時。"><rect class="bar" style="--i:0" x="6" y="180" width="28" height="40" rx="3"><title>凌晨12點：14 宗車禍</title></rect><rect class="bar" style="--i:1" x="46" y="206" width="28" height="14" rx="3"><title>凌晨1點：5 宗車禍</title></rect><rect class="bar" style="--i:2" x="86" y="200" width="28" height="20" rx="3"><title>凌晨2點：7 宗車禍</title></rect><rect class="bar" style="--i:3" x="126" y="209" width="28" height="11" rx="3"><title>凌晨3點：4 宗車禍</title></rect><rect class="bar" style="--i:4" x="166" y="212" width="28" height="8" rx="3"><title>凌晨4點：3 宗車禍</title></rect><rect class="bar" style="--i:5" x="206" y="200" width="28" height="20" rx="3"><title>凌晨5點：7 宗車禍</title></rect><rect class="bar" style="--i:6" x="246" y="195" width="28" height="25" rx="3"><title>上午6點：9 宗車禍</title></rect><rect class="bar" style="--i:7" x="286" y="98" width="28" height="122" rx="3"><title>上午7點：43 宗車禍</title></rect><rect class="bar" style="--i:8" x="326" y="53" width="28" height="167" rx="3"><title>上午8點：59 宗車禍</title></rect><rect class="bar" style="--i:9" x="366" y="118" width="28" height="102" rx="3"><title>上午9點：36 宗車禍</title></rect><rect class="bar" style="--i:10" x="406" y="118" width="28" height="102" rx="3"><title>上午10點：36 宗車禍</title></rect><rect class="bar" style="--i:11" x="446" y="104" width="28" height="116" rx="3"><title>上午11點：41 宗車禍</title></rect><rect class="bar" style="--i:12" x="486" y="84" width="28" height="136" rx="3"><title>中午12點：48 宗車禍</title></rect><rect class="bar" style="--i:13" x="526" y="87" width="28" height="133" rx="3"><title>下午1點：47 宗車禍</title></rect><rect class="bar" style="--i:14" x="566" y="87" width="28" height="133" rx="3"><title>下午2點：47 宗車禍</title></rect><rect class="bar hot" style="--i:15" x="606" y="14" width="28" height="206" rx="3"><title>下午3點：73 宗車禍</title></rect><text class="count" x="620" y="36" text-anchor="middle">73</text><rect class="bar hot" style="--i:16" x="646" y="70" width="28" height="150" rx="3"><title>下午4點：53 宗車禍</title></rect><text class="count" x="660" y="92" text-anchor="middle">53</text><rect class="bar hot" style="--i:17" x="686" y="8" width="28" height="212" rx="3"><title>下午5點：75 宗車禍</title></rect><text class="count" x="700" y="30" text-anchor="middle">75</text><rect class="bar" style="--i:18" x="726" y="73" width="28" height="147" rx="3"><title>晚上6點：52 宗車禍</title></rect><rect class="bar" style="--i:19" x="766" y="93" width="28" height="127" rx="3"><title>晚上7點：45 宗車禍</title></rect><rect class="bar" style="--i:20" x="806" y="152" width="28" height="68" rx="3"><title>晚上8點：24 宗車禍</title></rect><rect class="bar" style="--i:21" x="846" y="163" width="28" height="57" rx="3"><title>晚上9點：20 宗車禍</title></rect><rect class="bar" style="--i:22" x="886" y="155" width="28" height="65" rx="3"><title>晚上10點：23 宗車禍</title></rect><rect class="bar" style="--i:23" x="926" y="200" width="28" height="20" rx="3"><title>晚上11點：7 宗車禍</title></rect><text x="20" y="246" text-anchor="middle">午夜</text><text x="260" y="246" text-anchor="middle">上午6點</text><text x="500" y="246" text-anchor="middle">中午</text><text x="620" y="246" text-anchor="middle" class="hot">下午3點</text><text x="740" y="246" text-anchor="middle">下午6點</text><text x="860" y="246" text-anchor="middle">晚上9點</text></svg>
+        <p class="note num">下午3點至6點只佔一週時數的 9%，卻佔所有車禍的 19%。第二多的三個小時是中午12點至下午3點，共 142 宗。</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">家長須知</p>
+        <h2 id="parents-h">如果您的孩子步行或騎單車放學回家</h2>
+        <ol class="steps">
+          <li><div><b>在地圖上選擇「放學後」</b><span>只顯示平日下午3點至6點的車禍，學校以綠色標示。</span></div></li>
+          <li><div><b>找到學校和回家的路線</b><span>放大孩子實際步行或騎車經過的街道。</span></div></li>
+          <li><div><b>留意大的圓圈</b><span>在「放學後」檢視中，圓圈越大，代表該路口在放學時段發生的車禍越多。</span></div></li>
+          <li><div><b>陪孩子走一次</b><span>指出車多的路口，並約定在哪裡過馬路。</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">打開放學後地圖</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>下午3點</b><span>是平日17歲或以下兒童在車禍中受傷最多的一個小時。</span></li>
+          <li><b>50</b><span>名兒童在平日下午3點至6點的車禍中受傷。有記錄時間的受傷兒童共 189 名。</span></li>
+          <li><b>20</b><span>名兒童在同樣這三個小時內步行或騎單車時被撞。有記錄時間的步行或騎單車被撞兒童共 57 名。</span></li>
+        </ul>
+        
+        <table class="hot-list num">
+          <caption>學校附近放學後車禍最多的路口</caption>
+          <thead><tr><th scope="col">路口</th><th scope="col" class="ft">全日</th><th scope="col" class="n">下午3–6點</th></tr></thead>
+          <tbody>
+            <tr><td>Las Tunas Dr &amp; Temple City Blvd<small>距 Temple City Alternative 950 英尺</small></td><td class="ft">37</td><td class="n">6</td></tr>
+            <tr><td>Temple City Blvd &amp; Live Oak Ave<small>距 St. Luke Catholic School 1250 英尺</small></td><td class="ft">21</td><td class="n">6</td></tr>
+            <tr><td>Temple City Blvd &amp; Broadway<small>距 Cloverly Elementary 770 英尺</small></td><td class="ft">21</td><td class="n">4</td></tr>
+            <tr><td>Temple City Blvd &amp; Longden Ave<small>距 Longden Elementary 1060 英尺</small></td><td class="ft">16</td><td class="n">3</td></tr>
+            <tr><td>Lower Azusa Rd &amp; Arden Dr<small>距 Gidley Elementary 340 英尺</small></td><td class="ft">14</td><td class="n">3</td></tr>
+          </tbody>
+        </table>
+        <p class="caveat">車禍較少不代表街道就安全。車多的街道車禍較多，部分原因是使用的人較多，所以請把地圖當作提醒您哪裡需要格外小心的參考。</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">長者及照顧者須知</p>
+        <h2 id="seniors-h">長者步行或騎單車被撞時，更常死亡或重傷</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>65歲或以上的長者並不是在放學時段最容易出事：在有記錄時間的 36 名步行或騎單車被撞的長者中，只有 4 名是在平日下午3點至6點被撞。但長者一旦被撞，傷勢往往更嚴重。由於人數不多，請把這些數字當作警號，而不是精確的比率。</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">顯示有65歲以上長者受傷的車禍</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>9 / 38</b><span>名65歲或以上步行或騎單車被撞的長者死亡或重傷（24%）。所有年齡層的比例是 16%，兒童是 12%。其中 2 人死亡。</span></li>
+        <li><b>19</b><span>名（有記錄時間的 36 名中）是在上午7點至下午3點之間被撞。</span></li>
+        <li><b>11</b><span>名是在天黑後被撞。</span></li>
+        <li><b>222</b><span>名65歲或以上長者在各類車禍中受傷，其中 5 人死亡。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">關於我</p>
+        <h2 id="why-h">我為何製作這個網站</h2>
+      </div>
+      <div class="prose">
+        <p>我是 Dante Fernandez。我一直住在天普市，在加州州立大學洛杉磯分校（Cal State LA）修讀電腦科學，也在市政府的公園及康樂部門工作。不過，這是我利用私人時間做的個人項目，並不是市政府的項目。</p>
+        <p>我為步行放學回家的家庭，以及年長的鄰居和照顧他們的人製作了這個網站。如果您知道車禍經常在哪裡發生，就可以避開這些地方，也可以要求市政府改善。下一步，我打算把這份分析提供給市政府，支持市府的道路安全工作。</p>
+        <p>加州每一宗有人受傷的車禍都會寫進警方報告，並收錄在全州資料庫中。這些紀錄是公開的，但大多數人從來不會打開存放這些資料的研究工具。我整理了2015年1月至2026年6月天普市的所有紀錄，把每宗車禍對應到最近的路口，並把我的統計與加州大學柏克萊分校公布的數字核對。</p>
+        <p class="byline">Dante Fernandez<span>天普市居民</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">留言</p>
+        <h2 id="reviews-h">鄰居怎麼說</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>用過這個地圖規劃回家的路，或有任何想法嗎？歡迎留下簡短留言。每則留言我都會先看過才公開，所以可能要幾天後才會出現。</p>
+        </div>
+        <ul class="quotes" id="reviews-list" hidden data-anon="匿名" data-r-parent="家長或監護人" data-r-caregiver="照顧者" data-r-older-adult="長者" data-r-neighbor="鄰居"></ul>
+      </div>
+      <form class="review-form" method="post" action="/api/reviews">
+        <input type="hidden" name="lang" value="zh-hant">
+        <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">謝謝！您的留言已送出，我看過後就會顯示在這裡。</p>
+        <p class="form-msg err" id="review-error" role="alert" tabindex="-1">留言沒有送出。留言至少需要5個字，其中至少3個是文字或數字；如果已經符合，請稍後再試。</p>
+        <p class="form-msg err" id="review-limit" role="alert" tabindex="-1">這個網路連線在過去一小時內送出的留言太多，請稍後再試。</p>
+        <label for="rv-text">您的留言</label>
+        <textarea id="rv-text" name="text" rows="5" minlength="5" maxlength="600" required></textarea>
+        <label for="rv-name">名字 <span>（可不填，只寫名字也可以）</span></label>
+        <input id="rv-name" name="name" maxlength="40" autocomplete="given-name">
+        <label for="rv-role">我是</label>
+        <select id="rv-role" name="role">
+          <option value="parent">家長或監護人</option>
+          <option value="caregiver">照顧者</option>
+          <option value="older-adult">長者</option>
+          <option value="neighbor">鄰居</option>
+          <option value="other">其他</option>
+        </select>
+        <div class="hp" aria-hidden="true"><label for="rv-website">請留空</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="caveat">請不要寫出任何人的全名、地址，或某宗車禍的細節。您的留言會以您提供的名字顯示，沒有填寫則顯示為「匿名」。</p>
+        <p class="caveat privacy">會儲存的資料：您的留言、名字、身分和語言，以及一組由您的網路連線產生、無法還原的代碼。代碼只用來防止垃圾留言，一天後就會刪除。留言會保留到被移除為止；如想撤下您的留言，請再送出一則留言說明是哪一則。</p>
+        <button class="btn go" type="submit">送出留言</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">資料</p>
+        <h2 id="data-h">1,057 宗有人受傷的車禍，2015年1月–2026年6月</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>資料來源：加州大學柏克萊分校 SafeTREC 的交通傷亡地圖系統（TIMS），根據加州全州的警方車禍報告建立，涵蓋有人受傷或死亡的車禍。2026 年的資料截至6月。</p>
+          <p>總數包括傷亡紀錄中的每一個人。其中 17 人所屬的車禍報告沒有記錄時間或地點，所以與時段有關的數字只計算車禍時間已知的人。</p>
+          <p>為保護當事人，地圖只顯示每宗車禍的年份、月份和時段，不顯示報告編號。</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>14</b><span>人死亡</span></li>
+        <li><b>77</b><span>人重傷</span></li>
+        <li><b>23.9%</b><span>的車禍發生在 Las Tunas Dr。全市車禍最多的三個路口都在這條路上。</span></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    
+    <a class="sign" href="map/">打開車禍地圖</a>
+    <span>由 Dante Fernandez 製作。車禍資料：加州大學柏克萊分校 SafeTREC（TIMS）。與天普市政府無關。</span>
+    <p class="mt-note">本頁由英文原文翻譯，翻譯過程使用了 AI 輔助。如有不清楚的地方，請參閱<a href="/" lang="en" hreflang="en">英文版</a>。</p>
+
+  </div>
+</footer>
+<script>
+(function(){  // review form: announce the result, keep an unsent draft
+  var KEY = 'stc-review-draft', ta = document.getElementById('rv-text'), form = ta && ta.form;
+  var m = /^#review-(thanks|error|limit)$/.exec(location.hash), msg = m && document.getElementById(m[0].slice(1));
+  try {  // the draft lives 30 minutes at most and is used once, so it doesn't linger on a shared computer
+    var raw = sessionStorage.getItem(KEY);
+    sessionStorage.removeItem(KEY);
+    var d = JSON.parse(raw || 'null');
+    if (m && m[1] !== 'thanks' && ta && !ta.value && d && typeof d.t === 'string' && Date.now() - d.at < 18e5) ta.value = d.t;
+    if (form) form.addEventListener('submit', function(){ sessionStorage.setItem(KEY, JSON.stringify({t: ta.value, at: Date.now()})); });
+  } catch (e) {}
+  if (msg) {
+    msg.focus();
+    window.addEventListener('load', function(){ setTimeout(function(){ msg.focus(); }, 0); });  // a reload restores focus after us
+  }
+})();
+(function(){  // approved reviews; text is set with textContent, never parsed as HTML
+  var list = document.getElementById('reviews-list');
+  if (!list || !window.fetch) return;
+  var LANG = {'en':'en', 'zh-hant':'zh-Hant', 'zh-hans':'zh-Hans', 'vi':'vi', 'es':'es'};
+  fetch('/api/reviews', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+    if (!Array.isArray(rows)) return;
+    rows.slice(0, 50).forEach(function(r){
+      if (!r || typeof r.text !== 'string' || !r.text) return;
+      var li = document.createElement('li'), q = document.createElement('blockquote'), by = document.createElement('p');
+      q.textContent = r.text;
+      if (LANG.hasOwnProperty(r.lang)) q.lang = LANG[r.lang];
+      var role = /^[a-z-]{1,20}$/.test(r.role) ? list.getAttribute('data-r-' + r.role) : '';
+      by.className = 'by';
+      by.textContent = (typeof r.name === 'string' && r.name ? r.name : list.getAttribute('data-anon')) + (role ? ' · ' + role : '');
+      li.appendChild(q); li.appendChild(by); list.appendChild(li);
+    });
+    if (list.children.length) list.hidden = false;
+    var msg = document.querySelector('.form-msg:target');  // reviews above the form just pushed it down
+    if (msg && list.children.length) msg.scrollIntoView({block: 'start'});
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

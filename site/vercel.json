@@ -1,0 +1,107 @@
+{
+  "cleanUrls": true,
+  "functions": {
+    "api/reviews.js": {
+      "maxDuration": 10
+    }
+  },
+  "trailingSlash": true,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-QzAQbcxN/GBX2afrThVATzrhjd7VKiYB8EUpTYTtqjg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/map/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-lJpC/lJLLFUiJp/i2pJDooGrGnz73uHuSsqq9dTYIuE='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/zh-hant/map/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-CB9iN9SEleDrOLDz9w+YzVyXgSVHQfAVxotlxApIzuw=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/zh-hans/map/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-a0CAkp+Vr/rccVGW1SDTxAIpEfjzxvmxkRTZVJaduPM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/vi/map/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-JrBVcOUDEsCXqN44+vOHL91i8Z6bXcFi0hojoZOJyf8=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/es/map/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-Nt3qROrI+7sIVB8FHZyW2bzGRB8Pa0+sR2WD+6WMPh8=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.(svg|txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/(.*)\\.woff2",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
+}

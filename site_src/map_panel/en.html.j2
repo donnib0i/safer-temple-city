@@ -1,0 +1,108 @@
+{# Map side panel, English (the original). Edit the text; keep the {{ ... }} numbers. #}
+<aside id="stc-panel" aria-label="Crash summary">
+  <header id="stc-head">
+    <div style="flex:1;min-width:0">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="eyebrow"><a href="../" class="home" aria-label="Back to Safer Temple City home page"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Safer Temple City</a></div>
+      <h1>Temple City crash map</h1>
+      <p class="sub">Injury crashes, {{ period }}</p>
+      <p class="peek num"><b>{{ a.after_school }}</b> after-school crashes · <b>{{ h.killed }}</b> killed · <b>{{ h.n_s }}</b> total</p>
+    </div>
+    <button id="stc-toggle" type="button" aria-label="Collapse panel" aria-controls="stc-wrap" aria-expanded="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>
+    </button>
+  </header>
+  <div id="stc-wrap"><div id="stc-body">
+
+    <section class="sec">
+      <div class="label" id="stc-view-label">Show crashes</div>
+      <div class="seg" role="radiogroup" aria-labelledby="stc-view-label">
+        <button type="button" role="radio" data-view="all" aria-checked="true">All</button>
+        <button type="button" role="radio" data-view="after" aria-checked="false">After school</button>
+        <button type="button" role="radio" data-view="kids" aria-checked="false">Kids hurt</button>
+        <button type="button" role="radio" data-view="seniors" aria-checked="false">Age 65+</button>
+      </div>
+      <p class="def num" id="stc-view-note" aria-live="polite"></p>
+    </section>
+
+    <section class="sec when" id="stc-after">
+      <div class="label">The walk home from school</div>
+      <div class="hero num"><b>{{ a.after_school }}</b><span>crashes on weekdays from 3 to 6 PM, more than any other 3 hours of the week</span></div>
+      <div class="def">That's {{ a_pct_crashes }} of all crashes in {{ a_pct_hours }} of the week's hours. Weekday crashes by hour:</div>
+      {{ hours_svg }}
+      <p class="kid-note num">For kids 17 and under, {{ kid_peak }} is the worst hour of the weekday. {{ a.kids.after_school }} of the {{ a.kids.hurt_timed }} kids hurt in a crash with a recorded time were hurt after school, including {{ a.kids.walk_bike_after_school }} of the {{ a.kids.walk_bike_timed }} hit while walking or biking.</p>
+      {% if a.hotspots %}
+      <div class="label sub-label">Near schools, most after-school crashes</div>
+      <ol class="top num">{% for s in a.hotspots %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ s.name }}">{{ s.name }}</button><span class="ct">{{ s.after_school }}</span>
+          <span class="meta">{{ s.school_ft|int }} ft from {{ s.school }} · {{ s.total }} crashes at all hours</span></li>{% endfor %}
+      </ol>
+      {% endif %}
+      <div class="btns"><button class="btn primary" type="button" data-view-go="after">{{ pin_icon }}Show after-school crashes</button></div>
+    </section>
+
+    <section class="sec seniors">
+      <div class="label">Older adults walking or biking</div>
+      <div class="hero num"><b>{{ a.seniors.walk_bike_ksi }} of {{ a.seniors.walk_bike }}</b><span>people 65+ hit while walking or biking were killed or seriously hurt</span></div>
+      <p class="num">That's {{ sr_pct }}. For all ages it was {{ all_pct }}, and for kids {{ kid_pct }}. Of the {{ a.seniors.walk_bike_timed }} with a recorded time, {{ a.seniors.walk_bike_daytime }} were hit between 7 AM and 3 PM and {{ a.seniors.walk_bike_dark }} after dark.</p>
+      <div class="btns"><button class="btn ghost" type="button" data-view-go="seniors">Show crashes that hurt someone 65+</button></div>
+    </section>
+
+    <section class="sec">
+      <div class="stats num">
+        <div class="stat"><b>{{ h.n_s }}</b><span>Injury crashes</span></div>
+        <div class="stat k"><b>{{ h.killed }}</b><span>People killed</span></div>
+        <div class="stat"><b>{{ h.serious }}</b><span>Seriously injured</span></div>
+        <div class="stat"><b>{{ h.ped }}</b><span>Pedestrian crashes</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="lt-card">
+        <div class="label">Las Tunas Dr corridor</div>
+        <div class="hero num"><b>{{ h.lt_pct }}</b><span>of all crashes ({{ h.lt_s }} of {{ h.n_s }})</span></div>
+        <p>The three intersections with the most crashes in the city are all on Las Tunas. {{ h.lt_ped }} of these crashes hit a pedestrian, and {{ h.lt_ksi }} killed or seriously injured someone.</p>
+        <div class="def">Counts crashes the police report placed on Las Tunas Dr or at one of its cross streets.</div>
+        <div class="btns">
+          <button class="btn primary" type="button" data-go="lt">{{ pin_icon }}Zoom to Las Tunas</button>
+          <button class="btn ghost" type="button" data-go="city">Whole city</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="label">Most crashes by intersection</div>
+      <ol class="top num">{% for name, n, k in h.top3 %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ name }}">{{ name }}</button><span class="ct">{{ n }}</span>
+          <span class="bar"><i style="width:{{ (100 * n / h.top3[0][1])|round(1) }}%"></i></span>
+          <span class="meta">{{ k }} crash{{ '' if k == 1 else 'es' }} killed or seriously injured someone</span></li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="sec mobile-only">
+      <div class="label">Legend</div>
+      <div class="legend">{{ legend }}</div>
+    </section>
+
+    <section class="sec">
+      <details>
+        <summary>About this data</summary>
+        <p>Source: UC Berkeley SafeTREC's crash database (TIMS), which uses California's statewide police crash reports. It covers {{ period }} and includes only crashes where someone was hurt or killed. {{ last_year }} is partial (through {{ last_month }}). {{ h.ksi_crashes }} of the {{ h.n_s }} crashes killed or seriously injured someone.</p>
+        <p>More crashes on a street doesn't mean that street is the most dangerous to walk. Busy streets have more crashes partly because more people use them. Use the map to know where to take extra care, not as proof a route is safe.</p>
+        <p>"After school" means weekdays, 3:00 to 5:59 PM, all year (the records don't say whether school was in session). Kids are people 17 and under, older adults 65 and over. Ages come from the police report.</p>
+        <p>To protect the people involved, crashes show only the month, year and hour, not the exact date or report number.</p>
+        <p>{{ h.hidden }} crashes have a recorded location far outside the city (likely a data-entry error), so the map shows {{ h.shown_s }} of the {{ h.n_s }}.</p>
+        <p>Totals of people hurt include everyone in the victim records. A few crash reports have no time or place, so the time-of-day figures count only people whose crash time is known.</p>
+        <p>A crash counts toward an intersection if it happened within {{ radius }} ft of it. Crashes farther from any intersection are mid-block. This gives the same top-three counts TIMS publishes ({{ h.tims_s }}).</p>
+        <p>{{ h.killed }} people were killed. The map shows {{ h.killed_crashfile }}: {{ h.killed_missing_cases }} more death (a pedestrian aged 65 or older, in 2025) is in the records but has no time or location, so it isn't mapped. It is counted in the 65+ totals.</p>
+        <p>Serious-injury counts before 2018 are low because of a change in how injuries were recorded. Compare serious-injury trends from 2018 on only.</p>
+      </details>
+    </section>
+
+    <section class="sec foot">
+      <nav class="langs" aria-label="Language · 語言 · 语言 · Ngôn ngữ · Idioma">{% for l in langs %}<a href="{{ l.href }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.name }}</a>{% endfor %}</nav>
+      Data: UC Berkeley SafeTREC (TIMS), {{ period_short }} · Streets © OpenStreetMap contributors · Basemap © Esri · Map by Dante Fernandez
+    </section>
+  </div></div>
+</aside>
+<div id="stc-legend" class="legend" aria-label="Legend">{{ legend }}</div>

@@ -1,0 +1,108 @@
+{# Bảng bên của bản đồ, tiếng Việt. Dịch từ en.html.j2. Chỉ sửa chữ; giữ nguyên các số {{ ... }}. #}
+<aside id="stc-panel" aria-label="Tóm tắt tai nạn">
+  <header id="stc-head">
+    <div style="flex:1;min-width:0">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="eyebrow"><a href="../" class="home" aria-label="Quay lại trang chủ Safer Temple City"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Safer Temple City</a></div>
+      <h1>Bản đồ tai nạn Temple City</h1>
+      <p class="sub">Tai nạn có người bị thương, {{ period }}</p>
+      <p class="peek num"><b>{{ a.after_school }}</b> vụ sau giờ học · <b>{{ h.killed }}</b> người tử vong · tổng <b>{{ h.n_s }}</b> vụ</p>
+    </div>
+    <button id="stc-toggle" type="button" aria-label="Thu gọn bảng" aria-controls="stc-wrap" aria-expanded="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>
+    </button>
+  </header>
+  <div id="stc-wrap"><div id="stc-body">
+
+    <section class="sec">
+      <div class="label" id="stc-view-label">Hiện tai nạn</div>
+      <div class="seg" role="radiogroup" aria-labelledby="stc-view-label">
+        <button type="button" role="radio" data-view="all" aria-checked="true">Tất cả</button>
+        <button type="button" role="radio" data-view="after" aria-checked="false">Sau giờ học</button>
+        <button type="button" role="radio" data-view="kids" aria-checked="false">Trẻ em</button>
+        <button type="button" role="radio" data-view="seniors" aria-checked="false">Từ 65 tuổi</button>
+      </div>
+      <p class="def num" id="stc-view-note" aria-live="polite"></p>
+    </section>
+
+    <section class="sec when" id="stc-after">
+      <div class="label">Đường đi học về</div>
+      <div class="hero num"><b>{{ a.after_school }}</b><span>vụ tai nạn vào ngày thường từ 3 đến 6 giờ chiều, nhiều hơn bất kỳ khung 3 giờ nào khác trong tuần</span></div>
+      <div class="def">Chiếm {{ a_pct_crashes }} tổng số vụ trong chỉ {{ a_pct_hours }} số giờ trong tuần. Tai nạn ngày thường theo giờ:</div>
+      {{ hours_svg }}
+      <p class="kid-note num">Với trẻ em từ 17 tuổi trở xuống, {{ kid_peak }} là giờ nguy hiểm nhất trong ngày thường. Trong {{ a.kids.hurt_timed }} trẻ em bị thương có ghi giờ, {{ a.kids.after_school }} em bị thương sau giờ tan học, trong đó có {{ a.kids.walk_bike_after_school }} trong số {{ a.kids.walk_bike_timed }} em bị xe đâm khi đi bộ hoặc đạp xe.</p>
+      {% if a.hotspots %}
+      <div class="label sub-label">Gần trường học, nhiều tai nạn sau giờ học nhất</div>
+      <ol class="top num">{% for s in a.hotspots %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ s.name }}">{{ s.name }}</button><span class="ct">{{ s.after_school }}</span>
+          <span class="meta">cách {{ s.school }} {{ s.school_ft|int }} ft · {{ s.total }} vụ ở mọi giờ</span></li>{% endfor %}
+      </ol>
+      {% endif %}
+      <div class="btns"><button class="btn primary" type="button" data-view-go="after">{{ pin_icon }}Xem tai nạn sau giờ học</button></div>
+    </section>
+
+    <section class="sec seniors">
+      <div class="label">Người cao tuổi đi bộ hoặc đạp xe</div>
+      <div class="hero num"><b>{{ a.seniors.walk_bike_ksi }} / {{ a.seniors.walk_bike }}</b><span>người từ 65 tuổi trở lên bị xe đâm khi đi bộ hoặc đạp xe đã tử vong hoặc bị thương nặng</span></div>
+      <p class="num">Tức là {{ sr_pct }}. Với mọi lứa tuổi là {{ all_pct }}, với trẻ em là {{ kid_pct }}. Trong {{ a.seniors.walk_bike_timed }} người có ghi giờ, {{ a.seniors.walk_bike_daytime }} người bị đâm từ 7 giờ sáng đến 3 giờ chiều và {{ a.seniors.walk_bike_dark }} người bị đâm sau khi trời tối.</p>
+      <div class="btns"><button class="btn ghost" type="button" data-view-go="seniors">Xem các vụ có người từ 65 tuổi trở lên bị thương</button></div>
+    </section>
+
+    <section class="sec">
+      <div class="stats num">
+        <div class="stat"><b>{{ h.n_s }}</b><span>Vụ có người bị thương</span></div>
+        <div class="stat k"><b>{{ h.killed }}</b><span>Người tử vong</span></div>
+        <div class="stat"><b>{{ h.serious }}</b><span>Bị thương nặng</span></div>
+        <div class="stat"><b>{{ h.ped }}</b><span>Vụ có người đi bộ</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="lt-card">
+        <div class="label">Tuyến Las Tunas Dr</div>
+        <div class="hero num"><b>{{ h.lt_pct }}</b><span>tổng số vụ ({{ h.lt_s }} trên {{ h.n_s }})</span></div>
+        <p>Ba giao lộ nhiều tai nạn nhất thành phố đều nằm trên Las Tunas. {{ h.lt_ped }} vụ trong số này đâm vào người đi bộ, và {{ h.lt_ksi }} vụ làm người tử vong hoặc bị thương nặng.</p>
+        <div class="def">Tính các vụ mà biên bản cảnh sát ghi là xảy ra trên Las Tunas Dr hoặc tại một đường giao cắt với nó.</div>
+        <div class="btns">
+          <button class="btn primary" type="button" data-go="lt">{{ pin_icon }}Xem Las Tunas</button>
+          <button class="btn ghost" type="button" data-go="city">Toàn thành phố</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="label">Giao lộ nhiều tai nạn nhất</div>
+      <ol class="top num">{% for name, n, k in h.top3 %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ name }}">{{ name }}</button><span class="ct">{{ n }}</span>
+          <span class="bar"><i style="width:{{ (100 * n / h.top3[0][1])|round(1) }}%"></i></span>
+          <span class="meta">{{ k }} vụ có người tử vong hoặc bị thương nặng</span></li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="sec mobile-only">
+      <div class="label">Chú giải</div>
+      <div class="legend">{{ legend }}</div>
+    </section>
+
+    <section class="sec">
+      <details>
+        <summary>Về dữ liệu này</summary>
+        <p>Nguồn: cơ sở dữ liệu tai nạn (TIMS) của UC Berkeley SafeTREC, dựa trên biên bản tai nạn của cảnh sát toàn tiểu bang California. Dữ liệu từ {{ period }} và chỉ gồm các vụ có người bị thương hoặc tử vong. Năm {{ last_year }} chưa đủ (đến hết {{ last_month }}). {{ h.ksi_crashes }} trong số {{ h.n_s }} vụ có người tử vong hoặc bị thương nặng.</p>
+        <p>Một con đường có nhiều tai nạn hơn không có nghĩa đó là đường nguy hiểm nhất để đi bộ. Đường đông xe có nhiều tai nạn hơn một phần vì có nhiều người qua lại hơn. Hãy dùng bản đồ để biết nơi cần cẩn thận hơn, không phải để chứng minh một tuyến đường là an toàn.</p>
+        <p>"Sau giờ học" là ngày thường, từ 3:00 đến 5:59 chiều, cả năm (hồ sơ không ghi hôm đó có đi học hay không). Trẻ em là người từ 17 tuổi trở xuống, người cao tuổi là từ 65 tuổi trở lên. Tuổi lấy từ biên bản cảnh sát.</p>
+        <p>Để bảo vệ những người liên quan, mỗi vụ chỉ hiện tháng, năm và giờ, không có ngày chính xác hay số biên bản.</p>
+        <p>{{ h.hidden }} vụ có địa điểm ghi nhận ở rất xa thành phố (có thể do nhập sai), nên bản đồ hiện {{ h.shown_s }} trong số {{ h.n_s }} vụ.</p>
+        <p>Tổng số người bị thương gồm mọi người trong hồ sơ nạn nhân. Một số biên bản không có thời gian hoặc địa điểm, nên số liệu theo giờ chỉ tính những người biết rõ giờ xảy ra tai nạn.</p>
+        <p>Một vụ được tính cho một giao lộ nếu xảy ra trong phạm vi {{ radius }} ft quanh giao lộ đó. Các vụ xa giao lộ hơn được tính là giữa đoạn đường. Cách tính này cho ra đúng số liệu ba giao lộ hàng đầu mà TIMS công bố ({{ h.tims_s }}).</p>
+        <p>Có {{ h.killed }} người tử vong. Bản đồ hiện {{ h.killed_crashfile }} người: thêm {{ h.killed_missing_cases }} trường hợp tử vong (một người đi bộ từ 65 tuổi trở lên, năm 2025) có trong hồ sơ nhưng không có thời gian hoặc địa điểm, nên không có trên bản đồ. Trường hợp này được tính trong số liệu người từ 65 tuổi trở lên.</p>
+        <p>Số người bị thương nặng trước năm 2018 thấp vì cách ghi nhận thương tích đã thay đổi. Chỉ so sánh xu hướng thương tích nặng từ năm 2018 trở đi.</p>
+      </details>
+    </section>
+
+    <section class="sec foot">
+      <nav class="langs" aria-label="Language · 語言 · 语言 · Ngôn ngữ · Idioma">{% for l in langs %}<a href="{{ l.href }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.name }}</a>{% endfor %}</nav>
+      Dữ liệu: UC Berkeley SafeTREC (TIMS), {{ period_short }} · Đường phố © những người đóng góp OpenStreetMap · Bản đồ nền © Esri · Bản đồ của Dante Fernandez. Bản dịch có sự hỗ trợ của AI.
+    </section>
+  </div></div>
+</aside>
+<div id="stc-legend" class="legend" aria-label="Chú giải">{{ legend }}</div>

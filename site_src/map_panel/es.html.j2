@@ -1,0 +1,108 @@
+{# Panel lateral del mapa, español. Traducido de en.html.j2. Cambie solo el texto; deje los números {{ ... }}. #}
+<aside id="stc-panel" aria-label="Resumen de choques">
+  <header id="stc-head">
+    <div style="flex:1;min-width:0">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="eyebrow"><a href="../" class="home" aria-label="Volver a la página de inicio de Safer Temple City"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Safer Temple City</a></div>
+      <h1>Mapa de choques de Temple City</h1>
+      <p class="sub">Choques con heridos, {{ period }}</p>
+      <p class="peek num"><b>{{ a.after_school }}</b> a la salida escolar · <b>{{ h.killed }}</b> muertos · <b>{{ h.n_s }}</b> en total</p>
+    </div>
+    <button id="stc-toggle" type="button" aria-label="Cerrar panel" aria-controls="stc-wrap" aria-expanded="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>
+    </button>
+  </header>
+  <div id="stc-wrap"><div id="stc-body">
+
+    <section class="sec">
+      <div class="label" id="stc-view-label">Mostrar choques</div>
+      <div class="seg" role="radiogroup" aria-labelledby="stc-view-label">
+        <button type="button" role="radio" data-view="all" aria-checked="true">Todos</button>
+        <button type="button" role="radio" data-view="after" aria-checked="false">Salida escolar</button>
+        <button type="button" role="radio" data-view="kids" aria-checked="false">Niños</button>
+        <button type="button" role="radio" data-view="seniors" aria-checked="false">65 o más</button>
+      </div>
+      <p class="def num" id="stc-view-note" aria-live="polite"></p>
+    </section>
+
+    <section class="sec when" id="stc-after">
+      <div class="label">El camino de la escuela a casa</div>
+      <div class="hero num"><b>{{ a.after_school }}</b><span>choques entre semana de 3 a 6&nbsp;p.&nbsp;m., más que en cualquier otro bloque de 3 horas de la semana</span></div>
+      <div class="def">Es el {{ a_pct_crashes }} de todos los choques en el {{ a_pct_hours }} de las horas de la semana. Choques entre semana por hora:</div>
+      {{ hours_svg }}
+      <p class="kid-note num">Para niños y jóvenes de 17 años o menos, la peor hora entre semana empieza a las {{ kid_peak }}: {{ a.kids.after_school }} de los {{ a.kids.hurt_timed }} menores heridos en un choque con hora registrada resultaron heridos a la salida escolar, incluidos {{ a.kids.walk_bike_after_school }} de los {{ a.kids.walk_bike_timed }} atropellados al caminar o andar en bicicleta.</p>
+      {% if a.hotspots %}
+      <div class="label sub-label">Cerca de las escuelas, más choques a la salida escolar</div>
+      <ol class="top num">{% for s in a.hotspots %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ s.name }}">{{ s.name }}</button><span class="ct">{{ s.after_school }}</span>
+          <span class="meta">a {{ s.school_ft|int }} ft de {{ s.school }} · {{ s.total }} choques en todas las horas</span></li>{% endfor %}
+      </ol>
+      {% endif %}
+      <div class="btns"><button class="btn primary" type="button" data-view-go="after">{{ pin_icon }}Ver choques a la salida escolar</button></div>
+    </section>
+
+    <section class="sec seniors">
+      <div class="label">Adultos mayores que caminan o andan en bicicleta</div>
+      <div class="hero num"><b>{{ a.seniors.walk_bike_ksi }} de {{ a.seniors.walk_bike }}</b><span>personas de 65 años o más atropelladas al caminar o andar en bicicleta murieron o quedaron gravemente heridas</span></div>
+      <p class="num">Es el {{ sr_pct }}. Para todas las edades fue el {{ all_pct }}, y para los menores el {{ kid_pct }}. De las {{ a.seniors.walk_bike_timed }} con hora registrada, {{ a.seniors.walk_bike_daytime }} fueron atropelladas entre las 7&nbsp;a.&nbsp;m. y las 3&nbsp;p.&nbsp;m., y {{ a.seniors.walk_bike_dark }} cuando ya estaba oscuro.</p>
+      <div class="btns"><button class="btn ghost" type="button" data-view-go="seniors">Ver choques con heridos de 65 años o más</button></div>
+    </section>
+
+    <section class="sec">
+      <div class="stats num">
+        <div class="stat"><b>{{ h.n_s }}</b><span>Choques con heridos</span></div>
+        <div class="stat k"><b>{{ h.killed }}</b><span>Personas muertas</span></div>
+        <div class="stat"><b>{{ h.serious }}</b><span>Heridos graves</span></div>
+        <div class="stat"><b>{{ h.ped }}</b><span>Choques con peatones</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="lt-card">
+        <div class="label">Corredor de Las Tunas Dr</div>
+        <div class="hero num"><b>{{ h.lt_pct }}</b><span>de todos los choques ({{ h.lt_s }} de {{ h.n_s }})</span></div>
+        <p>Las tres intersecciones con más choques de la ciudad están en Las Tunas. {{ h.lt_ped }} de estos choques atropellaron a un peatón, y en {{ h.lt_ksi }} alguien murió o resultó gravemente herido.</p>
+        <div class="def">Cuenta los choques que el informe policial ubicó en Las Tunas Dr o en una de sus calles transversales.</div>
+        <div class="btns">
+          <button class="btn primary" type="button" data-go="lt">{{ pin_icon }}Ver Las Tunas</button>
+          <button class="btn ghost" type="button" data-go="city">Toda la ciudad</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="label">Intersecciones con más choques</div>
+      <ol class="top num">{% for name, n, k in h.top3 %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ name }}">{{ name }}</button><span class="ct">{{ n }}</span>
+          <span class="bar"><i style="width:{{ (100 * n / h.top3[0][1])|round(1) }}%"></i></span>
+          <span class="meta">En {{ k }} choque{{ '' if k == 1 else 's' }} alguien murió o resultó gravemente herido</span></li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="sec mobile-only">
+      <div class="label">Leyenda</div>
+      <div class="legend">{{ legend }}</div>
+    </section>
+
+    <section class="sec">
+      <details>
+        <summary>Sobre estos datos</summary>
+        <p>Fuente: la base de datos de choques de UC Berkeley SafeTREC (TIMS), que usa los informes policiales de choques de todo California. Cubre {{ period }} e incluye solo choques en que alguien resultó herido o murió. {{ last_year }} está incompleto (hasta {{ last_month }}). En {{ h.ksi_crashes }} de los {{ h.n_s }} choques alguien murió o resultó gravemente herido.</p>
+        <p>Que una calle tenga más choques no significa que sea la más peligrosa para caminar. Las calles con mucho tráfico tienen más choques en parte porque más gente las usa. Use el mapa para saber dónde tener más cuidado, no como prueba de que una ruta es segura.</p>
+        <p>"Salida escolar" significa entre semana, de 3:00 a 5:59&nbsp;p.&nbsp;m., todo el año (los registros no dicen si había clases). Niños y jóvenes son personas de 17 años o menos; adultos mayores, de 65 o más. Las edades vienen del informe policial.</p>
+        <p>Para proteger a las personas involucradas, los choques muestran solo el mes, el año y la hora, no la fecha exacta ni el número de informe.</p>
+        <p>{{ h.hidden }} choques tienen una ubicación registrada muy lejos de la ciudad (probablemente un error al capturar los datos), así que el mapa muestra {{ h.shown_s }} de los {{ h.n_s }}.</p>
+        <p>Los totales de personas heridas incluyen a todos en los registros de víctimas. Algunos informes no tienen hora ni lugar, así que las cifras por hora del día cuentan solo a las personas cuya hora del choque se conoce.</p>
+        <p>Un choque cuenta para una intersección si ocurrió a menos de {{ radius }} ft de ella. Los choques más lejos de cualquier intersección son a mitad de cuadra. Así se obtienen las mismas cifras de las tres primeras que publica TIMS ({{ h.tims_s }}).</p>
+        <p>Murieron {{ h.killed }} personas. El mapa muestra {{ h.killed_crashfile }}: {{ h.killed_missing_cases }} muerte más (un peatón de 65 años o más, en 2025) está en los registros pero no tiene hora ni lugar, así que no aparece en el mapa. Se cuenta en los totales de 65 años o más.</p>
+        <p>Las cifras de heridos graves antes de 2018 son bajas por un cambio en cómo se registraban las lesiones. Compare tendencias de heridos graves solo de 2018 en adelante.</p>
+      </details>
+    </section>
+
+    <section class="sec foot">
+      <nav class="langs" aria-label="Language · 語言 · 语言 · Ngôn ngữ · Idioma">{% for l in langs %}<a href="{{ l.href }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.name }}</a>{% endfor %}</nav>
+      Datos: UC Berkeley SafeTREC (TIMS), {{ period_short }} · Calles © colaboradores de OpenStreetMap · Mapa base © Esri · Mapa de Dante Fernandez. Traducción hecha con ayuda de IA.
+    </section>
+  </div></div>
+</aside>
+<div id="stc-legend" class="legend" aria-label="Leyenda">{{ legend }}</div>

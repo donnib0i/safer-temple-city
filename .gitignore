@@ -1,0 +1,24 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+cache/
+.DS_Store
+node_modules/
+
+# Private: notes, drafts and contacts. Never publish.
+private/
+.env
+.env.*
+
+# Crash records are row-level police data (case IDs, ages, exact times).
+# They're reproducible from TIMS (see data/README.md), so they stay out of the repo.
+data/raw/
+data/processed/
+
+# Vercel CLI link state
+.vercel/
+
+# Generated analysis reports. Some list police case numbers (fine for the city, not for a public repo).
+# Rebuild with `make all`. The public deliverable is site/.
+outputs/

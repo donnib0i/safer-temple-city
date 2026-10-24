@@ -1,0 +1,163 @@
+{% extends "base.html.j2" %}
+{# Tiếng Việt. Dịch từ bản tiếng Anh (en.html.j2). Chỉ sửa chữ giữa các thẻ; giữ nguyên các số {{ ... }}. #}
+{% block skip %}Chuyển đến nội dung{% endblock %}
+{% block home_label %}Safer Temple City, trang chủ{% endblock %}
+{% block nav_label %}Các mục{% endblock %}
+{% block nav %}
+      <a href="#parents">Cho phụ huynh</a>
+      <a href="#seniors">Cho người cao tuổi</a>
+      <a href="#why">Vì sao tôi làm trang này</a>
+      <a class="cta" href="map/">Bản đồ tai nạn</a>
+{% endblock %}
+{% block main %}
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">Temple City, California</p>
+      <h1>Ba giờ có nhiều tai nạn nhất bắt đầu ngay khi tan học.</h1>
+      <p class="lede num">Từ {{ period_long }}, có {{ a.after_school }} vụ tai nạn có người bị thương xảy ra vào các ngày trong tuần từ 3 đến 6 giờ chiều, nhiều hơn bất kỳ khung ba giờ nào khác trong tuần. Tôi đã đưa từng vụ lên bản đồ để các gia đình và những người hàng xóm cao tuổi biết nơi nào cần cẩn thận hơn.</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">Xem tai nạn sau giờ tan học trên bản đồ</a>
+        <a class="btn quiet" href="#why">Vì sao tôi làm trang này</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>Tai nạn có người bị thương vào ngày thường, theo giờ</b>
+          <span class="num">{{ period_short }}, {{ weekday_total }} vụ</span>
+        </figcaption>
+        {{ chart }}
+        <p class="note num">Khung 3–6 giờ chiều chỉ chiếm {{ a_pct_hours }} số giờ trong tuần nhưng chiếm {{ a_pct_crashes }} tổng số vụ tai nạn. Khung ba giờ nhiều tai nạn thứ hai, từ {{ next_label }}, có {{ a.next_window[1] }} vụ.</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Cho phụ huynh</p>
+        <h2 id="parents-h">Nếu con bạn đi bộ hoặc đạp xe từ trường về nhà</h2>
+        <ol class="steps">
+          <li><div><b>Mở bản đồ ở chế độ Sau giờ học</b><span>Bản đồ chỉ hiện các vụ tai nạn vào ngày thường từ 3 đến 6 giờ chiều, trường học được đánh dấu màu xanh lá.</span></div></li>
+          <li><div><b>Tìm trường và đường về nhà</b><span>Phóng to những con đường con bạn thật sự đi bộ hoặc đạp xe qua.</span></div></li>
+          <li><div><b>Chú ý các vòng tròn lớn</b><span>Ở chế độ Sau giờ học, vòng tròn càng lớn thì giao lộ đó càng có nhiều vụ tai nạn sau giờ tan học.</span></div></li>
+          <li><div><b>Cùng con đi thử một lần</b><span>Chỉ cho con những chỗ băng qua đường đông xe và thống nhất sẽ băng qua ở đâu.</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">Mở bản đồ sau giờ học</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>{{ kid_peak }}</b><span>là giờ trong ngày thường có nhiều trẻ em từ 17 tuổi trở xuống bị thương trong tai nạn nhất.</span></li>
+          <li><b>{{ a.kids.after_school }}</b><span>trong số {{ a.kids.hurt_timed }} trẻ em bị thương trong tai nạn ở Temple City (có ghi giờ) bị thương vào ngày thường từ 3 đến 6 giờ chiều.</span></li>
+          <li><b>{{ a.kids.walk_bike_after_school }}</b><span>trong số {{ a.kids.walk_bike_timed }} trẻ em bị xe đâm khi đi bộ hoặc đạp xe (có ghi giờ) bị đâm trong chính ba giờ đó.</span></li>
+        </ul>
+        {% if a.hotspots %}
+        <table class="hot-list num">
+          <caption>Gần trường học, nhiều tai nạn sau giờ tan học nhất</caption>
+          <thead><tr><th scope="col">Giao lộ</th><th scope="col" class="ft">Mọi giờ</th><th scope="col" class="n">3–6 giờ chiều</th></tr></thead>
+          <tbody>{% for s in a.hotspots %}
+            <tr><td>{{ s.name }}<small>cách {{ s.school }} {{ s.school_ft }} ft</small></td><td class="ft">{{ s.total }}</td><td class="n">{{ s.after_school }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="caveat">Ít tai nạn không có nghĩa là con đường đó an toàn. Đường đông xe có nhiều tai nạn hơn một phần vì có nhiều người qua lại hơn, vì vậy hãy xem bản đồ như một hướng dẫn về những nơi cần cẩn thận hơn.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Cho người cao tuổi và người chăm sóc</p>
+        <h2 id="seniors-h">Người cao tuổi bị xe đâm khi đi bộ hoặc đạp xe thường tử vong hoặc bị thương nặng hơn</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Giờ tan học không phải là thời điểm nguy hiểm nhất đối với người từ 65 tuổi trở lên: trong số {{ a.seniors.walk_bike_timed }} người có ghi giờ, chỉ {{ a.seniors.walk_bike_after_school }} người bị xe đâm khi đi bộ hoặc đạp xe vào ngày thường từ 3 đến 6 giờ chiều. Nhưng khi bị đâm, thương tích thường nặng hơn. Số liệu còn ít, nên hãy xem đây là dấu hiệu cảnh báo hơn là một tỷ lệ chính xác.</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">Xem các vụ có người từ 65 tuổi trở lên bị thương</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ a.seniors.walk_bike_ksi }} / {{ a.seniors.walk_bike }}</b><span>người từ 65 tuổi trở lên bị xe đâm khi đi bộ hoặc đạp xe đã tử vong hoặc bị thương nặng ({{ sr_pct }}). Với mọi lứa tuổi, tỷ lệ này là {{ all_pct }}, và với trẻ em là {{ kid_pct }}. {{ a.seniors.walk_bike_killed }} người trong số đó đã tử vong.</span></li>
+        <li><b>{{ a.seniors.walk_bike_daytime }}</b><span>trong số {{ a.seniors.walk_bike_timed }} người có ghi giờ bị đâm trong khoảng từ 7 giờ sáng đến 3 giờ chiều.</span></li>
+        <li><b>{{ a.seniors.walk_bike_dark }}</b><span>người bị đâm sau khi trời tối.</span></li>
+        <li><b>{{ a.seniors.hurt }}</b><span>người từ 65 tuổi trở lên bị thương trong đủ loại tai nạn, trong đó {{ a.seniors.killed }} người tử vong.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Về tôi</p>
+        <h2 id="why-h">Vì sao tôi làm trang này</h2>
+      </div>
+      <div class="prose">
+        <p>Tôi là Dante Fernandez. Tôi đã sống ở Temple City cả đời, đang học ngành khoa học máy tính tại Cal State LA, và cũng làm việc cho Sở Công viên và Giải trí của thành phố, nhưng đây là dự án cá nhân tôi làm trong thời gian riêng, không phải dự án của thành phố.</p>
+        <p>Tôi làm trang này cho các gia đình có con đi bộ từ trường về nhà, cho những người hàng xóm cao tuổi và những người chăm sóc họ. Khi biết tai nạn hay xảy ra ở đâu, bạn có thể tránh những chỗ đó và đề nghị thành phố khắc phục. Bước tiếp theo, tôi dự định chia sẻ bản phân tích này với thành phố để hỗ trợ công tác an toàn đường phố.</p>
+        <p>Mọi vụ tai nạn có người bị thương ở California đều được ghi vào biên bản của cảnh sát và một cơ sở dữ liệu toàn tiểu bang. Các hồ sơ này là công khai, nhưng hầu hết mọi người sẽ không bao giờ mở công cụ nghiên cứu chứa chúng. Tôi đã lấy mọi hồ sơ của Temple City từ {{ period_long }}, gán từng vụ vào giao lộ gần nhất, và đối chiếu số liệu của tôi với số liệu UC Berkeley công bố.</p>
+        <p class="byline">Dante Fernandez<span>Cư dân Temple City</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Nhận xét</p>
+        <h2 id="reviews-h">Hàng xóm nói gì</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Bạn đã dùng bản đồ để chọn đường về nhà, hoặc có ý kiến gì? Hãy để lại vài dòng. Tôi đọc từng nhận xét trước khi đăng, nên có thể vài ngày sau mới hiện lên.</p>
+        </div>
+        <ul class="quotes" id="reviews-list" hidden data-anon="Ẩn danh" data-r-parent="Phụ huynh hoặc người giám hộ" data-r-caregiver="Người chăm sóc" data-r-older-adult="Người cao tuổi" data-r-neighbor="Hàng xóm"></ul>
+      </div>
+      <form class="review-form" method="post" action="/api/reviews">
+        <input type="hidden" name="lang" value="vi">
+        <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">Cảm ơn bạn. Nhận xét đã được gửi và sẽ hiện ở đây sau khi tôi đọc.</p>
+        <p class="form-msg err" id="review-error" role="alert" tabindex="-1">Nhận xét chưa được gửi. Nhận xét cần ít nhất 10 ký tự, trong đó có ít nhất 5 chữ cái hoặc chữ số; nếu đã đủ, vui lòng thử lại sau.</p>
+        <p class="form-msg err" id="review-limit" role="alert" tabindex="-1">Kết nối này đã gửi quá nhiều nhận xét trong một giờ qua. Vui lòng thử lại sau.</p>
+        <label for="rv-text">Nhận xét của bạn</label>
+        <textarea id="rv-text" name="text" rows="5" minlength="10" maxlength="600" required></textarea>
+        <label for="rv-name">Tên <span>(không bắt buộc, chỉ cần tên gọi)</span></label>
+        <input id="rv-name" name="name" maxlength="40" autocomplete="given-name">
+        <label for="rv-role">Tôi là</label>
+        <select id="rv-role" name="role">
+          <option value="parent">Phụ huynh hoặc người giám hộ</option>
+          <option value="caregiver">Người chăm sóc</option>
+          <option value="older-adult">Người cao tuổi</option>
+          <option value="neighbor">Hàng xóm</option>
+          <option value="other">Khác</option>
+        </select>
+        <div class="hp" aria-hidden="true"><label for="rv-website">Để trống ô này</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="caveat">Vui lòng không ghi họ tên đầy đủ hay địa chỉ của bất kỳ ai, hoặc chi tiết về một vụ tai nạn cụ thể. Nhận xét sẽ hiện kèm tên bạn ghi, hoặc là "Ẩn danh".</p>
+        <p class="caveat privacy">Những gì được lưu: nhận xét, tên, vai trò và ngôn ngữ của bạn, cùng một mã không thể đảo ngược tạo từ kết nối internet của bạn. Mã này chỉ dùng để chặn thư rác và bị xóa sau một ngày. Nhận xét được giữ cho đến khi bị gỡ; nếu muốn gỡ nhận xét của bạn, hãy gửi thêm một nhận xét nói rõ là nhận xét nào.</p>
+        <button class="btn go" type="submit">Gửi nhận xét</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Dữ liệu</p>
+        <h2 id="data-h">{{ h.n_s }} vụ tai nạn có người bị thương, {{ period_short }}</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Nguồn: Hệ thống Bản đồ Thương tích Giao thông (TIMS) của UC Berkeley SafeTREC, được xây dựng từ biên bản tai nạn của cảnh sát trên toàn tiểu bang California. Dữ liệu gồm các vụ có người bị thương hoặc tử vong. Dữ liệu năm {{ last_year }} tính đến hết {{ last_month }}.</p>
+          <p>Tổng số tính mọi người có trong hồ sơ nạn nhân. {{ untimed }} người trong số đó thuộc các biên bản không ghi thời gian hoặc địa điểm, nên các số liệu theo giờ chỉ tính những người biết rõ giờ xảy ra tai nạn.</p>
+          <p>Để bảo vệ những người liên quan, bản đồ chỉ hiện tháng, năm và giờ của mỗi vụ, không có số biên bản.</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ h.killed }}</b><span>người tử vong</span></li>
+        <li><b>{{ h.serious }}</b><span>người bị thương nặng</span></li>
+        <li><b>{{ h.lt_pct }}</b><span>tổng số vụ xảy ra trên Las Tunas Dr, nơi có ba giao lộ nhiều tai nạn nhất thành phố.</span></li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block footer %}
+    <a class="sign" href="map/">Mở bản đồ tai nạn</a>
+    <span>Do Dante Fernandez thực hiện. Dữ liệu tai nạn: UC Berkeley SafeTREC (TIMS). Không liên kết với Thành phố Temple City.</span>
+    <p class="mt-note">Trang này được dịch từ bản tiếng Anh với sự hỗ trợ của AI. Nếu có chỗ chưa rõ, vui lòng xem <a href="/" lang="en" hreflang="en">bản tiếng Anh</a>.</p>
+{% endblock %}

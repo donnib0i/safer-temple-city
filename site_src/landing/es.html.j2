@@ -1,0 +1,163 @@
+{% extends "base.html.j2" %}
+{# Español. Traducido de la versión en inglés (en.html.j2). Cambie solo el texto entre etiquetas; deje los números {{ ... }}. #}
+{% block skip %}Saltar al contenido{% endblock %}
+{% block home_label %}Safer Temple City, inicio{% endblock %}
+{% block nav_label %}Secciones{% endblock %}
+{% block nav %}
+      <a href="#parents">Para padres</a>
+      <a href="#seniors">Para adultos mayores</a>
+      <a href="#why">Por qué lo hice</a>
+      <a class="cta" href="map/">Mapa de choques</a>
+{% endblock %}
+{% block main %}
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">Temple City, California</p>
+      <h1>Las tres horas con más choques empiezan a la salida de la escuela.</h1>
+      <p class="lede num">De {{ period_long }}, hubo {{ a.after_school }} choques con heridos entre semana de 3 a 6&nbsp;p.&nbsp;m., más que en cualquier otro bloque de tres horas de la semana. Puse cada choque en un mapa para que las familias y los vecinos mayores vean dónde tener más cuidado.</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">Ver en el mapa los choques a la salida escolar</a>
+        <a class="btn quiet" href="#why">Por qué lo hice</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>Choques con heridos entre semana, por hora</b>
+          <span class="num">{{ period_short }}, {{ weekday_total }} choques</span>
+        </figcaption>
+        {{ chart }}
+        <p class="note num">De 3 a 6&nbsp;p.&nbsp;m. es el {{ a_pct_hours }} de las horas de la semana y el {{ a_pct_crashes }} de todos los choques. Las siguientes tres horas con más choques, {{ next_label }}, tuvieron {{ a.next_window[1] }}.</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Para padres</p>
+        <h2 id="parents-h">Si su hijo camina o va en bicicleta de la escuela a casa</h2>
+        <ol class="steps">
+          <li><div><b>Abra el mapa en Salida escolar</b><span>Muestra solo los choques entre semana de 3 a 6&nbsp;p.&nbsp;m., con las escuelas marcadas en verde.</span></div></li>
+          <li><div><b>Busque la escuela y el camino a casa</b><span>Acerque el mapa a las calles por donde su hijo de verdad camina o va en bicicleta.</span></div></li>
+          <li><div><b>Fíjese en los círculos grandes</b><span>En la vista Salida escolar, el tamaño del círculo indica cuántos choques hubo en esa intersección a la salida de la escuela.</span></div></li>
+          <li><div><b>Recorran el camino juntos una vez</b><span>Señale los cruces con mucho tráfico y pónganse de acuerdo sobre dónde cruzar.</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">Abrir el mapa de la salida escolar</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>{{ kid_peak }}</b><span>es la hora del día entre semana en que más niños y jóvenes de 17 años o menos resultan heridos en choques.</span></li>
+          <li><b>{{ a.kids.after_school }}</b><span>de los {{ a.kids.hurt_timed }} menores heridos en choques en Temple City con hora registrada resultaron heridos entre semana de 3 a 6&nbsp;p.&nbsp;m.</span></li>
+          <li><b>{{ a.kids.walk_bike_after_school }}</b><span>de los {{ a.kids.walk_bike_timed }} menores atropellados mientras caminaban o andaban en bicicleta, con hora registrada, fueron atropellados en esas mismas tres horas.</span></li>
+        </ul>
+        {% if a.hotspots %}
+        <table class="hot-list num">
+          <caption>Cerca de las escuelas, más choques a la salida escolar</caption>
+          <thead><tr><th scope="col">Intersección</th><th scope="col" class="ft">Todas las horas</th><th scope="col" class="n">3–6&nbsp;p.&nbsp;m.</th></tr></thead>
+          <tbody>{% for s in a.hotspots %}
+            <tr><td>{{ s.name }}<small>a {{ s.school_ft }} ft de {{ s.school }}</small></td><td class="ft">{{ s.total }}</td><td class="n">{{ s.after_school }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="caveat">Que haya menos choques no hace que una calle sea segura. Las calles con mucho tráfico tienen más choques en parte porque más gente las usa, así que use el mapa como guía de dónde tener más cuidado.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Para adultos mayores y quienes los cuidan</p>
+        <h2 id="seniors-h">Los adultos mayores atropellados al caminar o andar en bicicleta murieron o quedaron gravemente heridos con más frecuencia</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>La hora de salida escolar no es el patrón para las personas de 65 años o más: de las {{ a.seniors.walk_bike_timed }} con hora registrada, solo {{ a.seniors.walk_bike_after_school }} fueron atropelladas al caminar o andar en bicicleta entre semana de 3 a 6&nbsp;p.&nbsp;m. Pero cuando las atropellaron, las lesiones fueron graves con más frecuencia. Las cifras son pequeñas, así que tómelas como una señal de alerta y no como una tasa exacta.</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">Ver choques con heridos de 65 años o más</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ a.seniors.walk_bike_ksi }} de {{ a.seniors.walk_bike }}</b><span>personas de 65 años o más atropelladas al caminar o andar en bicicleta murieron o quedaron gravemente heridas ({{ sr_pct }}). Para todas las edades fue el {{ all_pct }}, y para los menores el {{ kid_pct }}. {{ a.seniors.walk_bike_killed }} de ellas murieron.</span></li>
+        <li><b>{{ a.seniors.walk_bike_daytime }}</b><span>de las {{ a.seniors.walk_bike_timed }} con hora registrada fueron atropelladas entre las 7&nbsp;a.&nbsp;m. y las 3&nbsp;p.&nbsp;m.</span></li>
+        <li><b>{{ a.seniors.walk_bike_dark }}</b><span>fueron atropelladas cuando ya estaba oscuro.</span></li>
+        <li><b>{{ a.seniors.hurt }}</b><span>personas de 65 años o más resultaron heridas en todo tipo de choques, incluidas {{ a.seniors.killed }} que murieron.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Quién soy</p>
+        <h2 id="why-h">Por qué lo hice</h2>
+      </div>
+      <div class="prose">
+        <p>Soy Dante Fernandez. He vivido en Temple City toda mi vida, estudio ciencias de la computación en Cal State LA y también trabajo en el Departamento de Parques y Recreación de la ciudad, pero este es un proyecto personal que hago en mi tiempo libre, no un proyecto de la ciudad.</p>
+        <p>Hice esto para las familias que caminan de la escuela a casa, y para los vecinos mayores y quienes los cuidan. Si sabe dónde ocurren choques una y otra vez, puede planear cómo evitarlos y pedirle a la ciudad que los corrija. Mi siguiente paso es compartir el análisis con la ciudad para apoyar su trabajo de seguridad vial.</p>
+        <p>Cada choque con heridos en California queda en un informe policial y en una base de datos estatal. Los registros son públicos, pero la mayoría de la gente nunca abrirá la herramienta de investigación donde están. Reuní todos los registros de Temple City de {{ period_long }}, asigné cada choque a la intersección más cercana y comparé mis cifras con las que publica UC Berkeley.</p>
+        <p class="byline">Dante Fernandez<span>Residente de Temple City</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block reviews" id="reviews" aria-labelledby="reviews-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Opiniones</p>
+        <h2 id="reviews-h">Lo que dicen los vecinos</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>¿Usó el mapa para planear el camino a casa o tiene algún comentario? Deje una nota breve. Leo cada una antes de publicarla, así que puede tardar unos días en aparecer.</p>
+        </div>
+        <ul class="quotes" id="reviews-list" hidden data-anon="Anónimo" data-r-parent="Madre, padre o tutor" data-r-caregiver="Cuidador o cuidadora" data-r-older-adult="Adulto mayor" data-r-neighbor="Vecino o vecina"></ul>
+      </div>
+      <form class="review-form" method="post" action="/api/reviews">
+        <input type="hidden" name="lang" value="es">
+        <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">Gracias. Su nota se envió y aparecerá aquí cuando la lea.</p>
+        <p class="form-msg err" id="review-error" role="alert" tabindex="-1">Su nota no se envió. Las notas necesitan al menos 10 caracteres, con al menos 5 letras o números; si la suya los tiene, inténtelo más tarde.</p>
+        <p class="form-msg err" id="review-limit" role="alert" tabindex="-1">Se enviaron demasiadas notas desde esta conexión en la última hora. Inténtelo más tarde.</p>
+        <label for="rv-text">Su nota</label>
+        <textarea id="rv-text" name="text" rows="5" minlength="10" maxlength="600" required></textarea>
+        <label for="rv-name">Nombre <span>(opcional, basta con el nombre de pila)</span></label>
+        <input id="rv-name" name="name" maxlength="40" autocomplete="given-name">
+        <label for="rv-role">Soy</label>
+        <select id="rv-role" name="role">
+          <option value="parent">Madre, padre o tutor</option>
+          <option value="caregiver">Cuidador o cuidadora</option>
+          <option value="older-adult">Adulto mayor</option>
+          <option value="neighbor">Vecino o vecina</option>
+          <option value="other">Otro</option>
+        </select>
+        <div class="hp" aria-hidden="true"><label for="rv-website">Deje esto vacío</label><input id="rv-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <p class="caveat">Por favor no incluya el nombre completo ni la dirección de nadie, ni detalles de un choque específico. Su nota se muestra con el nombre que indique, o como Anónimo.</p>
+        <p class="caveat privacy">Lo que se guarda: su nota, nombre, rol e idioma, y un código irreversible creado a partir de su conexión a internet. El código solo sirve para frenar el spam y se borra al día siguiente. Las notas se mantienen hasta que se retiran; para pedir que se quite la suya, envíe otra nota indicando cuál.</p>
+        <button class="btn go" type="submit">Enviar nota</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Los datos</p>
+        <h2 id="data-h">{{ h.n_s }} choques con heridos, {{ period_short }}</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Fuente: el Sistema de Mapeo de Lesiones de Transporte (TIMS) de UC Berkeley SafeTREC, basado en los informes policiales de choques de todo California. Incluye los choques en que alguien resultó herido o murió. {{ last_year }} llega hasta {{ last_month }}.</p>
+          <p>Los totales cuentan a cada persona de los registros de víctimas. {{ untimed }} de ellas aparecen en informes sin hora ni lugar, así que las cifras por hora del día cuentan solo a las personas cuya hora del choque se conoce.</p>
+          <p>Para proteger a las personas involucradas, el mapa muestra solo el mes, el año y la hora de cada choque, sin números de informe.</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ h.killed }}</b><span>personas murieron</span></li>
+        <li><b>{{ h.serious }}</b><span>personas resultaron gravemente heridas</span></li>
+        <li><b>{{ h.lt_pct }}</b><span>de todos los choques fueron en Las Tunas Dr, donde están las tres intersecciones con más choques de la ciudad.</span></li>
+      </ul>
+    </div>
+  </section>
+{% endblock %}
+{% block footer %}
+    <a class="sign" href="map/">Abrir el mapa de choques</a>
+    <span>Hecho por Dante Fernandez. Datos de choques: UC Berkeley SafeTREC (TIMS). Sin afiliación con la Ciudad de Temple City.</span>
+    <p class="mt-note">Esta página se tradujo del inglés con ayuda de IA. Si algo no queda claro, consulte la <a href="/" lang="en" hreflang="en">versión en inglés</a>.</p>
+{% endblock %}

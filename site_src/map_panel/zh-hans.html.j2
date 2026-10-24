@@ -1,0 +1,108 @@
+{# 地图侧栏，简体中文。翻译自 en.html.j2。只修改文字，保留 {{ ... }} 数字。 #}
+<aside id="stc-panel" aria-label="车祸摘要">
+  <header id="stc-head">
+    <div style="flex:1;min-width:0">
+      <div class="grab" aria-hidden="true"></div>
+      <div class="eyebrow"><a href="../" class="home" aria-label="返回 Safer Temple City 首页"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5"/></svg>Safer Temple City</a></div>
+      <h1>天普市车祸地图</h1>
+      <p class="sub">有人受伤的车祸，{{ period }}</p>
+      <p class="peek num">放学后 <b>{{ a.after_school }}</b> 起 · <b>{{ h.killed }}</b> 人死亡 · 共 <b>{{ h.n_s }}</b> 起</p>
+    </div>
+    <button id="stc-toggle" type="button" aria-label="收起面板" aria-controls="stc-wrap" aria-expanded="true">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4-4 4 4"/></svg>
+    </button>
+  </header>
+  <div id="stc-wrap"><div id="stc-body">
+
+    <section class="sec">
+      <div class="label" id="stc-view-label">显示车祸</div>
+      <div class="seg" role="radiogroup" aria-labelledby="stc-view-label">
+        <button type="button" role="radio" data-view="all" aria-checked="true">全部</button>
+        <button type="button" role="radio" data-view="after" aria-checked="false">放学后</button>
+        <button type="button" role="radio" data-view="kids" aria-checked="false">儿童受伤</button>
+        <button type="button" role="radio" data-view="seniors" aria-checked="false">65岁以上</button>
+      </div>
+      <p class="def num" id="stc-view-note" aria-live="polite"></p>
+    </section>
+
+    <section class="sec when" id="stc-after">
+      <div class="label">放学回家的路</div>
+      <div class="hero num"><b>{{ a.after_school }}</b><span>起车祸发生在工作日下午3点至6点，比一周内任何其他3个小时都多</span></div>
+      <div class="def">占所有车祸的 {{ a_pct_crashes }}，但只占一周时数的 {{ a_pct_hours }}。工作日每小时车祸数：</div>
+      {{ hours_svg }}
+      <p class="kid-note num">对17岁及以下的儿童来说，工作日最危险的时段是{{ kid_peak }}。在有记录时间的 {{ a.kids.hurt_timed }} 名受伤儿童中，有 {{ a.kids.after_school }} 名是在放学后受伤；步行或骑自行车被撞的 {{ a.kids.walk_bike_timed }} 名儿童中，有 {{ a.kids.walk_bike_after_school }} 名是在这段时间被撞。</p>
+      {% if a.hotspots %}
+      <div class="label sub-label">学校附近放学后车祸最多的路口</div>
+      <ol class="top num">{% for s in a.hotspots %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ s.name }}">{{ s.name }}</button><span class="ct">{{ s.after_school }}</span>
+          <span class="meta">距 {{ s.school }} {{ s.school_ft|int }} 英尺 · 全天共 {{ s.total }} 起车祸</span></li>{% endfor %}
+      </ol>
+      {% endif %}
+      <div class="btns"><button class="btn primary" type="button" data-view-go="after">{{ pin_icon }}显示放学后的车祸</button></div>
+    </section>
+
+    <section class="sec seniors">
+      <div class="label">老人步行或骑自行车</div>
+      <div class="hero num"><b>{{ a.seniors.walk_bike_ksi }} / {{ a.seniors.walk_bike }}</b><span>名65岁及以上步行或骑自行车被撞的老人死亡或重伤</span></div>
+      <p class="num">即 {{ sr_pct }}。所有年龄段是 {{ all_pct }}，儿童是 {{ kid_pct }}。在有记录时间的 {{ a.seniors.walk_bike_timed }} 名中，{{ a.seniors.walk_bike_daytime }} 名在上午7点至下午3点之间被撞，{{ a.seniors.walk_bike_dark }} 名在天黑后被撞。</p>
+      <div class="btns"><button class="btn ghost" type="button" data-view-go="seniors">显示有65岁以上老人受伤的车祸</button></div>
+    </section>
+
+    <section class="sec">
+      <div class="stats num">
+        <div class="stat"><b>{{ h.n_s }}</b><span>有人受伤的车祸</span></div>
+        <div class="stat k"><b>{{ h.killed }}</b><span>死亡人数</span></div>
+        <div class="stat"><b>{{ h.serious }}</b><span>重伤人数</span></div>
+        <div class="stat"><b>{{ h.ped }}</b><span>涉及行人的车祸</span></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="lt-card">
+        <div class="label">Las Tunas Dr 路段</div>
+        <div class="hero num"><b>{{ h.lt_pct }}</b><span>的车祸（{{ h.n_s }} 起中的 {{ h.lt_s }} 起）</span></div>
+        <p>全市车祸最多的三个路口都在 Las Tunas。这些车祸中有 {{ h.lt_ped }} 起撞到行人，{{ h.lt_ksi }} 起造成死亡或重伤。</p>
+        <div class="def">统计警方报告记录在 Las Tunas Dr 上或其交叉路口的车祸。</div>
+        <div class="btns">
+          <button class="btn primary" type="button" data-go="lt">{{ pin_icon }}放大到 Las Tunas</button>
+          <button class="btn ghost" type="button" data-go="city">全市</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="label">车祸最多的路口</div>
+      <ol class="top num">{% for name, n, k in h.top3 %}
+        <li><span class="rk">{{ loop.index }}</span><button type="button" class="nm int-link" data-int="{{ name }}">{{ name }}</button><span class="ct">{{ n }}</span>
+          <span class="bar"><i style="width:{{ (100 * n / h.top3[0][1])|round(1) }}%"></i></span>
+          <span class="meta">{{ k }} 起造成死亡或重伤</span></li>{% endfor %}
+      </ol>
+    </section>
+
+    <section class="sec mobile-only">
+      <div class="label">图例</div>
+      <div class="legend">{{ legend }}</div>
+    </section>
+
+    <section class="sec">
+      <details>
+        <summary>关于这些数据</summary>
+        <p>数据来源：加州大学伯克利分校 SafeTREC 的车祸数据库（TIMS），根据加州全州的警方车祸报告建立。涵盖 {{ period }}，只包括有人受伤或死亡的车祸。{{ last_year }} 年只有部分数据（截至{{ last_month }}）。{{ h.n_s }} 起车祸中，有 {{ h.ksi_crashes }} 起造成死亡或重伤。</p>
+        <p>一条街车祸较多，并不代表那条街走路最危险。车多的街道车祸较多，部分原因是使用的人较多。请用地图了解哪里需要格外小心，而不是把它当作路线安全的证明。</p>
+        <p>“放学后”指工作日下午3:00至5:59，全年计算（记录没有注明当天是否上课）。儿童指17岁及以下，老人指65岁及以上。年龄来自警方报告。</p>
+        <p>为保护当事人，车祸只显示月份、年份和时段，不显示确切日期或报告编号。</p>
+        <p>有 {{ h.hidden }} 起车祸记录的地点远在市外（可能是录入错误），所以地图显示 {{ h.n_s }} 起中的 {{ h.shown_s }} 起。</p>
+        <p>受伤人数包括伤亡记录中的每一个人。少数车祸报告没有时间或地点，所以与时段有关的数字只计算车祸时间已知的人。</p>
+        <p>车祸如果发生在路口 {{ radius }} 英尺范围内，就计入该路口；离任何路口较远的车祸属于路段中间。这样算出的前三名数字与 TIMS 公布的相同（{{ h.tims_s }}）。</p>
+        <p>共有 {{ h.killed }} 人死亡，地图显示其中 {{ h.killed_crashfile }} 人：另有 {{ h.killed_missing_cases }} 人死亡（一名65岁及以上的行人，2025年）在记录中，但没有时间或地点，所以没有标在地图上。此人已计入65岁以上的总数。</p>
+        <p>2018年以前的重伤数字偏低，是因为受伤的记录方式有所改变。比较重伤趋势时，请只用2018年以后的数据。</p>
+      </details>
+    </section>
+
+    <section class="sec foot">
+      <nav class="langs" aria-label="Language · 語言 · 语言 · Ngôn ngữ · Idioma">{% for l in langs %}<a href="{{ l.href }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.current %} aria-current="page"{% endif %}>{{ l.name }}</a>{% endfor %}</nav>
+      数据：加州大学伯克利分校 SafeTREC（TIMS），{{ period_short }} · 街道 © OpenStreetMap 贡献者 · 底图 © Esri · 地图制作：Dante Fernandez。本页翻译使用了 AI 辅助。
+    </section>
+  </div></div>
+</aside>
+<div id="stc-legend" class="legend" aria-label="图例">{{ legend }}</div>
