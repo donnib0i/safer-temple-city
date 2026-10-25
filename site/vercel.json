@@ -36,7 +36,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-QzAQbcxN/GBX2afrThVATzrhjd7VKiYB8EUpTYTtqjg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-QzAQbcxN/GBX2afrThVATzrhjd7VKiYB8EUpTYTtqjg='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
         }
       ]
     },
@@ -45,7 +45,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-Ylgcza2aGdR70oc1BpUFKJWAUUVH0wLfh88ce3H4sgA='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-ahrTJoPqsFg9u0tmGOEIVF7c9YXglWKoUQmFuYslSr8='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         }
       ]
     },
@@ -54,7 +54,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-d5l4DmdqP75h2I4GDhSDiwTaRfk3P6URpTOVwHse4Fw='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-+rPCuGBrXd25N1kC+Albgkbh0o79SIfh9buCzDo5V8I=' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         }
       ]
     },
@@ -63,7 +63,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-ZL4qZSotwk6dvjJkPkJvX3PDUHcCTB9Swpl3WtbFShM='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-W5Tqgj7R5SVJo40xl/52DAONt7uR3Q/aYIO7s754eRo=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         }
       ]
     },
@@ -72,7 +72,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-tIRX97/sSa2fDUPyXElD9Kkg/d3ShBgk726kzvvMCHs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-TnM/upPMvi+nUdgOcMGchk17hcZyZI9jibEsveh+tsQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         }
       ]
     },
@@ -81,7 +81,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-6LBt95HTRgMBGg9eM+PdrzDrWhOpsYtWrlDyTh8AIFE=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+          "value": "default-src 'none'; script-src 'self' 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=' 'sha256-GjuyL2QHLj6F9Sqyv9vVz8GdE/xWGR7RSXeo0LP46MQ=' 'sha256-WjLZdbCjASCphvI/DxIIuL/+/OiISAfE9+CRVJ86Bss=' 'sha256-xexkfpczgDsbA1FNmU8D6Ieyd/EDFBOjVRyiUF1ktao='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://server.arcgisonline.com; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
         }
       ]
     },
