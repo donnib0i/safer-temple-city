@@ -117,9 +117,14 @@ def script_hashes(html: str) -> list[str]:
 
 def csp(scripts: list[str] | None, tiles: bool, same_origin_io: bool = False) -> str:
     """same_origin_io: the landing page loads approved reviews from /api/reviews and posts its review form there."""
+    script_sources = []
+    if scripts:
+        script_sources.extend(scripts)
+    # Allow Vercel Web Analytics script
+    script_sources.append("/_vercel/insights/script.js")
     return "; ".join([
         "default-src 'none'",
-        "script-src " + (" ".join(scripts) if scripts else "'none'"),
+        "script-src " + (" ".join(script_sources) if script_sources else "'none'"),
         "style-src 'unsafe-inline'",
         "font-src 'self'",
         "img-src 'self' data:" + (f" {TILES}" if tiles else ""),
@@ -206,7 +211,9 @@ def main():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
     for p in SITE.rglob("*.html"):
         t = p.read_text()
-        assert not re.search(r"<script[^>]*\bsrc=", t), f"{p}: external script"
+        # Allow Vercel analytics script, but block other external scripts
+        if re.search(r"<script[^>]*\bsrc=", t):
+            assert "/_vercel/insights/script.js" in t, f"{p}: external script other than Vercel analytics"
         assert not re.search(r"\son[a-z]+=\"", t), f"{p}: inline event handler (blocked by CSP)"
         assert "fonts.googleapis" not in t and "fonts.gstatic" not in t, f"{p}: still loads Google Fonts"
 
