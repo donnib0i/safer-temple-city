@@ -1059,8 +1059,19 @@ def build_map(c, counts, v, streets, boundary, h, lang: str = "en") -> dict:
     out = out.replace("<html>", f'<html lang="{i18n.LANGS[lang]["code"]}">', 1)
     out = re.sub(r"initial-scale=1\.0, maximum-scale=1\.0, user-scalable=no", "initial-scale=1.0", out)
     assert "user-scalable=no" not in out, "pinch zoom still disabled"
+    
+    # Inject Vercel Web Analytics
+    analytics_script = """<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="https://cdn.vercel-insights.com/v1/script.js"></script>
+"""
+    out = out.replace("</body>", analytics_script + "</body>")
+    
     path.write_text(out)
-    assert "<script src=" not in out, "external script referenced"
+    # Check for unexpected external scripts (allow Vercel Analytics)
+    ext_scripts = [l for l in out.split('<script src="')[1:] if not l.startswith("https://cdn.vercel-insights.com")]
+    assert not ext_scripts, "unexpected external script referenced"
     ext_css = [l for l in out.split('<link rel="stylesheet" href="')[1:] if not l.startswith("https://fonts.googleapis.com")]
     assert not ext_css, "external stylesheet referenced"
     return {"optional": [k for k in ("schools", "bus") if k in data], "period": period_short}
