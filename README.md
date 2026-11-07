@@ -88,5 +88,8 @@ site until you approve it.
 - **Approve a note:** Supabase → Table editor → `reviews` → tick `approved`. Untick or delete to remove it.
 - **Vercel environment variables** (never commit these): `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
   `REVIEW_SALT` (any long random string; IPs are stored only as salted hashes, for the rate limit).
+- **Email alert (optional):** set `RESEND_API_KEY` and `REVIEW_NOTIFY_TO` and each stored note is also emailed
+  to you as plain text. Without a verified domain in Resend, alerts only reach the email the Resend account was made
+  with. A failed email never loses the note; it's in Supabase either way.
 - **Local test:** `make api` in one terminal and `make serve` in another. Notes go to
   `cache/reviews_dev.json`; set `"approved": true` on one to see it on the page.

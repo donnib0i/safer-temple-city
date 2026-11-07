@@ -10,6 +10,10 @@
 //   SUPABASE_URL          https://<project>.supabase.co
 //   SUPABASE_SECRET_KEY   server-only key (sb_secret_... or the legacy service_role key)
 //   REVIEW_SALT           any long random string
+// Optional, an email for each stored note (sent through Resend; if unset or failing, the note is still saved):
+//   RESEND_API_KEY        re_...
+//   REVIEW_NOTIFY_TO      where the alert goes
+//   REVIEW_NOTIFY_FROM    sender; defaults to Resend's test sender, which only delivers to the Resend account's own email
 // Local dev without Supabase: REVIEWS_DEV_FILE=cache/reviews_dev.json (see scripts/api_dev.js).
 'use strict';
 const crypto = require('crypto');
@@ -135,6 +139,27 @@ function store() {
   return null;
 }
 
+// Plain-text email, so nothing a visitor types is rendered as HTML. Waits at most 4 s (the function has 10).
+async function notify(row) {
+  const key = process.env.RESEND_API_KEY, to = process.env.REVIEW_NOTIFY_TO;
+  if (!key || !to) return;
+  const ref = (String(process.env.SUPABASE_URL || '').match(/^https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1];
+  const text = [row.text, '', `Name: ${row.name || '(none)'}`, `Role: ${row.role}`, `Language: ${row.lang}`, '',
+    'Not on the site until you tick "approved":',
+    ref ? `https://supabase.com/dashboard/project/${ref}/editor` : 'Supabase -> Table editor -> reviews'].join('\n');
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST', signal: AbortSignal.timeout(4000),
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from: process.env.REVIEW_NOTIFY_FROM || 'Safer Temple City <onboarding@resend.dev>',
+                             to: [to], subject: `New note on Safer Temple City (${row.role}, ${row.lang})`, text }),
+    });
+    if (!r.ok) console.error('reviews notify', r.status, (await r.text()).slice(0, 200));
+  } catch (e) {
+    console.error('reviews notify', e.message);
+  }
+}
+
 function send(res, status, type, body, extra = {}) {
   res.statusCode = status;
   res.setHeader('Content-Type', type);
@@ -202,7 +227,10 @@ module.exports = async function handler(req, res) {
   if (!db || !salt) { console.error('reviews: storage or REVIEW_SALT not configured'); back('error'); return; }
   const ipHash = crypto.createHash('sha256').update(`${salt}:${ipKey(clientIp(req))}`).digest('hex');
   try {
-    back(await db.submit({ name, role, text, lang, ip_hash: ipHash }) === 'ok' ? 'thanks' : 'limit');
+    const row = { name, role, text, lang };
+    const ok = await db.submit({ ...row, ip_hash: ipHash }) === 'ok';
+    if (ok) await notify(row);
+    back(ok ? 'thanks' : 'limit');
   } catch (e) {
     console.error('reviews POST', e.message);
     back('error');
