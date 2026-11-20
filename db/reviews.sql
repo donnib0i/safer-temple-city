@@ -16,6 +16,11 @@ create table if not exists public.reviews (
 
 alter table public.reviews enable row level security;
 
+-- Explicit grants: newer Supabase projects may not auto-grant new public tables to the API roles.
+-- The server key (service_role) needs these; the public roles get nothing, even if RLS were ever switched off.
+revoke all on public.reviews from anon, authenticated;
+grant select, insert, update, delete on public.reviews to service_role;
+
 create index if not exists reviews_rate_idx on public.reviews (ip_hash, created_at);
 create index if not exists reviews_recent_idx on public.reviews (created_at);
 create index if not exists reviews_public_idx on public.reviews (approved, created_at desc);

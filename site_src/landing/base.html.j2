@@ -259,7 +259,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
   var list = document.getElementById('reviews-list');
   if (!list || !window.fetch) return;
   var LANG = {'en':'en', 'zh-hant':'zh-Hant', 'zh-hans':'zh-Hans', 'vi':'vi', 'es':'es'};
-  fetch('/api/reviews', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+  fetch('/api/reviews/', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
     if (!Array.isArray(rows)) return;
     rows.slice(0, 50).forEach(function(r){
       if (!r || typeof r.text !== 'string' || !r.text) return;
