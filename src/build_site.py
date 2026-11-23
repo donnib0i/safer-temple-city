@@ -33,6 +33,8 @@ SRC = ROOT / "site_src"
 LANDING = SRC / "landing"
 SITE = ROOT / "site"
 SITE_URL = "https://www.safer-temple-city.com"  # apex redirects here
+INDEXNOW_KEY = "5f3c9e2a7b1d4e8fa06c2b9d7e41a3c5"  # public by design: proves to Bing/IndexNow that this site owns the pings
+FLYER = ROOT / "flyer" / "Safer-Temple-City-Flyer-All-Languages-PrintShop-Bleed.pdf"
 OG_LOCALE = {"en": "en_US", "zh-hant": "zh_TW", "zh-hans": "zh_CN", "vi": "vi_VN", "es": "es_US"}
 
 FAVICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
@@ -192,6 +194,7 @@ def main():
             next_label=i18n.window_label(a["next_window"][0], lang),
             untimed=untimed,
             description=t["desc"].format(n=a["after_school"], period=period_short),
+            S=i18n.SHARE[lang],
             share=dict(
                 url=f"{SITE_URL}/{i18n.LANGS[lang]['prefix']}", locale=OG_LOCALE[lang],
                 alts=[(cfg["code"], f"{SITE_URL}/{cfg['prefix']}") for cfg in i18n.LANGS.values()],
@@ -227,6 +230,9 @@ def main():
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     og_image.build(SITE, a["weekday_by_hour"], a["after_school"], landing_pages["en"], SITE / "fonts")
     (SITE / "sitemap.xml").write_text(sitemap(last_dt))
+    assert FLYER.exists(), "run `make flyer` first (site links to the printable flyer)"
+    shutil.copyfile(FLYER, SITE / "safer-temple-city-flyer.pdf")
+    (SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
 
     for map_html in map_pages.values():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
@@ -245,7 +251,7 @@ def main():
             {"source": "/(.*)", "headers": hdr(dict(COMMON_HEADERS, **{"Content-Security-Policy": csp(landing_hashes, False, True)}))},
             *({"source": f"/{cfg['prefix']}map/(.*)", "headers": hdr({"Content-Security-Policy": csp(script_hashes(map_pages[lang]), True)})}
               for lang, cfg in i18n.LANGS.items()),
-            {"source": "/(.*)\\.(svg|txt|xml|png)", "headers": hdr({"Cache-Control": "public, max-age=86400"})},
+            {"source": "/(.*)\\.(svg|txt|xml|png|pdf)", "headers": hdr({"Cache-Control": "public, max-age=86400"})},
             {"source": "/fonts/(.*)\\.woff2", "headers": hdr({"Cache-Control": "public, max-age=31536000, immutable"})},
         ],
     }

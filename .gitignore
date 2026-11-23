@@ -22,3 +22,4 @@ data/processed/
 # Generated analysis reports. Some list police case numbers (fine for the city, not for a public repo).
 # Rebuild with `make all`. The public deliverable is site/.
 outputs/
+flyer/social/

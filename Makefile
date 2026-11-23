@@ -20,7 +20,7 @@ analysis:         ## school/pedestrian rankings, sidewalks, traffic volumes
 map:              ## outputs/temple_city_crash_map.html + Las Tunas fact sheet
 	$(PY) src/build_map.py
 
-site: map         ## public website -> site/ (deploy this folder)
+site: map flyer   ## public website -> site/ (deploy this folder)
 	$(PY) src/build_site.py
 
 flyer:            ## print flyer, 5 languages, no QR -> flyer/*.pdf (US Letter + 1/8 in bleed)
