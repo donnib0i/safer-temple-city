@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data analysis map site serve api all check clean
+.PHONY: setup data analysis map site serve api all check clean flyer
 
 setup:            ## create the virtualenv and install pinned dependencies
 	python3.11 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -22,6 +22,9 @@ map:              ## outputs/temple_city_crash_map.html + Las Tunas fact sheet
 
 site: map         ## public website -> site/ (deploy this folder)
 	$(PY) src/build_site.py
+
+flyer:            ## print flyer, 5 languages, no QR -> flyer/*.pdf (US Letter + 1/8 in bleed)
+	$(PY) flyer/build_flyer.py
 
 check:            ## 41 pipeline checks -> outputs/pipeline_checks.md
 	$(PY) src/checks.py

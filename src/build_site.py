@@ -26,11 +26,14 @@ from markupsafe import Markup
 import audience
 import build_map as bm
 import i18n
+import og_image
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site_src"
 LANDING = SRC / "landing"
 SITE = ROOT / "site"
+SITE_URL = "https://www.safer-temple-city.com"  # apex redirects here
+OG_LOCALE = {"en": "en_US", "zh-hant": "zh_TW", "zh-hans": "zh_CN", "vi": "vi_VN", "es": "es_US"}
 
 FAVICON = ("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'>"
            "<rect width='32' height='32' rx='7' fill='#0f6b47'/>"
@@ -141,6 +144,18 @@ def check_templates():
             assert not missing, f"{folder.name}/{lang}.html.j2 is missing {sorted(missing)} (added to en.html.j2?)"
 
 
+def sitemap(lastmod) -> str:
+    """Every landing page and map, each listing its four translations (so Google shows the right language)."""
+    alts = lambda sub: "".join(
+        f'\n    <xhtml:link rel="alternate" hreflang="{c["code"]}" href="{SITE_URL}/{c["prefix"]}{sub}"/>'
+        for c in i18n.LANGS.values())
+    urls = "".join(
+        f"\n  <url>\n    <loc>{SITE_URL}/{cfg['prefix']}{sub}</loc>\n    <lastmod>{lastmod:%Y-%m-%d}</lastmod>{alts(sub)}\n  </url>"
+        for sub in ("", "map/") for cfg in i18n.LANGS.values())
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
+
+
 def main():
     c, counts, v, _streets, _boundary = bm.load()
     h = bm.headline(c, counts, v)
@@ -174,6 +189,12 @@ def main():
             next_label=i18n.window_label(a["next_window"][0], lang),
             untimed=untimed,
             description=t["desc"].format(n=a["after_school"], period=period_short),
+            share=dict(
+                url=f"{SITE_URL}/{i18n.LANGS[lang]['prefix']}", locale=OG_LOCALE[lang],
+                alts=[(cfg["code"], f"{SITE_URL}/{cfg['prefix']}") for cfg in i18n.LANGS.values()],
+                image=f"{SITE_URL}/og-{lang}.png",
+                image_alt=re.sub(r"<[^>]+>", "", og_image.T[lang]["stat"].format(n=a["after_school"])).replace("&nbsp;", " "),
+            ),
         )
 
     if SITE.exists():
@@ -200,7 +221,9 @@ def main():
     landing_hashes = list(landing_hashes.pop())
     shutil.copyfile(SRC / "404.html", SITE / "404.html")
     (SITE / "favicon.svg").write_text(FAVICON)
-    (SITE / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
+    og_image.build(SITE, a["weekday_by_hour"], a["after_school"], landing_pages["en"], SITE / "fonts")
+    (SITE / "sitemap.xml").write_text(sitemap(last_dt))
 
     for map_html in map_pages.values():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
@@ -219,7 +242,7 @@ def main():
             {"source": "/(.*)", "headers": hdr(dict(COMMON_HEADERS, **{"Content-Security-Policy": csp(landing_hashes, False, True)}))},
             *({"source": f"/{cfg['prefix']}map/(.*)", "headers": hdr({"Content-Security-Policy": csp(script_hashes(map_pages[lang]), True)})}
               for lang, cfg in i18n.LANGS.items()),
-            {"source": "/(.*)\\.(svg|txt)", "headers": hdr({"Cache-Control": "public, max-age=86400"})},
+            {"source": "/(.*)\\.(svg|txt|xml|png)", "headers": hdr({"Cache-Control": "public, max-age=86400"})},
             {"source": "/fonts/(.*)\\.woff2", "headers": hdr({"Cache-Control": "public, max-age=31536000, immutable"})},
         ],
     }
