@@ -422,6 +422,17 @@ html,body{margin:0;padding:0;height:100%;background:#eceef1;font-family:var(--fo
 .btn.primary:hover{background:#1a52a6;transform:translateY(-1px)}
 .btn.ghost{background:#fff;color:var(--lt);box-shadow:inset 0 0 0 1px var(--lt-line)}
 .btn.ghost:hover{background:#f8fbff}
+a.btn{text-decoration:none;text-align:center;display:inline-flex;align-items:center;justify-content:center}
+.note-ask p{margin:4px 0 0}
+#stc-nudge{position:absolute;z-index:1001;top:16px;left:50%;transform:translateX(-50%);width:min(400px,calc(100% - 32px));background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:14px 44px 14px 16px;font:500 14px/1.4 var(--font);color:var(--ink);animation:stc-nudge-in .35s var(--ease)}
+#stc-nudge p{margin:0 0 10px}
+#stc-nudge .x{position:absolute;top:6px;right:6px;width:32px;height:32px;border:0;background:none;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+#stc-nudge .x:hover{background:var(--soft)}
+@keyframes stc-nudge-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+@media (min-width:641px) and (min-height:501px){ #stc-nudge{left:calc(50% + 196px)} }
+@media (max-width:640px), (max-height:500px){ #stc-nudge{position:fixed;left:12px;right:12px;top:12px;width:auto;transform:none;animation-name:stc-nudge-in-m} }
+@keyframes stc-nudge-in-m{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){ #stc-nudge{animation:none} }
 .btn:active{transform:translateY(0) scale(.98)}
 .btn:focus-visible,#stc-toggle:focus-visible,.stc-ctl button:focus-visible{outline:2px solid var(--lt);outline-offset:2px}
 ol.top{list-style:none;margin:0;padding:0;display:grid;gap:12px}
@@ -941,6 +952,25 @@ SCRIPT = Template("""
   if (isMobile()) { map.setZoom(map.getZoom() + 0.75, {animate:false}); map.panBy([-85, 40], {animate:false}); }
   view = null;
   setView(q || 'all', q != null);
+  (function(){  // ask for a note once per browser, only after someone has really used the map
+    try { if (localStorage.getItem('stc-nudge') === '1') return; } catch (e) {}
+    var uses = 0, shown = false;
+    function show(){
+      if (shown) return; shown = true;
+      try { localStorage.setItem('stc-nudge', '1'); } catch (e) {}
+      var d = document.createElement('div'), p = document.createElement('p'), a = document.createElement('a'), x = document.createElement('button');
+      d.id = 'stc-nudge'; d.setAttribute('role', 'status');
+      p.textContent = T.nudgeQ; a.className = 'btn primary'; a.href = '../#reviews'; a.textContent = T.nudgeGo;
+      x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', T.nudgeClose); x.textContent = '\u00d7';
+      x.addEventListener('click', function(){ d.parentNode && d.parentNode.removeChild(d); });
+      d.appendChild(p); d.appendChild(a); d.appendChild(x); document.body.appendChild(d);
+      L.DomEvent.disableClickPropagation(d);
+    }
+    function used(){ if (++uses === 3) setTimeout(show, 4000); }  // 3 crashes opened or views changed, then a short pause
+    map.on('popupopen', used);
+    Array.prototype.forEach.call(document.querySelectorAll('.seg [data-view], [data-view-go], .int-link'), function(b){ b.addEventListener('click', used); });
+    setTimeout(function(){ if (uses) show(); }, 90000);  // or 90 s on the map with at least one tap
+  })();
   window.stcMap = map;
 })();
 {% endmacro %}

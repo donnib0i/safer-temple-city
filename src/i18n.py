@@ -393,7 +393,7 @@ for _table in (CAUSES, COLLISION_TYPES, SEVERITY, SCHOOL_TYPES, DIRECTIONS):
 
 
 def js_strings(lang: str) -> str:
-    return json.dumps(JS[lang], ensure_ascii=False)
+    return json.dumps(dict(JS[lang], **NUDGE[lang]), ensure_ascii=False)
 
 
 def switcher(current: str, page: str = "") -> list[dict]:
@@ -458,4 +458,14 @@ SHARE = {
                share="Chia sẻ bản đồ", copylink="Sao chép liên kết", copied="Đã sao chép", flyer="In tờ rơi (PDF, 5 ngôn ngữ)"),
     "es": dict(h="¿Conoce a una familia que camina de la escuela a casa?", p="Envíeles el mapa, o imprima un volante para una escuela, biblioteca o tablero de anuncios.",
                share="Compartir el mapa", copylink="Copiar enlace", copied="Enlace copiado", flyer="Imprimir un volante (PDF, 5 idiomas)"),
+}
+
+
+# Map: ask for a note (panel card text lives in site_src/map_panel; these are for the one-time nudge).
+NUDGE = {
+    'en': dict(nudgeQ='Did the map help? A short note helps me improve it.', nudgeGo='Leave a short note', nudgeClose='Close'),
+    'zh-hant': dict(nudgeQ='這個地圖有幫助嗎？留下簡短留言，幫我把它做得更好。', nudgeGo='留下簡短留言', nudgeClose='關閉'),
+    'zh-hans': dict(nudgeQ='这个地图有帮助吗？留下简短留言，帮我把它做得更好。', nudgeGo='留下简短留言', nudgeClose='关闭'),
+    'vi': dict(nudgeQ='Bản đồ có giúp ích không? Vài dòng nhận xét giúp tôi làm nó tốt hơn.', nudgeGo='Để lại vài dòng', nudgeClose='Đóng'),
+    'es': dict(nudgeQ='¿Le sirvió el mapa? Una nota breve me ayuda a mejorarlo.', nudgeGo='Dejar una nota breve', nudgeClose='Cerrar'),
 }
