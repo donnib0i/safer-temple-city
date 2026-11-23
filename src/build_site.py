@@ -45,6 +45,8 @@ FONT_CACHE = ROOT / "cache" / "fonts"
 # A stalled Google Fonts request blocks rendering, so the site self-hosts the latin woff2 subsets.
 GOOGLE_FONT_LINK = re.compile(r'<link rel="(?:preconnect|stylesheet)" href="https://fonts\.(?:googleapis|gstatic)\.com[^"]*"(?: crossorigin)?>\n?')
 TILES = "https://server.arcgisonline.com"
+# Vercel Web Analytics: cookieless page counts, served and posted same-origin (needs script-src/connect-src 'self').
+ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>'
 COMMON_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -119,14 +121,15 @@ def script_hashes(html: str) -> list[str]:
 
 
 def csp(scripts: list[str] | None, tiles: bool, same_origin_io: bool = False) -> str:
-    """same_origin_io: the landing page loads approved reviews from /api/reviews and posts its review form there."""
+    """same_origin_io: the landing page loads approved reviews from /api/reviews and posts its review form there.
+    Every page loads ANALYTICS from 'self' and beacons page views back to it."""
     return "; ".join([
         "default-src 'none'",
-        "script-src " + (" ".join(scripts) if scripts else "'none'"),
+        "script-src 'self' " + " ".join(scripts or []),
         "style-src 'unsafe-inline'",
         "font-src 'self'",
         "img-src 'self' data:" + (f" {TILES}" if tiles else ""),
-        "connect-src " + ("'self'" if same_origin_io else "'none'"), "base-uri 'none'",
+        "connect-src 'self'", "base-uri 'none'",
         "form-action " + ("'self'" if same_origin_io else "'none'"), "frame-ancestors 'none'",
     ])
 
@@ -204,8 +207,8 @@ def main():
     for lang, cfg in i18n.LANGS.items():
         out = SITE / cfg["prefix"]
         (out / "map").mkdir(parents=True, exist_ok=True)
-        page, f1 = self_host_fonts(pages[lang])
-        map_page, f2 = self_host_fonts(bm.map_path(lang).read_text())
+        page, f1 = self_host_fonts(pages[lang].replace("</head>", ANALYTICS + "\n</head>", 1))
+        map_page, f2 = self_host_fonts(bm.map_path(lang).read_text().replace("</head>", ANALYTICS + "\n</head>", 1))
         fonts.update(f1 + f2)
         (out / "index.html").write_text(page)
         landing_pages[lang] = page
@@ -219,7 +222,7 @@ def main():
     landing_hashes = {tuple(script_hashes(pg)) for pg in landing_pages.values()}
     assert len(landing_hashes) == 1, "landing pages should share one inline script"
     landing_hashes = list(landing_hashes.pop())
-    shutil.copyfile(SRC / "404.html", SITE / "404.html")
+    (SITE / "404.html").write_text((SRC / "404.html").read_text().replace("</head>", ANALYTICS + "\n</head>", 1))
     (SITE / "favicon.svg").write_text(FAVICON)
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     og_image.build(SITE, a["weekday_by_hour"], a["after_school"], landing_pages["en"], SITE / "fonts")
@@ -229,7 +232,7 @@ def main():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
     for p in SITE.rglob("*.html"):
         t = p.read_text()
-        assert not re.search(r"<script[^>]*\bsrc=", t), f"{p}: external script"
+        assert re.findall(r"<script[^>]*\bsrc=[^>]*>", t) == [ANALYTICS[:-len("</script>")]], f"{p}: missing analytics or loads another script"
         assert not re.search(r"\son[a-z]+=\"", t), f"{p}: inline event handler (blocked by CSP)"
         assert "fonts.googleapis" not in t and "fonts.gstatic" not in t, f"{p}: still loads Google Fonts"
 
