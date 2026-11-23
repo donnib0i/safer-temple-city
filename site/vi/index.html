@@ -441,7 +441,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
         </div>
         <ul class="quotes" id="reviews-list" hidden data-anon="Ẩn danh" data-r-parent="Phụ huynh hoặc người giám hộ" data-r-caregiver="Người chăm sóc" data-r-older-adult="Người cao tuổi" data-r-neighbor="Hàng xóm"></ul>
       </div>
-      <form class="review-form" method="post" action="/api/reviews">
+      <form class="review-form" method="post" action="/api/reviews/">
         <input type="hidden" name="lang" value="vi">
         <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">Cảm ơn bạn. Nhận xét đã được gửi và sẽ hiện ở đây sau khi tôi đọc.</p>
         <p class="form-msg err" id="review-error" role="alert" tabindex="-1">Nhận xét chưa được gửi. Nhận xét cần ít nhất 10 ký tự, trong đó có ít nhất 5 chữ cái hoặc chữ số; nếu đã đủ, vui lòng thử lại sau.</p>
@@ -516,7 +516,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
   var list = document.getElementById('reviews-list');
   if (!list || !window.fetch) return;
   var LANG = {'en':'en', 'zh-hant':'zh-Hant', 'zh-hans':'zh-Hans', 'vi':'vi', 'es':'es'};
-  fetch('/api/reviews', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+  fetch('/api/reviews/', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
     if (!Array.isArray(rows)) return;
     rows.slice(0, 50).forEach(function(r){
       if (!r || typeof r.text !== 'string' || !r.text) return;

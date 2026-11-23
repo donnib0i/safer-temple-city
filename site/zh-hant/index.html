@@ -441,7 +441,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
         </div>
         <ul class="quotes" id="reviews-list" hidden data-anon="匿名" data-r-parent="家長或監護人" data-r-caregiver="照顧者" data-r-older-adult="長者" data-r-neighbor="鄰居"></ul>
       </div>
-      <form class="review-form" method="post" action="/api/reviews">
+      <form class="review-form" method="post" action="/api/reviews/">
         <input type="hidden" name="lang" value="zh-hant">
         <p class="form-msg ok" id="review-thanks" role="status" tabindex="-1">謝謝！您的留言已送出，我看過後就會顯示在這裡。</p>
         <p class="form-msg err" id="review-error" role="alert" tabindex="-1">留言沒有送出。留言至少需要5個字，其中至少3個是文字或數字；如果已經符合，請稍後再試。</p>
@@ -516,7 +516,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
   var list = document.getElementById('reviews-list');
   if (!list || !window.fetch) return;
   var LANG = {'en':'en', 'zh-hant':'zh-Hant', 'zh-hans':'zh-Hans', 'vi':'vi', 'es':'es'};
-  fetch('/api/reviews', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
+  fetch('/api/reviews/', {headers: {'Accept': 'application/json'}}).then(function(r){ return r.ok ? r.json() : []; }).then(function(rows){
     if (!Array.isArray(rows)) return;
     rows.slice(0, 50).forEach(function(r){
       if (!r || typeof r.text !== 'string' || !r.text) return;

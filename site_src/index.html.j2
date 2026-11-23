@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safer Temple City</title>
+<meta name="description" content="{{ description }}">
+<meta name="author" content="Dante Fernandez">
+<meta property="og:title" content="Safer Temple City">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#2b2e33">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&family=Overpass:wght@400;600;700;800&display=swap">
+<style>
+:root{
+  --concrete:#e7e8e3; --concrete-2:#dcded7; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
+  --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
+  --sans:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+  --wrap:1120px; --gutter:clamp(16px,4vw,40px);
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--sign)}
+a:hover{color:var(--sign-2)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--paint);padding:8px 12px;z-index:10}
+.skip:focus{left:8px}
+
+/* street-name sign wordmark */
+.sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 15px/1 var(--sans);
+  letter-spacing:.01em;padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.sign:hover{color:#fff;background:var(--sign-2);box-shadow:inset 0 0 0 2px var(--sign-2),inset 0 0 0 3.5px #fff}
+
+header.top{padding:20px 0}
+header.top .wrap{display:flex;align-items:center;gap:24px}
+header.top nav{margin-left:auto;display:flex;align-items:center;gap:24px;font-weight:600;font-size:15px}
+header.top nav a{color:var(--ink);text-decoration:none}
+header.top nav a:hover{color:var(--sign)}
+header.top nav a.cta{color:#fff;background:var(--asphalt);padding:9px 16px 7px;border-radius:999px}
+header.top nav a.cta:hover{background:var(--asphalt-2)}
+
+/* hero */
+.hero{padding:clamp(40px,8vw,96px) 0 clamp(32px,5vw,56px)}
+.place{font-weight:600;color:var(--muted);margin:0 0 16px}
+h1{font:800 clamp(2.4rem,6.2vw,4.75rem)/1.02 var(--sans);letter-spacing:-.03em;margin:0;max-width:15ch;text-wrap:balance}
+.lede{font:400 clamp(1.1rem,1.6vw,1.3rem)/1.55 var(--serif);max-width:38em;margin:24px 0 0;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 16px/1 var(--sans);text-decoration:none;padding:15px 22px 13px;border-radius:999px;
+  transition:background .2s var(--ease),transform .2s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn.go{background:var(--sign);color:#fff}
+.btn.go:hover{background:var(--sign-2);color:#fff}
+.btn.quiet{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.quiet:hover{background:var(--ink);color:var(--concrete)}
+
+/* the road: weekday crashes by hour, painted like crosswalk stripes */
+.road{background:var(--asphalt);color:#e9eaec;padding:clamp(28px,4vw,48px) 0 clamp(20px,3vw,32px);position:relative;overflow:hidden}
+.road::before,.road::after{content:"";position:absolute;left:0;right:0;height:6px;
+  background:repeating-linear-gradient(90deg,var(--zone) 0 44px,transparent 44px 72px);opacity:.9}
+.road::before{top:0}.road::after{bottom:0}
+.road figure{margin:0}
+.road figcaption{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:20px}
+.road figcaption b{font:700 clamp(1.05rem,1.6vw,1.25rem)/1.3 var(--sans)}
+.road figcaption span{font-size:14px;color:#b9bcc2}
+.chart{display:block;width:100%;height:auto}
+.chart .bar{fill:#f4f4f2;transform-box:fill-box;transform-origin:50% 100%;animation:paint .7s var(--ease) both;animation-delay:calc(var(--i) * 45ms + 150ms)}
+.chart .bar.hot{fill:var(--zone);animation-name:paint,glow;animation-duration:.7s,.9s;animation-delay:calc(var(--i) * 45ms + 150ms),1.45s}
+.chart text{fill:#b9bcc2;font:600 13px var(--sans)}
+.chart text.hot{fill:var(--zone)}
+.chart .count{fill:var(--asphalt);font:800 14px var(--sans)}
+.chart .count,.chart text.hot{animation:fade .5s var(--ease) both;animation-delay:1.45s}
+@keyframes paint{from{transform:scaleY(0)}}
+@keyframes glow{from{fill:#f4f4f2}}
+@keyframes fade{from{opacity:0}}
+.road .note{margin:16px 0 0;font-size:14px;color:#b9bcc2;max-width:60em}
+
+/* sections */
+section.block{padding:clamp(56px,9vw,112px) 0;border-top:1px solid var(--concrete-2)}
+section.block:first-of-type{border-top:0}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,6vw,80px);align-items:start}
+.kicker{font-weight:700;color:var(--sign);margin:0 0 12px}
+h2{font:800 clamp(1.9rem,3.6vw,2.75rem)/1.08 var(--sans);letter-spacing:-.02em;margin:0;text-wrap:balance}
+.prose{font:400 1.08rem/1.7 var(--serif);max-width:36em}
+.prose p{margin:0 0 1.1em}
+.prose p:last-child{margin-bottom:0}
+
+/* figures: big number + plain sentence, no cards */
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+.facts li{display:grid;grid-template-columns:minmax(5.5ch,auto) 1fr;gap:20px;align-items:baseline;padding-bottom:28px;border-bottom:2px dashed var(--concrete-2)}
+.facts li:last-child{border-bottom:0;padding-bottom:0}
+.facts b{font:800 clamp(2.2rem,4vw,3.25rem)/1 var(--sans);letter-spacing:-.03em}
+.facts span{font-size:1.02rem;line-height:1.5}
+.facts .alert b{color:var(--alert)}
+
+/* steps (a real sequence) */
+.steps{counter-reset:s;list-style:none;margin:32px 0 0;padding:0;display:grid;gap:20px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:16px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--asphalt);color:#fff;font:800 17px/1 var(--sans);padding-top:3px}
+.steps b{display:block;font-weight:700;margin-top:6px}
+.steps span{display:block;color:var(--muted);font-size:16px}
+
+.hot-list{margin:40px 0 0;border-collapse:collapse;width:100%;font-size:16px}
+.hot-list caption{text-align:left;font-weight:700;margin-bottom:12px;font-size:17px}
+.hot-list th,.hot-list td{text-align:left;padding:12px 8px 10px 0;border-bottom:1px solid var(--concrete-2);vertical-align:baseline}
+.hot-list th{font-size:14px;color:var(--muted);font-weight:600}
+.hot-list td.n{text-align:right;font-weight:800;font-size:18px;padding-right:0}
+.hot-list th.n{text-align:right;padding-right:0}
+.hot-list small{display:block;color:var(--muted);font-size:14px}
+.caveat{margin:16px 0 0;font-size:15px;color:var(--muted);max-width:40em}
+
+.seniors{background:var(--paint)}
+.seniors .facts li{border-bottom-color:var(--concrete)}
+
+/* why */
+.why .split{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+.why .prose{font-size:1.15rem}
+.why .byline{margin-top:28px;font-weight:700}
+.why .byline span{display:block;font-weight:400;color:var(--muted);font-size:15px}
+
+.data{background:var(--asphalt);color:#e9eaec}
+.data h2{color:#fff}
+.data .kicker{color:var(--zone)}
+.data .facts li{border-bottom-color:var(--asphalt-2)}
+.data .facts .alert b{color:#ff8a8a}
+.data .prose{color:#d6d8db}
+.data a{color:var(--zone)}
+
+footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+footer .sign{font-size:13px}
+
+@media (max-width:820px){
+  header.top nav a:not(.cta){display:none}
+  .split,.why .split{grid-template-columns:1fr}
+  .facts li{grid-template-columns:1fr;gap:6px}
+  .chart text{font-size:30px}
+  .chart .count{display:none}
+  .hot-list th.ft,.hot-list td.ft{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+@media print{
+  .road{background:#fff;color:#000}.chart .bar{fill:#999}.chart .bar.hot{fill:#000}
+  header.top nav,.actions{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="sign" href="./" aria-label="Safer Temple City, home">Safer Temple City</a>
+    <nav aria-label="Sections">
+      <a href="#parents">For parents</a>
+      <a href="#seniors">For older adults</a>
+      <a href="#why">Why I made this</a>
+      <a class="cta" href="map/">Crash map</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <p class="place">Temple City, California</p>
+      <h1>The three hours with the most crashes start when school lets out.</h1>
+      <p class="lede num">From {{ period_long }}, {{ a.after_school }} injury crashes happened on weekdays between 3 and 6 PM, more than in any other three hours of the week. I mapped every crash so families and older neighbors can see where to take extra care.</p>
+      <div class="actions">
+        <a class="btn go" href="map/?view=after">See after-school crashes on the map</a>
+        <a class="btn quiet" href="#why">Why I made this</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="road">
+    <div class="wrap">
+      <figure>
+        <figcaption>
+          <b>Weekday injury crashes by hour</b>
+          <span class="num">{{ period_short }}, {{ weekday_total }} crashes</span>
+        </figcaption>
+        {{ chart }}
+        <p class="note num">3 to 6 PM is {{ a_pct_hours }} of the week's hours and {{ a_pct_crashes }} of all crashes. The busiest other three hours, {{ next_label }}, had {{ a.next_window[1] }}.</p>
+      </figure>
+    </div>
+  </div>
+
+  <section class="block" id="parents" aria-labelledby="parents-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">For parents</p>
+        <h2 id="parents-h">If your kid walks or bikes home from school</h2>
+        <ol class="steps">
+          <li><div><b>Open the map on After school</b><span>It shows only crashes on weekdays from 3 to 6 PM, with schools marked in green.</span></div></li>
+          <li><div><b>Find the school and the way home</b><span>Zoom in on the streets your kid actually walks or rides.</span></div></li>
+          <li><div><b>Look for the large circles</b><span>In the after-school view, a circle's size shows how many after-school crashes happened at that intersection.</span></div></li>
+          <li><div><b>Walk it together once</b><span>Point out the busy crossings and agree on where to cross.</span></div></li>
+        </ol>
+        <div class="actions"><a class="btn go" href="map/?view=after">Open the after-school map</a></div>
+      </div>
+      <div>
+        <ul class="facts num">
+          <li><b>{{ kid_peak }}</b><span>is the worst hour of the weekday for kids 17 and under hurt in crashes.</span></li>
+          <li><b>{{ a.kids.after_school }}</b><span>of the {{ a.kids.hurt_timed }} kids hurt in Temple City crashes with a recorded time were hurt on a weekday between 3 and 6 PM.</span></li>
+          <li><b>{{ a.kids.walk_bike_after_school }}</b><span>of the {{ a.kids.walk_bike_timed }} kids hit while walking or biking, with a recorded time, were hit in those same three hours.</span></li>
+        </ul>
+        {% if a.hotspots %}
+        <table class="hot-list num">
+          <caption>Near schools, the most after-school crashes</caption>
+          <thead><tr><th scope="col">Intersection</th><th scope="col" class="ft">All hours</th><th scope="col" class="n">3–6 PM</th></tr></thead>
+          <tbody>{% for s in a.hotspots %}
+            <tr><td>{{ s.name }}<small>{{ s.school_ft }} ft from {{ s.school }}</small></td><td class="ft">{{ s.total }}</td><td class="n">{{ s.after_school }}</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        <p class="caveat">Fewer crashes doesn't make a street safe. Busy streets have more crashes partly because more people use them, so treat the map as a guide to where to take extra care.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section class="block seniors" id="seniors" aria-labelledby="seniors-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">For older adults and caregivers</p>
+        <h2 id="seniors-h">Older adults hit while walking or biking were more often killed or seriously hurt</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>The after-school rush isn't the pattern for people 65 and older: only {{ a.seniors.walk_bike_after_school }} of the {{ a.seniors.walk_bike_timed }} with a recorded time were hit while walking or biking on a weekday from 3 to 6 PM. When they were hit, the injuries were more often severe. The numbers are small, so read them as a warning sign rather than a precise rate.</p>
+        </div>
+        <div class="actions"><a class="btn go" href="map/?view=seniors">Show crashes that hurt someone 65+</a></div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ a.seniors.walk_bike_ksi }} of {{ a.seniors.walk_bike }}</b><span>people 65+ hit while walking or biking were killed or seriously hurt ({{ sr_pct }}). For all ages it was {{ all_pct }}, and for kids {{ kid_pct }}. {{ a.seniors.walk_bike_killed }} of them died.</span></li>
+        <li><b>{{ a.seniors.walk_bike_daytime }}</b><span>of the {{ a.seniors.walk_bike_timed }} with a recorded time were hit between 7 AM and 3 PM.</span></li>
+        <li><b>{{ a.seniors.walk_bike_dark }}</b><span>were hit after dark.</span></li>
+        <li><b>{{ a.seniors.hurt }}</b><span>people 65+ were hurt in crashes of all kinds, including {{ a.seniors.killed }} who were killed.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block why" id="why" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Who I am</p>
+        <h2 id="why-h">Why I made this</h2>
+      </div>
+      <div class="prose">
+        <p>My name is Dante Fernandez and I have lived in Temple City my whole life, I study computer science at Cal State LA, and also work for the city's Parks and Recreation department. This is a personal project I have been working on during my own time, not a city project.</p>
+        <p>I made this for families walking home from school, and for older neighbors and the people who look after them. If you know where crashes keep happening, you can plan around them, and you can ask the city to fix them. Next, I plan to share the analysis with the city to support its street-safety work. </p>
+        <p>Every injury crash in California goes into a police report and a statewide database. The records are public, but most people will never open the research tool they sit in. I pulled every Temple City record from {{ period_long }}, matched each crash to the nearest intersection, and checked my counts against the ones UC Berkeley publishes.</p>
+        <p class="byline">Dante Fernandez<span>Temple City resident</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block data" aria-labelledby="data-h">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">The data</p>
+        <h2 id="data-h">{{ h.n_s }} injury crashes, {{ period_short }}</h2>
+        <div class="prose" style="margin-top:24px">
+          <p>Source: UC Berkeley SafeTREC's Transportation Injury Mapping System (TIMS), built from California's statewide police crash reports. It covers crashes where someone was hurt or killed. {{ last_year }} runs through {{ last_month }}.</p>
+          <p>Totals count every person in the victim records. {{ untimed }} of them are on crash reports with no time or place recorded, so figures about time of day count only people whose crash time is known.</p>
+          <p>To protect the people involved, the map shows only the month, year and hour of each crash, with no report numbers.</p>
+        </div>
+      </div>
+      <ul class="facts num">
+        <li class="alert"><b>{{ h.killed }}</b><span>people killed</span></li>
+        <li><b>{{ h.serious }}</b><span>people seriously injured</span></li>
+        <li><b>{{ h.lt_pct }}</b><span>of all crashes were on Las Tunas Dr, home to the three intersections with the most crashes in the city.</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="sign" href="map/">Open the crash map</a>
+    <span>Built by Dante Fernandez. Crash data: UC Berkeley SafeTREC (TIMS). Not affiliated with the City of Temple City.</span>
+  </div>
+</footer>
+</body>
+</html>
