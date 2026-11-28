@@ -1,9 +1,10 @@
-"""Load and clean the TIMS / SWITRS export for Temple City (Jan 2015 - Jun 2026).
+"""Load and clean a city's TIMS / SWITRS export (Temple City: Jan 2015 - Jun 2026).
 
-Raw inputs  : data/raw/temple_city_{crashes_all,crashes_pedestrian,parties,victims}.csv
-Outputs     : data/processed/{crashes,parties,victims}.parquet (+ crashes.csv)
+Raw inputs  : <raw>/<city>_{crashes_all,crashes_pedestrian,parties,victims}.csv
+Outputs     : <processed>/{crashes,parties,victims}.parquet (+ crashes.csv)
+              Temple City: data/raw -> data/processed. Other cities: data/cities/<slug>/...
 
-Run:  .venv/bin/python src/load_data.py
+Run:  .venv/bin/python src/load_data.py [--city "El Monte"]
 
 All original columns are kept (as strings, exactly as exported). Cleaned / decoded
 columns are added in lower_snake_case alongside them.
@@ -13,21 +14,51 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import sys
+
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "data" / "raw"
-PROCESSED = ROOT / "data" / "processed"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cities  # noqa: E402
 
-CRASHES_FILE = RAW / "temple_city_crashes_all.csv"
-PED_FILE = RAW / "temple_city_crashes_pedestrian.csv"
-PARTIES_FILE = RAW / "temple_city_parties.csv"
-VICTIMS_FILE = RAW / "temple_city_victims.csv"
+CITY = cities.current()
+ROOT = cities.ROOT
+RAW = CITY.raw
+PROCESSED = CITY.processed
+OUTPUTS = CITY.outputs
 
-# Rough Temple City bounding box (city spans ~34.085-34.125 N, -118.085 to -118.035 W).
-# A small buffer is included; points outside are flagged, not dropped.
-TC_BBOX = {"lat_min": 34.075, "lat_max": 34.135, "lon_min": -118.095, "lon_max": -118.025}
+CRASHES_FILE = RAW / f"{CITY.file_stem}_crashes_all.csv"
+PED_FILE = RAW / f"{CITY.file_stem}_crashes_pedestrian.csv"
+PARTIES_FILE = RAW / f"{CITY.file_stem}_parties.csv"
+VICTIMS_FILE = RAW / f"{CITY.file_stem}_victims.csv"
+
+BBOX_PAD_DEG = 0.01  # ~0.7 mi pad around an OSM-derived city box (Temple City's hand box is similar)
+
+
+def _city_bbox() -> dict:
+    """Rough lat/lon box for the city. Points outside are flagged, not dropped.
+
+    Temple City has a hand-set box. Other cities use their OSM boundary's bounds plus a pad, so a
+    new city needs no hand tuning (osmnx caches the lookup in cache/).
+    """
+    if CITY.bbox is not None:
+        return CITY.bbox
+    import geopandas as gpd
+    if CITY.boundary_file.exists():
+        b = gpd.read_file(CITY.boundary_file)
+    else:
+        import osmnx as ox
+        ox.settings.use_cache = True
+        ox.settings.cache_folder = str(ROOT / "cache")
+        b = ox.geocode_to_gdf(CITY.place)
+    x0, y0, x1, y1 = b.to_crs("EPSG:4326").total_bounds
+    return {"lat_min": round(float(y0) - BBOX_PAD_DEG, 4), "lat_max": round(float(y1) + BBOX_PAD_DEG, 4),
+            "lon_min": round(float(x0) - BBOX_PAD_DEG, 4), "lon_max": round(float(x1) + BBOX_PAD_DEG, 4)}
+
+
+# Name kept from when this was Temple City only (validate.py prints it).
+TC_BBOX = _city_bbox()
 
 # ---------------------------------------------------------------------------
 # SWITRS codebook (TIMS SWITRS data dictionary)
@@ -127,33 +158,8 @@ SUFFIX_MAP = {
 DIRECTION_PREFIX = {"N", "S", "E", "W", "NORTH", "SOUTH", "EAST", "WEST"}
 
 # Obvious typos / missing suffixes / route numbers, applied AFTER suffix standardization.
-# Keep this list conservative: only fixes that are unambiguous for Temple City.
-ROAD_ALIASES = {
-    # Route numbers: every RT 164 / RT 19 crash geocodes to lon ~-118.0735, i.e. Rosemead Blvd.
-    "RT 164": "ROSEMEAD BLVD",
-    "RT 19": "ROSEMEAD BLVD",
-    "ROSEMEAD AVE": "ROSEMEAD BLVD",
-    "LA TUNAS BLVD": "LAS TUNAS DR",
-    "LAS TUNAS": "LAS TUNAS DR",
-    "LASTUNAS DR": "LAS TUNAS DR",
-    "ENCINITAS AVE": "ENCINITA AVE",
-    "ENICINITA AVE": "ENCINITA AVE",
-    "GARABALDI AVE": "GARIBALDI AVE",
-    "GARIBPLDI AVE": "GARIBALDI AVE",
-    "LOWE AZUSA RD": "LOWER AZUSA RD",
-    "LOWER AZUSA": "LOWER AZUSA RD",
-    "LOWER AZUSA AVE": "LOWER AZUSA RD",
-    "SANTA ANTIA AVE": "SANTA ANITA AVE",
-    "CLOVERY AVE": "CLOVERLY AVE",
-    "CAMELIA AVE": "CAMELLIA AVE",
-    "DANES DR": "DAINES DR",
-    "GOLDEN WEST": "GOLDEN WEST AVE",
-    "GOLDENWEST AVE": "GOLDEN WEST AVE",
-    "LA RUSA DR": "LA ROSA DR",
-    "ROWLAND": "ROWLAND AVE",
-    "PALMAL AVE": "PAL MAL AVE",
-    "DAINES AVE": "DAINES DR",
-}
+# Per city (src/cities.py); Temple City's list is unchanged. A new city starts empty.
+ROAD_ALIASES = CITY.road_aliases
 
 
 def normalize_road(name) -> str | float:
@@ -206,8 +212,19 @@ def _to_num(series: pd.Series) -> pd.Series:
 # ---------------------------------------------------------------------------
 # Loaders
 # ---------------------------------------------------------------------------
+def _check_city(df: pd.DataFrame, path: Path) -> None:
+    """Fail loudly if an export holds a different city's crashes (wrong TIMS filter / file)."""
+    if "CITY" not in df.columns:
+        return
+    other = df["CITY"].dropna().str.upper().loc[lambda s: s != CITY.tims_city]
+    if len(other):
+        raise SystemExit(f"{path.name}: {len(other)} rows are not {CITY.tims_city} "
+                         f"({other.value_counts().head(5).to_dict()}). Re-export with City = {CITY.name}.")
+
+
 def load_crashes(path: Path = CRASHES_FILE) -> pd.DataFrame:
     df = _read_raw(path)
+    _check_city(df, path)
 
     # --- datetime ---------------------------------------------------------
     t = df["COLLISION_TIME"].str.zfill(4)
@@ -280,7 +297,15 @@ def load_crashes(path: Path = CRASHES_FILE) -> pd.DataFrame:
 
 
 def load_pedestrian_crashes(path: Path = PED_FILE) -> pd.DataFrame:
-    """Pedestrian-only TIMS export. Same schema as crashes, same cleaning."""
+    """Pedestrian-only TIMS export. Same schema as crashes, same cleaning.
+
+    Optional for new cities: without the file, the PEDESTRIAN_ACCIDENT = Y rows of the main export
+    stand in (validate.py reports how far the two differ when both exist).
+    """
+    if not path.exists() and CITY is not cities.TEMPLE_CITY:
+        print(f"[note] {path.name} missing; using PEDESTRIAN_ACCIDENT = Y rows of the crash file")
+        c = load_crashes()
+        return c[c["is_pedestrian"]].reset_index(drop=True)
     return load_crashes(path)
 
 
@@ -309,6 +334,8 @@ def load_victims(path: Path = VICTIMS_FILE) -> pd.DataFrame:
 
 
 def main() -> None:
+    if not CRASHES_FILE.exists():
+        raise SystemExit(f"no raw export for {CITY.name}: expected {CRASHES_FILE} (see data/README.md)")
     PROCESSED.mkdir(parents=True, exist_ok=True)
     crashes = load_crashes()
     peds = load_pedestrian_crashes()

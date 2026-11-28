@@ -1,12 +1,12 @@
-"""Build the OpenStreetMap intersection + street layer for Safer Temple City.
+"""Build the OpenStreetMap intersection + street layer for a city (default Temple City).
 
-Outputs (data/processed/):
-  temple_city_boundary.geojson  city boundary polygon (OSM)
+Outputs (<processed>/, data/processed for Temple City):
+  <city>_boundary.geojson       city boundary polygon (OSM)
   intersections.parquet         one row per consolidated intersection
   intersections.geojson         same, for mapping
   streets.geojson               drivable street segments with name/class/lanes/maxspeed
 
-Run:  .venv/bin/python src/intersections.py [--tolerance 45] [--sweep]
+Run:  .venv/bin/python src/intersections.py [--city "El Monte"] [--tolerance 45] [--sweep]
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ import argparse
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 import geopandas as gpd
@@ -24,11 +25,15 @@ import osmnx as ox
 import pandas as pd
 from shapely.geometry import Point
 
-ROOT = Path(__file__).resolve().parents[1]
-PROCESSED = ROOT / "data" / "processed"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cities  # noqa: E402
+
+CITY = cities.current()
+ROOT = cities.ROOT
+PROCESSED = CITY.processed
 CACHE = ROOT / "cache"
 
-PLACE = "Temple City, California, USA"
+PLACE = CITY.place
 CRS_WGS = "EPSG:4326"
 CRS_FT = "EPSG:2229"  # NAD83 / California zone V (US survey feet)
 
@@ -243,7 +248,7 @@ def build_intersections(Gc, boundary_ft, features_ft: gpd.GeoDataFrame) -> gpd.G
 
     # stable id: derived from the smallest OSM node id in the cluster (survives reruns and
     # tolerance tweaks as long as the cluster keeps that node)
-    gdf["intersection_id"] = gdf["osm_node_ids"].map(lambda ids: f"TC-{min(ids)}")
+    gdf["intersection_id"] = gdf["osm_node_ids"].map(lambda ids: f"{CITY.id_prefix}{min(ids)}")
     assert gdf["intersection_id"].is_unique
 
     # ---- signals: snap each traffic_signals node to its nearest intersection within radius
@@ -357,9 +362,11 @@ def report(gdf: gpd.GeoDataFrame, streets: gpd.GeoDataFrame, tolerance: float) -
         m = gdf[gdf.street_names.map(lambda ns: all(any(p in s for s in ns) for p in parts))]
         return m
 
+    # Temple City spot checks; other cities print their busiest-named corners in match.py instead
     checks = [("LAS TUNAS", "ENCINITA"), ("LAS TUNAS", "TEMPLE CITY BLVD"), ("LAS TUNAS", "ROSEMEAD"),
               ("BALDWIN", "LAS TUNAS"), ("BALDWIN", "LOWER AZUSA"), ("BALDWIN", "LIVE OAK"),
-              ("BALDWIN", "OLIVE"), ("ROSEMEAD", "LONGDEN"), ("TEMPLE CITY BLVD", "LONGDEN")]
+              ("BALDWIN", "OLIVE"), ("ROSEMEAD", "LONGDEN"), ("TEMPLE CITY BLVD", "LONGDEN")
+              ] if CITY is cities.TEMPLE_CITY else []
     print("\n=== key intersection checks ===")
     for parts in checks:
         m = find(*parts)
@@ -413,6 +420,7 @@ def sweep(Gp, boundary_ft, tols=(25, 30, 35, 40, 45, 50, 60)):
 # --------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--city", default=None, help="city name (read by src/cities.py); default Temple City")
     ap.add_argument("--tolerance", type=float, default=DEFAULT_TOLERANCE_FT)
     ap.add_argument("--sweep", action="store_true", help="print a consolidation tolerance sweep")
     args = ap.parse_args()
@@ -425,7 +433,7 @@ def main():
     ox.settings.useful_tags_node = list(dict.fromkeys(ox.settings.useful_tags_node + ["crossing"]))
 
     boundary = get_boundary()
-    boundary.to_file(PROCESSED / "temple_city_boundary.geojson", driver="GeoJSON")
+    boundary.to_file(CITY.boundary_file, driver="GeoJSON")
     boundary_ft = boundary.to_crs(CRS_FT)
     area_sqmi = boundary_ft.area.sum() / 5280**2
     print(f"boundary: {boundary.display_name.iloc[0]} (osm_id {boundary.osm_id.iloc[0]}), {area_sqmi:.2f} sq mi")

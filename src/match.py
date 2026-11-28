@@ -1,12 +1,13 @@
-"""Match each crash to an intersection (Safer Temple City).
+"""Match each crash to an intersection (Safer Temple City / Safer SGV).
 
-Inputs  (data/processed/): crashes.parquet, victims.parquet, intersections.parquet,
-                           temple_city_boundary.geojson
-Outputs (data/processed/): crashes_matched.parquet (+ .csv)
-                           intersection_crash_counts.parquet (+ .csv)
-        (outputs/)       : top_intersections.md, match_report.md
+Inputs  (<processed>/): crashes.parquet, victims.parquet, intersections.parquet,
+                        <city>_boundary.geojson
+Outputs (<processed>/): crashes_matched.parquet (+ .csv)
+                        intersection_crash_counts.parquet (+ .csv)
+        (<outputs>/)  : top_intersections.md, match_report.md
+Temple City: data/processed + outputs. Other cities: data/cities/<slug>/... (src/cities.py)
 
-Run:  .venv/bin/python src/match.py
+Run:  .venv/bin/python src/match.py [--city "El Monte"]
 
 Method
 ------
@@ -32,15 +33,21 @@ Method
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
-PROCESSED = ROOT / "data" / "processed"
-OUTPUTS = ROOT / "outputs"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cities  # noqa: E402
+
+CITY = cities.current()
+IS_TC = CITY is cities.TEMPLE_CITY
+ROOT = cities.ROOT
+PROCESSED = CITY.processed
+OUTPUTS = CITY.outputs
 
 CRS_WGS = "EPSG:4326"
 CRS_FT = "EPSG:2229"
@@ -49,11 +56,7 @@ STUDY_BUFFER_FT = 300  # same buffer intersections.py keeps around the city
 TRAIN_YEARS = (2015, 2021)
 TEST_YEARS = (2022, 2026)
 
-TIMS_TOP = [  # TIMS "rank by intersection" (250 ft) as quoted in the roadmap
-    ("LAS TUNAS DR", "ENCINITA AVE", 39),
-    ("LAS TUNAS DR", "TEMPLE CITY BLVD", 37),
-    ("LAS TUNAS DR", "ROSEMEAD BLVD", 33),
-]
+TIMS_TOP = list(CITY.tims_top)  # TIMS "rank by intersection" (250 ft); Temple City's is from the roadmap
 
 SUFFIX_TOKENS = {"AVE", "AV", "BLVD", "BL", "DR", "ST", "RD", "LN", "WAY", "WY", "CT", "PL",
                  "CIR", "PKWY", "TER", "HWY"}
@@ -61,10 +64,7 @@ SUFFIX_TOKENS = {"AVE", "AV", "BLVD", "BL", "DR", "ST", "RD", "LN", "WAY", "WY",
 # Crash road names (already cleaned by load_data.normalize_road) -> OSM name, for cases where
 # the *base* name differs. Suffix-only differences (AV/AVE, BL/BLVD, AVE vs ST) are handled by
 # base-name comparison and need no entry. RT 164 / RT 19 were already mapped to ROSEMEAD BLVD.
-NAME_ALIASES = {
-    "RIO HONDA RIVER": "RIO HONDO AVE",  # typo; the only Rio Hondo street in the study area
-    "LAS TUNAS OLIVE": "LAS TUNAS DR",   # single record, data-entry merge of two names
-}
+NAME_ALIASES = CITY.name_aliases  # per city, see src/cities.py
 
 # Generic / non-street names that geocoders tend to dump at a default point.
 GENERIC_NAME_RE = re.compile(
@@ -94,7 +94,7 @@ def load():
     c = pd.read_parquet(PROCESSED / "crashes.parquet")
     v = pd.read_parquet(PROCESSED / "victims.parquet")
     inter = gpd.read_parquet(PROCESSED / "intersections.parquet").to_crs(CRS_FT)
-    boundary = gpd.read_file(PROCESSED / "temple_city_boundary.geojson").to_crs(CRS_FT)
+    boundary = gpd.read_file(CITY.boundary_file).to_crs(CRS_FT)
     cg = gpd.GeoDataFrame(c, geometry=gpd.points_from_xy(c["lon"], c["lat"]), crs=CRS_WGS).to_crs(CRS_FT)
     cg["x_ft"], cg["y_ft"] = cg.geometry.x, cg.geometry.y
     cg["distance_num"] = pd.to_numeric(cg["DISTANCE"], errors="coerce")
@@ -211,6 +211,11 @@ def find_inter(inter, a, b):
 
 
 def tims_check(cg, inter, out, cand, counts, L):
+    if not TIMS_TOP:
+        L += ["## Comparison with TIMS's own ranking", "",
+              f"- No TIMS ranking on file for {CITY.name}. Pull TIMS's \"rank by intersection\" (250 ft) "
+              "and add it as `tims_top` in src/cities.py to check the top intersections.", ""]
+        return pd.DataFrame(), []
     L += ["## Comparison with TIMS's own ranking (top 3, 250 ft)", ""]
     rows, notes = [], []
     cg_idx = cg.set_index("CASE_ID")
@@ -266,7 +271,8 @@ def tims_check(cg, inter, out, cand, counts, L):
 
 
 def generic_names_and_alley(cg, inter, out, L):
-    L += ["## Geocoding checks: alleys, generic road names, stacked points, Baldwin Ave", ""]
+    L += ["## Geocoding checks: alleys, generic road names, stacked points"
+          + (", Baldwin Ave" if IS_TC else ""), ""]
     raw = pd.concat([cg["PRIMARY_RD"], cg["SECONDARY_RD"]]).astype(str)
     alley = cg[cg["PRIMARY_RD"].str.contains("ALLEY|ALY", na=False) | cg["SECONDARY_RD"].str.contains("ALLEY|ALY", na=False)]
     alley_baldwin = alley[alley["road_pair"].str.contains("BALDWIN", na=False)]
@@ -297,6 +303,8 @@ def generic_names_and_alley(cg, inter, out, L):
           md_table(stacks.head(10).reset_index().rename(columns={"k": "POINT_X,POINT_Y",
                                                                   "dist0": "n_DISTANCE_0"})), ""]
 
+    if not IS_TC:  # the Baldwin corridor check below was a Temple City question
+        return alley, stacks
     # Baldwin corridor: spread of each Baldwin cross-street group
     b = cg[cg["road_pair"].str.contains("BALDWIN", na=False)].merge(
         out[["CASE_ID", "intersection_id", "dist_ft"]], on="CASE_ID")
@@ -328,8 +336,15 @@ def _title(s) -> str:
     return " ".join(w if w == "&" else w.capitalize() for w in str(s).split())
 
 
-def top_intersections_md(top, counts, n_matched, n_all) -> str:
+def _period(cg) -> str:
+    d0, d1 = cg["collision_date"].min(), cg["collision_date"].max()
+    return f"{d0:%b %Y} – {d1:%b %Y}"
+
+
+def top_intersections_md(top, counts, n_matched, n_all, cg=None) -> str:
     """Plain-language top-25 table (report text only; counts come straight from crash_counts)."""
+    if not IS_TC:
+        return top_intersections_md_generic(top, n_matched, n_all, cg)
     t3 = top.head(3)
     on = lambda k: int(top["name"].str.contains(k).sum())
     top_ksi = top.sort_values(["crashes_ksi", "crashes_total"], ascending=False).iloc[0]
@@ -364,13 +379,44 @@ def top_intersections_md(top, counts, n_matched, n_all) -> str:
     return "\n".join(L) + "\n" + md_table(t) + "\n"
 
 
+def top_intersections_md_generic(top, n_matched, n_all, cg) -> str:
+    """Same table for any city, with findings written from the numbers (no hand-written street names)."""
+    t3 = top.head(3)
+    top_ksi = top.sort_values(["crashes_ksi", "crashes_total"], ascending=False).iloc[0]
+    fatal = top[top["crashes_fatal"] > 0]
+    L = ["# Top 25 Intersections by Crashes", "",
+         f"*{CITY.name}, CA · reported injury crashes, {_period(cg)} (UC Berkeley TIMS / SWITRS) · "
+         "generated by `src/match.py`*", "", "## Key findings", "",
+         "- **The three worst intersections:** "
+         + ", ".join(f"{_title(r.name)} ({r.crashes_total})" for r in t3.itertuples()) + ".",
+         f"- **The top 25 account for {int(top['crashes_total'].sum()):,} of the {n_matched:,} crashes at "
+         f"intersections ({top['crashes_total'].sum() / n_matched:.0%}).**",
+         f"- **Most killed-or-severe crashes ({int(top_ksi['crashes_ksi'])} each):** "
+         + ", ".join(_title(x) for x in top.loc[top["crashes_ksi"] == top_ksi["crashes_ksi"], "name"]) + ". "
+         f"Fatal crashes occurred at {len(fatal)} of the 25"
+         + (": " + ", ".join(_title(x) for x in fatal["name"]) if len(fatal) else "") + ".", "",
+         "## Table", "",
+         f"Each crash counts at one intersection only: the nearest within 250 ft, or a slightly farther one when both "
+         f"road names match. {n_all - n_matched:,} of {n_all:,} crashes were not within 250 ft of any intersection. "
+         "*Within 250 ft (any)* counts every crash within 250 ft even if it was assigned elsewhere (how TIMS counts). "
+         "Tied intersections share a rank. Period columns split at 2015–2021 / 2022 onward.", ""]
+    t = pd.DataFrame({
+        "Rank": top["crashes_total"].rank(method="min", ascending=False).astype(int), "Intersection": top["name"].map(_title), "Crashes": top["crashes_total"],
+        "Pedestrian": top["crashes_ped"], "Bicycle": top["crashes_bike"], "Killed or severe": top["crashes_ksi"],
+        "Fatal": top["crashes_fatal"], "People hurt or killed": top["victims_injured"],
+        "2015–2021": top["crashes_2015_2021"], "2022 on": top["crashes_2022_2026"],
+        "Weekday 3–6 PM": top["crashes_wkday_3_6pm"], "Within 250 ft (any)": top["crashes_within_250_nonexclusive"]})
+    return "\n".join(L) + "\n" + md_table(t) + "\n"
+
+
 # --------------------------------------------------------------------------- main
 def main():
     cg, v, inter, boundary = load()
     out, cand = match(cg, inter)
-    L = ["# Crash-to-intersection match report (internal methods record)", "",
+    L = ["# Crash-to-intersection match report (internal methods record)" + ("" if IS_TC else f" - {CITY.name}"), "",
          "How each crash was assigned to an intersection, and the checks behind the counts used in "
-         "`top_intersections.md`, `pedestrian_ranking.md` and `schools_crash_ranking.md`.", "",
+         + ("`top_intersections.md`, `pedestrian_ranking.md` and `schools_crash_ranking.md`." if IS_TC
+            else "`top_intersections.md` and `key_stats.md`."), "",
          f"Radius {MAX_DIST_FT:.0f} ft (EPSG:2229). Eligible intersections: in_city | on_boundary "
          f"({int(inter.eligible.sum())} of {len(inter)}). See src/match.py docstring for the rules.", ""]
 
@@ -446,20 +492,22 @@ def main():
                            "crashes_fatal", "crashes_bike", "victims_injured", "crashes_2015_2021",
                            "crashes_2022_2026", "crashes_wkday_3_6pm", "crashes_within_250_nonexclusive"]]
     top.insert(0, "rank", range(1, len(top) + 1))
-    (OUTPUTS / "top_intersections.md").write_text(top_intersections_md(top, counts, int(matched.sum()), n))
+    OUTPUTS.mkdir(parents=True, exist_ok=True)
+    (OUTPUTS / "top_intersections.md").write_text(top_intersections_md(top, counts, int(matched.sum()), n, cg))
 
     # --- TIMS check, alley
     tims_check(cg, inter, out, cand, counts, L)
     generic_names_and_alley(cg, inter, out, L)
 
     # --- sanity checks
+    N_EXPECTED = (CITY.expected_rows or {}).get("crashes", len(cg))
     city = boundary.geometry.union_all()
     in_city = cg.within(city)
     in_buf = cg.within(city.buffer(STUDY_BUFFER_FT))
     checks = [
         ("every crash appears exactly once", cm["CASE_ID"].is_unique and len(cm) == len(cg)
          and set(cm.CASE_ID) == set(cg.CASE_ID)),
-        ("matched + unmatched == 1057", int(matched.sum()) + int((~matched).sum()) == len(cg) == 1057),
+        (f"matched + unmatched == {N_EXPECTED}", int(matched.sum()) + int((~matched).sum()) == len(cg) == N_EXPECTED),
         ("sum(crashes_total) == matched", int(counts.crashes_total.sum()) == int(matched.sum())),
         ("sum(spatial-only totals) == spatial matched", int(counts.crashes_total_spatial_only.sum())
          == int(out.spatial_intersection_id.notna().sum())),

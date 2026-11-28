@@ -15,6 +15,8 @@ private/
 # They're reproducible from TIMS (see data/README.md), so they stay out of the repo.
 data/raw/
 data/processed/
+# Safer SGV: other cities' raw exports, processed files and reports (same reasons as above)
+data/cities/
 
 # Vercel CLI link state
 .vercel/

@@ -1,7 +1,7 @@
-"""Validation report for the cleaned Temple City crash data.
+"""Validation report for a city's cleaned crash data (default Temple City).
 
-Run:  .venv/bin/python src/validate.py
-Prints the report and writes outputs/validation_report.md.
+Run:  .venv/bin/python src/validate.py [--city "El Monte"]
+Prints the report and writes <outputs>/validation_report.md.
 Rebuilds data/processed/ first if the parquet files are missing.
 """
 from __future__ import annotations
@@ -12,17 +12,22 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cities  # noqa: E402
 import load_data as ld  # noqa: E402
 
-OUT = ld.ROOT / "outputs" / "validation_report.md"
+CITY = ld.CITY
+IS_TC = CITY is cities.TEMPLE_CITY
+OUT = ld.OUTPUTS / "validation_report.md"
 
-EXPECTED = {"crashes": 1057, "pedestrian": 108, "parties": 2277, "victims": 1785}
-ROADMAP = {"killed": 14, "injury_crashes": 1073, "seriously_injured": 77}
-TIMS_TOP_INTERSECTIONS = [  # TIMS rankings (250 ft radius around intersection)
+EXPECTED = CITY.expected_rows    # None for a new city: no known counts to check against yet
+ROADMAP = CITY.roadmap
+# TIMS rankings (250 ft radius around intersection). Temple City keeps its original name order
+# (it's printed in the report); other cities use whatever their config lists.
+TIMS_TOP_INTERSECTIONS = [
     ("ENCINITA AVE", "LAS TUNAS DR", 39),
     ("LAS TUNAS DR", "TEMPLE CITY BLVD", 37),
     ("LAS TUNAS DR", "ROSEMEAD BLVD", 33),
-]
+] if IS_TC else list(CITY.tims_top)
 
 
 def pct(n, d):
@@ -50,7 +55,7 @@ def load_all():
 
 def build_report() -> str:
     c, peds, pa, v = load_all()
-    L: list[str] = ["# Validation report - Safer Temple City crash data", ""]
+    L: list[str] = [f"# Validation report - Safer {CITY.name} crash data", ""]
     L.append(f"Source: TIMS / SWITRS export, collision dates "
              f"{c['collision_date'].min():%Y-%m-%d} to {c['collision_date'].max():%Y-%m-%d}.")
     L.append("")
@@ -58,9 +63,12 @@ def build_report() -> str:
     # ------------------------------------------------------------------ counts
     L += ["## 1. Row counts", ""]
     actual = {"crashes": len(c), "pedestrian": len(peds), "parties": len(pa), "victims": len(v)}
-    L.append(md_table(pd.DataFrame(
-        [(k, EXPECTED[k], actual[k], "OK" if EXPECTED[k] == actual[k] else "MISMATCH")
-         for k in EXPECTED], columns=["file", "expected", "actual", "status"])))
+    if EXPECTED:
+        L.append(md_table(pd.DataFrame(
+            [(k, EXPECTED[k], actual[k], "OK" if EXPECTED[k] == actual[k] else "MISMATCH")
+             for k in EXPECTED], columns=["file", "expected", "actual", "status"])))
+    else:  # first run for this city: record the counts so the next export can be compared
+        L.append(md_table(pd.DataFrame(list(actual.items()), columns=["file", "rows"])))
     L.append("")
 
     # --------------------------------------------------------------- integrity
@@ -135,26 +143,29 @@ def build_report() -> str:
         "- Crash severity breakdown: " + ", ".join(f"{k}: {n}" for k, n in sev.items()),
         f"- KSI crashes (severity 1 or 2): {ksi_crashes} ({pct(ksi_crashes, len(c))})",
         "",
-        "**Roadmap figures check**",
-        "",
-        f"- Killed = {ROADMAP['killed']}: victims file gives **{killed_all}** "
-        f"({'reproduced' if killed_all == ROADMAP['killed'] else 'NOT reproduced'}); "
-        f"crash file NUMBER_KILLED gives **{nk}**"
-        + (f" - the difference is {killed_all - killed_in} killed victim(s) on orphan case(s) "
-           f"not present in the crash export." if killed_all != nk else "."),
-        f"- Seriously injured = {ROADMAP['seriously_injured']}: victims (degree 2+5) **{ser_all}**, "
-        f"crash COUNT_SEVERE_INJ **{int(c['count_severe_inj'].sum())}** "
-        f"({'reproduced' if ser_all == ROADMAP['seriously_injured'] else 'NOT reproduced'}).",
-        f"- Injury crashes = {ROADMAP['injury_crashes']}: crash file has **{len(c)}** crashes "
-        f"(all severity 1-4, so all are injury crashes). The victims file spans **{victim_cases}** "
-        f"distinct CASE_IDs ({injured_cases} with an injured victim)"
-        + (" - which matches 1,073. So the roadmap figure appears to count cases in the "
-           "party/victim export, which includes cases absent from the crash export "
-           "(likely exported with a different date/filter or crash-level geography filter)."
-           if victim_cases == ROADMAP["injury_crashes"] or injured_cases == ROADMAP["injury_crashes"]
-           else f" - neither reproduces {ROADMAP['injury_crashes']}; likely a different export date/filter."),
-        "",
     ]
+    if ROADMAP:
+        L += [
+            "**Roadmap figures check**",
+            "",
+            f"- Killed = {ROADMAP['killed']}: victims file gives **{killed_all}** "
+            f"({'reproduced' if killed_all == ROADMAP['killed'] else 'NOT reproduced'}); "
+            f"crash file NUMBER_KILLED gives **{nk}**"
+            + (f" - the difference is {killed_all - killed_in} killed victim(s) on orphan case(s) "
+               f"not present in the crash export." if killed_all != nk else "."),
+            f"- Seriously injured = {ROADMAP['seriously_injured']}: victims (degree 2+5) **{ser_all}**, "
+            f"crash COUNT_SEVERE_INJ **{int(c['count_severe_inj'].sum())}** "
+            f"({'reproduced' if ser_all == ROADMAP['seriously_injured'] else 'NOT reproduced'}).",
+            f"- Injury crashes = {ROADMAP['injury_crashes']}: crash file has **{len(c)}** crashes "
+            f"(all severity 1-4, so all are injury crashes). The victims file spans **{victim_cases}** "
+            f"distinct CASE_IDs ({injured_cases} with an injured victim)"
+            + (" - which matches 1,073. So the roadmap figure appears to count cases in the "
+               "party/victim export, which includes cases absent from the crash export "
+               "(likely exported with a different date/filter or crash-level geography filter)."
+               if victim_cases == ROADMAP["injury_crashes"] or injured_cases == ROADMAP["injury_crashes"]
+               else f" - neither reproduces {ROADMAP['injury_crashes']}; likely a different export date/filter."),
+            "",
+        ]
 
     # --------------------------------------------------------------- findings
     L += ["## 4. Key findings reproduced", ""]
@@ -168,8 +179,9 @@ def build_report() -> str:
                         "at intersection (DISTANCE = 0)": [int(top_at.get(p, 0)) for p in top_any.index]})
     L.append(md_table(tbl))
     L.append("")
-    L.append("TIMS-published rankings (250 ft radius) vs raw road-name pair counts:")
-    L.append("")
+    if TIMS_TOP_INTERSECTIONS:
+        L.append("TIMS-published rankings (250 ft radius) vs raw road-name pair counts:")
+        L.append("")
     for a, b, n in TIMS_TOP_INTERSECTIONS:
         key = " & ".join(sorted([a, b]))
         L.append(f"- {a.title()} & {b.title()}: TIMS {n}; road-name pair {int(top_any.get(key, pairs['road_pair'].eq(key).sum()))}"
@@ -205,8 +217,9 @@ def build_report() -> str:
     L.append(f"- Pedestrian crashes: {int(c['is_pedestrian'].sum())}, bicycle crashes: "
              f"{int(c['is_bicycle'].sum())}")
     by_year = c["year"].value_counts().sort_index()
-    L.append("- Crashes by year: " + ", ".join(f"{y}: {n}" for y, n in by_year.items())
-             + " (2026 is Jan-Jun only)")
+    last = c["collision_date"].max()
+    partial = f" ({last.year} is Jan-{last:%b} only)" if last.month < 12 else ""
+    L.append("- Crashes by year: " + ", ".join(f"{y}: {n}" for y, n in by_year.items()) + partial)
     L.append("")
 
     # ------------------------------------------------------------------ coords
@@ -245,8 +258,8 @@ def build_report() -> str:
         f"- Route-number road names in raw data: "
         + ", ".join(f"{k}: {n}" for k, n in pd.concat([c['PRIMARY_RD'], c['SECONDARY_RD']])
                     .loc[lambda s: s.str.startswith('RT ', na=False)].value_counts().items())
-        + " (RT 164 and RT 19 mapped to ROSEMEAD BLVD - they geocode onto Rosemead's longitude; "
-          "RT 134 left as-is)",
+        + (" (RT 164 and RT 19 mapped to ROSEMEAD BLVD - they geocode onto Rosemead's longitude; "
+           "RT 134 left as-is)" if IS_TC else " (left as-is; add aliases in src/cities.py if they map to one street)"),
         f"- PCF category not stated/unknown: {int(c['PCF_VIOL_CATEGORY'].isin(['00', '-']).sum())}",
         f"- INTERSECTION flag: Y {int(c['INTERSECTION'].eq('Y').sum())}, N "
         f"{int(c['INTERSECTION'].eq('N').sum())}, not stated {int(c['INTERSECTION'].isin(['-']).sum() + c['INTERSECTION'].isna().sum())}",
