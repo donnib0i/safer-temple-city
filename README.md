@@ -20,6 +20,7 @@ site_src/      the words on the site, one file per language (edit these, then `m
   map_panel/<lang>.html.j2   map side panel
   404.html
 src/           pipeline, run in this order:
+  cities.py              which city a run is for (--city "El Monte"; default Temple City)
   load_data.py           clean the raw TIMS export
   validate.py            sanity checks and headline numbers
   intersections.py       OpenStreetMap intersections (455)
@@ -31,6 +32,7 @@ src/           pipeline, run in this order:
   build_map.py           the crash map
   build_site.py          the website
   checks.py              41 pipeline checks
+  city_stats.py          headline numbers for any city -> key_stats.md (Safer SGV, `make city CITY="El Monte"`)
 scripts/serve.py  local preview with production headers
 data/          not committed. See data/README.md to download the TIMS files
 outputs/       generated reports, not committed (some list police case numbers)
