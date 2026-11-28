@@ -34,5 +34,15 @@ api:              ## local reviews API -> cache/reviews_dev.json (approve by set
 
 all: data analysis site check
 
+# Safer SGV: crash pipeline + headline stats for one other city (Temple City's targets above are unchanged).
+#   make city CITY="El Monte"   reads data/cities/el-monte/raw/, writes data/cities/el-monte/{processed,outputs}/
+city:             ## one city's pipeline: clean -> validate -> intersections -> match -> key_stats.md
+	@test -n "$(CITY)" || (echo 'usage: make city CITY="El Monte"' && exit 1)
+	$(PY) src/load_data.py --city "$(CITY)"
+	$(PY) src/validate.py --city "$(CITY)"
+	$(PY) src/intersections.py --city "$(CITY)"
+	$(PY) src/match.py --city "$(CITY)"
+	$(PY) src/city_stats.py --city "$(CITY)"
+
 clean:
 	rm -rf site
