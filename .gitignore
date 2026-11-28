@@ -23,3 +23,6 @@ data/processed/
 # Rebuild with `make all`. The public deliverable is site/.
 outputs/
 flyer/social/
+
+# Claude Code local state
+.claude/
