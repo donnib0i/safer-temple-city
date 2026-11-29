@@ -106,9 +106,16 @@ def load():
 
 
 # --------------------------------------------------------------------------- matching
+def _located(cg) -> pd.Series:
+    """Crashes with a usable point. TIMS rows always have one; CCRS rows can lack both a
+    street-name geocode and officer lat/long (they stay in the data, unmatched)."""
+    g = cg.geometry
+    return g.notna() & ~g.is_empty & np.isfinite(g.x) & np.isfinite(g.y)
+
+
 def candidates_within(cg, inter, radius=MAX_DIST_FT) -> pd.DataFrame:
     """All (crash, intersection) pairs within radius ft, with distance and name agreement."""
-    pts = cg[["CASE_ID", "prim_base", "sec_base", "geometry"]].copy()
+    pts = cg.loc[_located(cg), ["CASE_ID", "prim_base", "sec_base", "geometry"]].copy()
     buf = pts.copy()
     buf["geometry"] = pts.buffer(radius)
     j = gpd.sjoin(buf, inter[["intersection_id", "bases", "eligible", "geometry"]],
@@ -123,7 +130,7 @@ def candidates_within(cg, inter, radius=MAX_DIST_FT) -> pd.DataFrame:
 
 def spatial_match(cg, inter) -> pd.DataFrame:
     elig = inter[inter["eligible"]][["intersection_id", "geometry"]]
-    m = gpd.sjoin_nearest(cg[["CASE_ID", "geometry"]], elig, how="left",
+    m = gpd.sjoin_nearest(cg.loc[_located(cg), ["CASE_ID", "geometry"]], elig, how="left",
                           max_distance=MAX_DIST_FT, distance_col="dist_ft")
     # equidistant ties produce duplicate rows: keep the lowest intersection_id, deterministically
     m = m.sort_values(["CASE_ID", "dist_ft", "intersection_id"]).drop_duplicates("CASE_ID")
