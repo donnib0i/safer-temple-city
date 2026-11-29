@@ -1,6 +1,35 @@
 # Progress
 
-## Safer SGV (branch `safer-sgv`), chunk 1 of 3: Nov 28 2026
+## Safer SGV (branch `safer-sgv`), chunk 2 of 3: Nov 29 2026, unblocked with public CCRS data
+
+### Done
+- [x] Found a no-login source: CHP's **CCRS** on data.ca.gov (2016 to now, every agency, has City Name,
+      agency NCIC code, officer lat/long). `src/sources/ccrs_fetch.py` pulls one city via the portal's SQL API.
+- [x] `src/sources/ccrs.py` converts CCRS to TIMS columns (injury crashes only, severity from the people
+      table, PCF category from the vehicle code, street-name geocode like TIMS, freeway + private-property
+      crashes dropped). `make city-ccrs CITY="El Monte"` runs fetch -> OSM -> convert -> pipeline.
+- [x] Validated on Temple City (`src/sources/ccrs_check.py`, slug `temple-city-ccrs`): 959 of 961 TIMS
+      crashes 2016 - Jun 2026 match one to one, 959/959 same severity, KSI 74 vs 77, killed 11 vs 12,
+      same top-10 intersections (top 3 exact). CCRS has +21 crashes (+2%).
+- [x] Ran El Monte, Arcadia, Rosemead, San Gabriel. Per-city typo aliases in `src/cities.py`.
+- [x] `src/compare_cities.py`: rates per 1k residents (ACS 2020-24 B01003) and per road-mile, 2017-2025,
+      auto caveats. Summary + caveats + draft hooks: `docs/safer-sgv-ccrs.md`.
+- [x] Temple City TIMS outputs re-verified byte-identical (24/24 processed + output files).
+- [x] Small fixes: match.py skips crashes with no point; Rosemead boundary by OSM relation id (its OSM
+      tag is broken); `OVERPASS_URL` env for a mirror when overpass-api.de is down.
+
+### Next (chunk 3)
+- [ ] Dante: read `docs/safer-sgv-ccrs.md`, pick 1-2 hooks, spot-check those corners on a map.
+- [ ] San Gabriel 2022-23 look under-reported; if a hook uses San Gabriel rates, check against a TIMS pull.
+- [ ] Arcadia: 18% of crashes have no location; add aliases / better geocode before trusting its ranking.
+- [ ] Next cities: add each city's Census place code to `PLACE_FIPS` in compare_cities.py, then `make city-ccrs`.
+- [ ] Site: still Temple City only. Any SGV page is a separate decision (not started).
+
+### Blockers
+- None for data. overpass-api.de was refusing requests on Nov 29; new cities may need
+  `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api` (osmnx caches by URL, so keep using the same one).
+
+## Safer SGV chunk 1 of 3: Nov 28 2026
 
 ### Done
 - [x] Checked what raw data is on this Mac: **Temple City only**. `data/raw/` (and the copy in
