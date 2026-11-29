@@ -129,11 +129,16 @@ def caveats(city, c, m, by_year, y0, y1) -> list[str]:
         if s.get("private_property_dropped"):
             out.append(f"{s['private_property_dropped']} private-property crashes dropped (TIMS doesn't carry them).")
     full = by_year[(by_year.index >= 2016) & (by_year.index <= 2025)]
-    med = full.median()
-    low = [f"{int(y)} ({int(n)} vs median {med:.0f})" for y, n in full.items() if n < 0.75 * med]
+    med = full[~full.index.isin([2020, 2021])].median()
+    low = [(int(y), int(n)) for y, n in full.items() if n < 0.75 * med and y not in (2020, 2021)]
     if low:
-        out.append("Unusually low year(s), possibly incomplete in CCRS: " + ", ".join(low)
-                   + ". 2020 is also COVID (traffic fell everywhere)." * any(str(2020) in x for x in low))
+        inside = any(y0 <= y <= y1 for y, _ in low)
+        out.append("Unusually low year(s), possibly under-reported in CCRS (can't check without TIMS): "
+                   + ", ".join(f"{y} ({n} vs median {med:.0f})" for y, n in low)
+                   + (". Inside the rate window, so this city's rates may run low." if inside
+                      else ". Outside the rate window, so the rates don't use it."))
+    out.append("2020-21 are low everywhere (COVID traffic drop); Temple City's TIMS file shows the same dip, "
+               "so it's real, not a CCRS gap.")
     out_poly = int((~c["in_tc_bbox"]).sum()) if "in_tc_bbox" in c else 0
     out.append("City = the city named on the police report, not a map shape. Crashes on a street that forms the "
                "city line can be filed under the neighbour; unincorporated county pockets belong to no city."

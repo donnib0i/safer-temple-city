@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import sys
 from pathlib import Path
@@ -138,7 +139,8 @@ def count_legs(bearings: list[float], merge_deg: float = 30.0) -> int:
 
 # --------------------------------------------------------------------------- data pulls
 def get_boundary() -> gpd.GeoDataFrame:
-    b = ox.geocode_to_gdf(PLACE)[["geometry", "display_name", "osm_id"]].to_crs(CRS_WGS)
+    q = (f"R{CITY.osm_relation}", True) if CITY.osm_relation else (PLACE, False)
+    b = ox.geocode_to_gdf(q[0], by_osmid=q[1])[["geometry", "display_name", "osm_id"]].to_crs(CRS_WGS)
     return b
 
 
@@ -430,6 +432,10 @@ def main():
     ox.settings.use_cache = True
     ox.settings.cache_folder = str(CACHE)
     ox.settings.log_console = False
+    # Overpass mirror when overpass-api.de is overloaded, base URL without /interpreter,
+    # e.g. OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api
+    if os.environ.get("OVERPASS_URL"):
+        ox.settings.overpass_url = os.environ["OVERPASS_URL"]
     ox.settings.useful_tags_node = list(dict.fromkeys(ox.settings.useful_tags_node + ["crossing"]))
 
     boundary = get_boundary()

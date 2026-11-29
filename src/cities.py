@@ -39,6 +39,7 @@ class City:
     expected_rows: dict | None = None  # row counts the raw export should have (validate)
     roadmap: dict | None = None    # earlier quoted figures to reproduce (validate)
     legacy_paths: bool = False     # Temple City: keep data/raw, data/processed, outputs
+    osm_relation: int | None = None  # boundary by OSM relation id when Nominatim's name lookup fails
 
     @property
     def place(self) -> str:
@@ -156,9 +157,14 @@ _ROAD_ALIASES = {
     },
 }
 
+# Rosemead's OSM boundary (relation 10435737) is tagged admin=8 instead of admin_level=8, so
+# Nominatim returns the town point, not the polygon. Look it up by id instead.
+_OSM_RELATION = {"Rosemead": 10435737}
+
 CITIES: dict[str, City] = {TEMPLE_CITY.slug: TEMPLE_CITY}
 for _n, _p in _SGV:
-    CITIES[_slug(_n)] = City(name=_n, slug=_slug(_n), id_prefix=_p, road_aliases=_ROAD_ALIASES.get(_n, {}))
+    CITIES[_slug(_n)] = City(name=_n, slug=_slug(_n), id_prefix=_p, road_aliases=_ROAD_ALIASES.get(_n, {}),
+                             osm_relation=_OSM_RELATION.get(_n))
 
 # Validation only: Temple City rebuilt from public CCRS data through the new-city code path
 # (src/sources/ccrs_check.py compares it with the TIMS build). Same OSM place, its own folder.

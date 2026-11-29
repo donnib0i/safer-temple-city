@@ -56,3 +56,26 @@ Things to know:
   OSM city polygon, 10 of them more than 300 ft out.
 - `load_data.py` stops if an export has rows from a different city (wrong dropdown or wrong file).
 - The newest year in SWITRS is provisional and gets revised; re-download before quoting it.
+
+## No TIMS login? Use CCRS (public, data.ca.gov)
+
+The California Highway Patrol publishes the California Crash Reporting System (CCRS) on the state open
+data portal: https://data.ca.gov/dataset/ccrs. One Crashes / Parties / InjuredWitnessPassengers table per
+year, **2016 to now**, every agency (CHP, city police, LA County Sheriff), all severities. It has
+`City Name`, `County Code`, the reporting agency's `NCIC Code`, officer lat/long, road names and distance.
+
+```
+make city-ccrs CITY="El Monte"
+```
+
+1. `src/sources/ccrs_fetch.py` pulls only that city's rows through the portal's SQL API
+   (`data/cities/<slug>/raw/ccrs/`, a few MB per city).
+2. `src/intersections.py` builds the OSM layer (needed for geocoding).
+3. `src/sources/ccrs.py` converts to TIMS column names: injury crashes only, freeway and private-property
+   crashes dropped, street-name geocode for POINT_X/Y. Writes `<stem>_crashes_all.csv` etc. + `source.json`.
+4. The normal `make city` steps.
+
+Tested on Temple City (`src/sources/ccrs_check.py`, city slug `temple-city-ccrs`): 959 of 961 TIMS injury
+crashes 2016 to Jun 2026 have a CCRS crash with the same date and minute, all 959 with the same severity,
+and the top-10 intersections are the same 10. CCRS has 21 extra crashes (+2%). CCRS has no 2015.
+`src/compare_cities.py` puts the built cities side by side as rates (per 1,000 residents, per road-mile).
