@@ -134,6 +134,7 @@ def _num(s: pd.Series) -> pd.Series:
 
 
 # --------------------------------------------------------------------------- geocode
+CLUSTER_FT = 400   # same-name-pair OSM intersections closer than this are one junction
 class Geocoder:
     """Street-name pair -> OSM intersection (the way TIMS's POINT_X/Y are made)."""
 
@@ -171,10 +172,16 @@ class Geocoder:
                 ox, oy = self.to_ft.transform(lon, lat)
                 cand = [min(cand, key=lambda i: (self.x[i] - ox) ** 2 + (self.y[i] - oy) ** 2)]
             else:
-                inside = [i for i in cand if self.in_city[i]]
-                if len(inside) != 1:
-                    return np.nan, np.nan, "pair_ambiguous"
-                cand = inside
+                xs, ys = self.x[cand], self.y[cand]
+                if np.hypot(xs.max() - xs.min(), ys.max() - ys.min()) <= CLUSTER_FT:
+                    # one big junction split into several OSM nodes (divided roads): take the middle one
+                    cx, cy = xs.mean(), ys.mean()
+                    cand = [min(cand, key=lambda i: (self.x[i] - cx) ** 2 + (self.y[i] - cy) ** 2)]
+                else:
+                    inside = [i for i in cand if self.in_city[i]]
+                    if len(inside) != 1:
+                        return np.nan, np.nan, "pair_ambiguous"
+                    cand = inside
         i = cand[0]
         x, y = self.x[i], self.y[i]
         d = dist_ft if pd.notna(dist_ft) else 0.0

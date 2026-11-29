@@ -118,14 +118,14 @@ def caveats(city, c, m, by_year, y0, y1) -> list[str]:
         out.append(f"Source: CHP CCRS on data.ca.gov (no TIMS login), injury crashes only, "
                    f"{s['start']} to {s['last_crash']}. Main reporting agency NCIC {main} "
                    f"({ag.get(main, 0)} of {s['crashes_written']} crashes); CHP (95xx) covers the rest.")
-        out.append(f"{s['freeway_crashes']} freeway injury crashes (I-10, I-605, SR-60, I-210 ...) are left out: "
+        out.append(f"{s['freeway_crashes']} freeway injury crashes (CHP-worked I-10 / I-605 / SR-60 / I-210 segments) are left out: "
                    "they're CHP roads, not city streets." if s.get("freeway_crashes") else
                    "No freeway crashes in this city's CCRS data.")
         geo = s.get("geocode", {})
         tot = sum(geo.values()) or 1
         out.append(f"Placed by street-name geocode (like TIMS): {geo.get('name_pair', 0) / tot:.0%}; the rest use "
                    f"the officer's lat/long or have no location ({int((m['intersection_id'].isna()).sum())} "
-                   f"crashes not within 250 ft of any intersection, incl. mid-block).")
+                   f"crashes are not within 250 ft of any intersection: mid-block or no location).")
         if s.get("private_property_dropped"):
             out.append(f"{s['private_property_dropped']} private-property crashes dropped (TIMS doesn't carry them).")
     full = by_year[(by_year.index >= 2016) & (by_year.index <= 2025)]
@@ -139,12 +139,21 @@ def caveats(city, c, m, by_year, y0, y1) -> list[str]:
                       else ". Outside the rate window, so the rates don't use it."))
     out.append("2020-21 are low everywhere (COVID traffic drop); Temple City's TIMS file shows the same dip, "
                "so it's real, not a CCRS gap.")
-    out_poly = int((~c["in_tc_bbox"]).sum()) if "in_tc_bbox" in c else 0
+    out_poly = int(c["coord_outlier"].sum()) if "coord_outlier" in c else 0
+    nopt = int(c["lat"].isna().sum()) if "lat" in c else 0
+    if nopt:
+        out.append(f"{nopt} crashes ({nopt / len(c):.0%}) have no usable location (street pair not found in OSM "
+                   "or ambiguous, and no officer lat/long), so they count in city totals but not at any intersection.")
     out.append("City = the city named on the police report, not a map shape. Crashes on a street that forms the "
                "city line can be filed under the neighbour; unincorporated county pockets belong to no city."
-               + (f" {out_poly} crashes have a point outside the city's box." if out_poly else ""))
+               + (f" {out_poly} crashes have a point well outside the city (bad coordinates, kept but flagged)." if out_poly else ""))
     out.append(f"Rates use {y0}-{y1} (full years). The newest year in CCRS is provisional and gets revised.")
     return out
+
+
+def _t(s) -> str:
+    """'HUNTINGTON DR & 2ND AVE' -> 'Huntington Dr & 2nd Ave' (str.title() would give '2Nd')."""
+    return " ".join(w if w == "&" else w[:1] + w[1:].lower() for w in str(s).split())
 
 
 def fmt(x, nd=1):
@@ -174,10 +183,10 @@ def to_md(blocks: list[dict]) -> str:
               f"- {b['years']}: {b['counts']['injury_crashes']:,} injury crashes, {b['counts']['people_killed']} people "
               f"killed, {b['counts']['people_ksi']} killed or seriously injured, {b['counts']['walk_bike_ksi']} of "
               "them walking or biking",
-              f"- Most injury crashes: **{t['name'].title()}** ({t['crashes']}, {t['ksi']} KSI)"
+              f"- Most injury crashes: **{_t(t['name'])}** ({t['crashes']}, {t['ksi']} KSI)"
               + (" - on the city line" if t["on_boundary"] else ""),
-              f"- Most killed-or-severe crashes: **{k['name'].title()}** ({k['ksi']} of {k['crashes']})",
-              "- Next four: " + "; ".join(f"{r['name'].title()} {r['crashes']}" for r in b["top_intersections"][1:]),
+              f"- Most killed-or-severe crashes: **{_t(k['name'])}** ({k['ksi']} of {k['crashes']})",
+              "- Next four: " + "; ".join(f"{_t(r['name'])} {r['crashes']}" for r in b["top_intersections"][1:]),
               "- Crashes by year (all years on file): " + ", ".join(f"{y}: {n}" for y, n in b["crashes_by_year_all"].items()),
               "", "Caveats:", ""] + [f"- {x}" for x in b["caveats"]] + [""]
     return "\n".join(L)
