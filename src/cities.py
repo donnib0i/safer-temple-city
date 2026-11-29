@@ -139,9 +139,30 @@ def _slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+# SR-19 and SR-164 are Rosemead Blvd wherever they run through the SGV (same as Temple City).
+_ROSEMEAD_ROUTES = {"RT 164": "ROSEMEAD BLVD", "RT 19": "ROSEMEAD BLVD", "SR-164": "ROSEMEAD BLVD",
+                    "SR-19": "ROSEMEAD BLVD", "SR 164": "ROSEMEAD BLVD", "SR 19": "ROSEMEAD BLVD"}
+
+# Road-name typo fixes added after reading each city's match_report.md ("names not in OSM").
+# Only unambiguous ones: the misspelled name is a single real street in or next to that city.
+_ROAD_ALIASES = {
+    "El Monte": {
+        **_ROSEMEAD_ROUTES,
+        "MT VIEW RD": "MOUNTAIN VIEW RD", "MT VIEW": "MOUNTAIN VIEW RD", "MOUNT VIEW": "MOUNTAIN VIEW RD",
+        "MOUNT VIEW RD": "MOUNTAIN VIEW RD", "MOUNTAINVIEW RD": "MOUNTAIN VIEW RD",
+        "MOUNTAINVIEW": "MOUNTAIN VIEW RD", "MOUNAIN VIEW RD": "MOUNTAIN VIEW RD",
+        "ELLIOT AVE": "ELLIOTT AVE", "PORTRERO AVE": "POTRERO AVE", "GARVY": "GARVEY AVE",
+        "DURGEE AVE": "DURFEE AVE", "RAMON BLVD": "RAMONA BLVD",
+    },
+}
+
 CITIES: dict[str, City] = {TEMPLE_CITY.slug: TEMPLE_CITY}
 for _n, _p in _SGV:
-    CITIES[_slug(_n)] = City(name=_n, slug=_slug(_n), id_prefix=_p)
+    CITIES[_slug(_n)] = City(name=_n, slug=_slug(_n), id_prefix=_p, road_aliases=_ROAD_ALIASES.get(_n, {}))
+
+# Validation only: Temple City rebuilt from public CCRS data through the new-city code path
+# (src/sources/ccrs_check.py compares it with the TIMS build). Same OSM place, its own folder.
+CITIES["temple-city-ccrs"] = City(name="Temple City", slug="temple-city-ccrs", id_prefix="TC-")
 
 
 def get(name: str) -> City:
