@@ -50,7 +50,10 @@ def compute() -> dict:
     n = len(c)
     timed = c[c["time_valid"] & c["day_of_week_num"].notna()].copy()
     nt = len(timed)
-    S: dict = {"city": CITY.name, "source": "UC Berkeley TIMS / SWITRS (reported injury crashes)",
+    src = CITY.raw / "source.json"   # written by src/sources/ccrs.py; TIMS exports have none
+    source = (json.loads(src.read_text())["source"] if src.exists()
+              else "UC Berkeley TIMS / SWITRS (reported injury crashes)")
+    S: dict = {"city": CITY.name, "source": source,
                "first_date": f"{c['collision_date'].min():%Y-%m-%d}",
                "last_date": f"{c['collision_date'].max():%Y-%m-%d}"}
 

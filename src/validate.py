@@ -56,7 +56,8 @@ def load_all():
 def build_report() -> str:
     c, peds, pa, v = load_all()
     L: list[str] = [f"# Validation report - Safer {CITY.name} crash data", ""]
-    L.append(f"Source: TIMS / SWITRS export, collision dates "
+    src = CITY.raw / "source.json"   # CCRS-built cities (src/sources/ccrs.py)
+    L.append(f"Source: {'CHP CCRS (data.ca.gov), converted to TIMS columns' if src.exists() else 'TIMS / SWITRS export'}, collision dates "
              f"{c['collision_date'].min():%Y-%m-%d} to {c['collision_date'].max():%Y-%m-%d}.")
     L.append("")
 

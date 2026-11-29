@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data analysis map site serve api all check clean
+.PHONY: setup data analysis map site serve api all check clean city city-ccrs
 
 setup:            ## create the virtualenv and install pinned dependencies
 	python3.11 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -43,6 +43,15 @@ city:             ## one city's pipeline: clean -> validate -> intersections -> 
 	$(PY) src/intersections.py --city "$(CITY)"
 	$(PY) src/match.py --city "$(CITY)"
 	$(PY) src/city_stats.py --city "$(CITY)"
+
+# Same, but from public CHP CCRS data (data.ca.gov, no TIMS login). See src/sources/ccrs.py.
+#   make city-ccrs CITY="El Monte"   downloads to data/cities/el-monte/raw/ccrs/, converts, runs the pipeline
+city-ccrs:        ## one city from CCRS: fetch -> OSM intersections -> convert -> make city
+	@test -n "$(CITY)" || (echo 'usage: make city-ccrs CITY="El Monte"' && exit 1)
+	$(PY) src/sources/ccrs_fetch.py --city "$(CITY)"
+	$(PY) src/intersections.py --city "$(CITY)"
+	$(PY) src/sources/ccrs.py --city "$(CITY)"
+	$(MAKE) city CITY="$(CITY)"
 
 clean:
 	rm -rf site
