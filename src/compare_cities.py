@@ -137,7 +137,7 @@ def caveats(city, c, m, by_year, y0, y1) -> list[str]:
         out.append(f"Source: CHP CCRS on data.ca.gov (no TIMS login), injury crashes only, "
                    f"{s['start']} to {s['last_crash']}. Main reporting agency NCIC {main} "
                    f"({ag.get(main, 0)} of {s['crashes_written']} crashes); CHP (95xx) covers the rest.")
-        out.append(f"{s['freeway_crashes']} freeway injury crashes (CHP-worked I-10 / I-605 / SR-60 / I-210 segments) are left out: "
+        out.append(f"{s['freeway_crashes']} freeway injury crashes (CHP-worked freeway segments through the city) are left out: "
                    "they're CHP roads, not city streets." if s.get("freeway_crashes") else
                    "No freeway crashes in this city's CCRS data.")
         geo = s.get("geocode", {})
