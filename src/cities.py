@@ -181,9 +181,10 @@ _ROAD_ALIASES = {
     },
 }
 
-# Rosemead's OSM boundary (relation 10435737) is tagged admin=8 instead of admin_level=8, so
-# Nominatim returns the town point, not the polygon. Look it up by id instead.
-_OSM_RELATION = {"Rosemead": 10435737}
+# Boundaries looked up by OSM relation id because the name search gets them wrong (Nov 29 2026):
+#   Rosemead 10435737: tagged admin=8 instead of admin_level=8, so Nominatim returns the town point.
+#   Covina   112060:   "Covina, California, USA" returns West Covina (relation 9319968).
+_OSM_RELATION = {"Rosemead": 10435737, "Covina": 112060}
 
 CITIES: dict[str, City] = {TEMPLE_CITY.slug: TEMPLE_CITY}
 for _n, _p in _SGV:
