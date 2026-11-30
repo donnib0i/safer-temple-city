@@ -40,7 +40,26 @@ PLACE_FIPS = {  # California place codes (state 06). Add a city's code here befo
     "Temple City": "78148", "El Monte": "22230", "Arcadia": "02462", "Rosemead": "62896",
     "San Gabriel": "67042",
 }
-DEFAULT_CITIES = ["temple-city-ccrs", "el-monte", "arcadia", "rosemead", "san-gabriel"]
+REF_CSV = ROOT / "data" / "reference" / "sgv_cities.csv"  # src/reference/build_city_reference.py
+
+
+def _place_fips() -> dict[str, str]:
+    """PLACE_FIPS above, plus every city's Census place code from sgv_cities.csv (same ACS file)."""
+    out = dict(PLACE_FIPS)
+    if REF_CSV.exists():
+        ref = pd.read_csv(REF_CSV, dtype=str)
+        for name, geoid in zip(ref["city"], ref["census_place_geoid"]):
+            if isinstance(geoid, str) and len(geoid) == 7 and geoid.startswith("06"):
+                out.setdefault(name, geoid[2:])
+    return out
+
+
+def _built() -> list[str]:
+    """Temple City (CCRS build) first, then every other city with a finished pipeline run."""
+    rest = sorted(c.slug for c in cities.CITIES.values()
+                  if c.slug not in ("temple-city", "temple-city-ccrs")
+                  and (c.processed / "crashes_matched.parquet").exists())
+    return ["temple-city-ccrs"] + rest
 
 
 def population() -> dict[str, int]:
@@ -50,7 +69,7 @@ def population() -> dict[str, int]:
         r.raise_for_status()
         ACS_FILE.write_bytes(r.content)
     acs = pd.read_csv(ACS_FILE, sep="|", dtype=str).set_index("GEO_ID")["B01003_E001"]
-    return {name: int(acs[f"1600000US06{fips}"]) for name, fips in PLACE_FIPS.items()
+    return {name: int(acs[f"1600000US06{fips}"]) for name, fips in _place_fips().items()
             if f"1600000US06{fips}" in acs.index}
 
 
@@ -194,13 +213,13 @@ def to_md(blocks: list[dict]) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cities", nargs="+", default=DEFAULT_CITIES)
+    ap.add_argument("--cities", nargs="+", default=None, help="slugs; default every built city")
     ap.add_argument("--years", default="2017-2025")
     a = ap.parse_args()
     y0, y1 = (int(x) for x in a.years.split("-"))
     pop = population()
     blocks = []
-    for slug in a.cities:
+    for slug in a.cities or _built():
         city = cities.get(slug)
         if not (city.processed / "crashes_matched.parquet").exists():
             print(f"skip {city.name}: not built (make city-ccrs CITY=\"{city.name}\")")
