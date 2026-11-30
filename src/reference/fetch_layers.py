@@ -36,8 +36,8 @@ CONTEXT_BUFFER_FT = 1320  # 1/4 mile: "near a school" works for corners on the c
 ARTERIALS = {"trunk", "primary", "secondary"}
 
 # Cities whose name search returns the wrong polygon (checked Nov 29 2026). Looked up by OSM
-# relation id instead. safer-sgv's src/cities.py has `osm_relation` (Rosemead only so far); this table
-# covers both until Covina is added there too.
+# relation id instead. src/cities.py `_OSM_RELATION` is the source of truth (both are there now);
+# this table stays as a fallback for older checkouts.
 #   Covina   "Covina, California, USA" -> West Covina (relation 9319968). Right one: 112060, 7.0 sq mi
 #   Rosemead no polygon at all (relation tagged admin=8, not admin_level=8). Right one: 10435737, 5.2 sq mi
 OSM_RELATION = {"Covina": 112060, "Rosemead": 10435737}
@@ -99,11 +99,11 @@ def _overpass_mirror() -> None:
     Mirrors often have no /status endpoint, so osmnx's slot check is switched off and PAUSE_S
     between calls does the throttling instead.
     """
-    import os
     import osmnx as ox
-    url = os.environ.get("OVERPASS_URL")
+    from intersections import overpass_url_from_env  # same https + host allowlist check
+    url = overpass_url_from_env()
     if url:
-        ox.settings.overpass_url = url.removesuffix("/interpreter").rstrip("/")
+        ox.settings.overpass_url = url
         ox.settings.overpass_rate_limit = False
 
 

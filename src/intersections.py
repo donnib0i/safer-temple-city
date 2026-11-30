@@ -419,6 +419,48 @@ def sweep(Gp, boundary_ft, tols=(25, 30, 35, 40, 45, 50, 60)):
               f"pairs<60ft={len(d)}, pairs<100ft={len(d100)}")
 
 
+# --------------------------------------------------------------------------- overpass mirror
+# Public Overpass instances we trust. The env var only picks one of these; anything else is refused,
+# so a stray / hostile OVERPASS_URL can't send our queries (or osmnx's cache) somewhere unknown.
+OVERPASS_HOSTS = {"overpass-api.de", "maps.mail.ru", "overpass.kumi.systems", "overpass.private.coffee"}
+
+
+def overpass_url_from_env(env: dict | None = None) -> str | None:
+    """OVERPASS_URL -> validated base URL (no /interpreter, no trailing slash), or None if unset.
+
+    Must be https, no user:pass@, no port, no query/fragment, and a host in OVERPASS_HOSTS.
+    Exits with a clear message otherwise. The returned string is what osmnx caches by, so
+    https://maps.mail.ru/osm/tools/overpass/api keeps hitting the same cache as before.
+    """
+    from urllib.parse import urlsplit
+
+    raw = (env if env is not None else os.environ).get("OVERPASS_URL", "").strip()
+    if not raw:
+        return None
+    try:
+        u = urlsplit(raw)
+        port = u.port  # raises ValueError on a junk port
+    except ValueError as e:
+        raise SystemExit(f"OVERPASS_URL refused ({e}): {raw!r}")
+    host = (u.hostname or "").lower()
+    problems = []
+    if u.scheme != "https":
+        problems.append("scheme must be https")
+    if u.username is not None or u.password is not None or "@" in u.netloc:
+        problems.append("no user:password@ allowed")
+    if port is not None:
+        problems.append("no explicit port allowed")
+    if u.query or u.fragment:
+        problems.append("no ?query or #fragment allowed")
+    if host not in OVERPASS_HOSTS:
+        problems.append(f"host {host or '(none)'!r} not in allowlist {sorted(OVERPASS_HOSTS)}")
+    if problems:
+        raise SystemExit(f"OVERPASS_URL refused: {'; '.join(problems)}.\n  got: {raw!r}\n"
+                         "  e.g. OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api")
+    path = u.path.rstrip("/").removesuffix("/interpreter").rstrip("/")
+    return f"https://{host}{path}"
+
+
 # --------------------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
@@ -432,10 +474,10 @@ def main():
     ox.settings.use_cache = True
     ox.settings.cache_folder = str(CACHE)
     ox.settings.log_console = False
-    # Overpass mirror when overpass-api.de is overloaded, base URL without /interpreter,
-    # e.g. OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api
-    if os.environ.get("OVERPASS_URL"):
-        ox.settings.overpass_url = os.environ["OVERPASS_URL"]
+    # Overpass mirror when overpass-api.de is overloaded (validated, see overpass_url_from_env)
+    mirror = overpass_url_from_env()
+    if mirror:
+        ox.settings.overpass_url = mirror
     ox.settings.useful_tags_node = list(dict.fromkeys(ox.settings.useful_tags_node + ["crossing"]))
 
     boundary = get_boundary()
