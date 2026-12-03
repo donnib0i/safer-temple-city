@@ -40,6 +40,7 @@ PLACE_FIPS = {  # California place codes (state 06). Add a city's code here befo
     "Temple City": "78148", "El Monte": "22230", "Arcadia": "02462", "Rosemead": "62896",
     "San Gabriel": "67042",
 }
+SMALL_KSI = 30  # fewer KSI crashes than this in the window -> "small numbers" caveat
 REF_CSV = ROOT / "data" / "reference" / "sgv_cities.csv"  # src/reference/build_city_reference.py
 
 
@@ -166,6 +167,10 @@ def caveats(city, c, m, by_year, y0, y1) -> list[str]:
     out.append("City = the city named on the police report, not a map shape. Crashes on a street that forms the "
                "city line can be filed under the neighbour; unincorporated county pockets belong to no city."
                + (f" {out_poly} crashes have a point well outside the city (bad coordinates, kept but flagged)." if out_poly else ""))
+    win = c[c["year"].between(y0, y1)]
+    if int(win["is_ksi"].sum()) < SMALL_KSI:
+        out.append(f"Small numbers: only {int(win['is_ksi'].sum())} killed-or-severe crashes in {y0}-{y1}, so the KSI "
+                   "rates move a lot with one or two crashes. Don't rank this city on KSI rates.")
     out.append(f"Rates use {y0}-{y1} (full years). The newest year in CCRS is provisional and gets revised.")
     return out
 
