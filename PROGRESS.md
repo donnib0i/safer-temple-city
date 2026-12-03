@@ -1,5 +1,36 @@
 # Progress
 
+## Safer SGV (branch `safer-sgv`), chunk 3: Nov 30 - Dec 2 2026, merge + readiness + 19 cities
+
+### Done
+- [x] Merged `safer-sgv-prep` into `safer-sgv` (e3f9717): no conflicts (prep only added files). Kept both
+      sides: Covina's OSM relation id (112060) moved from fetch_layers.py into `src/cities.py`.
+- [x] Temple City TIMS outputs re-verified byte-identical after the merge: 24/24 files in data/processed +
+      outputs, sha256 before vs after a full rerun (PYTHONHASHSEED=0).
+- [x] Security: `OVERPASS_URL` must be https, no user:pass@, no port, no query, host on an allowlist
+      (overpass-api.de, maps.mail.ru, overpass.kumi.systems, overpass.private.coffee), else exit with a message.
+      fetch_layers.py uses the same check. Normalized URL keeps the old osmnx cache key.
+- [x] OSM layers + denominators for all 20 SGV cities (`data/reference/sgv_cities.csv`, layers gitignored).
+- [x] `src/reference/readiness.py` committed (static checks + synthetic `make city`); 7 cities passed e2e.
+- [x] CCRS runs for 18 SGV cities + Temple City baseline (19 in the comparison). `compare_cities.py` reads
+      place codes from sgv_cities.csv, defaults to every built city, adds a small-numbers caveat.
+- [x] `docs/sgv_readiness.md` (city | layers | denominators | CCRS ok | headline | issues) and the 19-city
+      rates table + caveats + hooks 8-10 appended to `docs/safer-sgv-ccrs.md`.
+
+### Next
+- [ ] Run the last 2 cities (layers cached): `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api make city-ccrs CITY="Glendora"`,
+      then Irwindale (pop 1,377: skip per-resident rates for it). Then `.venv/bin/python src/compare_cities.py`.
+- [ ] Dante: pick 1-2 hooks from `docs/safer-sgv-ccrs.md`, spot-check the corner on a map (South El Monte's
+      Garvey & Rosemead first), re-pull CCRS before posting.
+- [ ] Low-year cities (Alhambra, Azusa, La Puente, San Gabriel, San Marino, Sierra Madre): check against TIMS before quoting rates.
+- [ ] Optional: typo aliases for cities with 10%+ unlocated crashes (Sierra Madre, Baldwin Park, West Covina, Monterey Park).
+
+### Blockers
+- Cities still needing data: **Glendora, Irwindale** (CCRS not pulled).
+- Public servers are flaky: Overpass (all 4 hosts) and data.ca.gov's SQL endpoint timed out for hours on
+  Nov 29-30, then recovered. Use `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api` (the cache is keyed to it).
+- Nothing on the site: no deploy, no SGV page.
+
 ## Safer SGV (branch `safer-sgv`), chunk 2 of 3: Nov 29 2026, unblocked with public CCRS data
 
 ### Done
