@@ -18,15 +18,16 @@
       rates table + caveats + hooks 8-10 appended to `docs/safer-sgv-ccrs.md`.
 
 ### Next
-- [ ] Run the last 2 cities (layers cached): `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api make city-ccrs CITY="Glendora"`,
-      then Irwindale (pop 1,377: skip per-resident rates for it). Then `.venv/bin/python src/compare_cities.py`.
+- [x] Dec 2: Glendora + Irwindale run (mail.ru Overpass, first try), compare_cities re-run: 21 cities.
+      Glendora 1,266 crashes / 8 killed / 124 KSI / 2.71 per 10k; Irwindale 613 / 13 / 69 (pop 1,377, not ranked per resident).
+      Earlier cities' numbers unchanged. Reels 22-24 in content-engine use these outputs.
 - [ ] Dante: pick 1-2 hooks from `docs/safer-sgv-ccrs.md`, spot-check the corner on a map (South El Monte's
       Garvey & Rosemead first), re-pull CCRS before posting.
 - [ ] Low-year cities (Alhambra, Azusa, La Puente, San Gabriel, San Marino, Sierra Madre): check against TIMS before quoting rates.
 - [ ] Optional: typo aliases for cities with 10%+ unlocated crashes (Sierra Madre, Baldwin Park, West Covina, Monterey Park).
 
 ### Blockers
-- Cities still needing data: **Glendora, Irwindale** (CCRS not pulled).
+- All 20 SGV cities have CCRS data (Dec 2).
 - Public servers are flaky: Overpass (all 4 hosts) and data.ca.gov's SQL endpoint timed out for hours on
   Nov 29-30, then recovered. Use `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api` (the cache is keyed to it).
 - Nothing on the site: no deploy, no SGV page.

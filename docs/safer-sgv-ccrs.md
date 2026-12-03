@@ -160,3 +160,22 @@ crashes per resident (4.54 per 1k). Sierra Madre and San Marino are lowest on KS
    cities, more than Pasadena (46), which has 30,000 more residents."
 10. **Pasadena** (verify before posting): "Lake Ave & Orange Grove Blvd: 49 injury crashes from 2017 to 2025, the most of any
    corner in Pasadena."
+
+## Glendora + Irwindale added (Dec 2 2026): 21 cities
+
+Same method and window. `compare_cities.py` now covers 21 cities (20 SGV + Temple City's CCRS build).
+
+| City | Pop. | Road mi | Injury crashes/yr | per 1k residents | per road-mile | KSI people/yr | KSI per 10k residents | KSI per 100 road-mi | Walk/bike KSI/yr |
+|---|---|---|---|---|---|---|---|---|---|
+| Glendora | 50,926 | 164.4 | 140.7 | 2.76 | 0.86 | 13.8 | 2.71 | 8.4 | 3.3 |
+| Irwindale | 1,377 | 40.1 | 68.1 | 49.46 | 1.70 | 7.7 | 55.68 | 19.1 | 1.7 |
+
+2017-2025 totals: Glendora 1,266 injury crashes, 8 killed, 124 KSI people (30 walking/biking);
+Irwindale 613 injury crashes, 13 killed, 69 KSI people (15 walking/biking).
+
+- **Glendora** ranks 7th of 18 on KSI per 10k (between El Monte 2.75 and La Puente 2.69). No low years flagged.
+  13% of crashes have no usable location. Top corner Gladstone St & Sunflower Ave (27) is inside the city;
+  #3 Barranca Ave & Gladstone St is on the city line.
+- **Irwindale**: per-resident rates are meaningless (1,377 residents, mostly industrial / quarries with lots of
+  through traffic). Don't rank it per resident; per road-mile is the only fair rate. 26% of crashes have no location.
+- Hook 9 still holds with 21 cities: West Covina (50 killed) is still the most; Irwindale has 13, Glendora 8.

@@ -1,4 +1,4 @@
-# Safer SGV readiness (Nov 30 2026)
+# Safer SGV readiness (Nov 30 2026, Glendora + Irwindale added Dec 2)
 
 One row per city in `src/cities.py`. Temple City is live already (TIMS); its CCRS build is the baseline in `docs/safer-sgv-ccrs.md`.
 
@@ -20,8 +20,8 @@ One row per city in `src/cities.py`. Temple City is live already (TIMS); its CCR
 | Baldwin Park | yes (596 intersections, 66 signalized) | pop 70,138, 6.632 sq mi, 116.7 road-mi | yes | 1,615 injury crashes, 8 killed, 112 KSI; top corner Garvey Avenue North & Merced Ave & Puente Ave (35) | 16% of crashes have no location (corner counts undercount) |
 | Covina | yes (665 intersections, 48 signalized) | pop 49,888, 7.035 sq mi, 119.7 road-mi | yes | 955 injury crashes, 5 killed, 112 KSI; top corner Badillo St & Hollenbeck Ave (23) | - |
 | Duarte | yes (321 intersections, 15 signalized) | pop 22,184, 6.709 sq mi, 53.3 road-mi | yes | 399 injury crashes, 6 killed, 55 KSI; top corner Buena Vista St & Duarte Rd (17) | - |
-| Glendora | yes (897 intersections, 54 signalized) | pop 50,926, 19.51 sq mi, 164.4 road-mi | NO: not run (layers fetched Nov 30, CCRS chain stopped before this city) | - | run `make city-ccrs CITY="Glendora"` |
-| Irwindale | yes (77 intersections, 23 signalized) | pop 1,377, 8.824 sq mi, 40.1 road-mi | NO: not run (layers fetched Nov 30, CCRS chain stopped before this city) | - | run `make city-ccrs CITY="Irwindale"`; pop 1,377: per-resident rates will be meaningless (industrial city) |
+| Glendora | yes (897 intersections, 54 signalized) | pop 50,926, 19.51 sq mi, 164.4 road-mi | yes (Dec 2) | 1,266 injury crashes, 8 killed, 124 KSI; top corner Gladstone St & Sunflower Ave (27) | 13% of crashes have no location (corner counts undercount) |
+| Irwindale | yes (77 intersections, 23 signalized) | pop 1,377, 8.824 sq mi, 40.1 road-mi | yes (Dec 2) | 613 injury crashes, 13 killed, 69 KSI; top corner Arrow Hwy & Live Oak Ave (27) | pop 1,377: per-resident rates are meaningless (industrial city, 55.7 KSI per 10k is not comparable); 26% of crashes have no location |
 | La Puente | yes (377 intersections, 29 signalized) | pop 37,142, 3.478 sq mi, 67.7 road-mi | yes | 816 injury crashes, 13 killed, 90 KSI; top corner Amar Rd & Unruh Ave (37) | low year(s) in CCRS: 2019 (73 vs median 107), 2022 (72 vs median 107), 2023 (75 vs median 107); top corner is on the city line |
 | Monrovia | yes (477 intersections, 44 signalized) | pop 37,571, 13.632 sq mi, 94.7 road-mi | yes | 1,087 injury crashes, 3 killed, 43 KSI; top corner Duarte Rd & Mayflower Ave (31) | 11% of crashes have no location (corner counts undercount) |
 | San Marino | yes (342 intersections, 27 signalized) | pop 12,216, 3.766 sq mi, 59.6 road-mi | yes | 484 injury crashes, 2 killed, 13 KSI; top corner Huntington Dr & San Marino Ave & Sierra Madre Blvd (13) | low year(s) in CCRS: 2022 (14 vs median 56), 2023 (29 vs median 56); small numbers, don't rank on KSI |
