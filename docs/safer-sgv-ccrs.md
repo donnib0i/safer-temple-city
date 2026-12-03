@@ -106,3 +106,57 @@ the corner on the map. Say "reported injury crashes, 2017-2025, CHP data".
 
 Wording note: "most dangerous" here means "most reported injury crashes". Raw counts favor busy corners;
 there's no traffic-volume data, so say "most crashes", not "riskiest per car".
+
+## Expanded to 19 cities (Nov 30 2026)
+
+Same method, same window (2017-2025), same sources as the table above. Added: Alhambra, Monterey Park, Pasadena, Azusa,
+Baldwin Park, Covina, Duarte, La Puente, Monrovia, San Marino, Sierra Madre, South El Monte, South Pasadena, West Covina.
+Not run yet: Glendora, Irwindale (layers cached, CCRS not pulled). Sorted by KSI per 10k residents.
+Per-city readiness and issues: `docs/sgv_readiness.md`.
+
+| City | Pop. | Road mi | Injury crashes/yr | per 1k residents | per road-mile | KSI people/yr | KSI per 10k residents | KSI per 100 road-mi | Walk/bike KSI/yr | flag |
+|---|---|---|---|---|---|---|---|---|---|---|
+| South El Monte | 19,287 | 42.2 | 87.1 | 4.52 | 2.06 | 10.7 | 5.53 | 25.2 | 4.1 | - |
+| Rosemead | 50,013 | 88.5 | 155.6 | 3.11 | 1.76 | 17.9 | 3.58 | 20.2 | 7.8 | - |
+| Azusa | 49,031 | 95.5 | 116.2 | 2.37 | 1.22 | 17.2 | 3.51 | 18.0 | 5.3 | low year(s) in window, may run low |
+| Pasadena | 136,969 | 352.7 | 621.2 | 4.54 | 1.76 | 39.9 | 2.91 | 11.3 | 13.4 | - |
+| Duarte | 22,184 | 53.3 | 44.3 | 2.00 | 0.83 | 6.1 | 2.75 | 11.5 | 2.4 | - |
+| El Monte | 106,109 | 145.9 | 361.3 | 3.41 | 2.48 | 29.2 | 2.75 | 20.0 | 13.9 | - |
+| La Puente | 37,142 | 67.7 | 90.7 | 2.44 | 1.34 | 10.0 | 2.69 | 14.8 | 3.2 | low year(s) in window, may run low |
+| Covina | 49,888 | 119.7 | 106.1 | 2.13 | 0.89 | 12.4 | 2.49 | 10.4 | 4.4 | - |
+| Temple City | 35,430 | 73.2 | 91.2 | 2.57 | 1.25 | 8.8 | 2.48 | 12.0 | 3.6 | - |
+| West Covina | 107,037 | 259.8 | 317.6 | 2.97 | 1.22 | 23.8 | 2.22 | 9.2 | 6.0 | - |
+| Monterey Park | 59,132 | 129.5 | 200.9 | 3.40 | 1.55 | 12.7 | 2.14 | 9.8 | 5.7 | - |
+| San Gabriel | 38,392 | 76.8 | 124.9 | 3.25 | 1.63 | 7.8 | 2.03 | 10.1 | 3.7 | low year(s) in window, may run low |
+| South Pasadena | 26,068 | 60.9 | 64.8 | 2.48 | 1.06 | 5.1 | 1.96 | 8.4 | 1.4 | - |
+| Alhambra | 81,022 | 154.0 | 229.7 | 2.83 | 1.49 | 14.4 | 1.78 | 9.4 | 6.1 | low year(s) in window, may run low |
+| Baldwin Park | 70,138 | 116.7 | 179.4 | 2.56 | 1.54 | 12.4 | 1.77 | 10.7 | 4.7 | - |
+| Arcadia | 55,170 | 152.9 | 191.7 | 3.47 | 1.25 | 9.1 | 1.65 | 6.0 | 3.4 | - |
+| Monrovia | 37,571 | 94.7 | 120.8 | 3.21 | 1.28 | 4.8 | 1.27 | 5.0 | 1.6 | - |
+| San Marino | 12,216 | 59.6 | 53.8 | 4.40 | 0.90 | 1.4 | 1.18 | 2.4 | 0.9 | small numbers, low year(s) in window, may run low |
+| Sierra Madre | 10,940 | 38.1 | 10.7 | 0.98 | 0.28 | 1.0 | 0.91 | 2.6 | 0.6 | small numbers, low year(s) in window, may run low |
+
+Read: South El Monte has the highest KSI rate per resident and per road-mile of the 19. Pasadena has the most injury
+crashes per resident (4.54 per 1k). Sierra Madre and San Marino are lowest on KSI, but their counts are too small to rank.
+
+### Caveats for the added cities
+
+- Same all-city caveats as above (CCRS not TIMS, freeways dropped, city = city on the report, COVID dip, provisional newest year).
+- **Low years inside the window** (possible CCRS under-reporting, can't check without TIMS): Alhambra 2023 (88 vs median 260) and 2025;
+  Azusa 2023-24; La Puente 2019, 2022-23; San Marino 2022-23; Sierra Madre 2024. Their rates may run low (Azusa is already 3rd highest).
+- **No usable location for 10%+ of crashes** (corner counts undercount, city totals fine): Sierra Madre 22%, Baldwin Park 16%,
+  West Covina 13%, Monterey Park 12%, Monrovia 11%, South Pasadena 11%, Pasadena 10%.
+- **Top corner on the city line** (may be shared with the neighbour): Azusa, La Puente, South Pasadena, West Covina.
+- **South El Monte**: small city (19k) with Rosemead Blvd and Garvey Ave carrying through traffic, so per-resident rates overstate local risk.
+  Its top corner (Garvey Ave & Rosemead Blvd, 49) needs a map check before quoting.
+- **Small numbers**: San Marino (13 KSI crashes) and Sierra Madre (8). Don't rank either on KSI.
+- Pasadena PD, West Covina PD, etc. report almost all their city's crashes; each city's main agency is in its `caveats.md`.
+
+### More draft hooks (VERIFY BEFORE POSTING)
+
+8. **South El Monte** (verify before posting; see caveat above): "South El Monte has the highest rate of people killed or seriously
+   hurt of 19 SGV cities: 5.5 per 10,000 residents a year, more than double Temple City's 2.5."
+9. **West Covina** (verify before posting): "50 people were killed on West Covina's streets from 2017 to 2025, the most of 19 SGV
+   cities, more than Pasadena (46), which has 30,000 more residents."
+10. **Pasadena** (verify before posting): "Lake Ave & Orange Grove Blvd: 49 injury crashes from 2017 to 2025, the most of any
+   corner in Pasadena."
