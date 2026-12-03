@@ -103,10 +103,25 @@
 
 <meta name="description" content="201 vụ tai nạn có người bị thương ở Temple City, CA xảy ra vào ngày thường từ 3 đến 6 giờ chiều (tháng 1/2015–tháng 6/2026), nhiều hơn mọi khung ba giờ khác trong tuần. Bản đồ tai nạn cho các gia đình và người cao tuổi, của Dante Fernandez.">
 <meta name="author" content="Dante Fernandez">
+<link rel="canonical" href="https://www.safer-temple-city.com/vi/">
+<link rel="alternate" hreflang="en" href="https://www.safer-temple-city.com/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.safer-temple-city.com/zh-hant/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.safer-temple-city.com/zh-hans/">
+<link rel="alternate" hreflang="vi" href="https://www.safer-temple-city.com/vi/">
+<link rel="alternate" hreflang="es" href="https://www.safer-temple-city.com/es/">
+<link rel="alternate" hreflang="x-default" href="https://www.safer-temple-city.com/">
+<meta property="og:site_name" content="Safer Temple City">
 <meta property="og:title" content="Safer Temple City · An toàn giao thông Temple City">
 <meta property="og:description" content="201 vụ tai nạn có người bị thương ở Temple City, CA xảy ra vào ngày thường từ 3 đến 6 giờ chiều (tháng 1/2015–tháng 6/2026), nhiều hơn mọi khung ba giờ khác trong tuần. Bản đồ tai nạn cho các gia đình và người cao tuổi, của Dante Fernandez.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://www.safer-temple-city.com/vi/">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:image" content="https://www.safer-temple-city.com/og-vi.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="201 vụ tai nạn có người bị thương vào ngày thường từ 3–6 giờ chiều, nhiều nhất trong tuần.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.safer-temple-city.com/og-vi.png">
 <meta name="theme-color" content="#2b2e33">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -252,6 +267,12 @@ h2{font:800 clamp(1.9rem,3.6vw,2.75rem)/1.08 var(--sans);letter-spacing:-.02em;m
 .form-msg.ok{background:#dcebe2;color:var(--sign-2)}
 .form-msg.err{background:#f4e1e5;color:var(--alert)}
 
+.pass{padding:40px 0;background:var(--paint);border-top:1px solid var(--concrete-2)}
+.pass h2{font:800 clamp(22px,3vw,28px)/1.2 var(--sans);margin:0}
+.pass p{margin:8px 0 20px;color:var(--muted)}
+.pass .actions{display:flex;flex-wrap:wrap;gap:12px}
+.pass button.btn{border:0;cursor:pointer}
+.pass .share-msg{margin:12px 0 0;min-height:1.4em;font-weight:600;color:var(--sign-2)}
 footer{padding:32px 0 48px;font-size:14px;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
 footer .sign{font-size:13px}
@@ -304,6 +325,7 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
   header.top nav,.actions{display:none}
 }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Chuyển đến nội dung</a>
@@ -485,6 +507,17 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
     </div>
   </section>
 
+  <section class="pass" aria-labelledby="pass-h">
+    <div class="wrap">
+      <h2 id="pass-h">Bạn biết gia đình nào đi bộ từ trường về nhà?</h2>
+      <p>Gửi bản đồ cho họ, hoặc in tờ rơi dán ở trường, thư viện hay bảng thông báo.</p>
+      <div class="actions">
+        <button type="button" class="btn go" id="share-btn" data-url="https://www.safer-temple-city.com/vi/" data-title="Safer Temple City · An toàn giao thông Temple City" data-share="Chia sẻ bản đồ" data-copy="Sao chép liên kết" data-copied="Đã sao chép" hidden>Chia sẻ bản đồ</button>
+        <a class="btn quiet" href="/safer-temple-city-flyer.pdf" download>In tờ rơi (PDF, 5 ngôn ngữ)</a>
+      </div>
+      <p class="share-msg" id="share-msg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -497,6 +530,18 @@ html:lang(zh-Hant),html:lang(zh-Hans){--serif:var(--sans)}
   </div>
 </footer>
 <script>
+(function(){  // share: the phone's share sheet where there is one, else copy the link
+  var b = document.getElementById('share-btn'), msg = document.getElementById('share-msg');
+  if (!b) return;
+  var url = b.getAttribute('data-url'), canShare = !!navigator.share, canCopy = !!(navigator.clipboard && navigator.clipboard.writeText);
+  if (!canShare && !canCopy) return;
+  b.textContent = b.getAttribute(canShare ? 'data-share' : 'data-copy');
+  b.hidden = false;
+  b.addEventListener('click', function(){
+    if (canShare) { navigator.share({title: b.getAttribute('data-title'), url: url}).catch(function(){}); return; }
+    navigator.clipboard.writeText(url).then(function(){ msg.textContent = b.getAttribute('data-copied'); }, function(){});
+  });
+})();
 (function(){  // review form: announce the result, keep an unsent draft
   var KEY = 'stc-review-draft', ta = document.getElementById('rv-text'), form = ta && ta.form;
   var m = /^#review-(thanks|error|limit)$/.exec(location.hash), msg = m && document.getElementById(m[0].slice(1));
