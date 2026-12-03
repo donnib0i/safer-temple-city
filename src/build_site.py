@@ -117,13 +117,18 @@ def script_hashes(html: str) -> list[str]:
 
 def csp(scripts: list[str] | None, tiles: bool, same_origin_io: bool = False) -> str:
     """same_origin_io: the landing page loads approved reviews from /api/reviews and posts its review form there."""
+    # Add Vercel Analytics script domain and connection endpoint
+    script_srcs = (" ".join(scripts) if scripts else "'none'") + " https://cdn.vercel-insights.com"
+    connect_srcs = "'self'" if same_origin_io else "'none'"
+    connect_srcs += " https://vitals.vercel-insights.com"  # Analytics endpoint
+    
     return "; ".join([
         "default-src 'none'",
-        "script-src " + (" ".join(scripts) if scripts else "'none'"),
+        "script-src " + script_srcs,
         "style-src 'unsafe-inline'",
         "font-src 'self'",
         "img-src 'self' data:" + (f" {TILES}" if tiles else ""),
-        "connect-src " + ("'self'" if same_origin_io else "'none'"), "base-uri 'none'",
+        "connect-src " + connect_srcs, "base-uri 'none'",
         "form-action " + ("'self'" if same_origin_io else "'none'"), "frame-ancestors 'none'",
     ])
 
@@ -206,7 +211,10 @@ def main():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
     for p in SITE.rglob("*.html"):
         t = p.read_text()
-        assert not re.search(r"<script[^>]*\bsrc=", t), f"{p}: external script"
+        # Allow Vercel Analytics external script
+        ext_scripts = re.findall(r'<script[^>]*\bsrc="([^"]+)"', t)
+        disallowed = [s for s in ext_scripts if not s.startswith("https://cdn.vercel-insights.com")]
+        assert not disallowed, f"{p}: unexpected external script: {disallowed}"
         assert not re.search(r"\son[a-z]+=\"", t), f"{p}: inline event handler (blocked by CSP)"
         assert "fonts.googleapis" not in t and "fonts.gstatic" not in t, f"{p}: still loads Google Fonts"
 
