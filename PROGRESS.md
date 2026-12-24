@@ -4,6 +4,10 @@ Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/r
 
 ## Dec 23 2026: risk-report branch (Intersection Risk Score + Safety Reports)
 
+PR #6 (base `share-previews`, stacked on #5): https://github.com/donnib0i/safer-temple-city/pull/6
+Preview (Vercel login needed): https://safer-temple-city-git-risk-report-donnys-projects-67cc244e.vercel.app/risk/
+Preview smoke test (via `vercel curl`): /, /risk/, reports, corridors, /map/, /sitemap.xml, /og-en.png, flyer, /api/reviews/ all 200.
+
 ### Audit (Step 0)
 - Reviews: 0 approved/public (`GET /api/reviews/` returns `[]`). Total rows in Supabase NOT checked: the Vercel env vars
   are encrypted/sensitive, so `vercel env pull` gives blank values and there's no Supabase CLI login here. Last known: 2 test rows (Dec 6).
