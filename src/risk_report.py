@@ -241,7 +241,7 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         if bus is not None:
             bus["qmi"] = len({s["pole"] for s in nearby(stops, r["lat"], r["lon"], SCHOOL_FT, xy)})
         ratio = r["eb_per_yr"] / r["spf_per_yr"] if r["spf_per_yr"] > 0 else float("nan")
-        page = tpl_report.render(**common, r=row, h=h, schools=sch, bus=bus, ratio=ratio,
+        page = tpl_report.render(**dict(common, base=".." if base_url == "." else base_url), r=row, h=h, schools=sch, bus=bus, ratio=ratio,
                                  drivers=driver_lines(r, coefs), chart=svg_years(h["by_year"], years, partial),
                                  pct_above=int((sc["eb_per_yr"] < r["eb_per_yr"]).sum() * 100 // max(N - 1, 1)),
                                  corridors=[(title_road(st), slugify(title_road(st))) for st in sorted(r["street_names"])
@@ -265,7 +265,7 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
     for c in cors:
         p = out_dir / "corridor" / c["slug"]
         p.mkdir(parents=True)
-        (p / "index.html").write_text(tpl_report.render(**common, corridor=c, h=c["h"],
+        (p / "index.html").write_text(tpl_report.render(**dict(common, base="../.." if base_url == "." else base_url), corridor=c, h=c["h"],
                                                         chart=svg_years(c["h"]["by_year"], years, partial)))
 
     top_rows = [x for x in rows if x["has_page"]]
@@ -298,11 +298,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--city", default="temple-city")
     ap.add_argument("--out", default=None)
-    ap.add_argument("--base", default="", help="URL prefix the pages live under, e.g. /risk")
+    ap.add_argument("--base", default=".", help="URL prefix the pages live under, e.g. /risk")
+    ap.add_argument("--all", action="store_true", help="every city in config/cities -> outputs/reports/<slug>/")
     a = ap.parse_args()
-    out = Path(a.out) if a.out else rm.OUTPUTS / "reports" / a.city
-    s = build(a.city, out, a.base, load_validation())
-    print(json.dumps(s, indent=1))
+    for slug in (rm.all_slugs() if a.all else [a.city]):
+        out = Path(a.out) if (a.out and not a.all) else rm.OUTPUTS / "reports" / slug
+        s = build(slug, out, a.base, load_validation() if slug == "temple-city" else None)
+        print(json.dumps(s) if a.all else json.dumps(s, indent=1))
 
 
 if __name__ == "__main__":

@@ -37,6 +37,30 @@ outputs/       generated reports, not committed (some list police case numbers)
 private/       drafts and notes, not committed
 ```
 
+## Intersection Risk Score + Safety Reports (`/risk/`)
+
+Every intersection gets a 0-100 score and a printable one-page report (crash history by year, who was hurt,
+time of day, top causes, schools and bus stops nearby), plus corridor reports for collector and arterial streets.
+
+- `src/risk_model.py`: negative binomial safety performance function on OSM road attributes + empirical Bayes
+  (Highway Safety Manual method). Score = EB expected injury crashes per year, as a percentile within the city.
+- `make risk`: out-of-time validation (fit 2015-21, test 2022-26) -> `docs/model_validation.md`.
+  `make risk-all`: the same test for every city in `config/cities/` -> `docs/model_validation_all_cities.md`.
+- `src/risk_report.py`: builds the static pages. `build_site.py` puts Temple City's in `site/risk/`.
+  No scripts on these pages, so the CSP is unchanged. English only for now (TODO: translate `site_src/risk/`).
+- `make reports`: report folders for every configured city in `outputs/reports/`. `make pitch`: one-page pitch
+  PDF in `outputs/pitch/` (needs `reportlab`, not in requirements.txt).
+
+### Run it for another California city
+
+1. Get the city's crashes into the pipeline's processed format: a TIMS export (see `data/README.md`) or CHP CCRS
+   (`make city-ccrs CITY="El Monte"` on the `safer-sgv` branch). You need the `crashes`, `crashes_matched`,
+   `intersections`, `intersection_crash_counts` and `victims` parquet files.
+2. Add `config/cities/<slug>.toml` (copy `temple-city.toml`; schools and bus stops are optional).
+3. `.venv/bin/python src/risk_model.py validate --city <slug>`, then `.venv/bin/python src/risk_report.py --city <slug>`.
+
+The 21 SGV configs point at `../safer-sgv-wt/data/cities/<slug>/processed` (the safer-sgv worktree on this Mac).
+
 ## Run it
 
 ```bash

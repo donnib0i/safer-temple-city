@@ -34,6 +34,13 @@ risk-all:         ## same validation for every city in config/cities (SGV cities
 	$(PY) src/risk_model.py validate --all
 	mkdir -p docs && cp outputs/model_validation_all_cities.md docs/model_validation_all_cities.md
 
+reports:          ## risk reports for every configured city -> outputs/reports/<slug>/ (Temple City's also ship in site/risk)
+	$(PY) src/risk_report.py --all
+
+pitch:            ## one-page pitch PDF -> outputs/pitch/ (needs: pip install reportlab==4.4.4)
+	$(PY) src/risk_model.py score --city temple-city
+	$(PY) src/pitch.py
+
 check:            ## 41 pipeline checks -> outputs/pipeline_checks.md
 	$(PY) src/checks.py
 
