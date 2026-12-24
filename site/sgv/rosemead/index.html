@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intersection Risk Scores · Rosemead</title>
+<style>@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+
+<meta name="description" content="Every intersection in Rosemead scored 0–100 for injury-crash risk, with a printable one-page safety report for each. Built from Jan 2016 – Jun 2026 crash records.">
+<meta name="author" content="Dante Fernandez">
+<meta name="theme-color" content="#2b2e33">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{
+  --concrete:#e7e8e3; --concrete-2:#d6d8d2; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
+  --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
+  --sans:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--sign)} a:hover{color:var(--sign-2)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{padding:18px 0}
+header.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);
+  padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.sign:hover{color:#fff;background:var(--sign-2)}
+header.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
+header.top nav a{color:var(--ink);text-decoration:none} header.top nav a:hover{color:var(--sign)}
+.kicker{font-weight:700;color:var(--sign);margin:0 0 8px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+h1{font:800 clamp(2rem,5vw,3.2rem)/1.04 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:800 1.25rem/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.01em}
+.lede{font:400 1.12rem/1.6 var(--serif);max-width:40em;margin:16px 0 0}
+.muted{color:var(--muted)}
+footer{padding:28px 0 44px;font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:72em}
+
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,36px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.proof b{display:block;font:800 clamp(1.8rem,3.4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em}
+.proof span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+section.block{padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--concrete-2)}
+table.rank{width:100%;border-collapse:collapse;font-size:15px;background:var(--paint);border-radius:12px;overflow:hidden}
+table.rank th,table.rank td{text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--concrete)}
+table.rank th{font-size:13px;color:var(--muted);font-weight:600}
+table.rank td.n,table.rank th.n{text-align:right}
+table.rank td.s{font-weight:800;font-size:17px;width:4.5em}
+table.rank tr:last-child td{border-bottom:0}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+.cors{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.cors a{display:block;background:var(--paint);border-radius:10px;padding:14px 16px 12px;text-decoration:none;color:var(--ink)}
+.cors a:hover{box-shadow:inset 0 0 0 2px var(--sign)}
+.cors b{display:block;font-size:17px}
+.cors span{font-size:13.5px;color:var(--muted)}
+.method{font:400 1.02rem/1.65 var(--serif);max-width:44em}
+@media (max-width:700px){.proof{grid-template-columns:1fr}table.rank .hide-s{display:none}}
+
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="sign" href="/">Safer Temple City</a>
+  <nav aria-label="Main"><a href="/sgv/rosemead/">Risk scores</a><a href="/schools/">Schools</a><a href="/sgv/">SGV cities</a><a href="/map/">Crash map</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Intersection Risk Score</p>
+    <h1>Which corners in Rosemead need fixing first?</h1>
+    <p class="lede">Every intersection gets a score from 0 to 100 and a one-page safety report you can print: crash history,
+      who got hurt, when, nearby schools and bus stops, and why the score is what it is.
+      Built for grant applications, school safety committees, reporters and anyone asking the city for a fix.</p>
+    
+    <div class="proof num">
+      <div><b>0.86</b><span>ROC-AUC predicting where people were killed or seriously hurt in 2022–2026, using only 2016–2021 data (1.0 = perfect, 0.5 = coin flip)</span></div>
+      <div><b>0.85</b><span>the same test for simply sorting corners by past crash count</span></div>
+      
+    </div>
+    
+  </div>
+
+  <section class="block" aria-labelledby="top-h">
+    <h2 id="top-h">Highest scores</h2>
+    <table class="rank num">
+      <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th><th scope="col" class="n hide-s">Walk/bike crashes</th></tr></thead>
+      <tbody>
+        <tr><td class="s">100</td><td><a href="/sgv/rosemead/garvey-ave-and-san-gabriel-blvd/">Garvey Ave &amp; San Gabriel Blvd</a></td><td class="n">4.0</td><td class="n hide-s">43</td><td class="n hide-s">2</td><td class="n hide-s">17</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/rosemead/valley-blvd-and-walnut-grove-ave/">Valley Blvd &amp; Walnut Grove Ave</a></td><td class="n">3.4</td><td class="n hide-s">36</td><td class="n hide-s">0</td><td class="n hide-s">6</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/rosemead/rosemead-blvd-and-valley-blvd/">Rosemead Blvd &amp; Valley Blvd</a></td><td class="n">2.7</td><td class="n hide-s">28</td><td class="n hide-s">1</td><td class="n hide-s">10</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/rosemead/mission-dr-and-walnut-grove-ave/">Mission Dr &amp; Walnut Grove Ave</a></td><td class="n">2.6</td><td class="n hide-s">29</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/rosemead/del-mar-ave-and-hellman-ave/">Del Mar Ave &amp; Hellman Ave</a></td><td class="n">2.6</td><td class="n hide-s">33</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/rosemead/valley-blvd-and-rio-hondo-ave/">Valley Blvd &amp; Rio Hondo Ave</a></td><td class="n">2.6</td><td class="n hide-s">27</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/rosemead/valley-blvd-and-muscatel-ave/">Valley Blvd &amp; Muscatel Ave</a></td><td class="n">2.6</td><td class="n hide-s">27</td><td class="n hide-s">1</td><td class="n hide-s">9</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/rosemead/garvey-ave-and-walnut-grove-ave/">Garvey Ave &amp; Walnut Grove Ave</a></td><td class="n">2.5</td><td class="n hide-s">26</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/rosemead/san-gabriel-blvd-and-hellman-ave/">San Gabriel Blvd &amp; Hellman Ave</a></td><td class="n">2.4</td><td class="n hide-s">29</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/rosemead/rosemead-blvd-and-marshall-st/">Rosemead Blvd &amp; Marshall St</a></td><td class="n">2.4</td><td class="n hide-s">25</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/rosemead/rosemead-blvd-and-glendon-way/">Rosemead Blvd &amp; Glendon Way</a></td><td class="n">2.3</td><td class="n hide-s">30</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/rosemead/rosemead-blvd-and-mission-dr/">Rosemead Blvd &amp; Mission Dr</a></td><td class="n">2.3</td><td class="n hide-s">24</td><td class="n hide-s">1</td><td class="n hide-s">7</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/rosemead/valley-blvd-and-temple-city-blvd/">Valley Blvd &amp; Temple City Blvd</a></td><td class="n">2.1</td><td class="n hide-s">22</td><td class="n hide-s">4</td><td class="n hide-s">7</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/rosemead/valley-blvd-and-ivar-ave/">Valley Blvd &amp; Ivar Ave</a></td><td class="n">2.0</td><td class="n hide-s">21</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/rosemead/garvey-ave-and-del-mar-ave/">Garvey Ave &amp; Del Mar Ave</a></td><td class="n">1.9</td><td class="n hide-s">20</td><td class="n hide-s">4</td><td class="n hide-s">6</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/rosemead/san-gabriel-blvd-and-walnut-grove-ave/">San Gabriel Blvd &amp; Walnut Grove Ave</a></td><td class="n">1.8</td><td class="n hide-s">23</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/rosemead/garvey-ave-and-muscatel-ave/">Garvey Ave &amp; Muscatel Ave</a></td><td class="n">1.8</td><td class="n hide-s">19</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/rosemead/rosemead-blvd-and-lower-azusa-rd/">Rosemead Blvd &amp; Lower Azusa Rd</a></td><td class="n">1.8</td><td class="n hide-s">19</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/rosemead/garvey-ave-and-rosemead-pl-and-river-ave/">Garvey Ave &amp; Rosemead Pl &amp; River Ave</a></td><td class="n">1.6</td><td class="n hide-s">16</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/rosemead/walnut-grove-ave-and-grand-ave/">Walnut Grove Ave &amp; Grand Ave</a></td><td class="n">1.5</td><td class="n hide-s">21</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/rosemead/lower-azusa-rd-and-encinita-ave/">Lower Azusa Rd &amp; Encinita Ave</a></td><td class="n">1.5</td><td class="n hide-s">16</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/rosemead/garvey-ave-and-jackson-ave/">Garvey Ave &amp; Jackson Ave</a></td><td class="n">1.5</td><td class="n hide-s">15</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/rosemead/valley-blvd-and-mission-dr/">Valley Blvd &amp; Mission Dr</a></td><td class="n">1.5</td><td class="n hide-s">16</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/rosemead/walnut-grove-ave-and-fern-ave/">Walnut Grove Ave &amp; Fern Ave</a></td><td class="n">1.4</td><td class="n hide-s">15</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/rosemead/temple-city-blvd-and-marshall-st/">Temple City Blvd &amp; Marshall St</a></td><td class="n">1.4</td><td class="n hide-s">15</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+      </tbody>
+    </table>
+    
+    <details>
+      <summary>All 260 intersections with a reported injury crash</summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th></tr></thead>
+        <tbody>
+          <tr><td class="s">94</td><td><a href="/sgv/rosemead/mission-dr-and-encinita-ave/">Mission Dr &amp; Encinita Ave</a></td><td class="n">1.34</td><td class="n hide-s">16</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">94</td><td><a href="/sgv/rosemead/mission-dr-and-muscatel-ave/">Mission Dr &amp; Muscatel Ave</a></td><td class="n">1.15</td><td class="n hide-s">12</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">94</td><td><a href="/sgv/rosemead/walnut-grove-ave-and-hellman-ave-and-ramona-blvd/">Walnut Grove Ave &amp; Hellman Ave &amp; Ramona Blvd</a></td><td class="n">1.09</td><td class="n hide-s">11</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/rosemead/rush-st-and-walnut-grove-ave/">Rush St &amp; Walnut Grove Ave</a></td><td class="n">1.09</td><td class="n hide-s">11</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/rosemead/del-mar-ave-and-emerson-pl/">Del Mar Ave &amp; Emerson Pl</a></td><td class="n">1.08</td><td class="n hide-s">11</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/rosemead/rosemead-blvd-and-grand-ave/">Rosemead Blvd &amp; Grand Ave</a></td><td class="n">1.02</td><td class="n hide-s">15</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/rosemead/rosemead-blvd-and-flair-dr-and-telstar-ave/">Rosemead Blvd &amp; Flair Dr &amp; Telstar Ave</a></td><td class="n">0.94</td><td class="n hide-s">9</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/rosemead/rosemead-blvd-and-ralph-st/">Rosemead Blvd &amp; Ralph St</a></td><td class="n">0.92</td><td class="n hide-s">10</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/rosemead/garvey-ave-and-burton-ave/">Garvey Ave &amp; Burton Ave</a></td><td class="n">0.91</td><td class="n hide-s">9</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/rosemead/san-gabriel-blvd-and-graves-ave/">San Gabriel Blvd &amp; Graves Ave</a></td><td class="n">0.91</td><td class="n hide-s">9</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/rosemead/potrero-grande-dr-and-rush-st-and-san-gabriel-blvd/">Potrero Grande Dr &amp; Rush St &amp; San Gabriel Blvd</a></td><td class="n">0.90</td><td class="n hide-s">9</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/rosemead/walnut-grove-ave-and-marshall-st/">Walnut Grove Ave &amp; Marshall St</a></td><td class="n">0.90</td><td class="n hide-s">9</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/rosemead/garvey-ave-and-new-ave/">Garvey Ave &amp; New Ave</a></td><td class="n">0.87</td><td class="n hide-s">8</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/rosemead/garvey-ave-and-stingle-ave/">Garvey Ave &amp; Stingle Ave</a></td><td class="n">0.86</td><td class="n hide-s">11</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/rosemead/del-mar-ave-and-dorothy-st/">Del Mar Ave &amp; Dorothy St</a></td><td class="n">0.84</td><td class="n hide-s">12</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/rosemead/walnut-grove-ave-and-edmond-dr-and-wells-st/">Walnut Grove Ave &amp; Edmond Dr &amp; Wells St</a></td><td class="n">0.82</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/rosemead/garvey-ave-and-rockhold-ave-and-willard-ave/">Garvey Ave &amp; Rockhold Ave &amp; Willard Ave</a></td><td class="n">0.80</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/rosemead/garvey-ave-and-delta-ave/">Garvey Ave &amp; Delta Ave</a></td><td class="n">0.80</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/rosemead/garvey-ave-and-prospect-ave/">Garvey Ave &amp; Prospect Ave</a></td><td class="n">0.78</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/rosemead/garvey-ave-and-sullivan-ave/">Garvey Ave &amp; Sullivan Ave</a></td><td class="n">0.78</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/rosemead/valley-blvd-and-loma-ave/">Valley Blvd &amp; Loma Ave</a></td><td class="n">0.77</td><td class="n hide-s">9</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/rosemead/san-gabriel-blvd-and-newmark-ave/">San Gabriel Blvd &amp; Newmark Ave</a></td><td class="n">0.76</td><td class="n hide-s">11</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/rosemead/garvey-ave-and-pine-st/">Garvey Ave &amp; Pine St</a></td><td class="n">0.75</td><td class="n hide-s">10</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/rosemead/del-mar-ave-and-whitmore-st/">Del Mar Ave &amp; Whitmore St</a></td><td class="n">0.74</td><td class="n hide-s">10</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/rosemead/rosemead-blvd-and-bentel-ave/">Rosemead Blvd &amp; Bentel Ave</a></td><td class="n">0.72</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td>San Gabriel Blvd &amp; Emerson Pl</td><td class="n">0.72</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">88</td><td>Garvey Ave &amp; Ivar Ave</td><td class="n">0.72</td><td class="n hide-s">11</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">88</td><td>Garvey Ave &amp; Charlotte Ave</td><td class="n">0.71</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td>Valley Blvd &amp; Delta Ave &amp; Delta St</td><td class="n">0.68</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td>Garvey Ave &amp; Kelburn Ave</td><td class="n">0.67</td><td class="n hide-s">7</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">88</td><td>Garvey Ave &amp; Strathmore Ave</td><td class="n">0.66</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">87</td><td>Temple City Blvd &amp; Guess St</td><td class="n">0.66</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td>Rosemead Blvd &amp; Newby Ave</td><td class="n">0.63</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">87</td><td>Garvey Ave &amp; Brighton St &amp; Garvalia Ave</td><td class="n">0.60</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">87</td><td>Walnut Grove Ave &amp; Village Ln</td><td class="n">0.60</td><td class="n hide-s">9</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">87</td><td>Garvey Ave &amp; Gladys Ave</td><td class="n">0.59</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Garvey Ave &amp; Falling Leaf Ave</td><td class="n">0.59</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Glendon Way &amp; Marshall St &amp; Muscatel Ave</td><td class="n">0.59</td><td class="n hide-s">8</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">86</td><td>Garvey Ave &amp; Evelyn Ave</td><td class="n">0.58</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Valley Blvd &amp; Bartlett Ave</td><td class="n">0.56</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">86</td><td>Valley Blvd &amp; Vachon Dr</td><td class="n">0.56</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">85</td><td>San Gabriel Blvd &amp; Dorothy St</td><td class="n">0.56</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">85</td><td>Valley Blvd &amp; Easy St &amp; Merwyn C Gill Way</td><td class="n">0.56</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td>Temple City Blvd &amp; Abilene St</td><td class="n">0.55</td><td class="n hide-s">8</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">85</td><td>Garvey Ave &amp; Bartlett Ave</td><td class="n">0.54</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Del Mar Ave &amp; Hershey St</td><td class="n">0.54</td><td class="n hide-s">8</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">84</td><td>Rosemead Blvd &amp; Whitmore St</td><td class="n">0.54</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Rosemead Blvd &amp; De Adalena St</td><td class="n">0.54</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Mission Dr &amp; Earle Ave</td><td class="n">0.51</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Loftus Dr &amp; Temple City Blvd</td><td class="n">0.50</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">83</td><td>San Gabriel Blvd &amp; Whitmore St</td><td class="n">0.49</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Walnut Grove Ave &amp; Klingerman St</td><td class="n">0.48</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Valley Blvd &amp; Hart Ave</td><td class="n">0.47</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Emerson Pl &amp; Jackson Ave</td><td class="n">0.46</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Mission Dr &amp; Newby Ave</td><td class="n">0.46</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">82</td><td>Rosemead Blvd &amp; Guess St</td><td class="n">0.43</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Temple City Blvd &amp; Ellis Ln</td><td class="n">0.43</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>San Gabriel Blvd &amp; Klingerman St</td><td class="n">0.42</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Walnut Grove Ave &amp; Dorothy St</td><td class="n">0.42</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">81</td><td>San Gabriel Blvd &amp; Rose Glen Ave</td><td class="n">0.40</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td>Garvey Ave &amp; Lindy Ave</td><td class="n">0.37</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">81</td><td>Rosemead Blvd &amp; Newby Ave</td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">81</td><td>San Gabriel Blvd &amp; Park St</td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Garvey Ave &amp; Earle Ave</td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Del Mar Ave &amp; Newmark Ave</td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Del Mar Ave &amp; Fern Ave</td><td class="n">0.36</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Mission Dr &amp; Mission Rd &amp; Delta Ave</td><td class="n">0.35</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>San Gabriel Blvd &amp; Town Center Dr</td><td class="n">0.35</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Temple City Blvd &amp; Lorica St</td><td class="n">0.34</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Loftus Dr &amp; Brookline Ave</td><td class="n">0.34</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Loftus Dr &amp; Strang Ave</td><td class="n">0.34</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Mission Dr &amp; Singing Wood Ln &amp; Willard Ave</td><td class="n">0.34</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Hellman Ave &amp; Eckhart Ave</td><td class="n">0.33</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">78</td><td>Mission Dr &amp; Loma Ave</td><td class="n">0.31</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Valley Blvd &amp; Strang Ave</td><td class="n">0.31</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Rosemead Blvd &amp; Guess St</td><td class="n">0.31</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Marshall St &amp; Earle Ave</td><td class="n">0.31</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">77</td><td>Del Mar Ave &amp; Graves Ave</td><td class="n">0.30</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Valley Blvd &amp; Charlotte Ave</td><td class="n">0.29</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Garvey Ave &amp; Denton Ave</td><td class="n">0.28</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">77</td><td>San Gabriel Blvd &amp; Fern Ave</td><td class="n">0.28</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Emerson Pl &amp; Isabel Ave</td><td class="n">0.28</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">76</td><td>Jackson Ave &amp; Garvalia Ave</td><td class="n">0.28</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">76</td><td>Hellman Ave &amp; Dorothy Ave &amp; Lafayette St</td><td class="n">0.28</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>Mission Dr &amp; Ivar Ave</td><td class="n">0.27</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>Hellman Ave &amp; Gladys Ave &amp; Twin Ave</td><td class="n">0.27</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">76</td><td>Ivar Ave &amp; Nevada Ave &amp; Steele St</td><td class="n">0.27</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Hellman Ave &amp; Jackson Ave</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Walnut Grove Ave &amp; Landis View Ln</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Rush St &amp; Angelus Ave</td><td class="n">0.27</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Rio Hondo Ave &amp; Guess St</td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Marshall St &amp; Bartlett Ave</td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>San Gabriel Blvd &amp; Delta St</td><td class="n">0.26</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Del Mar Ave &amp; Brighton St &amp; Garvalia Ave</td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Emerson Pl &amp; Evelyn Ave</td><td class="n">0.26</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>San Gabriel Blvd &amp; La Merced Rd</td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Del Mar Ave &amp; Evelyn Ave &amp; Vandorf St</td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Garvey Ave &amp; Delta Ave &amp; Delta Pl &amp; Earle Ave</td><td class="n">0.26</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Valley Blvd &amp; Brookline Ave</td><td class="n">0.25</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">73</td><td>Hellman Ave &amp; Charlotte Ave &amp; Gaydon Ave</td><td class="n">0.25</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Marshall St &amp; Lee St</td><td class="n">0.25</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Garvey Ave &amp; Dequine Ave</td><td class="n">0.24</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Grand Ave &amp; Muscatel Ave</td><td class="n">0.23</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Walnut Grove Ave &amp; Scott St</td><td class="n">0.23</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Rosemead Blvd &amp; Nevada Ave</td><td class="n">0.23</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Rosemead Blvd &amp; Lawrence Ave</td><td class="n">0.23</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Hellman Ave &amp; Prospect Ave</td><td class="n">0.22</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Graves Ave &amp; New Ave</td><td class="n">0.22</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">71</td><td>San Gabriel Blvd &amp; Keim St</td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>San Gabriel Blvd &amp; Baruch St</td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">70</td><td>Rio Hondo Ave &amp; De Adalena St</td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">70</td><td>Jackson Ave &amp; Fern Ave</td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">70</td><td>Graves Ave &amp; Jackson Ave</td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">70</td><td>Hellman Ave &amp; Brighton St</td><td class="n">0.21</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Hellman Ave &amp; Rockhold Ave</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Rio Hondo Ave &amp; Steele St</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Del Mar Ave &amp; Evelyn Ave &amp; Wasola St</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Walnut Grove Ave &amp; Guess St</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">69</td><td>Mission Dr &amp; Mission Villa Dr</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">68</td><td>Grand Ave &amp; Ivar Ave</td><td class="n">0.20</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">68</td><td>Walnut Grove Ave &amp; Halkett Ave</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">68</td><td>Encinita Ave &amp; Rose St</td><td class="n">0.19</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">68</td><td>Valley Blvd &amp; Gernert Ave</td><td class="n">0.19</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>New Ave &amp; Hellman Ave</td><td class="n">0.19</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>New Ave &amp; Egley Ave</td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Walnut Grove Ave &amp; Norwood Pl</td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Hellman Ave &amp; Evelyn Ave</td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Mission Dr &amp; Eileen Ln &amp; Tomik Cir</td><td class="n">0.18</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>Rosemead Pl &amp; Beatrice Pl &amp; Garrett St &amp; Sullivan Ave</td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">66</td><td>Encinita Ave &amp; Pitkin St</td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>Rosemead Blvd &amp; Steele St</td><td class="n">0.18</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>Montebello Blvd &amp; Town Center Dr</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>Walnut Grove Ave &amp; Abilene St</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td>Dorothy St &amp; Rockhold Ave &amp; Willard Ave</td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td>Marshall St &amp; Hart Ave</td><td class="n">0.16</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>San Gabriel Blvd &amp; Garvalia Ave</td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Walnut Grove Ave &amp; La Madrina Dr</td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Lower Azusa Rd &amp; Evansport Dr</td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Walnut Grove Ave &amp; La Presa Ave</td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Walnut Grove Ave &amp; Blue Cir</td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Mission Dr &amp; Dubonnet Ave</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td>Graves Ave &amp; Pine St</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">63</td><td>Angelus Ave &amp; Delta Ave &amp; Fern Ave &amp; Klingerman St</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Rio Hondo Ave &amp; Ralph St</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Ivar Ave &amp; Guess St</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Mission Dr &amp; Dubonnet Ave</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Mission Dr &amp; Bartlett Ave</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td>Walnut Grove Ave &amp; Drayer Ln</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">62</td><td>Hellman Ave &amp; Ramona Blvd &amp; Burton Ave</td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td>New Ave &amp; Fern Ave</td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td>Hellman Ave &amp; Isabel Ave</td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td>Hellman Ave &amp; Earle Ave &amp; Stallo Ave</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td>Rio Hondo Ave &amp; Rose St</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td>Muscatel Ave &amp; De Adalena St</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td>Jackson Ave &amp; Egley Ave</td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td>Emerson Pl &amp; Kelburn Ave</td><td class="n">0.14</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">60</td><td>Ellis Ln &amp; Guess St</td><td class="n">0.14</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">60</td><td>Walnut Grove Ave &amp; Shea Pl</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">60</td><td>Rush St &amp; Delta St</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td>Muscatel Ave &amp; Hovey St</td><td class="n">0.13</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td>Hellman Ave &amp; Angelus Ave</td><td class="n">0.13</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td>Muscatel Ave &amp; Nevada Ave</td><td class="n">0.13</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">59</td><td>Marshall St &amp; Charlotte Ave</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td>Emerson Ave &amp; Emerson Pl &amp; Stevens Ave</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td>Hellman Ave &amp; Alanreed Ave</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td>Rosemead Pl &amp; Cortada St</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td>Charlotte Ave &amp; Park St</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td>Newmark Ave &amp; Pine St</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">57</td><td>Glendon Way &amp; Muscatel Ave &amp; Ivar Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">57</td><td>Graves Ave &amp; Kelburn Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">57</td><td>Graves Ave &amp; Strathmore Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td>Grand Ave &amp; Halkett Ave</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td>Marshall St &amp; Greendale Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td>Ivar Ave &amp; Marshall St</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td>Fern Ave &amp; Muscatel Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td>Falling Leaf Ave &amp; Newmark Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">55</td><td>Charlotte Ave &amp; Dorothy St</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">55</td><td>Angelus Ave &amp; Dorothy St</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">55</td><td>Rio Hondo Ave &amp; Marshall St</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td>Ivar Ave &amp; Bentel Ave</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td>Graves Ave &amp; Falling Leaf Ave</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">54</td><td>Jackson Ave &amp; Whitmore St</td><td class="n">0.10</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td>Garvalia Ave &amp; Stevens Ave</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td>Glendon Way &amp; Hart Ave &amp; Ramona Blvd &amp; Rio Hondo Ave</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Jackson Ave &amp; Newmark Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>New Ave &amp; Newmark Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Rio Hondo Ave &amp; Glendon Way</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Hellman Ave &amp; Delta Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Marshall St &amp; Delta Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Grand Ave &amp; Delta Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">52</td><td>Bartlett Ave &amp; Scott St</td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">51</td><td>Hellman Ave &amp; Stevens Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">49</td><td>Glendon Way &amp; Linda Lee Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">47</td><td>Delta Ave &amp; Delta Pl &amp; Dorothy St &amp; Earle Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">47</td><td>Brookline Ave &amp; Guess St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Highcliff St &amp; Jackson Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Ramona Blvd &amp; Bartlett Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Graves Ave &amp; Cathryn Dr</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Hellman Ave &amp; Kelburn Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Muscatel Ave &amp; Steele St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td>Ramona Blvd &amp; Ivar Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">44</td><td>Hart Ave &amp; Steele St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">44</td><td>Earle Ave &amp; Fern Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">44</td><td>Brookline Ave &amp; Marshall St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">44</td><td>Arica Ave &amp; Rio Dell St &amp; Rose St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">44</td><td>Earlswood Dr &amp; Ivar Ave</td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">43</td><td>Earle Ave &amp; Klingerman St</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">42</td><td>Fern Ave &amp; Willard Ave</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">42</td><td>Ivar Ave &amp; Newby Ave</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">42</td><td>Emerson Pl &amp; Prospect Ave</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">40</td><td>Dubonnet Ave &amp; Muscatel Ave</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">40</td><td>Katie Ln &amp; Muscatel Ave</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">40</td><td>Ivar Ave &amp; Lawrence Ave</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">40</td><td>Bartlett Ave &amp; Norwood Pl</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">40</td><td>Bishop Way &amp; Ivar Ave</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">40</td><td>Jenny Way &amp; Muscatel Ave</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">38</td><td>Temple City Blvd &amp; Olney St</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">37</td><td>Ellis Ln &amp; Steele St</td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">37</td><td>Kahns Dr &amp; Leyburn Dr</td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>I-10 Metro Expresslanes &amp; El Monte Busway</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Garvalia Ave &amp; Pine St</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">32</td><td>Marybeth Ave &amp; Olney St</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Jade Ln &amp; Muscatel Ave</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Garvalia Ave &amp; Pamela St</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">30</td><td>Earle Ave &amp; Wells St</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">24</td><td>Dorothy St &amp; Kelburn Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">24</td><td>Brighton St &amp; Dorothy St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td>Prospect Ave &amp; Whitmore St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td>Hershey St &amp; Kelburn Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td>Rockhold Ave &amp; Wells St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td>Delta Ave &amp; Wells St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">22</td><td>Damon St &amp; Darlow Ave &amp; Mead Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">17</td><td>Evelyn Ave &amp; Newmark Ave</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">17</td><td>Marshall St &amp; Strang Ave</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">17</td><td>Muscatel Ave &amp; Olney St</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">202 more intersections had no reported injury crash; they still get a score from their road layout.
+        Only the top 50 have a one-page report on this site, to keep it fast; the rest are listed here with their score.</p>
+    </details>
+    
+  </section>
+
+  
+  <section class="block" aria-labelledby="cor-h">
+    <h2 id="cor-h">Corridors</h2>
+    <ul class="cors num">
+      <li><a href="/sgv/rosemead/corridor/garvey-ave/"><b>Garvey Ave</b><span>29 intersections · 289 crashes · 32 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/valley-blvd/"><b>Valley Blvd</b><span>17 intersections · 221 crashes · 13 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/walnut-grove-ave/"><b>Walnut Grove Ave</b><span>26 intersections · 223 crashes · 15 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/rosemead-blvd/"><b>Rosemead Blvd</b><span>19 intersections · 203 crashes · 17 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/san-gabriel-blvd/"><b>San Gabriel Blvd</b><span>24 intersections · 175 crashes · 14 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/mission-dr/"><b>Mission Dr</b><span>23 intersections · 128 crashes · 7 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/del-mar-ave/"><b>Del Mar Ave</b><span>14 intersections · 113 crashes · 14 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/hellman-ave/"><b>Hellman Ave</b><span>24 intersections · 114 crashes · 7 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/temple-city-blvd/"><b>Temple City Blvd</b><span>9 intersections · 68 crashes · 11 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/rosemead/corridor/lower-azusa-rd/"><b>Lower Azusa Rd</b><span>6 intersections · 36 crashes · 3 killed or seriously hurt</span></a></li>
+    </ul>
+  </section>
+  
+
+  <section class="block" aria-labelledby="m-h">
+    <h2 id="m-h">How it works, and what it can't tell you</h2>
+    <div class="method">
+      <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
+        can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
+        First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
+        signal, lanes, marked crosswalks). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+      <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of Rosemead's intersections.
+        It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
+        because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  
+  <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
+  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
+  of Rosemead's 462 intersections. Tested honestly: fit on 2016–2021 only,
+  it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.86
+  (sorting by past crash count: 0.85).</p>
+  <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
+  and there are no traffic counts here, so a busy corner scores high partly because more people use it. Years and hours only, never exact dates or report numbers.</p>
+  
+  <p>Built by Dante Fernandez. A personal project, not affiliated with the City of Rosemead. <a href="/">safer-temple-city.com</a></p>
+</div></footer>
+</body>
+</html>
