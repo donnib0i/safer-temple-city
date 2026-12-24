@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data analysis map site serve api all check clean flyer risk risk-all reports pitch
+.PHONY: setup data analysis map site serve api all check clean flyer risk risk-all reports pitch schools
 
 setup:            ## create the virtualenv and install pinned dependencies
 	python3.11 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -36,6 +36,9 @@ risk-all:         ## same validation for every city in config/cities (SGV cities
 
 reports:          ## risk reports for every configured city -> outputs/reports/<slug>/ (Temple City's also ship in site/risk)
 	$(PY) src/risk_report.py --all
+
+schools:          ## Safe Routes to School briefs for every school in every configured city -> outputs/safe_routes/ (site: make site)
+	$(PY) src/safe_routes.py
 
 pitch:            ## one-page pitch PDF -> outputs/pitch/ (needs: pip install reportlab==4.4.4)
 	$(PY) src/risk_model.py score --city temple-city
