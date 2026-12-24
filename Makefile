@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data analysis map site serve api all check clean flyer
+.PHONY: setup data analysis map site serve api all check clean flyer risk risk-all reports pitch
 
 setup:            ## create the virtualenv and install pinned dependencies
 	python3.11 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -20,11 +20,26 @@ analysis:         ## school/pedestrian rankings, sidewalks, traffic volumes
 map:              ## outputs/temple_city_crash_map.html + Las Tunas fact sheet
 	$(PY) src/build_map.py
 
-site: map flyer   ## public website -> site/ (deploy this folder)
+site: map flyer risk ## public website -> site/ (deploy this folder)
 	$(PY) src/build_site.py
 
 flyer:            ## print flyer, 5 languages, no QR -> flyer/*.pdf (US Letter + 1/8 in bleed)
 	$(PY) flyer/build_flyer.py
+
+risk:             ## validate the intersection risk model (train 2015-21, test 2022-26) -> docs/model_validation.md
+	$(PY) src/risk_model.py validate --city temple-city
+	mkdir -p docs && cp outputs/model_validation.md docs/model_validation.md
+
+risk-all:         ## same validation for every city in config/cities (SGV cities need the safer-sgv data)
+	$(PY) src/risk_model.py validate --all
+	mkdir -p docs && cp outputs/model_validation_all_cities.md docs/model_validation_all_cities.md
+
+reports:          ## risk reports for every configured city -> outputs/reports/<slug>/ (Temple City's also ship in site/risk)
+	$(PY) src/risk_report.py --all
+
+pitch:            ## one-page pitch PDF -> outputs/pitch/ (needs: pip install reportlab==4.4.4)
+	$(PY) src/risk_model.py score --city temple-city
+	$(PY) src/pitch.py
 
 check:            ## 41 pipeline checks -> outputs/pipeline_checks.md
 	$(PY) src/checks.py

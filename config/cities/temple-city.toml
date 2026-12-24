@@ -1,0 +1,17 @@
+# Risk score + safety report config for one city.
+# Any CA city works if its TIMS/SWITRS (or CCRS converted to TIMS columns) export has been run
+# through the pipeline: load_data -> intersections -> match (see README "Run it for another city").
+name = "Temple City"
+slug = "temple-city"
+source = "UC Berkeley TIMS (SWITRS), injury crashes"
+# Folder holding crashes.parquet, crashes_matched.parquet, intersections.parquet,
+# intersection_crash_counts.parquet, victims.parquet (relative to the repo, or absolute).
+processed_dir = "data/processed"
+# Optional layers for the report (missing = "not available for this city").
+schools = "data/processed/schools.parquet"
+bus_stops = "data/processed/bus_stops.parquet"
+# Validation split: fit on the train years, score, then check against the test years.
+train = [2015, 2021]
+test = [2022, 2026]
+# Publish per-intersection pages on the public site.
+publish = true

@@ -2,6 +2,38 @@
 
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
+## Dec 23 2026: risk-report branch (Intersection Risk Score + Safety Reports)
+
+PR #6 (base `share-previews`, stacked on #5): https://github.com/donnib0i/safer-temple-city/pull/6
+Preview (Vercel login needed): https://safer-temple-city-git-risk-report-donnys-projects-67cc244e.vercel.app/risk/
+Preview smoke test (via `vercel curl`): /, /risk/, reports, corridors, /map/, /sitemap.xml, /og-en.png, flyer, /api/reviews/ all 200.
+
+### Audit (Step 0)
+- Reviews: 0 approved/public (`GET /api/reviews/` returns `[]`). Total rows in Supabase NOT checked: the Vercel env vars
+  are encrypted/sensitive, so `vercel env pull` gives blank values and there's no Supabase CLI login here. Last known: 2 test rows (Dec 6).
+- PR #5: still OPEN, checks green, not merged. Prod still 404s `/sitemap.xml`, `/og-en.png`, `/safer-temple-city-flyer.pdf`
+  (200 on `/`, `/map/`, `/es/`, `/zh-hant/map/`, `/robots.txt`, `/api/reviews/`).
+
+### Done
+- [x] Risk model validated honestly (`docs/model_validation.md`): NB safety performance function + empirical Bayes,
+      fit 2015-21, tested on 2022-Jun 2026. ROC-AUC 0.884 vs 0.854 for raw past crash count (diff CI -0.015 to +0.078),
+      PR-AUC 0.418 vs 0.374. Severe (KSI) crashes predicted 34.4 vs 34 observed. Variant chosen on an inner split (2015-18 -> 2019-21).
+- [x] Same test on 21 independent cities (`docs/model_validation_all_cities.md`): beats raw counts on ROC-AUC in 19 of 21
+      (sign test p = 0.0001), PR-AUC in 20 of 21. Top-20 list: about a tie with raw counts (median 0 pts). Say that out loud.
+- [x] `/risk/`: score for 432 intersections, 185 one-page printable reports, 18 corridor reports. English only, no scripts (CSP unchanged).
+- [x] Portable: `config/cities/*.toml` (22 configs). `make reports` builds all 22 cities (5,849 report pages) into outputs/reports/.
+- [x] Pitch kit in outputs/pitch/ (gitignored): 1-page PDF (`make pitch`), 60-sec demo script, 5-bullet email.
+
+### Next
+1. Merge PR #5 first, then this branch's PR (it's stacked on #5).
+2. Look at the preview's /risk/ pages on a phone + print one to PDF (I checked layout with Quick Look only, not a browser print).
+3. Translate site_src/risk/ (TODO(i18n)) or keep English-only and say so.
+4. Model ideas, not done: pedestrian exposure (bus stops, schools) in the SPF, traffic volumes if the city shares counts.
+
+### Blockers
+- Pitch PDF says "Demo: safer-temple-city.com/risk": only true after both PRs merge. Until then use the preview link.
+- Pitch has no email address on it (only the portfolio link). Add one if you want replies by email.
+
 ## Done
 - Crash map + risk model, 5 languages (en, es, vi, zh-hans, zh-hant)
 - Reviews: `api/reviews.js` → Supabase `reviews` table (env set on Vercel Nov 19–22). 0 real reviews as of Dec 6.

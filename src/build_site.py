@@ -27,6 +27,7 @@ import audience
 import build_map as bm
 import i18n
 import og_image
+import risk_report
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site_src"
@@ -149,7 +150,7 @@ def check_templates():
             assert not missing, f"{folder.name}/{lang}.html.j2 is missing {sorted(missing)} (added to en.html.j2?)"
 
 
-def sitemap(lastmod) -> str:
+def sitemap(lastmod, extra: list[str] = ()) -> str:
     """Every landing page and map, each listing its four translations (so Google shows the right language)."""
     alts = lambda sub: "".join(
         f'\n    <xhtml:link rel="alternate" hreflang="{c["code"]}" href="{SITE_URL}/{c["prefix"]}{sub}"/>'
@@ -157,6 +158,7 @@ def sitemap(lastmod) -> str:
     urls = "".join(
         f"\n  <url>\n    <loc>{SITE_URL}/{cfg['prefix']}{sub}</loc>\n    <lastmod>{lastmod:%Y-%m-%d}</lastmod>{alts(sub)}\n  </url>"
         for sub in ("", "map/") for cfg in i18n.LANGS.values())
+    urls += "".join(f"\n  <url>\n    <loc>{SITE_URL}/{u}</loc>\n    <lastmod>{lastmod:%Y-%m-%d}</lastmod>\n  </url>" for u in extra)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             f'xmlns:xhtml="http://www.w3.org/1999/xhtml">{urls}\n</urlset>\n')
 
@@ -217,6 +219,14 @@ def main():
         landing_pages[lang] = page
         (out / "map" / "index.html").write_text(map_page)
         map_pages[lang] = map_page
+    # Intersection Risk Score + one-page safety reports (English only for now; no scripts, so no CSP change)
+    risk = risk_report.build("temple-city", SITE / "risk", "/risk", risk_report.load_validation())
+    risk_pages = sorted((SITE / "risk").rglob("index.html"))
+    for p in risk_pages:
+        html_, f3 = self_host_fonts(p.read_text().replace("</head>", ANALYTICS + "\n</head>", 1))
+        fonts.update(f3)
+        p.write_text(html_)
+    assert risk["pages"] > 0 and (SITE / "risk" / "index.html").exists()
     for f in fonts:
         shutil.copyfile(f, SITE / "fonts" / f.name)
     shutil.copytree(ROOT / "api", SITE / "api")  # serverless function for reviews (runs on Vercel, not in the browser)
@@ -229,13 +239,17 @@ def main():
     (SITE / "favicon.svg").write_text(FAVICON)
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n")
     og_image.build(SITE, a["weekday_by_hour"], a["after_school"], landing_pages["en"], SITE / "fonts")
-    (SITE / "sitemap.xml").write_text(sitemap(last_dt))
+    (SITE / "sitemap.xml").write_text(sitemap(last_dt, [p.parent.relative_to(SITE).as_posix() + "/" for p in risk_pages]))
     assert FLYER.exists(), "run `make flyer` first (site links to the printable flyer)"
     shutil.copyfile(FLYER, SITE / "safer-temple-city-flyer.pdf")
     (SITE / f"{INDEXNOW_KEY}.txt").write_text(INDEXNOW_KEY)
 
     for map_html in map_pages.values():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
+    case_ids = set(c["CASE_ID"].astype(str))
+    for p in risk_pages:
+        found = set(re.findall(r"\b\d{7,9}\b", p.read_text())) & case_ids
+        assert not found, f"{p}: police case numbers leaked into a risk report"
     for p in SITE.rglob("*.html"):
         t = p.read_text()
         assert re.findall(r"<script[^>]*\bsrc=[^>]*>", t) == [ANALYTICS[:-len("</script>")]], f"{p}: missing analytics or loads another script"
