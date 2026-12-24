@@ -1,0 +1,376 @@
+% Paper draft: empirical Bayes intersection risk across 21 San Gabriel Valley cities.
+% Build: cd docs/paper && pdflatex main && pdflatex main   (figures: ../../.venv/bin/python make_figs.py)
+%
+% SOURCING RULE: every number has a "% src:" comment naming the repo file it was read from.
+%   VAL   = docs/model_validation.md            (Temple City, TIMS; = outputs/model_validation.json)
+%   ALL   = docs/model_validation_all_cities.md (22 configs; = outputs/model_validation_all_cities.json)
+%   EXP   = outputs/exposure_experiment.md      (also appended to docs/model_validation.md)
+%   CHK   = outputs/pipeline_checks.md          (src/checks.py)
+%   MATCH = outputs/match_report.md             (src/match.py)
+%   NUM   = docs/paper/figs/numbers.json        (docs/paper/make_figs.py, recomputed from the same code)
+%   PROG  = PROGRESS.md (Dec 23 2026 entries);  SR = outputs/safe_routes.json (src/safe_routes.py)
+% outputs/ is gitignored (some files list police case numbers); rebuild with `make all`, `make risk-all`.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{figs/}}
+
+\title{Empirical Bayes Intersection Risk Scores for Small Cities:\\
+An Out-of-Time Validation Across 21 San Gabriel Valley Cities}
+\author{Dante Fernandez\\
+\small Department of Computer Science, California State University, Los Angeles\\
+\small \textit{DRAFT, Dec 2026. Not for circulation. Faculty co-author / advisor: TBD.}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Small cities apply for federal and state safety money (Safe Streets and Roads for All, HSIP) with little
+analysis capacity and no traffic counts on most streets. We build an open, config-per-city pipeline that
+turns public California crash records and OpenStreetMap (OSM) geometry into an intersection risk score
+following the Highway Safety Manual: a negative binomial safety performance function (SPF) on road
+attributes, blended with each intersection's own crash history by empirical Bayes (EB). We validate it
+out of time: fit on 2015--2021 crashes, choose between variants on an inner split, and test once on
+2022--mid 2026, asking whether the score ranks the intersections where someone is later killed or seriously
+injured (KSI) above the others. In Temple City (432 intersections, 28 with a test-period KSI crash) the score
+reaches ROC-AUC 0.883 versus 0.854 for ranking by past crash count; the PR-AUC gain is clear
+(bootstrap 95\% CI +0.015 to +0.081) but the ROC-AUC gain is not (CI $-0.023$ to +0.080). Across 21 cities
+(13,430 intersections) the score beats the past-count baseline on ROC-AUC in 19 (one-sided sign test
+$p=0.0001$) and on PR-AUC in 20, but its top-20 list catches about the same share of future KSI crashes as the
+baseline. We report these limits plainly and describe how the scores feed one-page intersection reports and
+Safe Routes to School briefs for 326 schools.
+\end{abstract}
+% src: 432 / 28 / 0.883 / 0.854 / CIs: VAL. 2015-2021 train, 2022-2026-06-27 test: VAL "Source:" line.
+% src: 19 of 21, p = 0.0001, PR-AUC 20 of 21, top-20 tie: ALL "Across 21 independent cities". 13,430: NUM cities.total_intersections.
+% src: 326 schools: PROG (safer-expand, Safe Routes to School).
+
+\section{Introduction}
+
+Most U.S. traffic deaths happen on local streets, and the agencies that own those streets are often
+small. The federal Safe Streets and Roads for All (SS4A) program, created by the 2021 Bipartisan
+Infrastructure Law with \$5 billion over 2022--2026, asks cities to base their Action Plans on a
+data-driven safety analysis \citep{ss4a}. In California, local agencies compete for Highway Safety
+Improvement Program (HSIP) money using Caltrans's Local Roadway Safety Manual \citep{lrsm2026}. Both
+favor the network screening methods of the AASHTO Highway Safety Manual \citep[HSM;][]{hsm2010}, whose core
+tool is an empirical Bayes estimate of each site's expected crash frequency \citep{hauer1997,hauer2002}.
+
+The HSM method assumes things a small city often does not have: an inventory of intersection
+attributes and, above all, traffic volumes (AADT) for every approach. Temple City, California
+(pop.\ about 35,000, 4.01 sq mi) is typical. Its engineering is contracted out, it has a 2022 Local Road
+Safety Plan, and it publishes no traffic counts for city streets. Cities in this position either pay a
+consultant or rank intersections by raw crash counts, which overreacts to random high years
+(regression to the mean) and ignores sites that are risky by design but have been lucky
+\citep{hauer1997,cheng2005}.
+EB is the accepted state of practice for before-after evaluation \citep{persaud2007} and, in simulation, for
+hotspot identification \citep{cheng2005}; the FHWA systemic approach adds risk-factor screening for sites
+without crash history \citep{fhwa2013}. What is missing for small agencies is not the method but a cheap,
+checked way to run it on public data and evidence that it works there out of time.
+% src: 4.01 sq mi: CHK section 3 ("Boundary: OSM polygon, 4.01 sq mi"). Population 35,430: ../safer-sgv-wt/data/cities/sgv_comparison.md (ACS 2020-24).
+% src: LRSP 2022 (Caltrans LRSP229) / no public counts for city streets: author's Oct 2026 research notes (private/). Add a public citation.
+
+This paper asks a narrow, practical question: \emph{if a small city had used an HSM-style EB score built
+only from free public data at the end of 2021, would it have pointed at the intersections where people
+were later killed or seriously injured better than simply sorting by past crash count?} Our
+contributions are:
+\begin{enumerate}\itemsep0pt
+\item An open pipeline that builds intersections from OSM, matches state crash records to them (reproducing
+the state crash portal's own top-3 counts exactly), and fits an SPF + EB model with no traffic volumes.
+\item An honest out-of-time evaluation, with model choice made on an inner split before the test years are
+touched, bootstrap intervals, and calibration, repeated in 20 more cities that played no part in design.
+\item A clear statement of where the method does \emph{not} help (short top-$k$ lists) and of its known
+weaknesses, plus two public applications: per-intersection reports and Safe Routes to School briefs.
+\end{enumerate}
+
+\section{Data}
+
+\paragraph{Temple City (TIMS / SWITRS).} Injury crashes reported in Temple City from 3 Jan 2015 to
+27 Jun 2026 were exported from UC Berkeley's Transportation Injury Mapping System \citep{tims}, which
+geocodes the state's SWITRS records. The crash file has 1,057 records; party and victim files add 16
+cases that are missing from the crash file, which we keep out of all crash-level analysis.
+Of the 1,057 crashes, 1,013 geocode inside the city polygon and 34 more within a 300\,ft buffer on boundary
+streets. A suite of 54 automated checks (row counts, no lost or duplicated keys, year totals, geography,
+matching, published headline numbers) currently reports 45 pass, 9 warn, 0 fail; every warning is a
+documented difference from an earlier hand-made summary, not a data error.
+% src: dates 2015-01-03 to 2026-06-27, 1,057 crashes, 16 orphan cases: CHK checks 10, 1, 25.
+% src: 1,013 inside / 34 buffer: CHK check 14. 54 checks, 45 PASS / 9 WARN / 0 FAIL: CHK header.
+
+\paragraph{20 San Gabriel Valley cities (CCRS).} For the other cities we use the California Highway
+Patrol's California Crash Reporting System open data \citep{ccrs}, which replaced public SWITRS access,
+converted to the same column layout as TIMS. Freeway crashes are dropped. CCRS coverage starts in 2016, so
+these cities train on 2016--2021. We also run Temple City through CCRS as a second-source check.
+% src: "CHP CCRS (data.ca.gov), injury crashes, freeways dropped"; train start 2016: ALL per-city "Source:" lines.
+
+\paragraph{Intersections and matching.} Intersections come from the OSM drive network via OSMnx
+\citep{boeing2017}, with nodes within a 45\,ft tolerance consolidated into one intersection. Temple City
+has 455 intersections, of which 432 are inside the city or on its boundary and so eligible for matching.
+Each crash is assigned to the nearest eligible intersection within 250\,ft (projected State Plane feet),
+with a name rule that moves a crash to a slightly farther intersection when only that one matches both
+street names on the police report. 951 of 1,057 crashes (90.0\%) match; the median distance is 18.4\,ft and
+96.5\% of matched crashes agree with both reported street names. As a validation, our counts for the three
+highest-crash intersections (Las Tunas Dr at Encinita Ave, Temple City Blvd and Rosemead Blvd: 39, 37 and
+33) equal the counts published by TIMS, crash for crash (same case IDs).
+% src: 455 / 432 / 250 ft / 951 of 1,057 (90.0%) / median 18.4 ft / 96.5% both names: MATCH "Match rate", "Distance", "Name agreement".
+% src: 45 ft tolerance: src/intersections.py DEFAULT_TOLERANCE_FT. 39/37/33 + same CASE_IDs True: MATCH "Comparison with TIMS's own ranking"; CHK 28-31.
+
+\paragraph{Features.} The SPF uses only attributes every OSM city has: highest road class at the
+intersection (primary, secondary, tertiary; residential is the reference), four or more legs, traffic
+signal, maximum lanes (with a missing-lanes flag) and $\log(1+\text{marked crosswalks})$. An optional
+exposure variant adds $\log(1+\text{K--12 schools within 1/4 mile})$ and, where a bus layer exists
+(Temple City only), $\log(1+\text{bus stop poles within 1/4 mile})$.
+% src: src/risk_model.py SPF_FEATURES, EXPOSURE_FEATURES, spf_matrix().
+
+\section{Method}
+
+\paragraph{Safety performance function.} For intersection $i$ with feature vector $x_i$ and $T$ years of
+history, the crash count is modeled as negative binomial (NB2),
+\begin{equation}
+y_i \sim \mathrm{NB}(\mu_i,\alpha),\qquad \mu_i = T\exp(\beta_0 + x_i^\top\beta),\qquad
+\mathrm{Var}(y_i)=\mu_i+\alpha\mu_i^2,
+\end{equation}
+fit by maximum likelihood on standardized features with a small ridge penalty (1.0) on the slopes
+\citep{lord2010}. No crash history enters $x_i$.
+% src: src/risk_model.py fit_nb(), RIDGE = 1.0.
+
+\paragraph{Empirical Bayes.} Following the HSM \citep{hsm2010,hauer2002}, the EB estimate blends the SPF
+prediction with the observed count $y_i$:
+\begin{equation}
+w_i = \frac{1}{1+\alpha\mu_i},\qquad \hat N_i^{\mathrm{EB}} = w_i\,\mu_i + (1-w_i)\,y_i .
+\end{equation}
+Intersections with little expected traffic lean on the SPF; busy intersections with long records lean on
+their own history. The risk score is $\hat N_i^{\mathrm{EB}}/T$ (expected injury crashes per year), shown to
+the public as a 0--100 percentile within the city.
+
+\paragraph{KSI share and the 2017 reporting shift.} KSI crashes are too rare per intersection to model
+directly, so expected KSI crashes are $\hat N_i^{\mathrm{EB}}$ times a city-wide KSI share. In the Temple City
+TIMS data that share jumps from 2.5\% of injury crashes in 2015--2017 to 9.3\% from 2018 on
+(Figure~\ref{fig:ksi}), consistent with a change in how serious injuries are coded rather than a real
+fourfold change in severity. We therefore estimate the share only from train years $\geq 2018$ (8.9\% for
+Temple City). The pooled CCRS series for the 20 other cities shows a smaller step (4.5\% in 2016 to 6.2\% in
+2018, then about 8\% from 2020), so the shift is visible in both sources but its size differs. A per-intersection
+KSI share with beta-binomial shrinkage (prior strength 10 crashes) was a candidate and was rejected on the
+inner split (below).
+% src: 2.5% / 9.3%: NUM ksi_share_tims_pre2018 = 0.0246, ksi_share_tims_2018on = 0.0929. 8.9%: VAL ("city-wide KSI share (train) = 8.9%").
+% src: CCRS pooled 4.5% (2016), 6.2% (2018), ~8% 2020-26: NUM ksi_share_ccrs_pooled. KSI_ERA_START = 2018, PRIOR_N = 10: src/risk_model.py.
+% NOTE for Dante: the "reporting change" cause is the repo's working hypothesis (src/risk_model.py docstring). Find a citation
+% (e.g. the switch to the newer injury codes 5/6/7, README "How the numbers are made") before submitting.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{fig_ksi_share_by_year.pdf}
+\caption{KSI share of injury crashes by year. The model's expected-KSI share uses only years from 2018 on.}
+\label{fig:ksi}
+\end{figure}
+
+\paragraph{Model selection and validation design.} Each city has a train window (2015--2021 for Temple City
+TIMS, 2016--2021 for CCRS) and a test window (1 Jan 2022 to mid-2026). \emph{Model selection} uses only the
+train years: fit on the first years (Temple City: 2015--2018) and check on the last three (2019--2021).
+The final model is refit on all train years and scored once against the test years. The unit is the
+intersection; the outcome is whether it had at least one KSI crash in the test window. Baselines are
+(i) past injury crash count, (ii) past KSI count, and (iii) the SPF alone. Metrics: ROC-AUC; PR-AUC (average
+precision with tied scores treated as one block); top-10 and top-20 hits and share of test KSI crashes
+(ties at the cut broken at random, averaged over 500 draws, so a tie-heavy baseline gets no lucky order);
+calibration of predicted versus observed counts; and 2,000 bootstrap resamples of intersections for 95\%
+intervals on the score-minus-baseline difference. The base design, including the 21-city comparison, was
+fixed on Temple City before any other city was run; the exposure variant below was tried afterward.
+% src: all design details: VAL "Setup" paragraph + src/risk_model.py (INNER_TEST_YEARS = 3, N_BOOT = 2000, top_k draws = 500).
+
+\paragraph{Exposure variant.} The schools/bus features were added with a rule written before running:
+keep them only if they beat the base SPF on Temple City's selection split on \emph{both} ROC-AUC and PR-AUC.
+
+\section{Results}
+
+\subsection{Temple City}
+
+The train window holds 603 matched injury crashes (35 KSI); the test window (4.49 years) holds 348 crashes
+and 34 KSI crashes at 28 of 432 intersections, a base rate of 6.5\%. On the selection split (17 positive
+intersections), the EB score and the per-corner KSI variant tie on ROC-AUC (0.886) but the EB score wins on
+PR-AUC (0.264 vs 0.230), so the simpler EB score was kept. The exposure features passed their rule by a
+small margin (base SPF 0.875 / 0.258, with exposure 0.886 / 0.264) and are in the Temple City model.
+% src: 603 / 35 / 4.49 / 348 / 34 / 28 / 6.5% / 17 positives / 0.886, 0.264, 0.230: VAL "Temple City" section.
+% src: 0.875 / 0.258 -> 0.886 / 0.264: EXP "Temple City selection split".
+
+\begin{table}[t]
+\centering\small
+\caption{Temple City, test years 2022--mid 2026. Outcome: $\geq$1 KSI crash at the intersection. Top-$k$ share = share of the 34 test KSI crashes at the $k$ highest-ranked intersections.}
+\label{tab:tc}
+\begin{tabular}{lccccc}
+\toprule
+Ranking & ROC-AUC & PR-AUC & Top-10 share & Top-20 share & Spearman (test crashes) \\
+\midrule
+Past crash count        & 0.854 & 0.374 & 22\% & 36\% & 0.599 \\
+Past KSI count          & 0.642 & 0.201 & 21\% & 30\% & 0.328 \\
+SPF only (no history)   & 0.880 & 0.343 & 12\% & 38\% & 0.519 \\
+EB $\times$ per-corner KSI share (rejected) & 0.882 & 0.393 & 24\% & 38\% & 0.541 \\
+\textbf{EB risk score}  & \textbf{0.883} & \textbf{0.419} & 21\% & 35\% & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{table}
+% src: every cell: VAL Temple City results table (also outputs/model_validation.json models.*).
+
+Table~\ref{tab:tc} and Figure~\ref{fig:rocpr} give the test results. The EB score has the best ROC-AUC
+(0.883) and PR-AUC (0.419). Against the past-count baseline, the PR-AUC gain is solid: the bootstrap
+difference is +0.015 to +0.081 and the score is ahead in 100\% of resamples. The ROC-AUC gain is \emph{not}
+significant: the difference interval is $-0.023$ to +0.080 (score ahead in 87\% of resamples). Notice also
+that the SPF alone, which uses no crash history at all, nearly matches the score on ROC-AUC (0.880): most of
+the ranking signal in this city comes from what an intersection \emph{is} (arterial, signalized, four legs),
+not from its record. Short lists are where the method gives the least: the score's top 20 catch 35\% of test
+KSI crashes, the raw count's top 20 catch 36\%.
+% src: bootstrap: VAL "Bootstrap (2000 resamples)" line. Top-20 35% vs 36%: VAL table / "Verdict".
+% src: recomputed ROC/PR in the figure match VAL exactly (make_figs.py asserts this): NUM tc_recomputed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_roc_pr_temple_city.pdf}
+\caption{Temple City test-period ROC and precision-recall curves for the EB score, past crash count and SPF only. Grey line in the right panel: base rate (28 of 432 intersections).}
+\label{fig:rocpr}
+\end{figure}
+
+\paragraph{Calibration.} Using train-period rates times test-period years with no trend adjustment, the
+model predicts 387 injury crashes against 348 observed (observed/predicted 0.90) and 34.4 KSI crashes against
+34 observed. Figure~\ref{fig:cal} shows predicted KSI probabilities track observed shares across bins, from
+1.0\% predicted vs 0.8\% observed in the lowest bin (244 intersections) to 43.2\% vs 44.4\% in the highest
+(36 intersections). Mean absolute error per intersection is 0.57 crashes for EB, 0.56 for the naive past rate
+and 0.68 for the SPF alone, so EB does not beat the naive rate on per-site count error even though it ranks
+better.
+% src: 387 / 348 / 0.90 / 34.4 / 34 / bins / MAE 0.57, 0.56, 0.68: VAL "Calibration" paragraph + tables.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_calibration_temple_city.pdf}
+\caption{Temple City calibration, test years. Left: predicted vs observed probability of $\geq$1 KSI crash, by bin (bars: $\pm1.96$ binomial s.e.). Right: predicted vs observed injury crashes by quintile of prediction (log scale).}
+\label{fig:cal}
+\end{figure}
+
+\paragraph{Fitted SPF.} Overdispersion is $\alpha = 0.545$. Rate ratios per unit change: primary road
+17.5, secondary 13.0, tertiary 2.83 (vs residential), four legs 3.04, signal 1.32, per lane 1.12,
+crosswalks 1.38, schools within 1/4 mile 0.88, bus stops within 1/4 mile 0.79.
+% src: VAL "SPF overdispersion alpha = 0.545 ... Rate ratios" line.
+
+\subsection{Twenty more cities}
+
+Figure~\ref{fig:cities} shows every city. Across the 21 cities (Temple City from TIMS plus 20 CCRS
+cities; the CCRS copy of Temple City is excluded from counts) the score beats past crash count on ROC-AUC in 19
+(median gain +0.037; one-sided sign test $p = 0.0001$) and on PR-AUC in 20 (median +0.024). Dropping Temple
+City, the design city, leaves 18 of 20 ($p = 0.0002$). Test ROC-AUC ranges from 0.745 (Baldwin Park) to 0.949
+(Sierra Madre, only 4 positive intersections). The per-city bootstrap interval for the ROC-AUC gain excludes
+zero in only 7 of 21 cities, so the strong pooled result comes from consistent small gains, not from large gains in
+any one place. The two losses (La Puente, Sierra Madre) are small and both intervals include zero.
+% src: 19 of 21, +0.037, p = 0.0001, 20 of 21, +0.024: ALL "Across 21 independent cities"; NUM cities.
+% src: 18 of 20, p = 0.0002: NUM cities.sgv_only (0.000201). 0.745 / 0.949 / 4 positives: ALL table. 7 of 21: NUM cities.auc_diff_ci_excludes_zero.
+
+The second-source check agrees: Temple City from CCRS gives ROC-AUC 0.854 vs 0.791 for the baseline, with
+a gain interval of +0.009 to +0.120.
+% src: ALL "Temple City (CCRS)" section.
+
+\textbf{Top-20 lists are a tie.} For the share of test KSI crashes caught by the 20 highest-ranked intersections,
+the score is ahead of past crash count in 6 cities, within half a point in 5 and behind in 10, with a median
+difference of 0.0 points. A city that only ever looks at its top 20 would get about the same list from either
+method. The score's advantage is in ordering the long middle of the distribution.
+% src: ALL "Top-20 share ... score ahead in 6, tied (within 0.5 pt) in 5, behind in 10 (median -0.0 pts)".
+
+\textbf{Exposure features did not travel.} In the 20 SGV cities, where only the schools feature is
+available, adding it raised test ROC-AUC in 10 and PR-AUC in 12, a coin flip. In Temple City the exposure
+model's test ROC-AUC and PR-AUC (0.883, 0.419) are essentially the base model's (0.884, 0.418). Its rate ratios
+are below 1 (schools 0.88, bus stops 0.79), which says more crashes happen \emph{away} from schools and bus
+stops once road class and signals are held fixed. We do not read these as causal: stops and schools sit on the
+same arterials the class variables already capture, and without pedestrian volumes the model cannot separate
+exposure from risk. Only Temple City uses the variant.
+% src: 10 of 20 / 12 of 20 / 0.884 -> 0.883 / 0.418 -> 0.419 / 0.88 / 0.79: EXP.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{fig_city_auc.pdf}
+\caption{Test-period ROC-AUC by city: EB score (filled) vs past crash count (open). Right: gain with its bootstrap 95\% interval. Numbers in parentheses: intersections with a test-period KSI crash.}
+\label{fig:cities}
+\end{figure}
+
+\section{Limitations}
+
+\begin{itemize}\itemsep1pt
+\item \textbf{No traffic volumes.} HSM SPFs are functions of major- and minor-road AADT. Ours use road class,
+lanes and signals as stand-ins, so ``expected crashes'' partly means ``expected traffic.'' This is the biggest
+gap and the first thing to fix if a city shares counts.
+\item \textbf{Small, rare outcomes.} Temple City has 28 positive intersections in the test window and 17 in the
+selection split, so differences of a few hundredths in AUC are within noise; the exposure variant passed its rule by
+that kind of margin.
+\item \textbf{Top-$k$ parity.} The headline ranking gain does not show up in the short lists a city actually acts
+on. A fair one-line summary is ``as good as raw counts at the top, better in the middle, with less
+regression-to-the-mean risk.''
+\item \textbf{Not independent cities.} The 21 cities are neighbors that share arterials, a data source and
+coding practice. The sign test treats them as independent trials and overstates the certainty of the pooled result.
+\item \textbf{The KSI shift.} The 2018 cut-off removes the step in Temple City's KSI share, but CCRS shows a
+different, later rise. A misjudged share scales expected-KSI numbers but does not change any ranking.
+\item \textbf{Geometry from OSM.} Lanes are missing for some intersections, and crosswalk tags are uneven.
+Circle buffers (1/4 mile straight-line) stand in for walk sheds in the exposure features and school briefs, which
+overcounts across barriers such as freeways and rail lines.
+\item \textbf{Stationarity.} Calibration assumes 2015--2021 rates hold in 2022--2026; the COVID-era dip
+(Temple City had 67 and 62 crashes in 2020 and 2021 against 106 in 2019) sits inside the train window.
+\end{itemize}
+% src: 28 / 17: VAL. 106 / 67 / 62 crashes by year: CHK check 9.
+
+\section{Application}
+
+The scores are published, not just reported. For Temple City, all 432 eligible intersections have a score,
+and 185 one-page printable intersection reports plus 18 corridor reports show crash history by year, who was
+hurt, time of day, top causes and nearby schools and bus stops, alongside the score and the SPF's
+``potential for safety improvement'' (EB minus SPF). The same code builds report pages for every configured city
+(5,849 pages for 22 configs). A Safe Routes to School module ranks 326 schools in 21 cities by weekday 2--6\,PM
+crashes that hurt someone aged 17 or under within 1/2 mile, pooling crashes across city lines; 313 of 326
+schools have at least one. The top school, an elementary school in El Monte, has 30 such crashes within 1/2 mile,
+7 of them within 1/4 mile. Pages show months and hours only, never dates or report numbers.
+% src: 432 / 185 / 18 / 5,849 / 22 configs: PROG (risk-report entry). Excess = EB - SPF: src/risk_model.py score().
+% src: 326 / 21 cities / 2-6 PM / 313 of 326 / 30 within 1/2 mi, 7 within 1/4: PROG (safer-expand) + SR (h.after_kid 30, q.after_kid 7).
+
+\section{Reproducibility}
+
+Adding a city is one TOML file (name, data folder, optional school and bus layers, train and test years,
+an exposure flag). One command reruns the validation for every configured city and writes the Markdown and JSON
+reports this paper quotes; figures come from a script that recomputes the Temple City curves and asserts they match
+the published numbers. Row-level crash data and generated reports are not committed because they contain police
+case numbers, but both sources are public and the download steps are documented. Code: \url{https://github.com/donnib0i/safer-temple-city}.
+% src: config/cities/*.toml (22 files); `make risk-all`; docs/paper/make_figs.py; .gitignore (data/raw, data/processed, outputs).
+
+\section{Conclusion}
+
+A Highway Safety Manual--style empirical Bayes score, built from free crash records and OpenStreetMap with no
+traffic counts, ranks future KSI intersections better than raw crash counts in 19 of 21 nearby cities, and it is
+well calibrated in total. The gain per city is small, often within noise, and it disappears in top-20 lists. For a
+small city that means the score is a sound, cheap replacement for a crash-count ranking in an SS4A or HSIP
+application, not a discovery engine. The next steps are traffic counts, street-network walk sheds instead of
+circles, and a before-after check once treated intersections have a few years of new data.
+% src: 19 of 21: ALL. "well calibrated in total" = 34.4 vs 34 KSI, 387 vs 348 crashes: VAL.
+
+\paragraph{AI use statement.} \textit{[Dante: edit to match what you actually did.]} The data pipeline,
+validation code and first draft of this paper were written with the help of an AI coding assistant (Anthropic
+Claude). The author directed the analysis, set the validation rules, checked the outputs and is responsible for
+all content. Every number is generated by the code, not typed by hand.
+
+\small\setlength{\bibsep}{2pt}
+\begin{thebibliography}{12}
+\bibitem[AASHTO(2010)]{hsm2010} American Association of State Highway and Transportation Officials. 2010. \textit{Highway Safety Manual}, 1st ed. Washington, DC: AASHTO.
+\bibitem[Boeing(2017)]{boeing2017} Boeing, G. 2017. ``OSMnx: New Methods for Acquiring, Constructing, Analyzing, and Visualizing Complex Street Networks.'' \textit{Computers, Environment and Urban Systems} 65: 126--139. doi:10.1016/j.compenvurbsys.2017.05.004.
+\bibitem[Caltrans(2026)]{lrsm2026} California Department of Transportation. 2026. \textit{Local Roadway Safety: A Manual for California's Local Road Owners}, Version 1.8.
+\bibitem[CHP(2025)]{ccrs} California Highway Patrol. California Crash Reporting System (CCRS) open data. data.ca.gov. Accessed Dec 2026.
+\bibitem[Cheng and Washington(2005)]{cheng2005} Cheng, W., and S. P. Washington. 2005. ``Experimental Evaluation of Hotspot Identification Methods.'' \textit{Accident Analysis \& Prevention} 37 (5): 870--881.
+\bibitem[FHWA(2013)]{fhwa2013} Preston, H., R. Storm, J. Dowds Bennett, and B. Wemple. 2013. \textit{Systemic Safety Project Selection Tool}. FHWA-SA-13-019. Federal Highway Administration.
+\bibitem[Hauer(1997)]{hauer1997} Hauer, E. 1997. \textit{Observational Before-After Studies in Road Safety}. Oxford: Pergamon.
+\bibitem[Hauer et al.(2002)]{hauer2002} Hauer, E., D. W. Harwood, F. M. Council, and M. S. Griffith. 2002. ``Estimating Safety by the Empirical Bayes Method: A Tutorial.'' \textit{Transportation Research Record} 1784: 126--131. doi:10.3141/1784-16.
+\bibitem[Lord and Mannering(2010)]{lord2010} Lord, D., and F. Mannering. 2010. ``The Statistical Analysis of Crash-Frequency Data: A Review and Assessment of Methodological Alternatives.'' \textit{Transportation Research Part A} 44 (5): 291--305.
+\bibitem[Persaud and Lyon(2007)]{persaud2007} Persaud, B., and C. Lyon. 2007. ``Empirical Bayes Before-After Safety Studies: Lessons Learned from Two Decades of Experience and Future Directions.'' \textit{Accident Analysis \& Prevention} 39 (3): 546--555.
+\bibitem[SafeTREC()]{tims} SafeTREC, UC Berkeley. Transportation Injury Mapping System (TIMS). \url{https://tims.berkeley.edu}. Accessed Oct 2026.
+\bibitem[USDOT()]{ss4a} U.S. Department of Transportation. Safe Streets and Roads for All (SS4A) Grant Program. \url{https://www.transportation.gov/grants/SS4A}.
+\end{thebibliography}
+% NOTE: Hauer 2002 page range 126-131 and Persaud & Lyon issue (3) are from memory, not the search results; check on the DOI pages.
+% FHWA 2013 and Persaud 2007 are not yet cited in the text: cite them in a related-work paragraph or drop (see related_work.md).
+
+\end{document}
