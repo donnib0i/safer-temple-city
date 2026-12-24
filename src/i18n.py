@@ -393,7 +393,7 @@ for _table in (CAUSES, COLLISION_TYPES, SEVERITY, SCHOOL_TYPES, DIRECTIONS):
 
 
 def js_strings(lang: str) -> str:
-    return json.dumps(JS[lang], ensure_ascii=False)
+    return json.dumps(dict(JS[lang], **NUDGE[lang]), ensure_ascii=False)
 
 
 def switcher(current: str, page: str = "") -> list[dict]:
@@ -444,3 +444,28 @@ LANDING = {
 }
 for _lang in LANGS:
     assert set(LANDING[_lang]) == set(LANDING["en"]), _lang
+
+
+# "Pass it on" strip under every landing page: share link + printable flyer.
+SHARE = {
+    "en": dict(h="Know a family who walks home from school?", p="Send them the map, or print a flyer for a school, library or bulletin board.",
+               share="Share the map", copylink="Copy link", copied="Link copied", flyer="Print a flyer (PDF, 5 languages)"),
+    "zh-hant": dict(h="認識走路放學回家的家庭嗎？", p="把地圖傳給他們，或印一張傳單貼在學校、圖書館或公告欄。",
+                    share="分享地圖", copylink="複製連結", copied="已複製連結", flyer="列印傳單（PDF，五種語言）"),
+    "zh-hans": dict(h="认识走路放学回家的家庭吗？", p="把地图发给他们，或打印一张传单贴在学校、图书馆或公告栏。",
+                    share="分享地图", copylink="复制链接", copied="已复制链接", flyer="打印传单（PDF，五种语言）"),
+    "vi": dict(h="Bạn biết gia đình nào đi bộ từ trường về nhà?", p="Gửi bản đồ cho họ, hoặc in tờ rơi dán ở trường, thư viện hay bảng thông báo.",
+               share="Chia sẻ bản đồ", copylink="Sao chép liên kết", copied="Đã sao chép", flyer="In tờ rơi (PDF, 5 ngôn ngữ)"),
+    "es": dict(h="¿Conoce a una familia que camina de la escuela a casa?", p="Envíeles el mapa, o imprima un volante para una escuela, biblioteca o tablero de anuncios.",
+               share="Compartir el mapa", copylink="Copiar enlace", copied="Enlace copiado", flyer="Imprimir un volante (PDF, 5 idiomas)"),
+}
+
+
+# Map: ask for a note (panel card text lives in site_src/map_panel; these are for the one-time nudge).
+NUDGE = {
+    'en': dict(nudgeQ='Did the map help? A short note helps me improve it.', nudgeGo='Leave a short note', nudgeClose='Close'),
+    'zh-hant': dict(nudgeQ='這個地圖有幫助嗎？留下簡短留言，幫我把它做得更好。', nudgeGo='留下簡短留言', nudgeClose='關閉'),
+    'zh-hans': dict(nudgeQ='这个地图有帮助吗？留下简短留言，帮我把它做得更好。', nudgeGo='留下简短留言', nudgeClose='关闭'),
+    'vi': dict(nudgeQ='Bản đồ có giúp ích không? Vài dòng nhận xét giúp tôi làm nó tốt hơn.', nudgeGo='Để lại vài dòng', nudgeClose='Đóng'),
+    'es': dict(nudgeQ='¿Le sirvió el mapa? Una nota breve me ayuda a mejorarlo.', nudgeGo='Dejar una nota breve', nudgeClose='Cerrar'),
+}
