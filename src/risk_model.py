@@ -57,6 +57,9 @@ TOP_K = (10, 20)
 # SPF features: things every OSM-built city has. No crash history goes in here.
 SPF_FEATURES = ["class_primary", "class_secondary", "class_tertiary", "four_legs", "signalized",
                 "lanes", "lanes_missing", "crosswalks"]
+# Walking exposure (config `exposure = true`): log(1 + count within 1/4 mile). Added Dec 23 2026 for Temple City
+# after it beat the base SPF on the model-selection split (src/exposure_experiment.py, docs/model_validation.md).
+EXPOSURE_FEATURES = ["schools_qmi", "bus_qmi"]
 
 
 # --------------------------------------------------------------------------- config + data
@@ -71,6 +74,7 @@ class City:
     train: tuple[int, int]
     test: tuple[int, int]
     publish: bool
+    exposure: bool = False
 
 
 def _path(p: str | None) -> Path | None:
@@ -88,7 +92,7 @@ def load_city(slug: str) -> City:
     return City(c["name"], c["slug"], c.get("source", ""), _path(c["processed_dir"]),
                 _path(c.get("schools")), _path(c.get("bus_stops")),
                 tuple(c.get("train", [2015, 2021])), tuple(c.get("test", [2022, 2026])),
-                bool(c.get("publish", False)))
+                bool(c.get("publish", False)), bool(c.get("exposure", False)))
 
 
 def all_slugs() -> list[str]:
@@ -106,7 +110,26 @@ def load_frames(city: City) -> dict[str, pd.DataFrame]:
     crashes = crashes.merge(matched, on="CASE_ID", how="left")
     inters = inters.merge(counts, on="intersection_id", how="left")
     inters = inters[inters["match_eligible"].fillna(False)].reset_index(drop=True)
+    if city.exposure:
+        inters = pd.concat([inters, exposure_features(city, inters)], axis=1)
     return {"crashes": crashes, "inters": inters, "victims": victims}
+
+
+def exposure_features(city: City, inters: pd.DataFrame) -> pd.DataFrame:
+    """log(1 + K-12 schools / bus stop poles within 1/4 mile), from the city's configured layers."""
+    import risk_report as rr        # local import: risk_report imports this module
+    out = pd.DataFrame(index=inters.index)
+    for name, path, kind in (("schools_qmi", city.schools, "schools"), ("bus_qmi", city.bus_stops, "bus")):
+        pts = rr.load_points(path, kind)
+        if pts is None:
+            continue
+        vals = []
+        for _, r in inters.iterrows():
+            xy = (r["x_ft"], r["y_ft"]) if pd.notna(r.get("x_ft")) else None
+            near = rr.nearby(pts, r["lat"], r["lon"], rr.SCHOOL_FT, xy)
+            vals.append(len({p["pole"] for p in near}) if kind == "bus" else len(near))
+        out[name] = np.log1p(np.array(vals, float))
+    return out
 
 
 def window_years(crashes: pd.DataFrame, y0: int, y1: int) -> tuple[float, pd.Timestamp, pd.Timestamp]:
@@ -128,7 +151,10 @@ def spf_matrix(inters: pd.DataFrame) -> pd.DataFrame:
     X["lanes_missing"] = lanes.isna().astype(float)
     X["lanes"] = lanes.fillna(2.0)                           # OSM default for an untagged 2-way street
     X["crosswalks"] = np.log1p(inters["marked_crosswalks"].fillna(0).astype(float))
-    return X[SPF_FEATURES]
+    extra = [c for c in EXPOSURE_FEATURES if c in inters.columns]
+    for c in extra:
+        X[c] = inters[c].astype(float)
+    return X[SPF_FEATURES + extra]
 
 
 def counts_in(crashes: pd.DataFrame, inters: pd.DataFrame, lo, hi) -> pd.DataFrame:
@@ -168,17 +194,19 @@ class Fit:
     sd: np.ndarray
     years: float
     ksi_share: float          # city-wide KSI share of crashes in the window, years >= KSI_ERA_START
+    features: list[str]
 
 
 def fit(inters: pd.DataFrame, hist: pd.DataFrame, years: float,
         hist_recent: pd.DataFrame | None = None) -> Fit:
-    X = spf_matrix(inters).to_numpy(float)
+    Xdf = spf_matrix(inters)
+    X = Xdf.to_numpy(float)
     m, s = X.mean(0), X.std(0)
     s[s == 0] = 1.0
     beta, alpha = fit_nb((X - m) / s, hist["n"].to_numpy(float), np.full(len(X), math.log(years)))
     rec = hist_recent if hist_recent is not None else hist
     ksi_share = rec["ksi"].sum() / max(rec["n"].sum(), 1)
-    return Fit(beta, alpha, m, s, years, float(ksi_share))
+    return Fit(beta, alpha, m, s, years, float(ksi_share), list(Xdf.columns))
 
 
 def score(inters: pd.DataFrame, hist: pd.DataFrame, f: Fit) -> pd.DataFrame:
@@ -209,12 +237,12 @@ def drivers(inters: pd.DataFrame, f: Fit) -> pd.DataFrame:
     """Each SPF feature's multiplicative effect on the typical rate, vs this city's average intersection."""
     X = spf_matrix(inters).to_numpy(float)
     contrib = ((X - f.mean) / f.sd) * f.beta[1:]
-    return pd.DataFrame(np.exp(contrib), columns=SPF_FEATURES, index=inters.index)
+    return pd.DataFrame(np.exp(contrib), columns=f.features, index=inters.index)
 
 
 def coef_table(f: Fit) -> list[tuple[str, float]]:
     """Rate ratio for a 1-unit change in each raw feature (lanes: per lane; crosswalks: per log1p)."""
-    return [(k, float(math.exp(b / s))) for k, b, s in zip(SPF_FEATURES, f.beta[1:], f.sd)]
+    return [(k, float(math.exp(b / s))) for k, b, s in zip(f.features, f.beta[1:], f.sd)]
 
 
 # --------------------------------------------------------------------------- metrics
@@ -414,7 +442,10 @@ def fmt_report(results: list[dict]) -> str:
         L += ["", "| predicted P(>=1 KSI crash in test) | intersections | mean predicted | observed share |", "|---|---|---|---|"]
         for lab, k, p, o in r["cal_p"]:
             L.append(f"| {lab} | {k} | {p:.1%} | {o:.1%} |")
-        L += ["", f"SPF overdispersion alpha = {r['alpha']:.3f}; city-wide KSI share (train) = {r['ksi_share']:.1%}. "
+        exp_used = [k for k, _ in r["coefs"] if k in EXPOSURE_FEATURES]
+        L += ["", (f"This city's SPF also has walking-exposure features ({', '.join(exp_used)}: log(1 + count within 1/4 mile)); "
+                   "they won the model-selection split, see the model-upgrade section. " if exp_used else "") +
+              f"SPF overdispersion alpha = {r['alpha']:.3f}; city-wide KSI share (train) = {r['ksi_share']:.1%}. "
               "Rate ratios (per unit of each feature, others held fixed): " +
               ", ".join(f"{k} {v:.2f}" for k, v in r["coefs"]) + ".", ""]
     return "\n".join(L) + "\n"

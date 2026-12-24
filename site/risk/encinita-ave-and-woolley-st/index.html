@@ -101,7 +101,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }</style>
 
-<meta name="description" content="Risk score 21/100 for Encinita Ave &amp; Woolley St, Temple City: 1 injury crashes, 0 killed or seriously injured (Jan 2015 – Jun 2026).">
+<meta name="description" content="Risk score 22/100 for Encinita Ave &amp; Woolley St, Temple City: 1 injury crashes, 0 killed or seriously injured (Jan 2015 – Jun 2026).">
 <meta name="author" content="Dante Fernandez">
 <meta name="theme-color" content="#2b2e33">
 <meta name="color-scheme" content="light">
@@ -125,7 +125,7 @@ header.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);
   padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
 .sign:hover{color:#fff;background:var(--sign-2)}
-header.top nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:15px}
+header.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
 header.top nav a{color:var(--ink);text-decoration:none} header.top nav a:hover{color:var(--sign)}
 .kicker{font-weight:700;color:var(--sign);margin:0 0 8px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
 h1{font:800 clamp(2rem,5vw,3.2rem)/1.04 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
@@ -175,6 +175,8 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 @media print{
   body{background:#fff;font-size:11px}
   header.top,.print,.chips{display:none}
+  .head{grid-template-columns:1fr auto}.score{text-align:right}.score span,.meter{margin-left:auto}
+  .why{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.near{grid-template-columns:repeat(2,minmax(0,1fr))}
   .report{padding:0;border-radius:0;max-width:none}
   h1{font-size:26px}.score b{font-size:44px}
   .why p{font-size:12px}.why li,table.t,.near ul,.bar{font-size:11px}
@@ -191,7 +193,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 <body>
 <header class="top"><div class="wrap">
   <a class="sign" href="/">Safer Temple City</a>
-  <nav aria-label="Main"><a href="/risk/">Risk scores</a><a href="/map/">Crash map</a></nav>
+  <nav aria-label="Main"><a href="/risk/">Risk scores</a><a href="/schools/">Schools</a><a href="/sgv/">SGV cities</a><a href="/map/">Crash map</a></nav>
 </div></header>
 <main>
 
@@ -204,9 +206,9 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
     </div>
     
     <div class="score num">
-      <b>21<small>/100</small></b>
-      <div class="meter" aria-hidden="true"><i style="width:21%"></i></div>
-      <span>Rank 338 of 432 intersections in Temple City</span>
+      <b>22<small>/100</small></b>
+      <div class="meter" aria-hidden="true"><i style="width:22%"></i></div>
+      <span>Rank 334 of 432 intersections in Temple City</span>
     </div>
     
   </div>
@@ -218,7 +220,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
       <b>0.02</b> injury crashes a year here, <b>1.5×</b> the
       <b>0.01</b> a year that's typical for its type.
       The score is 91% “typical for its type” and 9% “its own record”:
-      the more crashes a place has, the more its own record counts. Its expected rate is higher than 21% of the city's other intersections.</p>
+      the more crashes a place has, the more its own record counts. Its expected rate is higher than 22% of the city's other intersections.</p>
     <ul aria-label="What the typical rate is based on">
       <li>Busiest road here is residential streets only</li><li>No traffic signal</li><li>3-way intersection</li><li>Up to 2 lanes on the widest street (OpenStreetMap)</li><li>No marked crosswalks mapped</li>
     </ul>
@@ -283,14 +285,16 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 
 </main>
 <footer><div class="wrap">
+  
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88
   (sorting by past crash count: 0.85), and beat that baseline in 19 of 21 San Gabriel Valley cities.</p>
   <p><b>Data.</b> UC Berkeley TIMS (SWITRS), injury crashes, Jan 2015 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
   and there are no traffic counts here, so a busy corner scores high partly because more people use it. Years and hours only, never exact dates or report numbers.</p>
+  
   <p>Built by Dante Fernandez. A personal project, not affiliated with the City of Temple City. <a href="/">safer-temple-city.com</a></p>
 </div></footer>
 </body>

@@ -1,0 +1,90 @@
+{% extends "_base.html.j2" %}
+{% block title %}Safe Routes to School · crashes near {{ N | n }} San Gabriel Valley schools{% endblock %}
+{% block description %}{{ N | n }} schools in {{ n_cities }} San Gabriel Valley cities, ranked by weekday after-school crashes that hurt a kid within half a mile ({{ period }}). A printable one-page safety brief for each school.{% endblock %}
+{% block nav %}<a href="/risk/">Risk scores</a>{% endblock %}
+{% block style %}
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,36px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.proof b{display:block;font:800 clamp(1.8rem,3.4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em}
+.proof span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+section.block{padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--concrete-2)}
+table.rank{width:100%;border-collapse:collapse;font-size:15px;background:var(--paint);border-radius:12px;overflow:hidden}
+table.rank th,table.rank td{text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--concrete)}
+table.rank th{font-size:13px;color:var(--muted);font-weight:600}
+table.rank td.n,table.rank th.n{text-align:right}
+table.rank td.s{font-weight:800;font-size:17px;width:3.5em}
+table.rank tr:last-child td{border-bottom:0}
+table.rank .sub{display:block;font-size:13px;color:var(--muted)}
+details{margin-top:10px;background:var(--paint);border-radius:12px;padding:4px 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+summary span{font-weight:400;color:var(--muted);font-size:14px}
+details table.rank{border-radius:0}
+.method{font:400 1.02rem/1.65 var(--serif);max-width:44em}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.jump a{font-size:13px;font-weight:600;text-decoration:none;background:var(--paint);color:var(--ink);padding:4px 10px 3px;border-radius:99px}
+@media (max-width:700px){.proof{grid-template-columns:1fr}table.rank .hide-s{display:none}}
+{% endblock %}
+{% block main %}
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Safe Routes to School</p>
+    <h1>Which schools have the most crashes hurting kids on the walk home?</h1>
+    <p class="lede">Every school in {{ n_cities }} San Gabriel Valley cities, ranked by police-reported crashes that hurt a kid within
+      half a mile on weekday afternoons (2–6 PM). Each school gets a one-page brief to print for a principal, a PTA meeting, a city council
+      comment or a grant application: crashes nearby, when they happen, and the riskiest intersections on the way to school.</p>
+    <div class="proof num">
+      <div><b>{{ N | n }}</b><span>public and private schools (California Dept. of Education list) in {{ n_cities }} cities</span></div>
+      <div><b>{{ with_any | n }}</b><span>had at least one weekday 2–6 PM crash that hurt a kid within ½ mile, {{ period }}</span></div>
+      {% if lead %}<div><b>{{ lead.h.after_kid }}</b><span>the most for one school: <a href="{{ base }}/{{ lead.slug }}/">{{ lead.name }}</a>, {{ lead.city_name }}</span></div>{% endif %}
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="top-h">
+    <h2 id="top-h">Most after-school crashes hurting kids nearby</h2>
+    <table class="rank num">
+      <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n" title="weekday 2-6 PM crashes that hurt a kid within half a mile">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th><th scope="col" class="n hide-s">All injury crashes ≤ ½ mi</th></tr></thead>
+      <tbody>{% for x in top %}
+        <tr><td class="s">{{ x.rank }}</td><td><a href="{{ base }}/{{ x.slug }}/">{{ x.name }}</a>{% if x.cover_h < 0.9 %} †{% endif %}<span class="sub">{{ x.city_name }} · {{ x.kind }}{% if x.grades %} · {{ x.grades }}{% endif %}</span></td><td class="n">{{ x.h.after_kid }}</td><td class="n hide-s">{{ x.q.after_kid }}</td><td class="n hide-s">{{ x.h.wb_ksi }}</td><td class="n hide-s">{{ x.h.n | n }}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    <p class="muted">Big counts mostly mean busy arterials near campus, not that the school itself is unsafe. Circles overlap, so schools close together share crashes; don't add them up. † under 90% of the ½-mile circle has crash data (unincorporated county areas aren't covered), so the count is a minimum.</p>
+  </section>
+
+  <section class="block" aria-labelledby="city-h">
+    <h2 id="city-h">Every school, by city</h2>
+    <ul class="jump">{% for slug, name, rows in cities %}<li><a href="#{{ slug }}">{{ name }}</a></li>{% endfor %}</ul>
+    {% for slug, name, rows in cities %}
+    <details id="{{ slug }}">
+      <summary>{{ name }} <span>· {{ rows | length }} school{{ 's' if rows|length != 1 }}{% if city_urls.get(slug) %} · <a href="{{ city_urls[slug] }}">intersection risk scores</a>{% endif %}</span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>{% for x in rows %}
+          <tr><td class="s">{{ x.city_rank }}</td><td><a href="{{ base }}/{{ x.slug }}/">{{ x.name }}</a>{% if x.cover_h < 0.9 %} †{% endif %}<span class="sub">{{ x.kind }}{% if x.grades %} · {{ x.grades }}{% endif %}{% if x.enrollment %} · {{ x.enrollment | n }} students{% endif %}</span></td><td class="n">{{ x.h.after_kid }}</td><td class="n hide-s">{{ x.q.after_kid }}</td><td class="n hide-s">{{ x.h.wb_ksi }}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </details>
+    {% endfor %}
+  </section>
+
+  <section class="block" aria-labelledby="m-h">
+    <h2 id="m-h">How it's counted, and what it can't tell you</h2>
+    <div class="method">
+      <p>Each school is a point from the California Department of Education's school list (public 2025–26, private 2024–25; homeschool
+        programs, fully virtual schools and juvenile court schools left out). Around it, two straight-line circles: ¼ mile, the blocks
+        right next to campus, and ½ mile, a typical walk zone for an elementary school. Every police-reported injury crash from
+        {{ period }} inside a circle counts, whichever of the {{ n_cities }} cities filed it, so a school near a city line sees both sides.</p>
+      <p>“After school” is weekdays 2–6 PM, all year, because the records don't mark school days. “Hurt a kid” means someone 17 or under
+        was injured or killed, walking, biking or riding in a car. These are counts, not rates: there are no counts of how many kids walk to
+        each school, so a school on a big arterial ranks high because of the arterial. Use the brief to start a conversation with the city's
+        traffic engineer about specific crossings, not to grade a school.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block credit %}A personal project, not affiliated with any city, school or school district.{% endblock %}
+{% block footer_notes %}
+  <p><b>Data.</b> Police-reported injury crashes, {{ period }}: Temple City from UC Berkeley TIMS (SWITRS), the other cities from CHP's Crash
+  Reporting System (CCRS) on data.ca.gov, freeway crashes left out. Schools: California Department of Education. Counts only, never dates,
+  names or report numbers.</p>
+{% endblock %}

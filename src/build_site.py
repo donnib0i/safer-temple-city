@@ -20,6 +20,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+import pandas as pd
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
@@ -28,6 +29,8 @@ import build_map as bm
 import i18n
 import og_image
 import risk_report
+import safe_routes
+import sgv_hub
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "site_src"
@@ -48,6 +51,8 @@ FONT_CACHE = ROOT / "cache" / "fonts"
 # A stalled Google Fonts request blocks rendering, so the site self-hosts the latin woff2 subsets.
 GOOGLE_FONT_LINK = re.compile(r'<link rel="(?:preconnect|stylesheet)" href="https://fonts\.(?:googleapis|gstatic)\.com[^"]*"(?: crossorigin)?>\n?')
 TILES = "https://server.arcgisonline.com"
+SGV_PAGES = 50       # per SGV city: one-page reports for the top 50 intersections (all 20 cities' full sets = ~5,600 pages)
+SGV_CORRIDORS = 10
 # Vercel Web Analytics: cookieless page counts, served and posted same-origin (needs script-src/connect-src 'self').
 ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>'
 COMMON_HEADERS = {
@@ -220,13 +225,30 @@ def main():
         (out / "map" / "index.html").write_text(map_page)
         map_pages[lang] = map_page
     # Intersection Risk Score + one-page safety reports (English only for now; no scripts, so no CSP change)
-    risk = risk_report.build("temple-city", SITE / "risk", "/risk", risk_report.load_validation())
-    risk_pages = sorted((SITE / "risk").rglob("index.html"))
+    risk = risk_report.build("temple-city", SITE / "risk", "/risk", risk_report.load_validation(), keep_table=True)
+    assert risk["pages"] > 0 and (SITE / "risk" / "index.html").exists()
+    # SGV hub: every other city with publish = true gets /sgv/<slug>/ (top SGV_PAGES intersection reports, to keep
+    # the static deploy small), then Safe Routes to School (/schools/) across all of them, then the /sgv/ index.
+    tables, hub = {"temple-city": risk.pop("table")}, {}
+    hub["temple-city"] = dict(url="/risk/", intersections=risk["intersections"], pages=risk["pages"])
+    for slug in risk_report.rm.all_slugs():
+        cfg = risk_report.rm.load_city(slug)
+        if slug == "temple-city" or not cfg.publish or not (cfg.processed / "crashes.parquet").exists():
+            continue
+        r = risk_report.build(slug, SITE / "sgv" / slug, f"/sgv/{slug}", risk_report.load_validation(slug),
+                              max_pages=SGV_PAGES, max_corridors=SGV_CORRIDORS, keep_table=True)
+        tables[slug] = r.pop("table")
+        hub[slug] = dict(url=f"/sgv/{slug}/", intersections=r["intersections"], pages=r["pages"])
+    for slug, t in tables.items():
+        x = t.sort_values("rank").iloc[0]
+        hub[slug]["top"] = dict(title=x["title"], url=x["url"], score=int(x["score"]), eb=float(x["eb_per_yr"]))
+    sr = safe_routes.build(SITE / "schools", tables, {k: v["url"] for k, v in hub.items()})
+    sgv = sgv_hub.build(SITE / "sgv", hub, sr["data"]["by_city"])
+    risk_pages = sorted(p for d in ("risk", "sgv", "schools") for p in (SITE / d).rglob("index.html"))
     for p in risk_pages:
         html_, f3 = self_host_fonts(p.read_text().replace("</head>", ANALYTICS + "\n</head>", 1))
         fonts.update(f3)
         p.write_text(html_)
-    assert risk["pages"] > 0 and (SITE / "risk" / "index.html").exists()
     for f in fonts:
         shutil.copyfile(f, SITE / "fonts" / f.name)
     shutil.copytree(ROOT / "api", SITE / "api")  # serverless function for reviews (runs on Vercel, not in the browser)
@@ -247,9 +269,11 @@ def main():
     for map_html in map_pages.values():
         assert "Report #" not in map_html, "police report numbers leaked into the public map"
     case_ids = set(c["CASE_ID"].astype(str))
+    for slug in tables:   # every city's police case numbers, not just Temple City's
+        case_ids |= set(pd.read_parquet(risk_report.rm.load_city(slug).processed / "crashes.parquet", columns=["CASE_ID"])["CASE_ID"].astype(str))
     for p in risk_pages:
         found = set(re.findall(r"\b\d{7,9}\b", p.read_text())) & case_ids
-        assert not found, f"{p}: police case numbers leaked into a risk report"
+        assert not found, f"{p}: police case numbers leaked into a public page"
     for p in SITE.rglob("*.html"):
         t = p.read_text()
         assert re.findall(r"<script[^>]*\bsrc=[^>]*>", t) == [ANALYTICS[:-len("</script>")]], f"{p}: missing analytics or loads another script"

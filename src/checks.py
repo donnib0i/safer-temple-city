@@ -17,6 +17,7 @@ Severity convention
 from __future__ import annotations
 
 import html as htmlmod
+import json
 import re
 import sys
 from pathlib import Path
@@ -651,6 +652,91 @@ def check_features(inter):
         rec(S, f"{nm} present", "PASS" if ok else "WARN", f"{len(pd.read_parquet(PROC / nm))} rows" if ok else "missing")
 
 
+
+# --------------------------------------------------------------------------- 8. public site
+SITE = ROOT / "site"
+HREF = re.compile(r'(?:href|src)="([^"]*)"')
+IDS = re.compile(r'\bid="([^"]+)"')
+
+
+def _target(page: Path, url: str) -> Path | None:
+    """File a same-site URL resolves to under Vercel's cleanUrls + trailingSlash, or None if missing."""
+    path = url.split("#")[0].split("?")[0]
+    if not path:
+        return page
+    base = SITE if path.startswith("/") else page.parent
+    t = (base / path.lstrip("/")).resolve()
+    for cand in (t / "index.html", t, t.with_suffix(".html")):
+        if cand.is_file():
+            return cand
+    return None
+
+
+def check_site():
+    """Every internal link + #anchor on the built site resolves; no case numbers or exact dates on public pages."""
+    S = "8. public site"
+    if not (SITE / "index.html").exists():
+        rec(S, "site/ built", "WARN", "run `make site` first")
+        return
+    pages = sorted(SITE.rglob("*.html"))
+    ids = {p: set(IDS.findall(p.read_text())) for p in pages}
+    broken, n_links = [], 0
+    for p in pages:
+        markup = re.sub(r"<script\b.*?</script>", "", p.read_text(), flags=re.S)   # Leaflet's JS builds href="#close" itself
+        for u in HREF.findall(markup):
+            u = htmlmod.unescape(u)
+            if re.match(r"^(https?:|mailto:|tel:|data:|//)", u) or u.startswith(("/_vercel/", "/api/")):
+                continue
+            n_links += 1
+            t = _target(p, u)
+            frag = u.split("#", 1)[1] if "#" in u else ""
+            if t is None or (frag and t.suffix == ".html" and frag not in ids.get(t, set())):
+                broken.append(f"{p.relative_to(SITE)} -> {u}")
+    rec(S, "0 broken internal links (cleanUrls, #anchors checked)", "FAIL" if broken else "PASS",
+        f"{n_links:,} links on {len(pages):,} pages" + (f"; broken: {broken[:5]}" if broken else ""))
+    iso = [str(p.relative_to(SITE)) for p in pages
+           if p.parts[len(SITE.parts)] in ("risk", "sgv", "schools") and re.search(r"\b20\d\d-\d\d-\d\d\b", p.read_text())]
+    rec(S, "no exact crash dates on risk / SGV / school pages", "FAIL" if iso else "PASS",
+        f"pages with an ISO date: {iso[:5]}" if iso else f"{sum(1 for p in pages if p.parts[len(SITE.parts)] in ('risk', 'sgv', 'schools')):,} pages scanned")
+
+
+def check_safe_routes():
+    """Recompute Temple City schools' walk-shed counts a second way (haversine on the processed files, own
+    victim join) and compare with what the Safe Routes pages show (outputs/safe_routes.json)."""
+    S = "9. safe routes"
+    f = OUT / "safe_routes.json"
+    if not f.exists():
+        rec(S, "safe_routes.json present", "WARN", "run `make site` (or src/safe_routes.py) first")
+        return
+    rows = json.loads(f.read_text())
+    c = pd.read_parquet(PROC / "crashes.parquet")
+    c = c[(pd.to_datetime(c["collision_date"]) >= "2016-01-01") & c["lat"].notna()]
+    v = pd.read_parquet(PROC / "victims.parquet")
+    v = v[(v["is_injured"] | v["is_killed"]) & (v["victim_age"].astype(float) <= 17)]
+    kid_cases = set(v["CASE_ID"])
+    after = c["is_weekday"].astype(bool) & c["hour"].isin([14, 15, 16, 17])
+    R = 20_902_231.0
+    bad, n = [], 0
+    for r in rows:
+        if r["city"] != "temple-city" or r["sources"] != ["Temple City"]:
+            continue      # pooled with a neighbour's CCRS crashes: not comparable to the TIMS-only recount
+        n += 1
+        p1, p2 = np.radians(r["lat"]), np.radians(c["lat"].to_numpy())
+        a = (np.sin((p2 - p1) / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(np.radians(c["lon"].to_numpy() - r["lon"]) / 2) ** 2)
+        d = 2 * R * np.arcsin(np.sqrt(a))
+        for key, rad in (("q", 1320), ("h", 2640)):
+            m = d <= rad
+            got = (int(m.sum()), int((m & after & c["CASE_ID"].isin(kid_cases)).sum()))
+            want = (r[key]["n"], r[key]["after_kid"])
+            if max(abs(g - w) for g, w in zip(got, want)) > 1:
+                bad.append(f"{r['name']} {key}: recount {got} vs page {want}")
+    rec(S, "Temple City school walk-shed counts reproduce (haversine recount, +/-1 at the circle edge)",
+        "FAIL" if bad else ("PASS" if n else "WARN"), f"{n} schools with Temple City-only crashes checked" + (f"; {bad[:4]}" if bad else ""))
+    inv = [r["name"] for r in rows if not (r["q"]["n"] <= r["h"]["n"] and r["h"]["after_kid"] <= r["h"]["kid"] <= r["h"]["n"]
+                                           and r["q"]["after_kid"] <= r["h"]["after_kid"] and r["h"]["after_kid"] <= r["h"]["after"])]
+    rec(S, "walk-shed counts nest (1/4 <= 1/2 mile; after-school kid <= kid <= all)", "FAIL" if inv else "PASS",
+        f"{len(rows)} schools" + (f"; broken: {inv[:5]}" if inv else ""))
+
 # --------------------------------------------------------------------------- main
 def write_report():
     order = list(dict.fromkeys(s for s, *_ in RESULTS))
@@ -680,6 +766,8 @@ def main() -> int:
     H = check_headlines(c, p, pa, v, counts, inter, cm, pc)
     check_outputs(H, c, counts)
     check_features(inter)
+    check_site()
+    check_safe_routes()
     n = write_report()
     w = max(len(x[1]) for x in RESULTS)
     for s, name, st, det in RESULTS:

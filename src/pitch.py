@@ -1,4 +1,5 @@
-"""One-page pitch PDF for the Intersection Risk Score -> outputs/pitch/safer-streets-risk-score-pitch.pdf
+"""Pitch PDF -> outputs/pitch/safer-streets-risk-score-pitch.pdf
+Page 1: the Intersection Risk Score. Page 2: Safe Routes to School briefs + the San Gabriel Valley hub.
 
 Every number is read from the pipeline (outputs/model_validation*.json, processed crash files, the built
 report summary), never typed. Run after `make risk risk-all site`:  .venv/bin/python src/pitch.py
@@ -132,11 +133,12 @@ def build() -> Path:
         f"{n['start']:%b %Y} – {n['end']:%b %Y}) and explains the score: typical rate for its road layout vs. its own record.",
         f"One printable page per intersection and corridor ({n['pages']} intersection + {n['corridors']} corridor reports built): "
         "crash history by year, who was hurt (kids, 65+, walking, biking), time of day, top causes, schools and bus stops nearby.",
-        "Portable: one config file per city. Already run end to end on 21 San Gabriel Valley cities from public data.",
+        "Portable: one config file per city. Already run end to end on 21 San Gabriel Valley cities from public data, "
+        "each with its own page (safer-temple-city.com/sgv).",
     ], y)
     y = section("Who it's for", [
         "City staff and consultants writing SS4A / HSIP applications or a Local Road Safety Plan update.",
-        "PTAs and Safe Routes to School groups asking for a crosswalk or signal near a school.",
+        "PTAs and Safe Routes to School groups asking for a crosswalk or signal near a school (see page 2).",
         "Reporters and council candidates who need a sourced, checkable number instead of an anecdote.",
     ], y)
     y = section("Honest limits", [
@@ -178,8 +180,112 @@ def build() -> Path:
     cv.drawString(M + 72, M + 4, "→ " + PORTFOLIO)
     cv.linkURL(PORTFOLIO, (M + 72, M, W - M, M + 14))
     cv.showPage()
+    page_two(cv, W, H, M)
     cv.save()
     return f
+
+
+def page_two(cv: canvas.Canvas, W: float, H: float, M: float) -> None:
+    """Safe Routes to School + SGV hub. Numbers from outputs/safe_routes.json and the SGV comparison file."""
+    import sgv_hub
+    schools = json.loads((rm.OUTPUTS / "safe_routes.json").read_text())
+    hub = sgv_hub.load_rows({}, None)
+    n_any = sum(1 for r in schools if r["h"]["after_kid"] > 0)
+    cities = sorted({r["city_name"] for r in schools})
+    y = H - M
+    cv.setFillColor(ACCENT)
+    cv.setFont("Helvetica-Bold", 9)
+    cv.drawString(M, y, "SAFE ROUTES TO SCHOOL + THE SAN GABRIEL VALLEY")
+    y -= 30
+    y = wrap(cv, "A one-page safety brief for every school.", M, y, W - 2 * M, "Helvetica-Bold", 24, 28)
+    y = wrap(cv, f"{len(schools)} public and private schools in {len(cities)} cities, ranked by police-reported crashes that hurt a "
+                 "kid within half a mile on weekday afternoons (2–6 PM). Each brief lists the riskiest intersections on the "
+                 "way to school and prints on one page for a principal, a PTA, a council meeting or a grant's need statement.",
+             M, y - 2, W - 2 * M, "Helvetica", 11.5, 15, MUTED)
+    y -= 8
+    cv.setStrokeColor(INK)
+    cv.setLineWidth(1.5)
+    cv.line(M, y, W - M, y)
+    y -= 22
+    top = schools[0]
+    cols = [(f"{len(schools)}", f"schools with a brief (California Dept. of Education list), {len(cities)} cities"),
+            (f"{n_any}", f"had at least one weekday 2–6 PM crash that hurt a kid within ½ mile, Jan 2016 – mid 2026"),
+            (f"{top['h']['after_kid']}", f"the most: {top['name']} ({top['city_name']}); "
+                                         f"{top['h']['wb_ksi']} people walking or biking killed or seriously hurt nearby")]
+    cw = (W - 2 * M) / 3
+    for i, (big, small) in enumerate(cols):
+        x = M + i * cw
+        cv.setFillColor(INK)
+        cv.setFont("Helvetica-Bold", 22)
+        cv.drawString(x, y, big)
+        wrap(cv, small, x, y - 16, cw - 14, "Helvetica", 8.5, 11, MUTED)
+    y -= 70
+    cv.setStrokeColor(RULE)
+    cv.setLineWidth(.7)
+    cv.line(M, y, W - M, y)
+    y -= 20
+
+    def table(title, head, rows, y):
+        cv.setFillColor(INK)
+        cv.setFont("Helvetica-Bold", 11.5)
+        cv.drawString(M, y, title)
+        y -= 14
+        cv.setFont("Helvetica", 8)
+        cv.setFillColor(MUTED)
+        cv.drawString(M + 12, y, head[0])
+        for k, h in enumerate(head[1:]):
+            cv.drawRightString(W - M - (len(head) - 2 - k) * 78, y, h)
+        y -= 12
+        for r in rows:
+            cv.setFont("Helvetica", 9.5)
+            cv.setFillColor(INK)
+            cv.drawString(M + 12, y, r[0])
+            for k, v in enumerate(r[1:]):
+                cv.drawRightString(W - M - (len(r) - 2 - k) * 78, y, str(v))
+            y -= 12.5
+        return y - 10
+
+    y = table("Most after-school crashes hurting kids nearby (top 8)",
+              ["school, city", "kid, 2–6 PM, ½ mi", "same, ¼ mi", "walk/bike KSI"],
+              [(f"{r['rank']:>2}.  {r['name']}, {r['city_name']}"[:62], r["h"]["after_kid"], r["q"]["after_kid"], r["h"]["wb_ksi"])
+               for r in schools[:8]], y)
+    tcs = [r for r in schools if r["city"] == "temple-city"]
+    y = table("Temple City's schools", ["school", "kid, 2–6 PM, ½ mi", "same, ¼ mi", "walk/bike KSI"],
+              [(f"{r['name']}{' †' if r['cover_h'] < 0.9 else ''}"[:62], r["h"]["after_kid"], r["q"]["after_kid"], r["h"]["wb_ksi"])
+               for r in tcs[:6]], y)
+    t = hub["tot"]
+    ranked = [r for r in hub["rows"] if r.get("rank")]
+    y = table(f"SGV hub: {hub['n']} cities, {t['residents']:,} residents, {t['ksi']:,} killed or seriously "
+              f"injured {hub['years']}", ["highest rates (per 10,000 residents a year)", "per 10k / yr", "KSI total", "killed"],
+              [(r["name"] + (" *" if r["low_years"] else ""), f"{r['ksi_10k']:.2f}", r["ksi"], r["killed"]) for r in ranked[:4]], y)
+
+    cv.setFillColor(INK)
+    cv.setFont("Helvetica-Bold", 11.5)
+    cv.drawString(M, y, "Honest limits")
+    y -= 15
+    for b in ["Counts, not rates per student: no public data on how many kids walk to each school, so a school on a big "
+              "arterial ranks high because of the arterial. Circles are straight-line, from the state's school point.",
+              "After school = weekdays 2–6 PM all year (records don't mark school days). † = under 90% of the circle has crash "
+              "data (unincorporated county areas aren't covered). * = a city with an unusually low year in state data.",
+              "SGV numbers: CHP CCRS on data.ca.gov, freeways left out; Temple City's own pages use TIMS."]:
+        cv.setFillColor(ACCENT)
+        cv.circle(M + 3, y + 3, 1.6, stroke=0, fill=1)
+        y = wrap(cv, b, M + 12, y, W - 2 * M - 12, "Helvetica", 9.3, 12) - 3
+    cv.setStrokeColor(INK)
+    cv.setLineWidth(1.5)
+    cv.line(M, M + 34, W - M, M + 34)
+    cv.setFillColor(INK)
+    cv.setFont("Helvetica-Bold", 10.5)
+    cv.drawString(M, M + 18, "Dante Fernandez")
+    cv.setFont("Helvetica", 9.5)
+    cv.setFillColor(MUTED)
+    cv.drawString(M + 92, M + 18, "Demo: safer-temple-city.com/schools · /sgv")
+    cv.setFillColor(ACCENT)
+    cv.drawString(M, M + 4, "Site by Donny")
+    cv.linkURL(PORTFOLIO, (M, M, M + 70, M + 14))
+    cv.setFillColor(MUTED)
+    cv.drawString(M + 72, M + 4, "→ " + PORTFOLIO)
+    cv.showPage()
 
 
 if __name__ == "__main__":
