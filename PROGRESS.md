@@ -2,6 +2,42 @@
 
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
+## Dec 23 2026 (late): safer-expand branch (Safe Routes to School + SGV hub + model upgrade)
+
+PR base = main (#5 and #6 are merged): `gh pr view safer-expand`. Vercel preview only, nothing merged or deployed to prod.
+
+### Done
+- [x] **Safe Routes to School** `/schools/`: 326 schools (CDE public 2025-26 + private 2024-25, homeschool / virtual /
+      juvenile court left out, same-campus programs merged) in 21 cities, each with a one-page printable brief
+      (headless Chrome print = 1 page, checked on 4 briefs). Crashes POOLED across cities so a school near a city line sees both
+      sides; one window for every school, Jan 2016 - Jun 2026. Ranked by weekday 2-6 PM crashes that hurt a kid (<=17) within 1/2 mi.
+      #1 Willard F. Payne Elementary (El Monte): 30 within 1/2 mi (7 within 1/4), 19 walk/bike KSI. Temple City #1: St. Luke
+      Catholic School 14 (3 within 1/4). 313 of 326 schools have at least one. Code: `src/safe_routes.py`, `make schools`.
+- [x] **SGV hub** `/sgv/`: 21 cities, totals + KSI per 10k residents (safer-sgv's sgv_comparison.json, CCRS 2017-2025):
+      2,396 killed or seriously injured, 310 killed, 875 walking/biking; South El Monte has the highest rate (5.53 per 10k a year).
+      Irwindale shown, not ranked (1,377 residents). Each SGV city: `/sgv/<slug>/` full ranked list + one-page reports for its
+      top 50 intersections + top 10 corridors (all 5,849 pages would be ~80 MB in git; top 50 keeps site/ at ~39 MB).
+      SGV configs now `publish = true`.
+- [x] **Model upgrade**: schools + bus stops within 1/4 mi added to the SPF. Rule set before running: keep it only if it beats
+      the current model on the 2015-18 -> 2019-21 selection split on both AUC and PR-AUC. It did, by a hair (AUC 0.875 -> 0.886,
+      PR-AUC 0.258 -> 0.264), so Temple City uses it (`exposure = true` in temple-city.toml). Test 2022-26: ROC-AUC 0.884 -> 0.883,
+      PR-AUC 0.418 -> 0.419, so no real change. SGV cities (schools only, no bus layer) stay on the base model: test AUC went up
+      in 10 of 20, a coin flip. Written up at the bottom of docs/model_validation.md.
+- [x] checks.py: new site checks (0 broken internal links across ~18k links incl. #anchors; no exact dates on risk/SGV/school
+      pages; Temple City school counts recomputed a second way). 45 PASS / 9 WARN / 0 FAIL.
+- [x] Pitch PDF is 2 pages now (page 2 = Safe Routes + SGV); demo script + email have a schools/PTA add-on (outputs/pitch/, gitignored).
+
+### Next
+1. Merge the safer-expand PR, then check prod: /schools/, /sgv/, and print one brief from a phone.
+2. Send one school brief to a real PTA or principal (Temple City: St. Luke or Longden) and watch Vercel Analytics.
+3. Translate /schools/ (TODO(i18n)): parents are the audience, and the landing page is in 5 languages.
+4. Ideas: walking distance along streets instead of straight-line circles; a school-day calendar filter.
+
+### Blockers / caveats
+- SGV numbers come from ~/Projects/safer-sgv-wt (not in this repo). Rebuilding the site needs that folder.
+- Six SGV cities have a suspiciously low year in CCRS (marked * on /sgv/): check TIMS before quoting their rates.
+- Bus stops only exist for Temple City, so the exposure model is Temple City only.
+
 ## Dec 23 2026: risk-report branch (Intersection Risk Score + Safety Reports)
 
 PR #6 (base `share-previews`, stacked on #5): https://github.com/donnib0i/safer-temple-city/pull/6

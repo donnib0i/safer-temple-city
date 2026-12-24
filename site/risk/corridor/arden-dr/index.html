@@ -214,7 +214,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
       intersections with the same road layout (0.9×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
-      <tr><td><a href="/risk/lower-azusa-rd-and-arden-dr/">Lower Azusa Rd &amp; Arden Dr</a></td><td class="n">95</td></tr><tr><td><a href="/risk/arden-dr-and-freer-st/">Arden Dr &amp; Freer St</a></td><td class="n">79</td></tr><tr><td><a href="/risk/arden-dr-and-daines-dr/">Arden Dr &amp; Daines Dr</a></td><td class="n">68</td></tr><tr><td>Arden Dr &amp; Olive St</td><td class="n">67</td></tr><tr><td><a href="/risk/arden-dr-and-la-rosa-dr/">Arden Dr &amp; La Rosa Dr</a></td><td class="n">58</td></tr><tr><td>Arden Dr &amp; La Rosa Dr</td><td class="n">44</td></tr><tr><td>Arden Dr &amp; Nadine St</td><td class="n">44</td></tr>
+      <tr><td><a href="/risk/lower-azusa-rd-and-arden-dr/">Lower Azusa Rd &amp; Arden Dr</a></td><td class="n">95</td></tr><tr><td><a href="/risk/arden-dr-and-freer-st/">Arden Dr &amp; Freer St</a></td><td class="n">80</td></tr><tr><td><a href="/risk/arden-dr-and-daines-dr/">Arden Dr &amp; Daines Dr</a></td><td class="n">70</td></tr><tr><td>Arden Dr &amp; Olive St</td><td class="n">69</td></tr><tr><td><a href="/risk/arden-dr-and-la-rosa-dr/">Arden Dr &amp; La Rosa Dr</a></td><td class="n">67</td></tr><tr><td>Arden Dr &amp; La Rosa Dr</td><td class="n">50</td></tr><tr><td>Arden Dr &amp; Nadine St</td><td class="n">50</td></tr>
     </table>
     
   </div>
@@ -266,7 +266,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 <footer><div class="wrap">
   
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88

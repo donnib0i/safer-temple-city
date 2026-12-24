@@ -214,7 +214,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
       intersections with the same road layout (1.0×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
-      <tr><td><a href="/risk/baldwin-ave-and-olive-st/">Baldwin Ave &amp; Olive St</a></td><td class="n">98</td></tr><tr><td><a href="/risk/temple-city-blvd-and-olive-st/">Temple City Blvd &amp; Olive St</a></td><td class="n">95</td></tr><tr><td><a href="/risk/rosemead-blvd-and-olive-st/">Rosemead Blvd &amp; Olive St</a></td><td class="n">88</td></tr><tr><td><a href="/risk/encinita-ave-and-olive-st/">Encinita Ave &amp; Olive St</a></td><td class="n">87</td></tr><tr><td><a href="/risk/cloverly-ave-and-olive-st/">Cloverly Ave &amp; Olive St</a></td><td class="n">76</td></tr><tr><td><a href="/risk/olive-st-and-fratus-dr-and-hilton-ave/">Olive St &amp; Fratus Dr &amp; Hilton Ave</a></td><td class="n">75</td></tr><tr><td><a href="/risk/olive-st-and-zadell-dr/">Olive St &amp; Zadell Dr</a></td><td class="n">75</td></tr><tr><td><a href="/risk/olive-st-and-agnes-ave-and-cambury-ave/">Olive St &amp; Agnes Ave &amp; Cambury Ave</a></td><td class="n">72</td></tr>
+      <tr><td><a href="/risk/baldwin-ave-and-olive-st/">Baldwin Ave &amp; Olive St</a></td><td class="n">98</td></tr><tr><td><a href="/risk/temple-city-blvd-and-olive-st/">Temple City Blvd &amp; Olive St</a></td><td class="n">95</td></tr><tr><td><a href="/risk/rosemead-blvd-and-olive-st/">Rosemead Blvd &amp; Olive St</a></td><td class="n">88</td></tr><tr><td><a href="/risk/encinita-ave-and-olive-st/">Encinita Ave &amp; Olive St</a></td><td class="n">87</td></tr><tr><td><a href="/risk/olive-st-and-fratus-dr-and-hilton-ave/">Olive St &amp; Fratus Dr &amp; Hilton Ave</a></td><td class="n">77</td></tr><tr><td><a href="/risk/cloverly-ave-and-olive-st/">Cloverly Ave &amp; Olive St</a></td><td class="n">76</td></tr><tr><td><a href="/risk/olive-st-and-zadell-dr/">Olive St &amp; Zadell Dr</a></td><td class="n">75</td></tr><tr><td><a href="/risk/olive-st-and-halifax-rd/">Olive St &amp; Halifax Rd</a></td><td class="n">75</td></tr>
     </table>
     
   </div>
@@ -266,7 +266,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 <footer><div class="wrap">
   
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88

@@ -208,7 +208,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
     <div class="score num">
       <b>89<small>/100</small></b>
       <div class="meter" aria-hidden="true"><i style="width:89%"></i></div>
-      <span>Rank 46 of 432 intersections in Temple City</span>
+      <span>Rank 45 of 432 intersections in Temple City</span>
     </div>
     
   </div>
@@ -217,9 +217,9 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
     
     <p>Over 11.5 years this intersection had <b>7</b> injury crashes.
       Blending that record with what's typical for an intersection built like this one, the model expects about
-      <b>0.44</b> injury crashes a year here, <b>2.3×</b> the
-      <b>0.19</b> a year that's typical for its type.
-      The score is 41% “typical for its type” and 59% “its own record”:
+      <b>0.45</b> injury crashes a year here, <b>2.2×</b> the
+      <b>0.20</b> a year that's typical for its type.
+      The score is 40% “typical for its type” and 60% “its own record”:
       the more crashes a place has, the more its own record counts. Its expected rate is higher than 89% of the city's other intersections.</p>
     <ul aria-label="What the typical rate is based on">
       <li>Busiest road here is a secondary arterial</li><li>No traffic signal</li><li>3-way intersection</li><li>Up to 5 lanes on the widest street (OpenStreetMap)</li><li>No marked crosswalks mapped</li>
@@ -286,7 +286,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 <footer><div class="wrap">
   
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88

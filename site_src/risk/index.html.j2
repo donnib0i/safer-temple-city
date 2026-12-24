@@ -78,7 +78,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
         can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
         First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
-        signal, lanes, marked crosswalks). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+        signal, lanes, marked crosswalks{% if city.exposure %}, and how many schools and bus stops are within ¼ mile, a stand-in for people on foot{% endif %}). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
       <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of {{ city.name }}'s intersections.
         It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
         because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>

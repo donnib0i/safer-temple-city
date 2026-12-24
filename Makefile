@@ -28,7 +28,8 @@ flyer:            ## print flyer, 5 languages, no QR -> flyer/*.pdf (US Letter +
 
 risk:             ## validate the intersection risk model (train 2015-21, test 2022-26) -> docs/model_validation.md
 	$(PY) src/risk_model.py validate --city temple-city
-	mkdir -p docs && cp outputs/model_validation.md docs/model_validation.md
+	$(PY) src/exposure_experiment.py
+	mkdir -p docs && cat outputs/model_validation.md outputs/exposure_experiment.md > docs/model_validation.md
 
 risk-all:         ## same validation for every city in config/cities (SGV cities need the safer-sgv data)
 	$(PY) src/risk_model.py validate --all

@@ -210,8 +210,8 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <div class="why">
     
     <p>The intersections along Baldwin Ave had <b>108</b> injury crashes in 11.5 years.
-      The model expects about <b>9.4</b> a year across them, against <b>7.7</b> for a typical set of
-      intersections with the same road layout (1.2×).
+      The model expects about <b>9.4</b> a year across them, against <b>8.3</b> for a typical set of
+      intersections with the same road layout (1.1×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
       <tr><td><a href="/risk/baldwin-ave-and-live-oak-ave/">Baldwin Ave &amp; Live Oak Ave</a></td><td class="n">99</td></tr><tr><td><a href="/risk/baldwin-ave-and-lower-azusa-rd/">Baldwin Ave &amp; Lower Azusa Rd</a></td><td class="n">99</td></tr><tr><td><a href="/risk/baldwin-ave-and-olive-st/">Baldwin Ave &amp; Olive St</a></td><td class="n">98</td></tr><tr><td><a href="/risk/baldwin-ave-and-la-rosa-dr/">Baldwin Ave &amp; La Rosa Dr</a></td><td class="n">92</td></tr><tr><td><a href="/risk/baldwin-ave-and-bogue-st/">Baldwin Ave &amp; Bogue St</a></td><td class="n">90</td></tr><tr><td><a href="/risk/baldwin-ave-and-howland-dr-and-village-circle-dr/">Baldwin Ave &amp; Howland Dr &amp; Village Circle Dr</a></td><td class="n">87</td></tr><tr><td><a href="/risk/baldwin-ave-and-daines-dr/">Baldwin Ave &amp; Daines Dr</a></td><td class="n">86</td></tr><tr><td><a href="/risk/baldwin-ave-and-broadway/">Baldwin Ave &amp; Broadway</a></td><td class="n">83</td></tr>
@@ -266,7 +266,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
 <footer><div class="wrap">
   
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88
