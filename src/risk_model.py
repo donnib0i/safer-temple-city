@@ -199,7 +199,8 @@ def score(inters: pd.DataFrame, hist: pd.DataFrame, f: Fit) -> pd.DataFrame:
     })
     out["excess_per_yr"] = out["eb_per_yr"] - out["spf_per_yr"]      # HSM "potential for safety improvement"
     # 0-100: percentile of EB expected crashes among this city's intersections (100 = highest)
-    out["score"] = (out["eb_per_yr"].rank(pct=True, method="average") * 100).round().astype(int)
+    # floor, so only the single highest intersection shows 100
+    out["score"] = np.floor(out["eb_per_yr"].rank(pct=True, method="average") * 100).astype(int)
     out["rank"] = out["eb_per_yr"].rank(ascending=False, method="first").astype(int)
     return out
 

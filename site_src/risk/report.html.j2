@@ -1,0 +1,154 @@
+{% extends "_base.html.j2" %}
+{% set is_cor = corridor is defined %}
+{% set place = corridor.name if is_cor else r.title %}
+{% block title %}{{ place }}: Safety Report · {{ city.name }}{% endblock %}
+{% block description %}{% if is_cor %}{{ corridor.n_inters }} intersections on {{ place }}, {{ city.name }}: {{ h.n | n }} injury crashes, {{ h.ksi }} killed or seriously injured ({{ period }}).{% else %}Risk score {{ r.score }}/100 for {{ place }}, {{ city.name }}: {{ h.n | n }} injury crashes, {{ h.ksi }} killed or seriously injured ({{ period }}).{% endif %}{% endblock %}
+{% block style %}
+.report{background:var(--paint);margin:0 auto;padding:28px clamp(18px,3vw,36px) 24px;border-radius:14px;max-width:1040px}
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.head .where{color:var(--muted);font-weight:600;margin:8px 0 0}
+.score{text-align:right}
+.score b{display:block;font:800 4.2rem/0.9 var(--sans);letter-spacing:-.04em}
+.score b small{font-size:1.2rem;font-weight:700;color:var(--muted);letter-spacing:0}
+.score span{display:block;font-size:13.5px;color:var(--muted);max-width:20ch;margin-left:auto}
+.meter{height:8px;border-radius:99px;background:var(--concrete);margin:10px 0 0 auto;width:190px;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--asphalt);border-radius:99px}
+.why{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:28px;padding:18px 0;border-bottom:1px solid var(--concrete-2)}
+.why p{margin:0;font:400 1.02rem/1.6 var(--serif)}
+.why ul{margin:0;padding:0;list-style:none;font-size:14.5px}
+.why li{padding:5px 0;border-bottom:1px dashed var(--concrete-2)}
+.why li:last-child{border-bottom:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 28px;padding:18px 0}
+.grid section{min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpis div b{display:block;font:800 1.7rem/1 var(--sans);letter-spacing:-.02em}
+.kpis div span{font-size:12.5px;color:var(--muted);line-height:1.25;display:block;margin-top:3px}
+.kpis .alert b{color:var(--alert)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t td{padding:4px 0;border-bottom:1px solid var(--concrete)}
+table.t td.n{text-align:right;font-weight:700}
+.bar{display:grid;grid-template-columns:7.2em 1fr 2.2em;gap:8px;align-items:center;font-size:13.5px;margin:4px 0}
+.bar i{display:block;height:10px;border-radius:3px;background:var(--asphalt)}
+.bar b{text-align:right}
+svg.yrs{display:block;width:100%;height:auto}
+svg.yrs text{font:600 9.5px var(--sans);text-anchor:middle;fill:var(--muted)}
+svg.yrs text.v{fill:var(--ink);font-weight:800}
+.near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;padding:16px 0 4px;border-top:1px solid var(--concrete-2)}
+.near ul{margin:0;padding-left:18px;font-size:14px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips a{font-size:13px;font-weight:600;text-decoration:none;background:var(--concrete);color:var(--ink);padding:4px 10px 3px;border-radius:99px}
+.print{font-size:13px;color:var(--muted);margin:12px auto 0;max-width:1040px;padding:0 clamp(16px,4vw,40px)}
+@media (max-width:760px){.head,.why,.grid,.near{grid-template-columns:1fr}.score{text-align:left}.score span,.meter{margin-left:0}}
+@page{size:letter;margin:.4in}
+@media print{
+  body{background:#fff;font-size:11px}
+  header.top,.print,.chips{display:none}
+  .report{padding:0;border-radius:0;max-width:none}
+  h1{font-size:26px}.score b{font-size:44px}
+  .why p{font-size:12px}.why li,table.t,.near ul,.bar{font-size:11px}
+  .kpis div b{font-size:19px}.kpis div span{font-size:10px}
+  .grid{gap:12px 18px;padding:12px 0}.why{padding:12px 0;gap:18px}
+  footer{padding:8px 0 0;font-size:9px}footer .wrap{padding:0}
+  a{color:inherit;text-decoration:none}
+  section,.why,.near{break-inside:avoid}
+}
+{% endblock %}
+{% block main %}
+<article class="report wrap">
+  <div class="head">
+    <div>
+      <p class="kicker">{% if is_cor %}Corridor Safety Report{% else %}Intersection Safety Report{% endif %}</p>
+      <h1>{{ place }}</h1>
+      <p class="where">{{ city.name }}, California · {{ period }}{% if is_cor %} · {{ corridor.n_inters }} intersections{% endif %}</p>
+    </div>
+    {% if not is_cor %}
+    <div class="score num">
+      <b>{{ r.score }}<small>/100</small></b>
+      <div class="meter" aria-hidden="true"><i style="width:{{ r.score }}%"></i></div>
+      <span>Rank {{ r['rank'] }} of {{ N | n }} intersections in {{ city.name }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="why">
+    {% if is_cor %}
+    <p>The intersections along {{ place }} had <b>{{ h.n | n }}</b> injury crashes in {{ years_n | r1 }} years.
+      The model expects about <b>{{ corridor.eb | r1 }}</b> a year across them, against <b>{{ corridor.spf | r1 }}</b> for a typical set of
+      intersections with the same road layout{% if corridor.spf > 0 %} ({{ (corridor.eb / corridor.spf) | r1 }}×){% endif %}.
+      Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
+    <table class="t num" aria-label="Intersections on this corridor, highest score first">
+      {% for x in corridor.inters[:8] %}<tr><td>{% if x.has_page %}<a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</td><td class="n">{{ x.score }}</td></tr>{% endfor %}
+    </table>
+    {% else %}
+    <p>Over {{ years_n | r1 }} years this intersection had <b>{{ h.n | n }}</b> injury crash{{ 'es' if h.n != 1 }}.
+      Blending that record with what's typical for an intersection built like this one, the model expects about
+      <b>{{ r.eb_per_yr | r2 }}</b> injury crashes a year here, {% if ratio == ratio %}<b>{{ ratio | r1 }}×</b> the
+      <b>{{ r.spf_per_yr | r2 }}</b> a year that's typical for its type{% endif %}.
+      The score is {{ (100 * r.weight_spf) | round | int }}% “typical for its type” and {{ (100 - 100 * r.weight_spf) | round | int }}% “its own record”:
+      the more crashes a place has, the more its own record counts. Its expected rate is higher than {{ pct_above }}% of the city's other intersections.</p>
+    <ul aria-label="What the typical rate is based on">
+      {% for d in drivers %}<li>{{ d }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+
+  <div class="grid">
+    <section aria-labelledby="h-crash">
+      <h2 id="h-crash">Crashes</h2>
+      <div class="kpis num">
+        <div><b>{{ h.n | n }}</b><span>injury crashes</span></div>
+        <div class="{{ 'alert' if h.ksi }}"><b>{{ h.ksi }}</b><span>killed or seriously injured</span></div>
+        <div class="{{ 'alert' if h.killed }}"><b>{{ h.killed }}</b><span>people killed</span></div>
+      </div>
+      {{ chart | safe }}
+      {% if partial %}<p class="note">* {{ last_year }} is a partial year.</p>{% endif %}
+    </section>
+
+    <section aria-labelledby="h-who">
+      <h2 id="h-who">Who was hurt</h2>
+      <div class="kpis num">
+        <div><b>{{ h.hurt.total | n }}</b><span>people hurt or killed</span></div>
+        <div><b>{{ h.hurt.walking }}</b><span>walking</span></div>
+        <div><b>{{ h.hurt.biking }}</b><span>biking</span></div>
+      </div>
+      <table class="t num">
+        <tr><td>Kids 17 and under</td><td class="n">{{ h.hurt.kids }}</td></tr>
+        <tr><td>… walking or biking</td><td class="n">{{ h.hurt.kids_walk_bike }}</td></tr>
+        <tr><td>Adults 65 and older</td><td class="n">{{ h.hurt.seniors }}</td></tr>
+        <tr><td>… walking or biking</td><td class="n">{{ h.hurt.seniors_walk_bike }}</td></tr>
+        <tr><td>Walking/biking and killed or seriously hurt</td><td class="n">{{ h.hurt.walk_bike_ksi }}</td></tr>
+      </table>
+    </section>
+
+    <section aria-labelledby="h-when">
+      <h2 id="h-when">When and how</h2>
+      {% for lab, v in h.buckets %}<div class="bar num"><span>{{ lab }}</span><i style="width:{{ (100 * v / h.bucket_max) | round | int }}%"></i><b>{{ v }}</b></div>{% endfor %}
+      <p class="note">Weekdays 3–6 PM (after school): {{ h.after_school }}. After dark: {{ h.dark }}.{% if h.untimed %} No time recorded: {{ h.untimed }}.{% endif %}</p>
+      <table class="t" style="margin-top:8px">
+        {% for k, v in h.factors %}<tr><td>{{ k }}</td><td class="n num">{{ v }}</td></tr>{% endfor %}
+        {% for k, v in h.types[:2] %}<tr><td class="muted">{{ k }} collision</td><td class="n num">{{ v }}</td></tr>{% endfor %}
+      </table>
+    </section>
+  </div>
+
+  {% if not is_cor %}
+  <div class="near">
+    <section aria-labelledby="h-sch">
+      <h2 id="h-sch">Schools within ¼ mile</h2>
+      {% if schools is none %}<p class="muted">School layer not available for this city.</p>
+      {% elif schools %}<ul>{% for s in schools[:5] %}<li>{{ s.name }} <span class="muted num">({{ s.ft | ft }} ft)</span></li>{% endfor %}</ul>{% if schools|length > 5 %}<p class="note">and {{ schools|length - 5 }} more.</p>{% endif %}
+      {% else %}<p class="muted">None.</p>{% endif %}
+    </section>
+    <section aria-labelledby="h-bus">
+      <h2 id="h-bus">Bus stops</h2>
+      {% if bus is none %}<p class="muted">Bus stop layer not available for this city.</p>
+      {% elif bus.n %}<p style="margin:0">{{ bus.n }} stop{{ 's' if bus.n != 1 }} within 300 ft{% if bus.routes %} (route{{ 's' if bus.routes|length != 1 }} {{ bus.routes | join(', ') }}){% endif %}, {{ bus.qmi }} within ¼ mile.</p><p class="note">People walking to and from a bus cross here.</p>
+      {% else %}<p style="margin:0">None within 300 ft; {{ bus.qmi }} within ¼ mile.</p>{% endif %}
+    </section>
+  </div>
+  {% if corridors %}<div class="chips" aria-label="Corridor reports">{% for name, s in corridors %}<a href="{{ base }}/corridor/{{ s }}/">{{ name }} corridor report →</a>{% endfor %}</div>{% endif %}
+  {% endif %}
+</article>
+<p class="print">Formatted to print on one page: use your browser's Print (Ctrl/⌘ P) and “Save as PDF”.</p>
+{% endblock %}
