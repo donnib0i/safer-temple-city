@@ -45,7 +45,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
     <table class="rank num">
       <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th><th scope="col" class="n hide-s">Walk/bike crashes</th></tr></thead>
       <tbody>{% for x in top %}
-        <tr><td class="s">{{ x.score }}</td><td><a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a></td><td class="n">{{ x.eb_per_yr | r1 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td><td class="n hide-s">{{ x.h.ped + x.h.bike }}</td></tr>{% endfor %}
+        <tr><td class="s">{{ x.score }}</td><td>{% if x.has_page %}<a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</td><td class="n">{{ x.eb_per_yr | r1 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td><td class="n hide-s">{{ x.h.ped + x.h.bike }}</td></tr>{% endfor %}
       </tbody>
     </table>
     {% if rest %}
@@ -54,10 +54,11 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <table class="rank num">
         <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th></tr></thead>
         <tbody>{% for x in rest %}
-          <tr><td class="s">{{ x.score }}</td><td><a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a></td><td class="n">{{ x.eb_per_yr | r2 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td></tr>{% endfor %}
+          <tr><td class="s">{{ x.score }}</td><td>{% if x.has_page %}<a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</td><td class="n">{{ x.eb_per_yr | r2 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td></tr>{% endfor %}
         </tbody>
       </table>
-      <p class="muted">{{ zero }} more intersections had no reported injury crash; they still get a score from their road layout.</p>
+      <p class="muted">{{ zero }} more intersections had no reported injury crash; they still get a score from their road layout.{% if paged < (top|length) + (rest|length) %}
+        Only the top {{ paged }} have a one-page report on this site, to keep it fast; the rest are listed here with their score.{% endif %}</p>
     </details>
     {% endif %}
   </section>
