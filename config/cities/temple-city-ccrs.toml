@@ -1,0 +1,8 @@
+# Temple City from CHP CCRS instead of TIMS: cross-check that the CCRS route gives the same answer.
+name = "Temple City (CCRS)"
+slug = "temple-city-ccrs"
+source = "CHP CCRS (data.ca.gov), injury crashes, freeways dropped"
+processed_dir = "../safer-sgv-wt/data/cities/temple-city-ccrs/processed"
+train = [2016, 2021]
+test = [2022, 2026]
+publish = false

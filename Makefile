@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: setup data analysis map site serve api all check clean flyer
+.PHONY: setup data analysis map site serve api all check clean flyer risk risk-all reports pitch
 
 setup:            ## create the virtualenv and install pinned dependencies
 	python3.11 -m venv .venv && $(PY) -m pip install -r requirements.txt
@@ -25,6 +25,14 @@ site: map flyer   ## public website -> site/ (deploy this folder)
 
 flyer:            ## print flyer, 5 languages, no QR -> flyer/*.pdf (US Letter + 1/8 in bleed)
 	$(PY) flyer/build_flyer.py
+
+risk:             ## validate the intersection risk model (train 2015-21, test 2022-26) -> docs/model_validation.md
+	$(PY) src/risk_model.py validate --city temple-city
+	mkdir -p docs && cp outputs/model_validation.md docs/model_validation.md
+
+risk-all:         ## same validation for every city in config/cities (SGV cities need the safer-sgv data)
+	$(PY) src/risk_model.py validate --all
+	mkdir -p docs && cp outputs/model_validation_all_cities.md docs/model_validation_all_cities.md
 
 check:            ## 41 pipeline checks -> outputs/pipeline_checks.md
 	$(PY) src/checks.py

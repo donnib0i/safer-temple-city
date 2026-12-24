@@ -1,0 +1,10 @@
+# San Gabriel Valley city, CHP CCRS data converted to TIMS columns by the safer-sgv branch
+# (`make city-ccrs CITY="Sierra Madre"` there). Not published on the site: CCRS validation only.
+name = "Sierra Madre"
+slug = "sierra-madre"
+source = "CHP CCRS (data.ca.gov), injury crashes, freeways dropped"
+processed_dir = "../safer-sgv-wt/data/cities/sierra-madre/processed"
+schools = "../safer-sgv-wt/data/cities/sierra-madre/reference/schools.geojson"
+train = [2016, 2021]
+test = [2022, 2026]
+publish = false
