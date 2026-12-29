@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intersection Risk Scores · San Marino</title>
+<style>@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+
+<meta name="description" content="Every intersection in San Marino scored 0–100 for injury-crash risk, with a printable one-page safety report for each. Built from Jan 2016 – Jun 2026 crash records.">
+<meta name="author" content="Dante Fernandez">
+<meta name="theme-color" content="#2b2e33">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{
+  --concrete:#e7e8e3; --concrete-2:#d6d8d2; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
+  --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
+  --sans:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--sign)} a:hover{color:var(--sign-2)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{padding:18px 0}
+header.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);
+  padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.sign:hover{color:#fff;background:var(--sign-2)}
+header.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
+header.top nav a{color:var(--ink);text-decoration:none} header.top nav a:hover{color:var(--sign)}
+.kicker{font-weight:700;color:var(--sign);margin:0 0 8px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+h1{font:800 clamp(2rem,5vw,3.2rem)/1.04 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:800 1.25rem/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.01em}
+.lede{font:400 1.12rem/1.6 var(--serif);max-width:40em;margin:16px 0 0}
+.muted{color:var(--muted)}
+footer{padding:28px 0 44px;font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:72em}
+
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,36px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.proof b{display:block;font:800 clamp(1.8rem,3.4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em}
+.proof span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+section.block{padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--concrete-2)}
+table.rank{width:100%;border-collapse:collapse;font-size:15px;background:var(--paint);border-radius:12px;overflow:hidden}
+table.rank th,table.rank td{text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--concrete)}
+table.rank th{font-size:13px;color:var(--muted);font-weight:600}
+table.rank td.n,table.rank th.n{text-align:right}
+table.rank td.s{font-weight:800;font-size:17px;width:4.5em}
+table.rank tr:last-child td{border-bottom:0}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:700;padding:8px 0}
+.cors{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.cors a{display:block;background:var(--paint);border-radius:10px;padding:14px 16px 12px;text-decoration:none;color:var(--ink)}
+.cors a:hover{box-shadow:inset 0 0 0 2px var(--sign)}
+.cors b{display:block;font-size:17px}
+.cors span{font-size:13.5px;color:var(--muted)}
+.method{font:400 1.02rem/1.65 var(--serif);max-width:44em}
+@media (max-width:700px){.proof{grid-template-columns:1fr}table.rank .hide-s{display:none}}
+
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="sign" href="/">Safer Temple City</a>
+  <nav aria-label="Main"><a href="/sgv/san-marino/">Risk scores</a><a href="/schools/">Schools</a><a href="/sgv/">SGV cities</a><a href="/map/">Crash map</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Intersection Risk Score</p>
+    <h1>Which corners in San Marino need fixing first?</h1>
+    <p class="lede">Every intersection gets a score from 0 to 100 and a one-page safety report you can print: crash history,
+      who got hurt, when, nearby schools and bus stops, and why the score is what it is.
+      Built for grant applications, school safety committees, reporters and anyone asking the city for a fix.</p>
+    
+    <div class="proof num">
+      <div><b>0.76</b><span>ROC-AUC predicting where people were killed or seriously hurt in 2022–2026, using only 2016–2021 data (1.0 = perfect, 0.5 = coin flip)</span></div>
+      <div><b>0.65</b><span>the same test for simply sorting corners by past crash count</span></div>
+      
+    </div>
+    
+  </div>
+
+  <section class="block" aria-labelledby="top-h">
+    <h2 id="top-h">Highest scores</h2>
+    <table class="rank num">
+      <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th><th scope="col" class="n hide-s">Walk/bike crashes</th></tr></thead>
+      <tbody>
+        <tr><td class="s">100</td><td><a href="/sgv/san-marino/huntington-dr-and-del-mar-ave-and-winston-ave/">Huntington Dr &amp; Del Mar Ave &amp; Winston Ave</a></td><td class="n">1.4</td><td class="n hide-s">15</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/san-marino/huntington-dr-and-winston-ave/">Huntington Dr &amp; Winston Ave</a></td><td class="n">1.4</td><td class="n hide-s">15</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/san-marino/huntington-dr-and-san-marino-ave-and-sierra-madre-blvd/">Huntington Dr &amp; San Marino Ave &amp; Sierra Madre Blvd</a></td><td class="n">1.4</td><td class="n hide-s">15</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">99</td><td><a href="/sgv/san-marino/sierra-madre-blvd-and-san-marino-ave-and-euston-rd/">Sierra Madre Blvd &amp; San Marino Ave &amp; Euston Rd</a></td><td class="n">1.2</td><td class="n hide-s">16</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/san-marino/sierra-madre-blvd-and-california-blvd/">Sierra Madre Blvd &amp; California Blvd</a></td><td class="n">1.1</td><td class="n hide-s">12</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/san-marino/huntington-dr-and-bedford-rd/">Huntington Dr &amp; Bedford Rd</a></td><td class="n">1.0</td><td class="n hide-s">12</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/san-marino/monterey-rd-and-el-molino-ave/">Monterey Rd &amp; El Molino Ave</a></td><td class="n">1.0</td><td class="n hide-s">13</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+        <tr><td class="s">98</td><td><a href="/sgv/san-marino/huntington-dr-and-west-dr-and-cambridge-rd/">Huntington Dr &amp; West Dr &amp; Cambridge Rd</a></td><td class="n">1.0</td><td class="n hide-s">10</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/san-marino/huntington-dr-and-oak-knoll-ave/">Huntington Dr &amp; Oak Knoll Ave</a></td><td class="n">0.9</td><td class="n hide-s">10</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/san-marino/huntington-dr-and-virginia-rd/">Huntington Dr &amp; Virginia Rd</a></td><td class="n">0.9</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/san-marino/huntington-dr-and-north-san-gabriel-blvd-and-san-gabriel-blvd/">Huntington Dr &amp; North San Gabriel Blvd &amp; San Gabriel Blvd</a></td><td class="n">0.9</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/san-marino/sierra-madre-blvd-and-robles-ave/">Sierra Madre Blvd &amp; Robles Ave</a></td><td class="n">0.8</td><td class="n hide-s">11</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/san-marino/huntington-dr-and-garfield-ave/">Huntington Dr &amp; Garfield Ave</a></td><td class="n">0.8</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/san-marino/los-robles-ave-and-monterey-rd/">Los Robles Ave &amp; Monterey Rd</a></td><td class="n">0.8</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/san-marino/huntington-dr-and-granada-ave/">Huntington Dr &amp; Granada Ave</a></td><td class="n">0.8</td><td class="n hide-s">8</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">96</td><td><a href="/sgv/san-marino/lorain-rd-and-san-marino-ave/">Lorain Rd &amp; San Marino Ave</a></td><td class="n">0.8</td><td class="n hide-s">10</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/san-marino/california-blvd-and-santa-anita-ave/">California Blvd &amp; Santa Anita Ave</a></td><td class="n">0.7</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/san-marino/los-robles-ave-and-mission-st/">Los Robles Ave &amp; Mission St</a></td><td class="n">0.7</td><td class="n hide-s">7</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">95</td><td><a href="/sgv/san-marino/los-robles-ave-and-oak-st/">Los Robles Ave &amp; Oak St</a></td><td class="n">0.6</td><td class="n hide-s">9</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/san-marino/los-robles-ave-and-ashbourne-dr-and-winthrop-rd/">Los Robles Ave &amp; Ashbourne Dr &amp; Winthrop Rd</a></td><td class="n">0.6</td><td class="n hide-s">7</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/san-marino/allen-ave-and-california-blvd/">Allen Ave &amp; California Blvd</a></td><td class="n">0.6</td><td class="n hide-s">8</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/san-marino/huntington-dr-and-bradbury-rd-and-gainsborough-dr/">Huntington Dr &amp; Bradbury Rd &amp; Gainsborough Dr</a></td><td class="n">0.6</td><td class="n hide-s">6</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">94</td><td><a href="/sgv/san-marino/atlantic-blvd-and-huntington-dr-and-los-robles-ave/">Atlantic Blvd &amp; Huntington Dr &amp; Los Robles Ave</a></td><td class="n">0.6</td><td class="n hide-s">6</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">93</td><td><a href="/sgv/san-marino/california-blvd-and-winston-ave/">California Blvd &amp; Winston Ave</a></td><td class="n">0.6</td><td class="n hide-s">11</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">93</td><td><a href="/sgv/san-marino/lorain-rd-and-mission-dr-and-west-dr/">Lorain Rd &amp; Mission Dr &amp; West Dr</a></td><td class="n">0.5</td><td class="n hide-s">7</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+      </tbody>
+    </table>
+    
+    <details>
+      <summary>All 152 intersections with a reported injury crash</summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th></tr></thead>
+        <tbody>
+          <tr><td class="s">93</td><td><a href="/sgv/san-marino/garfield-ave-and-oak-st/">Garfield Ave &amp; Oak St</a></td><td class="n">0.54</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/san-marino/huntington-dr-and-san-marino-ave-and-sierra-madre-blvd-sm-27464749/">Huntington Dr &amp; San Marino Ave &amp; Sierra Madre Blvd</a></td><td class="n">0.50</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/san-marino/huntington-dr-and-kenilworth-ave/">Huntington Dr &amp; Kenilworth Ave</a></td><td class="n">0.48</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/san-marino/monterey-rd-and-oak-knoll-ave/">Monterey Rd &amp; Oak Knoll Ave</a></td><td class="n">0.45</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/san-marino/huntington-dr-and-saint-albans-rd/">Huntington Dr &amp; Saint Albans Rd</a></td><td class="n">0.42</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/san-marino/huntington-dr-and-westhaven-rd/">Huntington Dr &amp; Westhaven Rd</a></td><td class="n">0.39</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/san-marino/san-gabriel-blvd-and-california-blvd/">San Gabriel Blvd &amp; California Blvd</a></td><td class="n">0.39</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/san-marino/huntington-dr-and-monterey-rd/">Huntington Dr &amp; Monterey Rd</a></td><td class="n">0.37</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/san-marino/sierra-madre-blvd-and-lombardy-rd/">Sierra Madre Blvd &amp; Lombardy Rd</a></td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/san-marino/huntington-dr-and-ridgeway-rd/">Huntington Dr &amp; Ridgeway Rd</a></td><td class="n">0.34</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/san-marino/huntington-dr-and-palomar-rd/">Huntington Dr &amp; Palomar Rd</a></td><td class="n">0.34</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/san-marino/del-mar-ave-and-lorain-rd/">Del Mar Ave &amp; Lorain Rd</a></td><td class="n">0.33</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/san-marino/garfield-ave-and-monterey-rd/">Garfield Ave &amp; Monterey Rd</a></td><td class="n">0.33</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/san-marino/huntington-dr-and-wembley-rd/">Huntington Dr &amp; Wembley Rd</a></td><td class="n">0.30</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/san-marino/huntington-dr-and-belhaven-rd/">Huntington Dr &amp; Belhaven Rd</a></td><td class="n">0.29</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/san-marino/los-robles-ave-and-wilson-ave/">Los Robles Ave &amp; Wilson Ave</a></td><td class="n">0.29</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/san-marino/huntington-dr-and-pasqualito-dr/">Huntington Dr &amp; Pasqualito Dr</a></td><td class="n">0.24</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/sgv/san-marino/huntington-dr-and-warwick-rd/">Huntington Dr &amp; Warwick Rd</a></td><td class="n">0.24</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/sgv/san-marino/san-marino-ave-and-melville-dr/">San Marino Ave &amp; Melville Dr</a></td><td class="n">0.23</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/sgv/san-marino/los-robles-ave-and-old-mill-rd/">Los Robles Ave &amp; Old Mill Rd</a></td><td class="n">0.22</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/sgv/san-marino/winston-ave-and-cumberland-rd/">Winston Ave &amp; Cumberland Rd</a></td><td class="n">0.22</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/sgv/san-marino/huntington-dr-and-oak-knoll-ave-sm-183109265/">Huntington Dr &amp; Oak Knoll Ave</a></td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/sgv/san-marino/san-marino-ave-and-roanoke-rd/">San Marino Ave &amp; Roanoke Rd</a></td><td class="n">0.21</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/sgv/san-marino/california-blvd-and-san-marino-ave/">California Blvd &amp; San Marino Ave</a></td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/sgv/san-marino/huntington-dr-and-old-mill-rd/">Huntington Dr &amp; Old Mill Rd</a></td><td class="n">0.19</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Huntington Dr &amp; Kenilworth Ave</td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Mission St &amp; Euclid Ave</td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>Granada Ave &amp; Sherwood Rd &amp; Cynthia St</td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td>San Gabriel Blvd &amp; Gainsborough Dr</td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td>Sierra Madre Blvd &amp; Montecito Dr</td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td>Los Robles Ave &amp; Pilgrim Pl</td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td>Huntington Dr &amp; Mirasol Dr</td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Monterey Rd &amp; Bedford Rd</td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Monterey Rd &amp; Old Mill Rd</td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>San Marino Ave &amp; Sherwood Rd</td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Monterey Rd &amp; Oak Knoll Ave</td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Huntington Dr &amp; Granada Ave</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Huntington Dr &amp; Saint Albans Rd</td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>El Molino Pl &amp; Huntington Dr</td><td class="n">0.15</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Sierra Madre Blvd &amp; Raleigh Dr</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Granada Ave &amp; Roanoke Rd</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Sierra Madre Blvd &amp; Kenilworth Ave</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">82</td><td>Huntington Dr &amp; Chelsea Rd</td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Sierra Madre Blvd &amp; San Marino Ave</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td>Monterey Rd &amp; Saint Albans Rd</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">81</td><td>San Gabriel Blvd &amp; Woodlawn Ave</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td>Los Robles Ave &amp; Montrobles Pl</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td>Los Robles Ave &amp; Plymouth Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Alhambra Rd &amp; Lorain Rd &amp; Virginia Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Granada Ave &amp; Mclean St &amp; Roxbury Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>West Dr &amp; Sherwood Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Monterey Rd &amp; Virginia Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Monterey Rd &amp; Cambridge Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Duarte Rd &amp; Rose Ave</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td>Huntington Dr &amp; Charlton Rd</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">78</td><td>Robles Ave &amp; Santa Anita Ave &amp; Winston Ave</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Garfield Ave &amp; La Senda Pl</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Sierra Madre Blvd &amp; Canterbury Rd</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Sierra Madre Blvd &amp; Oakwood Dr</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Huntington Dr &amp; Chelsea Rd</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Huntington Dr &amp; Shenandoah Rd</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Huntington Dr &amp; Rubio Dr</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Lombardy Rd &amp; San Marino Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>Huntington Dr &amp; Waverly Rd</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>Monterey Rd &amp; Oak Knoll Ave</td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">76</td><td>California Blvd &amp; Greenwood Ave</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>Granada Ave &amp; Wilson Ave &amp; El Molino Pl</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Los Robles Ave &amp; Marengo Ave</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>San Gabriel Blvd &amp; Lorain Rd</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Monterey Rd &amp; Kensington Rd</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td>Santa Anita Ave &amp; Canterbury Rd</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Monterey Rd &amp; Oxford Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Monterey Rd &amp; La Mirada Ave &amp; Veronda Pl</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Huntington Dr &amp; Old Mill Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Huntington Dr &amp; Bellwood Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Huntington Dr &amp; Vandyke Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td>Huntington Dr &amp; Kenilworth Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Oak Knoll Ave &amp; Courtland Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Del Mar Ave &amp; Adair St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Del Mar Ave &amp; Melville Dr</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Lorain Rd &amp; Rubio Dr</td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Robles Ave &amp; Santa Anita Ave &amp; Wallingford Rd</td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Huntington Dr &amp; Haven Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Lombardy Rd &amp; Canterbury Rd</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Euston Rd &amp; Virginia Rd</td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">70</td><td>El Molino Ave &amp; Mission St</td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Garfield Ave &amp; Callita Pl</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Winston Ave &amp; Ridgeway Rd</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Lorain Rd &amp; Alpine Dr</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Lorain Rd &amp; Windsor Rd</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">69</td><td>Lorain Rd &amp; Kenilworth Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>Granada Ave &amp; Sussex Rd</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>San Marino Ave &amp; Homet Rd</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td>San Marino Ave &amp; Brentford Rd</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">68</td><td>Longden Dr &amp; San Marino Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Rose Ave &amp; San Salvatore Pl &amp; Sharon Pl</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Monterey Rd &amp; Wembley Rd</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Del Mar Ave &amp; Longden Dr</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td>Del Mar Ave &amp; Robin Rd &amp; Sycamore Dr</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>California Blvd &amp; Chester Ave</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>California Blvd &amp; Chaucer Rd</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>California Blvd &amp; Bonita Ave</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">66</td><td>California Blvd &amp; Alegria Pl</td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td>Allen Ave &amp; Lombardy Rd</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td>Roanoke Rd &amp; Warwick Rd</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Garfield Ave &amp; Ashbourne Dr &amp; Chelton Way</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Monterey Rd &amp; Shenandoah Rd</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Santa Anita Ave &amp; Devonport Rd</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">63</td><td>Monterey Rd &amp; Banning Way</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td>Oak Grove Ave &amp; Virginia Rd</td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">61</td><td>Allen Ave &amp; Orlando Rd</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">55</td><td>Oxford Rd &amp; Stratford Rd</td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td>Rosalind Rd &amp; Shenandoah Rd</td><td class="n">0.05</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">53</td><td>Euclid Ave &amp; Mcfarlane St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">53</td><td>Belhaven Rd &amp; Kinghurst Rd</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">45</td><td>Avondale Rd &amp; Orlando Rd</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">45</td><td>Orlando Rd &amp; Sierra Bonita Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">38</td><td>Kenilworth Ave &amp; Ridgeway Rd</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>El Molino Ave &amp; Old Mill Rd</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Bedford Rd &amp; Durklyn Ct</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Doresta Rd &amp; El Molino Ave</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Circle Dr &amp; Oak Grove Ave</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td>Orlando Rd &amp; Rosalind Rd</td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">26</td><td>Carlaris Rd &amp; El Molino Ave</td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">26</td><td>El Molino Ave &amp; Fleur Dr</td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">26</td><td>Shenandoah Rd &amp; Virginia Rd</td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">26</td><td>Shakespeare Dr &amp; Wallingford Rd</td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">227 more intersections had no reported injury crash; they still get a score from their road layout.
+        Only the top 50 have a one-page report on this site, to keep it fast; the rest are listed here with their score.</p>
+    </details>
+    
+  </section>
+
+  
+  <section class="block" aria-labelledby="cor-h">
+    <h2 id="cor-h">Corridors</h2>
+    <ul class="cors num">
+      <li><a href="/sgv/san-marino/corridor/sierra-madre-blvd/"><b>Sierra Madre Blvd</b><span>15 intersections · 71 crashes · 2 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/san-marino-ave/"><b>San Marino Ave</b><span>19 intersections · 61 crashes · 1 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/monterey-rd/"><b>Monterey Rd</b><span>28 intersections · 53 crashes · 5 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/los-robles-ave/"><b>Los Robles Ave</b><span>12 intersections · 49 crashes · 1 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/california-blvd/"><b>California Blvd</b><span>16 intersections · 52 crashes · 1 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/winston-ave/"><b>Winston Ave</b><span>9 intersections · 46 crashes · 2 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/lorain-rd/"><b>Lorain Rd</b><span>21 intersections · 28 crashes · 1 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/san-gabriel-blvd/"><b>San Gabriel Blvd</b><span>20 intersections · 18 crashes · 1 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/del-mar-ave/"><b>Del Mar Ave</b><span>10 intersections · 23 crashes · 2 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/san-marino/corridor/garfield-ave/"><b>Garfield Ave</b><span>6 intersections · 24 crashes · 2 killed or seriously hurt</span></a></li>
+    </ul>
+  </section>
+  
+
+  <section class="block" aria-labelledby="m-h">
+    <h2 id="m-h">How it works, and what it can't tell you</h2>
+    <div class="method">
+      <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
+        can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
+        First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
+        signal, lanes, marked crosswalks). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+      <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of San Marino's intersections.
+        It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
+        because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  
+  <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
+  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
+  of San Marino's 379 intersections. Tested honestly: fit on 2016–2021 only,
+  it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.76
+  (sorting by past crash count: 0.65).</p>
+  <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
+  and there are no traffic counts here, so a busy corner scores high partly because more people use it. Years and hours only, never exact dates or report numbers.</p>
+  
+  <p>Built by Dante Fernandez. A personal project, not affiliated with the City of San Marino. <a href="/">safer-temple-city.com</a></p>
+</div></footer>
+</body>
+</html>

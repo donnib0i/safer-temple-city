@@ -15,3 +15,5 @@ train = [2015, 2021]
 test = [2022, 2026]
 # Publish per-intersection pages on the public site.
 publish = true
+# walking-exposure SPF features (schools + bus stops within 1/4 mi): won the model-selection split, see docs/model_validation.md
+exposure = true

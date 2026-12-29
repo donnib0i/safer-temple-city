@@ -1,0 +1,135 @@
+{% extends "_base.html.j2" %}
+{% set h = s.h %}{% set q = s.q %}
+{% block title %}{{ s.name }}: School Safety Brief · Safe Routes to School{% endblock %}
+{% block description %}Within half a mile of {{ s.name }} ({{ s.city_name }}): {{ h.n | n }} injury crashes, {{ h.after_kid }} on weekday afternoons (2–6 PM) that hurt a kid, {{ h.wb_ksi }} people walking or biking killed or seriously injured ({{ period }}).{% endblock %}
+{% block nav %}<a href="/risk/">Risk scores</a>{% endblock %}
+{% block style %}
+.report{background:var(--paint);margin:0 auto;padding:28px clamp(18px,3vw,36px) 24px;border-radius:14px;max-width:1040px}
+.head{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding-bottom:18px;border-bottom:2px solid var(--ink)}
+.head .where{color:var(--muted);font-weight:600;margin:8px 0 0}
+.big{text-align:right}
+.big b{display:block;font:800 4.2rem/0.9 var(--sans);letter-spacing:-.04em}
+.big span{display:block;font-size:13.5px;color:var(--muted);max-width:24ch;margin-left:auto;line-height:1.35;margin-top:6px}
+.sum{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr);gap:28px;padding:18px 0;border-bottom:1px solid var(--concrete-2)}
+.sum p{margin:0;font:400 1.02rem/1.6 var(--serif)}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:right;padding:0 0 4px}
+table.t th:first-child{text-align:left}
+table.t td{padding:4px 0;border-bottom:1px solid var(--concrete)}
+table.t td.n{text-align:right;font-weight:700;padding-left:10px}
+table.t tr.hi td{font-weight:800}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:22px 28px;padding:18px 0;border-bottom:1px solid var(--concrete-2)}
+.two section{min-width:0}
+svg.hrs{display:block;width:100%;height:auto}
+svg.hrs rect.b{fill:#8d9298}svg.hrs rect.hot{fill:var(--asphalt)}svg.hrs rect.k{fill:var(--zone)}
+svg.hrs text{font:600 9.5px var(--sans);text-anchor:middle;fill:var(--muted)}
+svg.hrs text.v{fill:var(--ink);font-weight:800}svg.hrs text.hot{fill:var(--ink);font-weight:800}
+.key{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;vertical-align:-1px;margin-right:4px}
+table.ints{width:100%;border-collapse:collapse;font-size:14px}
+table.ints th{font-size:12.5px;color:var(--muted);font-weight:600;text-align:left;padding:0 6px 4px 0}
+table.ints td{padding:5px 6px 4px 0;border-bottom:1px solid var(--concrete);vertical-align:top}
+table.ints .n{text-align:right;white-space:nowrap}
+table.ints td.s{font-weight:800}
+.ask{padding:16px 0 4px}
+.ask ol{margin:0;padding-left:20px;font-size:14.5px}
+.ask li{margin:0 0 6px}
+.note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.flag{font-size:13.5px;background:var(--concrete);border-radius:8px;padding:8px 12px;margin:14px 0 0}
+.print{font-size:13px;color:var(--muted);margin:12px auto 0;max-width:1040px;padding:0 clamp(16px,4vw,40px)}
+@media (max-width:760px){.head,.sum,.two{grid-template-columns:1fr}.big{text-align:left}.big span{margin-left:0}table.ints .hide-s{display:none}}
+@page{size:letter;margin:.4in}
+@media print{
+  body{background:#fff;font-size:11px}
+  header.top,.print{display:none}
+  .head{grid-template-columns:1fr auto}.big{text-align:right}.big span{margin-left:auto}
+  .sum{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}.two{grid-template-columns:minmax(0,3fr) minmax(0,5fr)}
+  table.ints td,table.t td{padding:2px 6px 2px 0}h2{font-size:15px;margin-bottom:6px}
+  .report{padding:0;border-radius:0;max-width:none}
+  h1{font-size:24px}.big b{font-size:42px}.big span{font-size:10px}
+  .sum p{font-size:11.5px}table.t,table.ints,.ask ol{font-size:10.5px}
+  .sum,.two{padding:10px 0;gap:16px}.ask{padding:8px 0 0}.ask li{margin:0 0 3px}
+  .note,.key,.flag{font-size:9.5px}
+  footer{padding:6px 0 0;font-size:8.5px}footer .wrap{padding:0}
+  a{color:inherit;text-decoration:none}
+  section,.sum,.two,.ask{break-inside:avoid}
+}
+{% endblock %}
+{% block main %}
+<article class="report wrap">
+  <div class="head">
+    <div>
+      <p class="kicker">Safe Routes to School · School Safety Brief</p>
+      <h1>{{ s.name }}</h1>
+      <p class="where">{{ s.sector }}{% if s.kind and s.kind != s.sector %} · {{ s.kind }}{% endif %}{% if s.grades %} · grades {{ s.grades }}{% endif %}{% if s.enrollment %} · {{ s.enrollment | n }} students{% endif %}<br>{{ s.address }} · {{ s.city_name }}, California</p>
+    </div>
+    <div class="big num">
+      <b>{{ h.after_kid }}</b>
+      <span>weekday after-school (2–6 PM) crashes that hurt a kid within ½ mile, {{ period }}.
+        #{{ s.rank }} of {{ N | n }} schools in {{ n_cities }} cities; #{{ s.city_rank }} of {{ s.city_n }} in {{ s.city_name }}.</span>
+    </div>
+  </div>
+
+  <div class="sum">
+    <p>Within a ½-mile walk (straight line) of this school, police reported <b>{{ h.n | n }}</b> injury crash{{ 'es' if h.n != 1 }}
+      from {{ period }}. <b>{{ h.kid }}</b> hurt someone 17 or younger, and <b>{{ h.after_kid }}</b> of those happened on a weekday
+      between 2 and 6 PM, when kids walk and bike home. {{ h.kids_after }} kid{{ 's were' if h.kids_after != 1 else ' was' }} hurt in after-school crashes{% if h.kid_wb_after %}, {{ h.kid_wb_after }} of them walking or biking{% endif %}.
+      {% if h.wb_ksi %}<b>{{ h.wb_ksi }}</b> {{ 'people' if h.wb_ksi != 1 else 'person' }} walking or biking (any age, any time) {{ 'were' if h.wb_ksi != 1 else 'was' }} killed or seriously injured.{% else %}Nobody walking or biking was killed or seriously injured in this circle.{% endif %}</p>
+    <table class="t num" aria-label="Crashes near the school, quarter mile and half mile">
+      <thead><tr><th scope="col">Reported injury crashes</th><th scope="col">≤ ¼ mi</th><th scope="col">≤ ½ mi</th></tr></thead>
+      <tbody>
+        <tr><td>All injury crashes</td><td class="n">{{ q.n | n }}</td><td class="n">{{ h.n | n }}</td></tr>
+        <tr><td>Killed or seriously injured (KSI) crashes</td><td class="n">{{ q.ksi }}</td><td class="n">{{ h.ksi }}</td></tr>
+        <tr><td>Weekdays 2–6 PM</td><td class="n">{{ q.after }}</td><td class="n">{{ h.after }}</td></tr>
+        <tr><td>Hurt a kid (17 or under)</td><td class="n">{{ q.kid }}</td><td class="n">{{ h.kid }}</td></tr>
+        <tr class="hi"><td>… on weekdays 2–6 PM</td><td class="n">{{ q.after_kid }}</td><td class="n">{{ h.after_kid }}</td></tr>
+        <tr><td>Kids hurt walking or biking</td><td class="n">{{ q.kid_wb }}</td><td class="n">{{ h.kid_wb }}</td></tr>
+        <tr><td>People walking/biking killed or seriously hurt</td><td class="n">{{ q.wb_ksi }}</td><td class="n">{{ h.wb_ksi }}</td></tr>
+        <tr><td>People killed</td><td class="n">{{ q.killed }}</td><td class="n">{{ h.killed }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two">
+    <section aria-labelledby="h-when">
+      <h2 id="h-when">When, on weekdays (½ mile)</h2>
+      {{ chart | safe }}
+      <p class="key"><i style="background:var(--asphalt)"></i>2–6 PM <i style="background:#8d9298;margin-left:8px"></i>other hours <i style="background:var(--zone);margin-left:8px"></i>hurt a kid{% if h.untimed %} · {{ h.untimed }} with no time recorded{% endif %}</p>
+    </section>
+    <section aria-labelledby="h-int">
+      <h2 id="h-int">Riskiest intersections within ½ mile</h2>
+      {% if s.inters %}
+      <table class="ints num">
+        <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Walk/bike crashes</th><th scope="col" class="n">Distance</th></tr></thead>
+        <tbody>{% for x in s.inters %}
+          <tr><td class="s">{{ x.score }}</td><td>{% if x.url %}<a href="{{ x.url }}">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}{% if x.city_slug != s.city %} <span class="muted">({{ x.city }})</span>{% endif %}</td><td class="n">{{ x.eb | r2 }}</td><td class="n hide-s">{{ x.ped_bike }}</td><td class="n">{{ x.ft | ft }} ft</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      <p class="note">Score = 0–100 intersection risk score within its own city (empirical Bayes expected injury crashes a year, all years on file). {{ s.n_inters }} scored intersections in this circle; top {{ s.inters | length }} shown.</p>
+      {% else %}<p class="muted">No scored intersections within ½ mile.</p>{% endif %}
+    </section>
+  </div>
+
+  <div class="ask">
+    <h2>Bring this to the city</h2>
+    <ol>
+      {% if s.inters %}<li>Ask the city's traffic engineer about <b>{{ s.inters[0].title }}</b>{% if s.inters[0].city_slug != s.city %} ({{ s.inters[0].city }}){% endif %}, the highest-scoring intersection near the school: is there a crossing guard, a high-visibility crosswalk, and {% if s.inters[0].signal %}a leading pedestrian interval on the signal{% else %}a reason it has no signal or all-way stop{% endif %}?</li>{% endif %}
+      <li>Ask whether the streets next to campus have a 15 mph school zone (California Vehicle Code 22358.4) and when it was last checked.</li>
+      <li>Safe Routes to School projects are funded through Caltrans' Active Transportation Program and the federal Safe Streets and Roads for All program. The numbers on this page come from public police crash records and can go in a grant's "need" section; cite the source below.</li>
+    </ol>
+    {% if s.cover_h < 0.9 %}<p class="flag">† Only {{ s.cover_h | pct }} of the ½-mile circle ({{ s.cover_q | pct }} of the ¼-mile circle) is inside a city with crash data here. Crashes in unincorporated county areas aren't included, so these counts are a minimum.</p>{% endif %}
+  </div>
+</article>
+<p class="print">Formatted to print on one page: use your browser's Print (Ctrl/⌘ P) and “Save as PDF”. <a href="{{ base }}/">All schools</a>{% if city_urls.get(s.city) %} · <a href="{{ city_urls[s.city] }}">{{ s.city_name }} intersection risk scores</a>{% endif %}</p>
+{% endblock %}
+{% block credit %}A personal project, not affiliated with any city, school or school district.{% endblock %}
+{% block footer_notes %}
+  <p><b>How this is counted.</b> Crashes within a straight-line ¼ and ½ mile of the school's location in the California Department of Education
+  school list ({{ 'public schools 2025–26' if 'Public' in s.sector else 'private school affidavits 2024–25' }}), not walking distance along streets. Weekdays 2–6 PM all year: the data can't tell
+  school days from holidays. “Hurt a kid” = at least one person 17 or younger injured or killed, in any role (walking, biking, or in a car).
+  {% if s.n_programs > 1 %}{{ s.n_programs }} schools share this campus and are counted once. {% endif %}</p>
+  {% set tc = 'Temple City' in s.sources %}{% set others = s.sources | reject('equalto', 'Temple City') | list %}
+  <p><b>Data.</b> Police-reported injury crashes, {{ period }}, reported in {{ s.sources | join(', ') if s.sources else 'no city (none in range)' }}.
+  Sources: {% if tc %}UC Berkeley TIMS / SWITRS (Temple City){% endif %}{% if tc and others %}; {% endif %}{% if others %}CHP Crash Reporting System on data.ca.gov{% if tc %} (the others){% endif %}{% endif %}. Police reports miss some crashes.
+  Counts only, never dates, names or report numbers.</p>
+{% endblock %}

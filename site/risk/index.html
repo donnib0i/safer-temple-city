@@ -125,7 +125,7 @@ header.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 .sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);
   padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
 .sign:hover{color:#fff;background:var(--sign-2)}
-header.top nav{margin-left:auto;display:flex;gap:20px;font-weight:600;font-size:15px}
+header.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
 header.top nav a{color:var(--ink);text-decoration:none} header.top nav a:hover{color:var(--sign)}
 .kicker{font-weight:700;color:var(--sign);margin:0 0 8px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
 h1{font:800 clamp(2rem,5vw,3.2rem)/1.04 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
@@ -162,7 +162,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
 <body>
 <header class="top"><div class="wrap">
   <a class="sign" href="/">Safer Temple City</a>
-  <nav aria-label="Main"><a href="/risk/">Risk scores</a><a href="/map/">Crash map</a></nav>
+  <nav aria-label="Main"><a href="/risk/">Risk scores</a><a href="/schools/">Schools</a><a href="/sgv/">SGV cities</a><a href="/map/">Crash map</a></nav>
 </div></header>
 <main>
 
@@ -189,22 +189,22 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <tbody>
         <tr><td class="s">100</td><td><a href="/risk/las-tunas-dr-and-encinita-ave/">Las Tunas Dr &amp; Encinita Ave</a></td><td class="n">3.2</td><td class="n hide-s">39</td><td class="n hide-s">4</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">99</td><td><a href="/risk/las-tunas-dr-and-temple-city-blvd/">Las Tunas Dr &amp; Temple City Blvd</a></td><td class="n">3.1</td><td class="n hide-s">37</td><td class="n hide-s">4</td><td class="n hide-s">4</td></tr>
-        <tr><td class="s">99</td><td><a href="/risk/las-tunas-dr-and-rosemead-blvd/">Las Tunas Dr &amp; Rosemead Blvd</a></td><td class="n">2.8</td><td class="n hide-s">33</td><td class="n hide-s">4</td><td class="n hide-s">9</td></tr>
+        <tr><td class="s">99</td><td><a href="/risk/las-tunas-dr-and-rosemead-blvd/">Las Tunas Dr &amp; Rosemead Blvd</a></td><td class="n">2.9</td><td class="n hide-s">33</td><td class="n hide-s">4</td><td class="n hide-s">9</td></tr>
         <tr><td class="s">99</td><td><a href="/risk/baldwin-ave-and-live-oak-ave/">Baldwin Ave &amp; Live Oak Ave</a></td><td class="n">2.6</td><td class="n hide-s">31</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
         <tr><td class="s">99</td><td><a href="/risk/baldwin-ave-and-lower-azusa-rd/">Baldwin Ave &amp; Lower Azusa Rd</a></td><td class="n">2.2</td><td class="n hide-s">26</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
         <tr><td class="s">98</td><td><a href="/risk/rosemead-blvd-and-garibaldi-ave/">Rosemead Blvd &amp; Garibaldi Ave</a></td><td class="n">1.9</td><td class="n hide-s">22</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">98</td><td><a href="/risk/lower-azusa-rd-and-temple-city-blvd/">Lower Azusa Rd &amp; Temple City Blvd</a></td><td class="n">1.9</td><td class="n hide-s">22</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">98</td><td><a href="/risk/rosemead-blvd-and-broadway/">Rosemead Blvd &amp; Broadway</a></td><td class="n">1.8</td><td class="n hide-s">21</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
         <tr><td class="s">98</td><td><a href="/risk/baldwin-ave-and-olive-st/">Baldwin Ave &amp; Olive St</a></td><td class="n">1.8</td><td class="n hide-s">21</td><td class="n hide-s">0</td><td class="n hide-s">6</td></tr>
-        <tr><td class="s">97</td><td><a href="/risk/temple-city-blvd-and-broadway/">Temple City Blvd &amp; Broadway</a></td><td class="n">1.8</td><td class="n hide-s">21</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">97</td><td><a href="/risk/temple-city-blvd-and-live-oak-ave/">Temple City Blvd &amp; Live Oak Ave</a></td><td class="n">1.8</td><td class="n hide-s">21</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">97</td><td><a href="/risk/temple-city-blvd-and-broadway/">Temple City Blvd &amp; Broadway</a></td><td class="n">1.8</td><td class="n hide-s">21</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">97</td><td><a href="/risk/rosemead-blvd-and-longden-ave/">Rosemead Blvd &amp; Longden Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">0</td><td class="n hide-s">6</td></tr>
         <tr><td class="s">97</td><td><a href="/risk/las-tunas-dr-and-oak-ave/">Las Tunas Dr &amp; Oak Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">0</td><td class="n hide-s">7</td></tr>
         <tr><td class="s">96</td><td><a href="/risk/temple-city-blvd-and-garibaldi-ave/">Temple City Blvd &amp; Garibaldi Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
-        <tr><td class="s">96</td><td><a href="/risk/las-tunas-dr-and-camellia-ave/">Las Tunas Dr &amp; Camellia Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
-        <tr><td class="s">96</td><td><a href="/risk/las-tunas-dr-and-golden-west-ave/">Las Tunas Dr &amp; Golden West Ave</a></td><td class="n">1.4</td><td class="n hide-s">16</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+        <tr><td class="s">96</td><td><a href="/risk/las-tunas-dr-and-camellia-ave/">Las Tunas Dr &amp; Camellia Ave</a></td><td class="n">1.5</td><td class="n hide-s">18</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
         <tr><td class="s">96</td><td><a href="/risk/rosemead-blvd-and-hermosa-dr/">Rosemead Blvd &amp; Hermosa Dr</a></td><td class="n">1.4</td><td class="n hide-s">17</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
         <tr><td class="s">96</td><td><a href="/risk/temple-city-blvd-and-longden-ave/">Temple City Blvd &amp; Longden Ave</a></td><td class="n">1.4</td><td class="n hide-s">16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+        <tr><td class="s">96</td><td><a href="/risk/las-tunas-dr-and-golden-west-ave/">Las Tunas Dr &amp; Golden West Ave</a></td><td class="n">1.4</td><td class="n hide-s">16</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
         <tr><td class="s">95</td><td><a href="/risk/temple-city-blvd-and-olive-st/">Temple City Blvd &amp; Olive St</a></td><td class="n">1.3</td><td class="n hide-s">15</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
         <tr><td class="s">95</td><td><a href="/risk/lower-azusa-rd-and-arden-dr/">Lower Azusa Rd &amp; Arden Dr</a></td><td class="n">1.2</td><td class="n hide-s">14</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
         <tr><td class="s">95</td><td><a href="/risk/las-tunas-dr-and-sultana-ave/">Las Tunas Dr &amp; Sultana Ave</a></td><td class="n">1.2</td><td class="n hide-s">13</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
@@ -220,166 +220,166 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <table class="rank num">
         <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th></tr></thead>
         <tbody>
-          <tr><td class="s">94</td><td><a href="/risk/temple-city-blvd-and-lemon-ave/">Temple City Blvd &amp; Lemon Ave</a></td><td class="n">0.99</td><td class="n hide-s">11</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-woodruff-ave/">Temple City Blvd &amp; Woodruff Ave</a></td><td class="n">0.86</td><td class="n hide-s">10</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">94</td><td><a href="/risk/temple-city-blvd-and-lemon-ave/">Temple City Blvd &amp; Lemon Ave</a></td><td class="n">0.98</td><td class="n hide-s">11</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-woodruff-ave/">Temple City Blvd &amp; Woodruff Ave</a></td><td class="n">0.85</td><td class="n hide-s">10</td><td class="n hide-s">2</td></tr>
           <tr><td class="s">93</td><td><a href="/risk/lower-azusa-rd-and-ellis-ln-and-kauffman-ave/">Lower Azusa Rd &amp; Ellis Ln &amp; Kauffman Ave</a></td><td class="n">0.79</td><td class="n hide-s">10</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-workman-ave/">Temple City Blvd &amp; Workman Ave</a></td><td class="n">0.77</td><td class="n hide-s">9</td><td class="n hide-s">2</td></tr>
-          <tr><td class="s">93</td><td><a href="/risk/santa-anita-ave-and-freer-st/">Santa Anita Ave &amp; Freer St</a></td><td class="n">0.77</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-camino-real-ave/">Temple City Blvd &amp; Camino Real Ave</a></td><td class="n">0.75</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">93</td><td><a href="/risk/santa-anita-ave-and-freer-st/">Santa Anita Ave &amp; Freer St</a></td><td class="n">0.76</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-workman-ave/">Temple City Blvd &amp; Workman Ave</a></td><td class="n">0.74</td><td class="n hide-s">9</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">93</td><td><a href="/risk/temple-city-blvd-and-camino-real-ave/">Temple City Blvd &amp; Camino Real Ave</a></td><td class="n">0.73</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">92</td><td><a href="/risk/las-tunas-dr-and-primrose-ave/">Las Tunas Dr &amp; Primrose Ave</a></td><td class="n">0.73</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">92</td><td><a href="/risk/rosemead-blvd-and-sereno-dr/">Rosemead Blvd &amp; Sereno Dr</a></td><td class="n">0.69</td><td class="n hide-s">11</td><td class="n hide-s">3</td></tr>
-          <tr><td class="s">92</td><td><a href="/risk/baldwin-ave-and-la-rosa-dr/">Baldwin Ave &amp; La Rosa Dr</a></td><td class="n">0.65</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">92</td><td><a href="/risk/encinita-ave-and-garibaldi-ave/">Encinita Ave &amp; Garibaldi Ave</a></td><td class="n">0.59</td><td class="n hide-s">13</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">91</td><td><a href="/risk/rosemead-blvd-and-rancho-real-rd/">Rosemead Blvd &amp; Rancho Real Rd</a></td><td class="n">0.58</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">91</td><td><a href="/risk/broadway-and-encinita-ave/">Broadway &amp; Encinita Ave</a></td><td class="n">0.58</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">91</td><td><a href="/risk/temple-city-blvd-and-ellis-ln/">Temple City Blvd &amp; Ellis Ln</a></td><td class="n">0.57</td><td class="n hide-s">10</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">91</td><td><a href="/risk/rosemead-blvd-and-elm-ave/">Rosemead Blvd &amp; Elm Ave</a></td><td class="n">0.56</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">90</td><td><a href="/risk/las-tunas-dr-and-agnes-ave/">Las Tunas Dr &amp; Agnes Ave</a></td><td class="n">0.55</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">92</td><td><a href="/risk/rosemead-blvd-and-sereno-dr/">Rosemead Blvd &amp; Sereno Dr</a></td><td class="n">0.70</td><td class="n hide-s">11</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">92</td><td><a href="/risk/baldwin-ave-and-la-rosa-dr/">Baldwin Ave &amp; La Rosa Dr</a></td><td class="n">0.66</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">92</td><td><a href="/risk/encinita-ave-and-garibaldi-ave/">Encinita Ave &amp; Garibaldi Ave</a></td><td class="n">0.64</td><td class="n hide-s">13</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/risk/broadway-and-encinita-ave/">Broadway &amp; Encinita Ave</a></td><td class="n">0.59</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/risk/rosemead-blvd-and-elm-ave/">Rosemead Blvd &amp; Elm Ave</a></td><td class="n">0.58</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">91</td><td><a href="/risk/temple-city-blvd-and-ellis-ln/">Temple City Blvd &amp; Ellis Ln</a></td><td class="n">0.58</td><td class="n hide-s">10</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">91</td><td><a href="/risk/rosemead-blvd-and-rancho-real-rd/">Rosemead Blvd &amp; Rancho Real Rd</a></td><td class="n">0.55</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">90</td><td><a href="/risk/las-tunas-dr-and-agnes-ave/">Las Tunas Dr &amp; Agnes Ave</a></td><td class="n">0.54</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/risk/golden-west-ave-and-longden-ave/">Golden West Ave &amp; Longden Ave</a></td><td class="n">0.50</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">90</td><td><a href="/risk/baldwin-ave-and-bogue-st/">Baldwin Ave &amp; Bogue St</a></td><td class="n">0.49</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">90</td><td><a href="/risk/golden-west-ave-and-longden-ave/">Golden West Ave &amp; Longden Ave</a></td><td class="n">0.48</td><td class="n hide-s">8</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/risk/las-tunas-dr-and-alessandro-ave/">Las Tunas Dr &amp; Alessandro Ave</a></td><td class="n">0.46</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">90</td><td><a href="/risk/las-tunas-dr-and-muscatel-ave/">Las Tunas Dr &amp; Muscatel Ave</a></td><td class="n">0.45</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">90</td><td><a href="/risk/las-tunas-dr-and-alessandro-ave/">Las Tunas Dr &amp; Alessandro Ave</a></td><td class="n">0.45</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/risk/lower-azusa-rd-and-doreen-ave/">Lower Azusa Rd &amp; Doreen Ave</a></td><td class="n">0.45</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">89</td><td><a href="/risk/el-monte-ave-and-grand-ave-and-key-west-st/">El Monte Ave &amp; Grand Ave &amp; Key West St</a></td><td class="n">0.44</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">89</td><td><a href="/risk/temple-city-blvd-and-sparklett-st/">Temple City Blvd &amp; Sparklett St</a></td><td class="n">0.44</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">89</td><td><a href="/risk/lower-azusa-rd-and-doreen-ave/">Lower Azusa Rd &amp; Doreen Ave</a></td><td class="n">0.44</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">89</td><td><a href="/risk/lower-azusa-rd-and-halifax-rd/">Lower Azusa Rd &amp; Halifax Rd</a></td><td class="n">0.43</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">89</td><td><a href="/risk/las-tunas-dr-and-loma-ave/">Las Tunas Dr &amp; Loma Ave</a></td><td class="n">0.43</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">88</td><td><a href="/risk/el-monte-ave-and-grand-ave-and-key-west-st/">El Monte Ave &amp; Grand Ave &amp; Key West St</a></td><td class="n">0.42</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">88</td><td><a href="/risk/las-tunas-dr-and-rowland-ave/">Las Tunas Dr &amp; Rowland Ave</a></td><td class="n">0.42</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">88</td><td><a href="/risk/rosemead-blvd-and-olive-st/">Rosemead Blvd &amp; Olive St</a></td><td class="n">0.40</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/risk/las-tunas-dr-and-rowland-ave/">Las Tunas Dr &amp; Rowland Ave</a></td><td class="n">0.43</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">88</td><td><a href="/risk/lower-azusa-rd-and-halifax-rd/">Lower Azusa Rd &amp; Halifax Rd</a></td><td class="n">0.42</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">88</td><td><a href="/risk/rosemead-blvd-and-olive-st/">Rosemead Blvd &amp; Olive St</a></td><td class="n">0.39</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">88</td><td><a href="/risk/longden-ave-and-oak-ave/">Longden Ave &amp; Oak Ave</a></td><td class="n">0.38</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td><a href="/risk/baldwin-ave-and-howland-dr-and-village-circle-dr/">Baldwin Ave &amp; Howland Dr &amp; Village Circle Dr</a></td><td class="n">0.38</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td><a href="/risk/temple-city-blvd-and-blackley-st/">Temple City Blvd &amp; Blackley St</a></td><td class="n">0.37</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td><a href="/risk/encinita-ave-and-olive-st/">Encinita Ave &amp; Olive St</a></td><td class="n">0.35</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/risk/baldwin-ave-and-howland-dr-and-village-circle-dr/">Baldwin Ave &amp; Howland Dr &amp; Village Circle Dr</a></td><td class="n">0.37</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/risk/temple-city-blvd-and-blackley-st/">Temple City Blvd &amp; Blackley St</a></td><td class="n">0.36</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/risk/encinita-ave-and-olive-st/">Encinita Ave &amp; Olive St</a></td><td class="n">0.34</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">87</td><td><a href="/risk/santa-anita-ave-and-daines-dr/">Santa Anita Ave &amp; Daines Dr</a></td><td class="n">0.32</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td><a href="/risk/lower-azusa-rd-and-arden-way-and-hallowell-ave/">Lower Azusa Rd &amp; Arden Way &amp; Hallowell Ave</a></td><td class="n">0.32</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">86</td><td><a href="/risk/baldwin-ave-and-daines-dr/">Baldwin Ave &amp; Daines Dr</a></td><td class="n">0.31</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">86</td><td><a href="/risk/broadway-and-sultana-ave/">Broadway &amp; Sultana Ave</a></td><td class="n">0.31</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">87</td><td><a href="/risk/lower-azusa-rd-and-rio-hondo-ave/">Lower Azusa Rd &amp; Rio Hondo Ave</a></td><td class="n">0.32</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">86</td><td><a href="/risk/lower-azusa-rd-and-arden-way-and-hallowell-ave/">Lower Azusa Rd &amp; Arden Way &amp; Hallowell Ave</a></td><td class="n">0.32</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td><a href="/risk/baldwin-ave-and-daines-dr/">Baldwin Ave &amp; Daines Dr</a></td><td class="n">0.30</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">86</td><td><a href="/risk/broadway-and-sultana-ave/">Broadway &amp; Sultana Ave</a></td><td class="n">0.30</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">86</td><td><a href="/risk/el-monte-ave-and-freer-st/">El Monte Ave &amp; Freer St</a></td><td class="n">0.29</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">86</td><td><a href="/risk/temple-city-blvd-and-ellis-ln-tc-4176075141/">Temple City Blvd &amp; Ellis Ln</a></td><td class="n">0.28</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">85</td><td><a href="/risk/lower-azusa-rd-and-rio-hondo-ave/">Lower Azusa Rd &amp; Rio Hondo Ave</a></td><td class="n">0.28</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
-          <tr><td class="s">85</td><td><a href="/risk/longden-ave-and-muscatel-ave/">Longden Ave &amp; Muscatel Ave</a></td><td class="n">0.28</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">85</td><td><a href="/risk/temple-city-blvd-and-la-rosa-dr/">Temple City Blvd &amp; La Rosa Dr</a></td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">85</td><td><a href="/risk/el-monte-ave-and-daines-dr/">El Monte Ave &amp; Daines Dr</a></td><td class="n">0.26</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">84</td><td><a href="/risk/rosemead-blvd-and-callita-st-and-sultana-ave/">Rosemead Blvd &amp; Callita St &amp; Sultana Ave</a></td><td class="n">0.26</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td><a href="/risk/temple-city-blvd-and-ellis-ln-tc-4176075141/">Temple City Blvd &amp; Ellis Ln</a></td><td class="n">0.29</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">85</td><td><a href="/risk/el-monte-ave-and-daines-dr/">El Monte Ave &amp; Daines Dr</a></td><td class="n">0.29</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td><a href="/risk/temple-city-blvd-and-la-rosa-dr/">Temple City Blvd &amp; La Rosa Dr</a></td><td class="n">0.28</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">85</td><td><a href="/risk/longden-ave-and-muscatel-ave/">Longden Ave &amp; Muscatel Ave</a></td><td class="n">0.27</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td><a href="/risk/lower-azusa-rd-and-pal-mal-ave/">Lower Azusa Rd &amp; Pal Mal Ave</a></td><td class="n">0.26</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">84</td><td><a href="/risk/santa-anita-ave-and-kristi-ct/">Santa Anita Ave &amp; Kristi Ct</a></td><td class="n">0.26</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">84</td><td><a href="/risk/lower-azusa-rd-and-pal-mal-ave/">Lower Azusa Rd &amp; Pal Mal Ave</a></td><td class="n">0.25</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">84</td><td><a href="/risk/lower-azusa-rd-and-glickman-ave/">Lower Azusa Rd &amp; Glickman Ave</a></td><td class="n">0.25</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">84</td><td><a href="/risk/santa-anita-ave-and-green-tree-ln/">Santa Anita Ave &amp; Green Tree Ln</a></td><td class="n">0.23</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td><a href="/risk/rosemead-blvd-and-callita-st-and-sultana-ave/">Rosemead Blvd &amp; Callita St &amp; Sultana Ave</a></td><td class="n">0.25</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td><a href="/risk/lower-azusa-rd-and-glickman-ave/">Lower Azusa Rd &amp; Glickman Ave</a></td><td class="n">0.24</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td><a href="/risk/santa-anita-ave-and-green-tree-ln/">Santa Anita Ave &amp; Green Tree Ln</a></td><td class="n">0.24</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">83</td><td><a href="/risk/baldwin-ave-and-broadway/">Baldwin Ave &amp; Broadway</a></td><td class="n">0.23</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">83</td><td><a href="/risk/broadway-and-cloverly-ave/">Broadway &amp; Cloverly Ave</a></td><td class="n">0.23</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">83</td><td><a href="/risk/encinita-ave-and-lemon-ave-and-oak-ave/">Encinita Ave &amp; Lemon Ave &amp; Oak Ave</a></td><td class="n">0.23</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">83</td><td><a href="/risk/garibaldi-ave-and-kauffman-ave/">Garibaldi Ave &amp; Kauffman Ave</a></td><td class="n">0.23</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">82</td><td><a href="/risk/golden-west-ave-and-workman-ave/">Golden West Ave &amp; Workman Ave</a></td><td class="n">0.23</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">82</td><td><a href="/risk/lower-azusa-rd-and-cloverly-ave/">Lower Azusa Rd &amp; Cloverly Ave</a></td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">82</td><td><a href="/risk/lower-azusa-rd-and-bisby-st-and-fiesta-ave/">Lower Azusa Rd &amp; Bisby St &amp; Fiesta Ave</a></td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td><a href="/risk/lower-azusa-rd-and-cloverly-ave/">Lower Azusa Rd &amp; Cloverly Ave</a></td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td><a href="/risk/lower-azusa-rd-and-bisby-st-and-fiesta-ave/">Lower Azusa Rd &amp; Bisby St &amp; Fiesta Ave</a></td><td class="n">0.22</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td><a href="/risk/garibaldi-ave-and-kauffman-ave/">Garibaldi Ave &amp; Kauffman Ave</a></td><td class="n">0.22</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">82</td><td><a href="/risk/las-tunas-dr-and-live-oak-ave-and-santa-anita-ave/">Las Tunas Dr &amp; Live Oak Ave &amp; Santa Anita Ave</a></td><td class="n">0.21</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">81</td><td><a href="/risk/temple-city-blvd-and-ardsley-dr/">Temple City Blvd &amp; Ardsley Dr</a></td><td class="n">0.20</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td><a href="/risk/encinita-ave-and-lemon-ave-and-oak-ave/">Encinita Ave &amp; Lemon Ave &amp; Oak Ave</a></td><td class="n">0.21</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td><a href="/risk/golden-west-ave-and-workman-ave/">Golden West Ave &amp; Workman Ave</a></td><td class="n">0.20</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td><a href="/risk/temple-city-blvd-and-ardsley-dr/">Temple City Blvd &amp; Ardsley Dr</a></td><td class="n">0.20</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td><a href="/risk/broadway-and-cloverly-ave/">Broadway &amp; Cloverly Ave</a></td><td class="n">0.20</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">81</td><td><a href="/risk/lower-azusa-rd-and-ryland-ave/">Lower Azusa Rd &amp; Ryland Ave</a></td><td class="n">0.19</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">81</td><td><a href="/risk/lower-azusa-rd-and-gidley-st-and-rowland-ave/">Lower Azusa Rd &amp; Gidley St &amp; Rowland Ave</a></td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">81</td><td><a href="/risk/temple-city-blvd-and-gidley-st/">Temple City Blvd &amp; Gidley St</a></td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">81</td><td><a href="/risk/oak-ave-and-woodruff-ave/">Oak Ave &amp; Woodruff Ave</a></td><td class="n">0.17</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td><a href="/risk/oak-ave-and-woodruff-ave/">Oak Ave &amp; Woodruff Ave</a></td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td><a href="/risk/daines-dr-and-halifax-rd/">Daines Dr &amp; Halifax Rd</a></td><td class="n">0.18</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td><a href="/risk/temple-city-blvd-and-gidley-st/">Temple City Blvd &amp; Gidley St</a></td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">80</td><td><a href="/risk/broadway-and-golden-west-ave/">Broadway &amp; Golden West Ave</a></td><td class="n">0.18</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td><a href="/risk/arden-dr-and-freer-st/">Arden Dr &amp; Freer St</a></td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td><a href="/risk/lower-azusa-rd-and-gidley-st-and-rowland-ave/">Lower Azusa Rd &amp; Gidley St &amp; Rowland Ave</a></td><td class="n">0.17</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">80</td><td><a href="/risk/lower-azusa-rd-and-agnes-ave/">Lower Azusa Rd &amp; Agnes Ave</a></td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">80</td><td><a href="/risk/longden-ave-and-primrose-ave/">Longden Ave &amp; Primrose Ave</a></td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">80</td><td><a href="/risk/broadway-and-golden-west-ave/">Broadway &amp; Golden West Ave</a></td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">80</td><td><a href="/risk/lower-azusa-rd-and-golden-west-ave/">Lower Azusa Rd &amp; Golden West Ave</a></td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">79</td><td><a href="/risk/arden-dr-and-freer-st/">Arden Dr &amp; Freer St</a></td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">79</td><td><a href="/risk/daines-dr-and-halifax-rd/">Daines Dr &amp; Halifax Rd</a></td><td class="n">0.16</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">79</td><td><a href="/risk/las-tunas-dr-and-hart-ave/">Las Tunas Dr &amp; Hart Ave</a></td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">79</td><td><a href="/risk/temple-city-blvd-and-daines-dr/">Temple City Blvd &amp; Daines Dr</a></td><td class="n">0.15</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">78</td><td><a href="/risk/freer-st-and-halifax-rd/">Freer St &amp; Halifax Rd</a></td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td><a href="/risk/las-tunas-dr-and-hart-ave/">Las Tunas Dr &amp; Hart Ave</a></td><td class="n">0.16</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td><a href="/risk/lower-azusa-rd-and-golden-west-ave/">Lower Azusa Rd &amp; Golden West Ave</a></td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td><a href="/risk/freer-st-and-halifax-rd/">Freer St &amp; Halifax Rd</a></td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">79</td><td><a href="/risk/longden-ave-and-primrose-ave/">Longden Ave &amp; Primrose Ave</a></td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td><a href="/risk/la-rosa-dr-and-golden-west-ave/">La Rosa Dr &amp; Golden West Ave</a></td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td><a href="/risk/la-rosa-dr-and-agnes-ave/">La Rosa Dr &amp; Agnes Ave</a></td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td><a href="/risk/live-oak-ave-and-alessandro-ave/">Live Oak Ave &amp; Alessandro Ave</a></td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">78</td><td><a href="/risk/la-rosa-dr-and-golden-west-ave/">La Rosa Dr &amp; Golden West Ave</a></td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">78</td><td><a href="/risk/la-rosa-dr-and-agnes-ave/">La Rosa Dr &amp; Agnes Ave</a></td><td class="n">0.14</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td><a href="/risk/lower-azusa-rd-and-shirley-ave/">Lower Azusa Rd &amp; Shirley Ave</a></td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td><a href="/risk/temple-city-blvd-and-daines-dr/">Temple City Blvd &amp; Daines Dr</a></td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">77</td><td><a href="/risk/baldwin-ave-and-bogue-st-tc-123583286/">Baldwin Ave &amp; Bogue St</a></td><td class="n">0.14</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">77</td><td><a href="/risk/baldwin-ave-and-duffy-st/">Baldwin Ave &amp; Duffy St</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">77</td><td><a href="/risk/temple-city-blvd-and-craiglee-st/">Temple City Blvd &amp; Craiglee St</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td><a href="/risk/cloverly-ave-and-olive-st/">Cloverly Ave &amp; Olive St</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td><a href="/risk/live-oak-ave-and-cloverly-ave/">Live Oak Ave &amp; Cloverly Ave</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td><a href="/risk/temple-city-blvd-and-val-st/">Temple City Blvd &amp; Val St</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td><a href="/risk/garibaldi-ave-and-primrose-ave/">Garibaldi Ave &amp; Primrose Ave</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td><a href="/risk/camino-real-ave-and-cloverly-ave/">Camino Real Ave &amp; Cloverly Ave</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">75</td><td><a href="/risk/olive-st-and-fratus-dr-and-hilton-ave/">Olive St &amp; Fratus Dr &amp; Hilton Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">77</td><td><a href="/risk/olive-st-and-fratus-dr-and-hilton-ave/">Olive St &amp; Fratus Dr &amp; Hilton Ave</a></td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">77</td><td><a href="/risk/lower-azusa-rd-and-alessandro-ave/">Lower Azusa Rd &amp; Alessandro Ave</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">76</td><td><a href="/risk/temple-city-blvd-and-craiglee-st/">Temple City Blvd &amp; Craiglee St</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td><a href="/risk/cloverly-ave-and-olive-st/">Cloverly Ave &amp; Olive St</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td><a href="/risk/garibaldi-ave-and-muscatel-ave/">Garibaldi Ave &amp; Muscatel Ave</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td><a href="/risk/temple-city-blvd-and-val-st/">Temple City Blvd &amp; Val St</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td><a href="/risk/live-oak-ave-and-cloverly-ave/">Live Oak Ave &amp; Cloverly Ave</a></td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">75</td><td><a href="/risk/olive-st-and-zadell-dr/">Olive St &amp; Zadell Dr</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">75</td><td><a href="/risk/garibaldi-ave-and-oak-ave/">Garibaldi Ave &amp; Oak Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">75</td><td><a href="/risk/garibaldi-ave-and-muscatel-ave/">Garibaldi Ave &amp; Muscatel Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">75</td><td><a href="/risk/golden-west-ave-and-woodruff-ave/">Golden West Ave &amp; Woodruff Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">74</td><td><a href="/risk/lower-azusa-rd-and-alessandro-ave/">Lower Azusa Rd &amp; Alessandro Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">74</td><td><a href="/risk/encinita-ave-and-pentland-st/">Encinita Ave &amp; Pentland St</a></td><td class="n">0.11</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/garibaldi-ave-and-hart-ave/">Garibaldi Ave &amp; Hart Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/longden-ave-and-sultana-ave/">Longden Ave &amp; Sultana Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/broadway-and-sara-mar-ln/">Broadway &amp; Sara Mar Ln</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/garibaldi-ave-and-loma-ave/">Garibaldi Ave &amp; Loma Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td><a href="/risk/olive-st-and-halifax-rd/">Olive St &amp; Halifax Rd</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td><a href="/risk/garibaldi-ave-and-primrose-ave/">Garibaldi Ave &amp; Primrose Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">75</td><td><a href="/risk/camino-real-ave-and-cloverly-ave/">Camino Real Ave &amp; Cloverly Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td><a href="/risk/garibaldi-ave-and-oak-ave/">Garibaldi Ave &amp; Oak Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/garibaldi-ave-and-hart-ave/">Garibaldi Ave &amp; Hart Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/longden-ave-and-sultana-ave/">Longden Ave &amp; Sultana Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/broadway-and-sara-mar-ln/">Broadway &amp; Sara Mar Ln</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/garibaldi-ave-and-loma-ave/">Garibaldi Ave &amp; Loma Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/hermosa-dr-and-burton-ave/">Hermosa Dr &amp; Burton Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">73</td><td><a href="/risk/golden-west-ave-and-lemon-ave/">Golden West Ave &amp; Lemon Ave</a></td><td class="n">0.11</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">72</td><td><a href="/risk/encinita-ave-and-pentland-st/">Encinita Ave &amp; Pentland St</a></td><td class="n">0.10</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">72</td><td><a href="/risk/freer-st-and-persimmon-ave/">Freer St &amp; Persimmon Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/olive-st-and-agnes-ave-and-cambury-ave/">Olive St &amp; Agnes Ave &amp; Cambury Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/olive-st-and-halifax-rd/">Olive St &amp; Halifax Rd</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/hermosa-dr-and-burton-ave/">Hermosa Dr &amp; Burton Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/golden-west-ave-and-lemon-ave/">Golden West Ave &amp; Lemon Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">72</td><td><a href="/risk/garibaldi-ave-and-camellia-ave/">Garibaldi Ave &amp; Camellia Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">72</td><td><a href="/risk/longden-ave-and-burton-ave/">Longden Ave &amp; Burton Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">72</td><td><a href="/risk/longden-ave-and-avon-ave/">Longden Ave &amp; Avon Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td><a href="/risk/olive-st-and-agnes-ave-and-cambury-ave/">Olive St &amp; Agnes Ave &amp; Cambury Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td><a href="/risk/garibaldi-ave-and-camellia-ave/">Garibaldi Ave &amp; Camellia Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td><a href="/risk/golden-west-ave-and-woodruff-ave/">Golden West Ave &amp; Woodruff Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">71</td><td><a href="/risk/lower-azusa-rd-and-willmonte-ave/">Lower Azusa Rd &amp; Willmonte Ave</a></td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">70</td><td><a href="/risk/cloverly-ave-and-daines-dr/">Cloverly Ave &amp; Daines Dr</a></td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">70</td><td><a href="/risk/oak-ave-and-emperor-ave/">Oak Ave &amp; Emperor Ave</a></td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">70</td><td><a href="/risk/arden-dr-and-daines-dr/">Arden Dr &amp; Daines Dr</a></td><td class="n">0.09</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">69</td><td><a href="/risk/oak-ave-and-emperor-ave/">Oak Ave &amp; Emperor Ave</a></td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">68</td><td><a href="/risk/encinita-ave-and-lyledale-st/">Encinita Ave &amp; Lyledale St</a></td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">68</td><td><a href="/risk/broadway-and-alessandro-ave/">Broadway &amp; Alessandro Ave</a></td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">68</td><td><a href="/risk/live-oak-ave-and-rowland-ave/">Live Oak Ave &amp; Rowland Ave</a></td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">68</td><td><a href="/risk/arden-dr-and-daines-dr/">Arden Dr &amp; Daines Dr</a></td><td class="n">0.08</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">68</td><td><a href="/risk/cloverly-ave-and-woodruff-ave/">Cloverly Ave &amp; Woodruff Ave</a></td><td class="n">0.07</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/longden-ave-and-hart-ave/">Longden Ave &amp; Hart Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/longden-ave-and-loma-ave/">Longden Ave &amp; Loma Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/longden-ave-and-kauffman-ave/">Longden Ave &amp; Kauffman Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/live-oak-ave-and-gracewood-ave/">Live Oak Ave &amp; Gracewood Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/live-oak-ave-and-hallowell-ave/">Live Oak Ave &amp; Hallowell Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">64</td><td><a href="/risk/camino-real-ave-and-oak-ave/">Camino Real Ave &amp; Oak Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">63</td><td><a href="/risk/daines-dr-and-pal-mal-ave/">Daines Dr &amp; Pal Mal Ave</a></td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">63</td><td><a href="/risk/live-oak-ave-and-kauffman-ave/">Live Oak Ave &amp; Kauffman Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">63</td><td><a href="/risk/live-oak-ave-and-camellia-ave/">Live Oak Ave &amp; Camellia Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">62</td><td><a href="/risk/broadway-and-loma-ave/">Broadway &amp; Loma Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">58</td><td><a href="/risk/lemon-ave-and-trelawney-ave/">Lemon Ave &amp; Trelawney Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">68</td><td><a href="/risk/daines-dr-and-pal-mal-ave/">Daines Dr &amp; Pal Mal Ave</a></td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">67</td><td><a href="/risk/arden-dr-and-la-rosa-dr/">Arden Dr &amp; La Rosa Dr</a></td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td><a href="/risk/longden-ave-and-hart-ave/">Longden Ave &amp; Hart Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td><a href="/risk/longden-ave-and-loma-ave/">Longden Ave &amp; Loma Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">65</td><td><a href="/risk/longden-ave-and-kauffman-ave/">Longden Ave &amp; Kauffman Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td><a href="/risk/cloverly-ave-and-daines-dr/">Cloverly Ave &amp; Daines Dr</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td><a href="/risk/broadway-and-alessandro-ave/">Broadway &amp; Alessandro Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">64</td><td><a href="/risk/cloverly-ave-and-woodruff-ave/">Cloverly Ave &amp; Woodruff Ave</a></td><td class="n">0.07</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">63</td><td><a href="/risk/broadway-and-loma-ave/">Broadway &amp; Loma Ave</a></td><td class="n">0.07</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td><a href="/risk/live-oak-ave-and-gracewood-ave/">Live Oak Ave &amp; Gracewood Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">62</td><td><a href="/risk/live-oak-ave-and-hallowell-ave/">Live Oak Ave &amp; Hallowell Ave</a></td><td class="n">0.07</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">61</td><td><a href="/risk/golden-west-ave-and-val-st/">Golden West Ave &amp; Val St</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">60</td><td><a href="/risk/halifax-rd-and-key-west-st/">Halifax Rd &amp; Key West St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">60</td><td><a href="/risk/camino-real-ave-and-oak-ave/">Camino Real Ave &amp; Oak Ave</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td><a href="/risk/daines-dr-and-mcculloch-ave/">Daines Dr &amp; Mcculloch Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td><a href="/risk/el-monte-ave-and-bogue-st/">El Monte Ave &amp; Bogue St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">59</td><td><a href="/risk/hermosa-dr-and-loma-ave/">Hermosa Dr &amp; Loma Ave</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">58</td><td><a href="/risk/daleview-ave-and-freer-st/">Daleview Ave &amp; Freer St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">58</td><td><a href="/risk/halifax-rd-and-key-west-st/">Halifax Rd &amp; Key West St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">58</td><td><a href="/risk/arden-dr-and-la-rosa-dr/">Arden Dr &amp; La Rosa Dr</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">58</td><td><a href="/risk/encinita-ave-and-workman-ave/">Encinita Ave &amp; Workman Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">58</td><td><a href="/risk/broadway-and-acacia-st/">Broadway &amp; Acacia St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">57</td><td><a href="/risk/lemon-ave-and-trelawney-ave/">Lemon Ave &amp; Trelawney Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">57</td><td><a href="/risk/hart-ave-and-hermosa-dr/">Hart Ave &amp; Hermosa Dr</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">57</td><td><a href="/risk/hermosa-dr-and-loma-ave/">Hermosa Dr &amp; Loma Ave</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">57</td><td><a href="/risk/primrose-ave-and-woodruff-ave/">Primrose Ave &amp; Woodruff Ave</a></td><td class="n">0.06</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/encinita-ave-and-workman-ave/">Encinita Ave &amp; Workman Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/garibaldi-ave-and-cloverly-ave/">Garibaldi Ave &amp; Cloverly Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/freer-st-and-farago-ave/">Freer St &amp; Farago Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/el-monte-ave-and-bogue-st/">El Monte Ave &amp; Bogue St</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/live-oak-ave-and-rio-hondo-ave/">Live Oak Ave &amp; Rio Hondo Ave</a></td><td class="n">0.06</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">56</td><td><a href="/risk/golden-west-ave-and-val-st/">Golden West Ave &amp; Val St</a></td><td class="n">0.05</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">57</td><td><a href="/risk/golden-west-ave-and-flaherty-st-and-rowland-ave-and-wendon-st/">Golden West Ave &amp; Flaherty St &amp; Rowland Ave &amp; Wendon St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">56</td><td><a href="/risk/primrose-ave-and-woodruff-ave/">Primrose Ave &amp; Woodruff Ave</a></td><td class="n">0.05</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td><a href="/risk/live-oak-ave-and-kauffman-ave/">Live Oak Ave &amp; Kauffman Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td><a href="/risk/live-oak-ave-and-camellia-ave/">Live Oak Ave &amp; Camellia Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">56</td><td><a href="/risk/live-oak-ave-and-rio-hondo-ave/">Live Oak Ave &amp; Rio Hondo Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">55</td><td><a href="/risk/golden-west-ave-and-richmond-way/">Golden West Ave &amp; Richmond Way</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">55</td><td><a href="/risk/agnes-ave-and-miloann-st/">Agnes Ave &amp; Miloann St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">55</td><td><a href="/risk/rowland-ave-and-woodruff-ave/">Rowland Ave &amp; Woodruff Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">55</td><td><a href="/risk/daines-dr-and-mcculloch-ave/">Daines Dr &amp; Mcculloch Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">55</td><td><a href="/risk/la-rosa-dr-and-ryland-ave/">La Rosa Dr &amp; Ryland Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">55</td><td><a href="/risk/broadway-and-hilton-ave/">Broadway &amp; Hilton Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td><a href="/risk/pal-mal-ave-and-roseglen-st/">Pal Mal Ave &amp; Roseglen St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td><a href="/risk/garibaldi-ave-and-cloverly-ave/">Garibaldi Ave &amp; Cloverly Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td><a href="/risk/freer-st-and-farago-ave/">Freer St &amp; Farago Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">54</td><td><a href="/risk/rowland-ave-and-woodruff-ave/">Rowland Ave &amp; Woodruff Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">53</td><td><a href="/risk/encinita-ave-and-blackley-st/">Encinita Ave &amp; Blackley St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">53</td><td><a href="/risk/la-rosa-dr-and-ryland-ave/">La Rosa Dr &amp; Ryland Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">53</td><td><a href="/risk/encinita-ave-and-la-rosa-dr/">Encinita Ave &amp; La Rosa Dr</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">53</td><td><a href="/risk/encinita-ave-and-live-oak-ave/">Encinita Ave &amp; Live Oak Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">53</td><td><a href="/risk/garibaldi-ave-and-alessandro-ave/">Garibaldi Ave &amp; Alessandro Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">53</td><td><a href="/risk/encinita-ave-and-hermosa-dr/">Encinita Ave &amp; Hermosa Dr</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">53</td><td><a href="/risk/holly-ave-and-live-oak-ave/">Holly Ave &amp; Live Oak Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">53</td><td><a href="/risk/live-oak-ave-and-halifax-rd/">Live Oak Ave &amp; Halifax Rd</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">53</td><td><a href="/risk/live-oak-ave-and-gilpin-way/">Live Oak Ave &amp; Gilpin Way</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">53</td><td><a href="/risk/garibaldi-ave-and-alessandro-ave/">Garibaldi Ave &amp; Alessandro Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">52</td><td><a href="/risk/pal-mal-ave-and-roseglen-st/">Pal Mal Ave &amp; Roseglen St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">52</td><td><a href="/risk/golden-west-ave-and-richmond-way/">Golden West Ave &amp; Richmond Way</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">52</td><td><a href="/risk/lemon-ave-and-kauffman-ave/">Lemon Ave &amp; Kauffman Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">52</td><td><a href="/risk/golden-west-ave-and-flaherty-st-and-rowland-ave-and-wendon-st/">Golden West Ave &amp; Flaherty St &amp; Rowland Ave &amp; Wendon St</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">52</td><td><a href="/risk/encinita-ave-and-live-oak-ave/">Encinita Ave &amp; Live Oak Ave</a></td><td class="n">0.05</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">51</td><td><a href="/risk/daines-dr-and-nadine-st/">Daines Dr &amp; Nadine St</a></td><td class="n">0.04</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">50</td><td><a href="/risk/fairview-ave-and-grand-ave-and-mcclintock-ave/">Fairview Ave &amp; Grand Ave &amp; Mcclintock Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">50</td><td><a href="/risk/camellia-ave-and-sparklett-st/">Camellia Ave &amp; Sparklett St</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">50</td><td><a href="/risk/rancho-real-rd-and-sultana-ave/">Rancho Real Rd &amp; Sultana Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">50</td><td><a href="/risk/alessandro-ave-and-woodruff-ave/">Alessandro Ave &amp; Woodruff Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">50</td><td><a href="/risk/primrose-ave-and-workman-ave/">Primrose Ave &amp; Workman Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">22</td><td><a href="/risk/daines-dr-and-hallowell-ave/">Daines Dr &amp; Hallowell Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">21</td><td><a href="/risk/encinita-ave-and-woolley-st/">Encinita Ave &amp; Woolley St</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">21</td><td><a href="/risk/pentland-st-and-sultana-ave/">Pentland St &amp; Sultana Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">21</td><td><a href="/risk/key-west-st-and-la-rosa-dr/">Key West St &amp; La Rosa Dr</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">51</td><td><a href="/risk/fairview-ave-and-grand-ave-and-mcclintock-ave/">Fairview Ave &amp; Grand Ave &amp; Mcclintock Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">51</td><td><a href="/risk/lemon-ave-and-kauffman-ave/">Lemon Ave &amp; Kauffman Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">51</td><td><a href="/risk/camellia-ave-and-sparklett-st/">Camellia Ave &amp; Sparklett St</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">51</td><td><a href="/risk/alessandro-ave-and-woodruff-ave/">Alessandro Ave &amp; Woodruff Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">50</td><td><a href="/risk/live-oak-ave-and-halifax-rd/">Live Oak Ave &amp; Halifax Rd</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">50</td><td><a href="/risk/live-oak-ave-and-gilpin-way/">Live Oak Ave &amp; Gilpin Way</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">49</td><td><a href="/risk/primrose-ave-and-workman-ave/">Primrose Ave &amp; Workman Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">45</td><td><a href="/risk/rancho-real-rd-and-sultana-ave/">Rancho Real Rd &amp; Sultana Ave</a></td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">28</td><td><a href="/risk/daines-dr-and-hallowell-ave/">Daines Dr &amp; Hallowell Ave</a></td><td class="n">0.03</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">22</td><td><a href="/risk/encinita-ave-and-woolley-st/">Encinita Ave &amp; Woolley St</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">22</td><td><a href="/risk/pentland-st-and-sultana-ave/">Pentland St &amp; Sultana Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">22</td><td><a href="/risk/key-west-st-and-la-rosa-dr/">Key West St &amp; La Rosa Dr</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">21</td><td><a href="/risk/acaso-dr-and-sultana-ave/">Acaso Dr &amp; Sultana Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">20</td><td><a href="/risk/arrowood-st-and-persimmon-ave/">Arrowood St &amp; Persimmon Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">20</td><td><a href="/risk/agnes-ave-and-hallwood-dr/">Agnes Ave &amp; Hallwood Dr</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">20</td><td><a href="/risk/acaso-dr-and-sultana-ave/">Acaso Dr &amp; Sultana Ave</a></td><td class="n">0.02</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
         </tbody>
       </table>
       <p class="muted">247 more intersections had no reported injury crash; they still get a score from their road layout.</p>
@@ -397,8 +397,8 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <li><a href="/risk/corridor/lower-azusa-rd/"><b>Lower Azusa Rd</b><span>23 intersections · 112 crashes · 10 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/baldwin-ave/"><b>Baldwin Ave</b><span>15 intersections · 108 crashes · 4 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/live-oak-ave/"><b>Live Oak Ave</b><span>29 intersections · 69 crashes · 3 killed or seriously hurt</span></a></li>
-      <li><a href="/risk/corridor/broadway/"><b>Broadway</b><span>17 intersections · 69 crashes · 5 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/garibaldi-ave/"><b>Garibaldi Ave</b><span>23 intersections · 65 crashes · 6 killed or seriously hurt</span></a></li>
+      <li><a href="/risk/corridor/broadway/"><b>Broadway</b><span>17 intersections · 69 crashes · 5 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/longden-ave/"><b>Longden Ave</b><span>19 intersections · 62 crashes · 2 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/olive-st/"><b>Olive St</b><span>23 intersections · 54 crashes · 2 killed or seriously hurt</span></a></li>
       <li><a href="/risk/corridor/oak-ave/"><b>Oak Ave</b><span>12 intersections · 34 crashes · 1 killed or seriously hurt</span></a></li>
@@ -419,7 +419,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
         can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
         First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
-        signal, lanes, marked crosswalks). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+        signal, lanes, marked crosswalks, and how many schools and bus stops are within ¼ mile, a stand-in for people on foot). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
       <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of Temple City's intersections.
         It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
         because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
@@ -429,14 +429,16 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
 
 </main>
 <footer><div class="wrap">
+  
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
-  lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
+  lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
   of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88
   (sorting by past crash count: 0.85), and beat that baseline in 19 of 21 San Gabriel Valley cities.</p>
   <p><b>Data.</b> UC Berkeley TIMS (SWITRS), injury crashes, Jan 2015 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
   and there are no traffic counts here, so a busy corner scores high partly because more people use it. Years and hours only, never exact dates or report numbers.</p>
+  
   <p>Built by Dante Fernandez. A personal project, not affiliated with the City of Temple City. <a href="/">safer-temple-city.com</a></p>
 </div></footer>
 </body>

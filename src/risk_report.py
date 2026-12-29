@@ -176,7 +176,11 @@ def svg_years(by_year: list[int], years: list[int], partial: bool) -> str:
     return "".join(out)
 
 
-def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None = None) -> dict:
+def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None = None,
+          max_pages: int | None = None, max_corridors: int | None = None, keep_table: bool = False) -> dict:
+    """max_pages / max_corridors: only the top N get their own page (the SGV hub ships top 50 per city
+    so the static deploy stays small); the index still lists every intersection, unlinked past N.
+    keep_table: return the scored table (for the Safe Routes pages) under "table"."""
     city = rm.load_city(slug)
     sc, f, info = rm.full_scores(city)
     fr = rm.load_frames(city)
@@ -202,7 +206,7 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         used.add(s)
         slugs.append(s)
     sc["slug"] = slugs
-    sc["has_page"] = sc["obs"] > 0
+    sc["has_page"] = (sc["obs"] > 0) & ((sc["rank"] <= max_pages) if max_pages is not None else True)
     sc["ped_bike"] = 0
 
     env = Environment(loader=FileSystemLoader(TEMPLATES), autoescape=select_autoescape(["html", "j2"]))
@@ -223,6 +227,9 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
     # (a residential street's corners are residential-only somewhere, so it drops out)
     cr_ = exploded.groupby("street_names")["class_rank"].agg(["size", "min"])
     cor_streets = set(cr_[(cr_["size"] >= 4) & (cr_["min"] >= 5)].index)
+    if max_corridors is not None:      # keep the N corridors with the most expected crashes (same order as below)
+        eb_by = exploded[exploded["street_names"].isin(cor_streets)].groupby("street_names")["eb_per_yr"].sum()
+        cor_streets = set(eb_by.sort_values(ascending=False).index[:max_corridors])
 
     rows = []
     for _, r in sc.iterrows():
@@ -268,20 +275,33 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         (p / "index.html").write_text(tpl_report.render(**dict(common, base="../.." if base_url == "." else base_url), corridor=c, h=c["h"],
                                                         chart=svg_years(c["h"]["by_year"], years, partial)))
 
-    top_rows = [x for x in rows if x["has_page"]]
+    top_rows = [x for x in rows if x["obs"] > 0]
     (out_dir / "index.html").write_text(tpl_index.render(**common, rows=rows, top=top_rows[:25],
                                                          rest=top_rows[25:], corridors=cors,
-                                                         zero=sum(1 for x in rows if not x["has_page"])))
+                                                         zero=sum(1 for x in rows if not x["obs"] > 0),
+                                                         paged=int(sc["has_page"].sum())))
     summary = dict(city=city.name, intersections=N, pages=int(sc["has_page"].sum()), corridors=len(cors),
+                   with_crash=int((sc["obs"] > 0).sum()),
                    top5=[(x["title"], int(x["score"]), round(float(x["eb_per_yr"]), 2)) for x in rows[:5]])
-    (out_dir.parent / f"{out_dir.name}.summary.json").write_text(json.dumps(summary, indent=1)) if out_dir.parent != ROOT / "site" else None
+    if not out_dir.resolve().is_relative_to(ROOT / "site"):
+        (out_dir.parent / f"{out_dir.name}.summary.json").write_text(json.dumps(summary, indent=1))
+    if keep_table:
+        summary["table"] = sc.assign(url=np.where(sc["has_page"], base_url + "/" + sc["slug"] + "/", ""))
     return summary
 
 
-def load_validation() -> dict | None:
-    """Headline proof numbers for the footer, read from the validation outputs (never typed)."""
+def load_validation(slug: str = "temple-city") -> dict | None:
+    """Headline proof numbers for the footer, read from the validation outputs (never typed).
+    Temple City also gets the cross-city win count; any other city gets its own out-of-time test."""
     one = rm.OUTPUTS / "model_validation.json"
     many = rm.OUTPUTS / "model_validation_all_cities.json"
+    if slug != "temple-city":
+        if not many.exists():
+            return None
+        r = next((x for x in json.loads(many.read_text()) if x["slug"] == slug), None)
+        return None if r is None else dict(
+            auc=r["models"][rm.SCORE]["auc"], auc_naive=r["models"]["Naive: past crash count"]["auc"],
+            train=r["train"], test=r["test"], test_ksi=r["test_ksi"])
     if not one.exists():
         return None
     tc = json.loads(one.read_text())[0]
@@ -303,7 +323,7 @@ def main() -> None:
     a = ap.parse_args()
     for slug in (rm.all_slugs() if a.all else [a.city]):
         out = Path(a.out) if (a.out and not a.all) else rm.OUTPUTS / "reports" / slug
-        s = build(slug, out, a.base, load_validation() if slug == "temple-city" else None)
+        s = build(slug, out, a.base, load_validation(slug))
         print(json.dumps(s) if a.all else json.dumps(s, indent=1))
 
 

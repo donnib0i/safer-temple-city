@@ -1,0 +1,97 @@
+{% extends "_base.html.j2" %}
+{% block title %}San Gabriel Valley street safety: {{ n }} cities compared{% endblock %}
+{% block description %}{{ tot.ksi | n }} people killed or seriously injured on city streets in {{ n }} San Gabriel Valley cities, {{ years }}. Totals and per-resident rates for each city, with intersection risk scores and school safety briefs.{% endblock %}
+{% block nav %}<a href="/risk/">Risk scores</a>{% endblock %}
+{% block style %}
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,36px)}
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.proof b{display:block;font:800 clamp(1.8rem,3.4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em}
+.proof span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+section.block{padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--concrete-2)}
+.scroll{overflow-x:auto;border-radius:12px}
+table.rank{width:100%;border-collapse:collapse;font-size:15px;background:var(--paint);min-width:760px}
+table.rank th,table.rank td{text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--concrete);vertical-align:top}
+table.rank th{font-size:13px;color:var(--muted);font-weight:600;line-height:1.3}
+table.rank td.n,table.rank th.n{text-align:right}
+table.rank td.s{font-weight:800;width:2.5em}
+table.rank td.rate{font-weight:800;font-size:17px}
+table.rank tr:last-child td{border-bottom:0}
+table.rank .sub{display:block;font-size:13px;color:var(--muted)}
+table.rank .links a{display:block;font-size:14px;white-space:nowrap}
+.method{font:400 1.02rem/1.65 var(--serif);max-width:44em}
+.notes{font-size:14px;color:var(--muted);max-width:60em}
+.notes p{margin:0 0 6px}
+@media (max-width:760px){.proof{grid-template-columns:1fr 1fr}}
+{% endblock %}
+{% block main %}
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">San Gabriel Valley</p>
+    <h1>Where do people get hurt on San Gabriel Valley streets?</h1>
+    <p class="lede">The same crash data, the same risk model and the same school briefs for every city below, so a resident, a PTA or a
+      council member in any of them can see where their streets stand and which corners to fix first. Totals tell you how many people;
+      rates per resident make cities of different sizes comparable.</p>
+    <div class="proof num">
+      <div><b>{{ tot.ksi | n }}</b><span>people killed or seriously injured on city streets, {{ years }}</span></div>
+      <div><b>{{ tot.killed | n }}</b><span>people killed</span></div>
+      <div><b>{{ tot.wb_ksi | n }}</b><span>of the killed or seriously injured were walking or biking</span></div>
+      <div><b>{{ tot.ksi_10k | r2 }}</b><span>killed or seriously injured per 10,000 residents a year, all {{ n }} cities ({{ tot.residents | n }} residents)</span></div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="t-h">
+    <h2 id="t-h">Cities, highest rate first</h2>
+    <div class="scroll">
+    <table class="rank num">
+      <thead><tr>
+        <th scope="col">#</th><th scope="col">City</th>
+        <th scope="col" class="n">Killed or seriously injured per 10k residents / yr</th>
+        <th scope="col" class="n">Killed or seriously injured, {{ years }}</th>
+        <th scope="col" class="n">Killed</th>
+        <th scope="col" class="n">Walking or biking (KSI)</th>
+        <th scope="col" class="n">Injury crashes / yr</th>
+        <th scope="col">Highest-risk intersection</th>
+        <th scope="col">Open</th>
+      </tr></thead>
+      <tbody>{% for x in rows %}
+        <tr>
+          <td class="s">{{ x.rank if x.rank else '–' }}</td>
+          <td><b>{{ x.name }}</b>{% if x.low_years %} *{% endif %}{% if x.ccrs_tc %} §{% endif %}<span class="sub">{{ x.residents | n }} residents</span></td>
+          <td class="n rate">{% if x.ranked %}{{ x.ksi_10k | r2 }}{% else %}<span class="muted" title="too few residents for a per-resident rate">‡</span>{% endif %}</td>
+          <td class="n">{{ x.ksi | n }}</td>
+          <td class="n">{{ x.killed | n }}</td>
+          <td class="n">{{ x.wb_ksi | n }}</td>
+          <td class="n">{{ x.crashes_yr | r1 }}</td>
+          <td>{% if x.top %}{% if x.top.url %}<a href="{{ x.top.url }}">{{ x.top.title }}</a>{% else %}{{ x.top.title }}{% endif %}<span class="sub">score {{ x.top.score }} · {{ x.top.eb | r1 }} expected injury crashes / yr</span>{% endif %}</td>
+          <td class="links">{% if x.url %}<a href="{{ x.url }}">Risk scores{% if x.n_inters %} ({{ x.n_inters | n }}){% endif %}</a>{% endif %}{% if x.n_schools %}<a href="/schools/#{{ x.slug }}">Schools ({{ x.n_schools }})</a>{% endif %}</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table>
+    </div>
+    <div class="notes" style="margin-top:14px">
+      <p>* Has at least one unusually low year in the state data (possibly under-reported), so its numbers may run low. Check against TIMS before quoting.</p>
+      <p>‡ Irwindale has very few residents and a lot of through traffic, so a per-resident rate would mostly measure commuters. Shown, not ranked.</p>
+      <p>§ Temple City's row uses the same state data (CCRS) as every other row so they compare fairly. Temple City's own pages use UC Berkeley TIMS, which counts slightly differently.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="m-h">
+    <h2 id="m-h">Where the numbers come from</h2>
+    <div class="method">
+      <p>Every police-reported injury crash on city streets from CHP's Crash Reporting System (CCRS, data.ca.gov), {{ years }} ({{ rows[0].n_years }} full years),
+        with freeway crashes left out because those roads belong to the state. “Killed or seriously injured” counts people, from the injury recorded for each person.
+        Residents: US Census Bureau, American Community Survey 2020–2024. A crash is filed under the city named on the police report, so a crash on a street that
+        forms a city line can land in the neighbor's count.</p>
+      <p>Each city's intersection risk score is the same empirical Bayes model as Temple City's, fit to that city's own crashes, and it was tested the same honest way:
+        trained on 2016–2021, checked against where people were killed or seriously hurt in 2022–2026. The full results, city by city, including the cities
+        where it didn't beat simply counting past crashes, are on each city's page. To keep this site fast, each city page links a printable report for its top 50
+        intersections; every intersection is still listed with its score.</p>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block credit %}A personal project, not affiliated with any city.{% endblock %}
+{% block footer_notes %}
+  <p><b>Data.</b> CHP Crash Reporting System (CCRS) via data.ca.gov, injury crashes, {{ years }}; US Census ACS 5-year 2020–2024 (table B01003); OpenStreetMap.
+  Counts only, never dates, names or report numbers.</p>
+{% endblock %}

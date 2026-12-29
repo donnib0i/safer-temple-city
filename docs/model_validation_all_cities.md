@@ -31,7 +31,7 @@ The model was designed on Temple City (inner split) before any other city was ru
 | Sierra Madre | 248 | 4 | 0.949 | 0.965 | 0.179 | 0.223 | 75% | 85% |
 | South El Monte | 218 | 29 | 0.899 | 0.861 | 0.694 | 0.670 | 53% | 50% |
 | South Pasadena | 373 | 19 | 0.860 | 0.810 | 0.262 | 0.255 | 32% | 38% |
-| Temple City | 432 | 28 | 0.884 | 0.854 | 0.418 | 0.374 | 35% | 36% |
+| Temple City | 432 | 28 | 0.883 | 0.854 | 0.419 | 0.374 | 35% | 36% |
 | Temple City (CCRS) | 432 | 30 | 0.854 | 0.791 | 0.372 | 0.310 | 33% | 31% |
 | West Covina | 1494 | 74 | 0.878 | 0.830 | 0.364 | 0.337 | 19% | 18% |
 
@@ -59,7 +59,7 @@ The model was designed on Temple City (inner split) before any other city was ru
 - **Sierra Madre**: score ROC-AUC 0.949 vs naive 0.965 (diff 95% CI -0.074 to +0.025); top 20 catch 75% vs 85% of test KSI crashes.
 - **South El Monte**: score ROC-AUC 0.899 vs naive 0.861 (diff 95% CI -0.023 to +0.103); top 20 catch 53% vs 50% of test KSI crashes.
 - **South Pasadena**: score ROC-AUC 0.860 vs naive 0.810 (diff 95% CI -0.001 to +0.114); top 20 catch 32% vs 38% of test KSI crashes.
-- **Temple City**: score ROC-AUC 0.884 vs naive 0.854 (diff 95% CI -0.015 to +0.078); top 20 catch 35% vs 36% of test KSI crashes.
+- **Temple City**: score ROC-AUC 0.883 vs naive 0.854 (diff 95% CI -0.023 to +0.080); top 20 catch 35% vs 36% of test KSI crashes.
 - **Temple City (CCRS)**: score ROC-AUC 0.854 vs naive 0.791 (diff 95% CI +0.009 to +0.120); top 20 catch 33% vs 31% of test KSI crashes.
 - **West Covina**: score ROC-AUC 0.878 vs naive 0.830 (diff 95% CI +0.018 to +0.081); top 20 catch 19% vs 18% of test KSI crashes.
 
@@ -766,7 +766,7 @@ SPF overdispersion alpha = 0.535; city-wide KSI share (train) = 5.3%. Rate ratio
 
 ## Temple City
 
-**Model selection (inner split, test years untouched):** fit 2015-01-03 to 2018-12-31, check 2019-01-01 to 2021-12-31 (17 intersections with a KSI crash). EB x per-corner KSI share (rejected): AUC 0.875 / PR-AUC 0.226; EB expected crashes (the risk score): AUC 0.875 / PR-AUC 0.258.
+**Model selection (inner split, test years untouched):** fit 2015-01-03 to 2018-12-31, check 2019-01-01 to 2021-12-31 (17 intersections with a KSI crash). EB x per-corner KSI share (rejected): AUC 0.886 / PR-AUC 0.230; EB expected crashes (the risk score): AUC 0.886 / PR-AUC 0.264.
 
 Source: UC Berkeley TIMS (SWITRS), injury crashes. 432 intersections. Train 2015-01-03 to 2021-12-31 (7.0 yr): 603 matched injury crashes, 35 KSI. Test 2022-01-01 to 2026-06-27 (4.49 yr): 348 crashes, 34 KSI crashes at 28 intersections (base rate 6.5%).
 
@@ -774,31 +774,31 @@ Source: UC Berkeley TIMS (SWITRS), injury crashes. 432 intersections. Train 2015
 |---|---|---|---|---|---|---|---|---|
 | Naive: past crash count | 0.854 | 0.374 | 0.797 | 5.6 | 22% | 9.3 | 36% | 0.599 |
 | Naive: past KSI count | 0.642 | 0.201 | 0.568 | 5.0 | 21% | 7.5 | 30% | 0.328 |
-| SPF only (road type, no history) | 0.876 | 0.352 | 0.809 | 4.0 | 18% | 7.0 | 29% | 0.524 |
-| EB x per-corner KSI share (rejected) | 0.881 | 0.392 | 0.824 | 5.0 | 24% | 10.0 | 38% | 0.547 |
-| **EB expected crashes (the risk score)** | 0.884 | 0.418 | 0.833 | 5.0 | 21% | 9.0 | 35% | 0.559 |
+| SPF only (road type, no history) | 0.880 | 0.343 | 0.806 | 3.0 | 12% | 9.0 | 38% | 0.519 |
+| EB x per-corner KSI share (rejected) | 0.882 | 0.393 | 0.820 | 5.0 | 24% | 10.0 | 38% | 0.541 |
+| **EB expected crashes (the risk score)** | 0.883 | 0.419 | 0.826 | 5.0 | 21% | 9.0 | 35% | 0.550 |
 
-Bootstrap (2000 resamples): risk score ROC-AUC 95% CI 0.815-0.937; naive count 0.771-0.921; difference (score minus naive) -0.015 to +0.078, score ahead in 91% of resamples. PR-AUC difference +0.015 to +0.078, score ahead in 100%.
+Bootstrap (2000 resamples): risk score ROC-AUC 95% CI 0.813-0.938; naive count 0.771-0.921; difference (score minus naive) -0.023 to +0.080, score ahead in 87% of resamples. PR-AUC difference +0.015 to +0.081, score ahead in 100%.
 
 **Calibration** (train rates x test years, no trend adjustment). Predicted 387 crashes vs 348 observed (ratio obs/pred 0.90); predicted 34.4 KSI crashes vs 34 observed. Mean absolute error per intersection: EB 0.57, naive (past rate) 0.56, SPF only 0.68 crashes.
 
 | quintile of predicted crashes (1 = lowest) | intersections | predicted | observed |
 |---|---|---|---|
 | 1 | 87 | 3.8 | 3 |
-| 2 | 86 | 10.9 | 15 |
-| 3 | 86 | 16.5 | 14 |
-| 4 | 86 | 39.8 | 34 |
-| 5 | 87 | 315.8 | 282 |
+| 2 | 86 | 10.3 | 18 |
+| 3 | 86 | 16.5 | 12 |
+| 4 | 86 | 39.9 | 32 |
+| 5 | 87 | 316.3 | 283 |
 
 | predicted P(>=1 KSI crash in test) | intersections | mean predicted | observed share |
 |---|---|---|---|
-| 0%-2% | 245 | 1.0% | 0.8% |
-| 2%-5% | 86 | 3.5% | 4.7% |
-| 5%-10% | 35 | 7.2% | 8.6% |
-| 10%-20% | 30 | 14.1% | 10.0% |
+| 0%-2% | 244 | 1.0% | 0.8% |
+| 2%-5% | 84 | 3.4% | 4.8% |
+| 5%-10% | 39 | 7.1% | 7.7% |
+| 10%-20% | 29 | 14.5% | 10.3% |
 | 20%-100% | 36 | 43.2% | 44.4% |
 
-SPF overdispersion alpha = 0.556; city-wide KSI share (train) = 8.9%. Rate ratios (per unit of each feature, others held fixed): class_primary 15.77, class_secondary 12.83, class_tertiary 2.99, four_legs 3.02, signalized 1.38, lanes 1.06, lanes_missing 0.65, crosswalks 1.33.
+This city's SPF also has walking-exposure features (schools_qmi, bus_qmi: log(1 + count within 1/4 mile)); they won the model-selection split, see the model-upgrade section. SPF overdispersion alpha = 0.545; city-wide KSI share (train) = 8.9%. Rate ratios (per unit of each feature, others held fixed): class_primary 17.52, class_secondary 12.99, class_tertiary 2.83, four_legs 3.04, signalized 1.32, lanes 1.12, lanes_missing 0.66, crosswalks 1.38, schools_qmi 0.88, bus_qmi 0.79.
 
 
 ## Temple City (CCRS)

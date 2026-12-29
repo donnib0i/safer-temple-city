@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Routes to School · crashes near 326 San Gabriel Valley schools</title>
+<style>@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+
+<meta name="description" content="326 schools in 21 San Gabriel Valley cities, ranked by weekday after-school crashes that hurt a kid within half a mile (Jan 2016 – Jun 2026). A printable one-page safety brief for each school.">
+<meta name="author" content="Dante Fernandez">
+<meta name="theme-color" content="#2b2e33">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+:root{
+  --concrete:#e7e8e3; --concrete-2:#d6d8d2; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
+  --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
+  --sans:"Overpass",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --serif:"Literata",Georgia,"Times New Roman",serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--concrete);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--sign)} a:hover{color:var(--sign-2)}
+:focus-visible{outline:3px solid var(--sign);outline-offset:3px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header.top{padding:18px 0}
+header.top .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sign{display:inline-flex;align-items:center;background:var(--sign);color:#fff;text-decoration:none;font:700 14px/1 var(--sans);
+  padding:9px 12px 7px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--sign),inset 0 0 0 3.5px #fff}
+.sign:hover{color:#fff;background:var(--sign-2)}
+header.top nav{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;font-size:15px}
+header.top nav a{color:var(--ink);text-decoration:none} header.top nav a:hover{color:var(--sign)}
+.kicker{font-weight:700;color:var(--sign);margin:0 0 8px;font-size:14px;letter-spacing:.02em;text-transform:uppercase}
+h1{font:800 clamp(2rem,5vw,3.2rem)/1.04 var(--sans);letter-spacing:-.025em;margin:0;text-wrap:balance}
+h2{font:800 1.25rem/1.2 var(--sans);margin:0 0 12px;letter-spacing:-.01em}
+.lede{font:400 1.12rem/1.6 var(--serif);max-width:40em;margin:16px 0 0}
+.muted{color:var(--muted)}
+footer{padding:28px 0 44px;font-size:13.5px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:72em}
+
+.hero{padding:clamp(28px,6vw,64px) 0 clamp(20px,4vw,36px)}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 0;padding:20px 0 0;border-top:2px solid var(--ink)}
+.proof b{display:block;font:800 clamp(1.8rem,3.4vw,2.4rem)/1 var(--sans);letter-spacing:-.03em}
+.proof span{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.4}
+section.block{padding:clamp(28px,5vw,48px) 0;border-top:1px solid var(--concrete-2)}
+table.rank{width:100%;border-collapse:collapse;font-size:15px;background:var(--paint);border-radius:12px;overflow:hidden}
+table.rank th,table.rank td{text-align:left;padding:10px 12px 8px;border-bottom:1px solid var(--concrete)}
+table.rank th{font-size:13px;color:var(--muted);font-weight:600}
+table.rank td.n,table.rank th.n{text-align:right}
+table.rank td.s{font-weight:800;font-size:17px;width:3.5em}
+table.rank tr:last-child td{border-bottom:0}
+table.rank .sub{display:block;font-size:13px;color:var(--muted)}
+details{margin-top:10px;background:var(--paint);border-radius:12px;padding:4px 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}
+summary span{font-weight:400;color:var(--muted);font-size:14px}
+details table.rank{border-radius:0}
+.method{font:400 1.02rem/1.65 var(--serif);max-width:44em}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.jump a{font-size:13px;font-weight:600;text-decoration:none;background:var(--paint);color:var(--ink);padding:4px 10px 3px;border-radius:99px}
+@media (max-width:700px){.proof{grid-template-columns:1fr}table.rank .hide-s{display:none}}
+
+</style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="sign" href="/">Safer Temple City</a>
+  <nav aria-label="Main"><a href="/risk/">Risk scores</a><a href="/schools/">Schools</a><a href="/sgv/">SGV cities</a><a href="/map/">Crash map</a></nav>
+</div></header>
+<main>
+
+<div class="wrap">
+  <div class="hero">
+    <p class="kicker">Safe Routes to School</p>
+    <h1>Which schools have the most crashes hurting kids on the walk home?</h1>
+    <p class="lede">Every school in 21 San Gabriel Valley cities, ranked by police-reported crashes that hurt a kid within
+      half a mile on weekday afternoons (2–6 PM). Each school gets a one-page brief to print for a principal, a PTA meeting, a city council
+      comment or a grant application: crashes nearby, when they happen, and the riskiest intersections on the way to school.</p>
+    <div class="proof num">
+      <div><b>326</b><span>public and private schools (California Dept. of Education list) in 21 cities</span></div>
+      <div><b>313</b><span>had at least one weekday 2–6 PM crash that hurt a kid within ½ mile, Jan 2016 – Jun 2026</span></div>
+      <div><b>30</b><span>the most for one school: <a href="/schools/willard-f-payne-elementary/">Willard F. Payne Elementary</a>, El Monte</span></div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="top-h">
+    <h2 id="top-h">Most after-school crashes hurting kids nearby</h2>
+    <table class="rank num">
+      <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n" title="weekday 2-6 PM crashes that hurt a kid within half a mile">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th><th scope="col" class="n hide-s">All injury crashes ≤ ½ mi</th></tr></thead>
+      <tbody>
+        <tr><td class="s">1</td><td><a href="/schools/willard-f-payne-elementary/">Willard F. Payne Elementary</a><span class="sub">El Monte · Elementary · K–6</span></td><td class="n">30</td><td class="n hide-s">7</td><td class="n hide-s">19</td><td class="n hide-s">503</td></tr>
+        <tr><td class="s">2</td><td><a href="/schools/parkview-elementary/">Parkview Elementary</a><span class="sub">El Monte · Elementary · K–8</span></td><td class="n">28</td><td class="n hide-s">4</td><td class="n hide-s">18</td><td class="n hide-s">408</td></tr>
+        <tr><td class="s">3</td><td><a href="/schools/el-monte-high/">El Monte High</a><span class="sub">El Monte · High · 9–12</span></td><td class="n">27</td><td class="n hide-s">8</td><td class="n hide-s">12</td><td class="n hide-s">495</td></tr>
+        <tr><td class="s">4</td><td><a href="/schools/new-life-christian-school/">New Life Christian School</a><span class="sub">El Monte · Private · K–12</span></td><td class="n">21</td><td class="n hide-s">4</td><td class="n hide-s">15</td><td class="n hide-s">504</td></tr>
+        <tr><td class="s">5</td><td><a href="/schools/baker-elementary/">Baker Elementary</a><span class="sub">El Monte · Elementary · K–6</span></td><td class="n">20</td><td class="n hide-s">6</td><td class="n hide-s">17</td><td class="n hide-s">422</td></tr>
+        <tr><td class="s">6</td><td><a href="/schools/columbia-elementary/">Columbia Elementary</a><span class="sub">El Monte · Elementary · K–8</span></td><td class="n">19</td><td class="n hide-s">9</td><td class="n hide-s">11</td><td class="n hide-s">482</td></tr>
+        <tr><td class="s">7</td><td><a href="/schools/wright-elementary/">Wright Elementary</a><span class="sub">El Monte · Elementary · K–8</span></td><td class="n">17</td><td class="n hide-s">1</td><td class="n hide-s">14</td><td class="n hide-s">317</td></tr>
+        <tr><td class="s">8</td><td><a href="/schools/st-andrew-catholic-school/">St. Andrew Catholic School</a><span class="sub">Pasadena · Private · K–8</span></td><td class="n">16</td><td class="n hide-s">5</td><td class="n hide-s">11</td><td class="n hide-s">663</td></tr>
+        <tr><td class="s">9</td><td><a href="/schools/foster-elementary/">Foster Elementary</a><span class="sub">Baldwin Park · Elementary · K–5</span></td><td class="n">15</td><td class="n hide-s">6</td><td class="n hide-s">8</td><td class="n hide-s">264</td></tr>
+        <tr><td class="s">9</td><td><a href="/schools/nativity/">Nativity</a><span class="sub">El Monte · Private · K–8</span></td><td class="n">15</td><td class="n hide-s">4</td><td class="n hide-s">13</td><td class="n hide-s">341</td></tr>
+        <tr><td class="s">9</td><td><a href="/schools/charles-d-jones-middle/">Charles D. Jones Middle</a><span class="sub">Baldwin Park · Middle · 6–8</span></td><td class="n">15</td><td class="n hide-s">3</td><td class="n hide-s">5</td><td class="n hide-s">225</td></tr>
+        <tr><td class="s">9</td><td><a href="/schools/miramonte-elementary/">Miramonte Elementary</a><span class="sub">South El Monte · Elementary · K–6</span></td><td class="n">15</td><td class="n hide-s">1</td><td class="n hide-s">10</td><td class="n hide-s">382</td></tr>
+        <tr><td class="s">9</td><td><a href="/schools/vineland-elementary/">Vineland Elementary</a><span class="sub">Baldwin Park · Elementary · K–8</span></td><td class="n">15</td><td class="n hide-s">1</td><td class="n hide-s">9</td><td class="n hide-s">298</td></tr>
+        <tr><td class="s">14</td><td><a href="/schools/st-luke-catholic-school/">St. Luke Catholic School</a><span class="sub">Temple City · Private · K–8</span></td><td class="n">14</td><td class="n hide-s">3</td><td class="n hide-s">8</td><td class="n hide-s">248</td></tr>
+        <tr><td class="s">14</td><td><a href="/schools/wescove-elementary/">Wescove Elementary</a><span class="sub">West Covina · Elementary · K–2</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">4</td><td class="n hide-s">250</td></tr>
+        <tr><td class="s">14</td><td><a href="/schools/rosemead-high/">Rosemead High</a><span class="sub">Rosemead · High · 9–12</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">8</td><td class="n hide-s">354</td></tr>
+        <tr><td class="s">14</td><td><a href="/schools/baldwin-park-high/">Baldwin Park High</a><span class="sub">Baldwin Park · High · 9–12</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">6</td><td class="n hide-s">204</td></tr>
+        <tr><td class="s">14</td><td><a href="/schools/roosevelt-elementary/">Roosevelt Elementary</a> †<span class="sub">San Gabriel · Elementary · K–5</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">5</td><td class="n hide-s">206</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/maxson-elementary/">Maxson Elementary</a><span class="sub">El Monte · Elementary · K–6</span></td><td class="n">13</td><td class="n hide-s">5</td><td class="n hide-s">10</td><td class="n hide-s">204</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/calvary-road-baptist-academy/">Calvary Road Baptist Academy</a><span class="sub">Monrovia · Private · K–12</span></td><td class="n">13</td><td class="n hide-s">5</td><td class="n hide-s">6</td><td class="n hide-s">286</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/octavia-e-butler-magnet/">Octavia E. Butler Magnet</a><span class="sub">Pasadena · Middle · 6–8</span></td><td class="n">13</td><td class="n hide-s">4</td><td class="n hide-s">9</td><td class="n hide-s">336</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/dr-doug-sears-learning-center-temple-city-alternative/">Dr. Doug Sears Learning Center / Temple City Alternative</a><span class="sub">Temple City · Continuation / Alternative Schools of Choice · 9–12</span></td><td class="n">13</td><td class="n hide-s">3</td><td class="n hide-s">12</td><td class="n hide-s">346</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/monroe-elementary/">Monroe Elementary</a><span class="sub">Monrovia · Elementary · K–6</span></td><td class="n">13</td><td class="n hide-s">3</td><td class="n hide-s">6</td><td class="n hide-s">273</td></tr>
+        <tr><td class="s">19</td><td><a href="/schools/longden-elementary/">Longden Elementary</a><span class="sub">Temple City · Elementary · K–6</span></td><td class="n">13</td><td class="n hide-s">1</td><td class="n hide-s">8</td><td class="n hide-s">249</td></tr>
+        <tr><td class="s">25</td><td><a href="/schools/traweek-middle/">Traweek Middle</a><span class="sub">West Covina · Middle · 6–8</span></td><td class="n">12</td><td class="n hide-s">7</td><td class="n hide-s">7</td><td class="n hide-s">185</td></tr>
+      </tbody>
+    </table>
+    <p class="muted">Big counts mostly mean busy arterials near campus, not that the school itself is unsafe. Circles overlap, so schools close together share crashes; don't add them up. † under 90% of the ½-mile circle has crash data (unincorporated county areas aren't covered), so the count is a minimum.</p>
+  </section>
+
+  <section class="block" aria-labelledby="city-h">
+    <h2 id="city-h">Every school, by city</h2>
+    <ul class="jump"><li><a href="#alhambra">Alhambra</a></li><li><a href="#arcadia">Arcadia</a></li><li><a href="#azusa">Azusa</a></li><li><a href="#baldwin-park">Baldwin Park</a></li><li><a href="#covina">Covina</a></li><li><a href="#duarte">Duarte</a></li><li><a href="#el-monte">El Monte</a></li><li><a href="#glendora">Glendora</a></li><li><a href="#irwindale">Irwindale</a></li><li><a href="#la-puente">La Puente</a></li><li><a href="#monrovia">Monrovia</a></li><li><a href="#monterey-park">Monterey Park</a></li><li><a href="#pasadena">Pasadena</a></li><li><a href="#rosemead">Rosemead</a></li><li><a href="#san-gabriel">San Gabriel</a></li><li><a href="#san-marino">San Marino</a></li><li><a href="#sierra-madre">Sierra Madre</a></li><li><a href="#south-el-monte">South El Monte</a></li><li><a href="#south-pasadena">South Pasadena</a></li><li><a href="#temple-city">Temple City</a></li><li><a href="#west-covina">West Covina</a></li></ul>
+    
+    <details id="alhambra">
+      <summary>Alhambra <span>· 22 schools · <a href="/sgv/alhambra/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/william-northrup-elementary/">William Northrup Elementary</a><span class="sub">Elementary · K–8 · 814 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/martha-baldwin-elementary/">Martha Baldwin Elementary</a><span class="sub">Elementary · K–8 · 914 students</span></td><td class="n">11</td><td class="n hide-s">0</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/alhambra-high/">Alhambra High</a><span class="sub">High · 9–12 · 2,042 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/lily-s-garden-preschool-and-kindergarten/">Lily&#39;s Garden Preschool and Kindergarten</a><span class="sub">Private · K · 38 students</span></td><td class="n">9</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/all-souls-world-language-catholic-school/">All Souls World Language Catholic School</a><span class="sub">Private · K–8 · 289 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/fremont-elementary/">Fremont Elementary</a><span class="sub">Elementary · K–8 · 666 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/angel-s-montessori-preschool-inc/">Angel&#39;s Montessori Preschool, Inc.</a><span class="sub">Private · K–1 · 12 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/emmaus-lutheran/">Emmaus Lutheran</a><span class="sub">Private · K–8 · 115 students</span></td><td class="n">8</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/mark-keppel-high/">Mark Keppel High</a><span class="sub">High · 9–12 · 2,181 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/marguerita-elementary/">Marguerita Elementary</a><span class="sub">Elementary · K–8 · 467 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/ramona-elementary/">Ramona Elementary</a><span class="sub">Elementary · K–8 · 629 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/sierra-school-of-alhambra/">Sierra School of Alhambra</a><span class="sub">Private · K–12 · 81 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/granada-elementary/">Granada Elementary</a><span class="sub">Elementary · K–8 · 351 students</span></td><td class="n">5</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/park-elementary/">Park Elementary</a><span class="sub">Elementary · K–8 · 569 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/ramona-convent-secondary-school/">Ramona Convent Secondary School</a><span class="sub">Private · 9–12 · 296 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/garfield-elementary/">Garfield Elementary</a><span class="sub">Elementary · K–8 · 583 students</span></td><td class="n">4</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/st-thomas-more-catholic-elementary/">St. Thomas More Catholic Elementary</a><span class="sub">Private · K–8 · 34 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/st-therese-school/">St. Therese School</a><span class="sub">Private · K–8 · 121 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/san-gabriel-high/">San Gabriel High</a><span class="sub">High · 9–12 · 1,726 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/oneonta-montessori-school/">Oneonta Montessori School</a><span class="sub">Private · K–5 · 54 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">21</td><td><a href="/schools/emery-park-elementary/">Emery Park Elementary</a> †<span class="sub">Elementary · K–8 · 371 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">22</td><td><a href="/schools/bell-tower-trilingual-school/">Bell Tower Trilingual School</a> †<span class="sub">Private · K–8 · 71 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">7</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="arcadia">
+      <summary>Arcadia <span>· 20 schools · <a href="/sgv/arcadia/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/first-avenue-middle/">First Avenue Middle</a><span class="sub">Middle · 6–8 · 799 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/holly-avenue-elementary/">Holly Avenue Elementary</a><span class="sub">Elementary · K–5 · 776 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/excelsior-school/">Excelsior School</a><span class="sub">Private · 8–12 · 72 students</span></td><td class="n">9</td><td class="n hide-s">4</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/arroyo-pacific-academy/">Arroyo Pacific Academy</a><span class="sub">Private · K–12 · 133 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/holy-angels/">Holy Angels </a><span class="sub">Private · K–8 · 224 students</span></td><td class="n">7</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/our-lady-of-the-angels-academy/">Our Lady of the Angels Academy</a> †<span class="sub">Private · K–8 · 38 students</span></td><td class="n">6</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/rancho-learning-center-alternative/">Rancho Learning Center (Alternative)</a><span class="sub">Alternative Schools of Choice · K–12 · 74 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/arcadia-college-preparatory/">Arcadia College Preparatory</a><span class="sub">Private · 9–12 · 11 students</span></td><td class="n">5</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/richard-henry-dana-middle/">Richard Henry Dana Middle</a><span class="sub">Middle · 6–8 · 764 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/arcadia-montessori-school/">Arcadia Montessori School</a><span class="sub">Private · K · 24 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/longley-way-elementary/">Longley Way Elementary</a><span class="sub">Elementary · K–5 · 538 students</span></td><td class="n">3</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/arcadia-high/">Arcadia High</a><span class="sub">High · 9–12 · 2,881 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/foothills-middle/">Foothills Middle</a><span class="sub">Middle · 6–8 · 641 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/camino-grove-elementary/">Camino Grove Elementary</a><span class="sub">Elementary · K–5 · 695 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/arcadia-christian-school/">Arcadia Christian School</a><span class="sub">Private · K–12 · 109 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/baldwin-stocker-elementary/">Baldwin Stocker Elementary</a><span class="sub">Elementary · PK–5 · 673 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">17</td><td><a href="/schools/barnhart-school/">Barnhart School</a><span class="sub">Private · K–8 · 114 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">17</td><td><a href="/schools/hugo-reid-elementary/">Hugo Reid Elementary</a> †<span class="sub">Elementary · K–5 · 567 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/highland-oaks-elementary/">Highland Oaks Elementary</a><span class="sub">Elementary · K–5 · 671 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/rio-hondo-preparatory/">Rio Hondo Preparatory</a> †<span class="sub">Private · 7–12 · 183 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="azusa">
+      <summary>Azusa <span>· 12 schools · <a href="/sgv/azusa/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/clifford-d-murray-elementary/">Clifford D. Murray Elementary</a> †<span class="sub">Elementary · K–5 · 354 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">14</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/christbridge-academy/">Christbridge Academy</a> †<span class="sub">Private · K–12 · 9 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/st-frances-of-rome-elementary/">St. Frances of Rome Elementary</a><span class="sub">Private · K–8 · 86 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/valleydale-elementary/">Valleydale Elementary</a> †<span class="sub">Elementary · K–5 · 502 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/charles-h-lee-elementary/">Charles H. Lee Elementary</a><span class="sub">Elementary · K–5 · 346 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/paramount-elementary/">Paramount Elementary</a><span class="sub">Elementary · K–5 · 479 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/henry-dalton-elementary/">Henry Dalton Elementary</a><span class="sub">Elementary · K–5 · 342 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/azusa-high/">Azusa High</a><span class="sub">High · 9–12 · 1,535 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/victor-f-hodge-elementary/">Victor F. Hodge Elementary</a><span class="sub">Elementary · K–5 · 484 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/auburn-academy/">Auburn Academy</a><span class="sub">Private · 1–11 · 6 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/sierra-high/">Sierra High</a> †<span class="sub">Continuation · 9–12 · 122 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/magnolia-elementary/">Magnolia Elementary</a> †<span class="sub">Elementary · K–5 · 375 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="baldwin-park">
+      <summary>Baldwin Park <span>· 17 schools · <a href="/sgv/baldwin-park/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/foster-elementary/">Foster Elementary</a><span class="sub">Elementary · K–5 · 431 students</span></td><td class="n">15</td><td class="n hide-s">6</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/charles-d-jones-middle/">Charles D. Jones Middle</a><span class="sub">Middle · 6–8 · 387 students</span></td><td class="n">15</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/vineland-elementary/">Vineland Elementary</a><span class="sub">Elementary · K–8 · 561 students</span></td><td class="n">15</td><td class="n hide-s">1</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/baldwin-park-high/">Baldwin Park High</a><span class="sub">High · 9–12 · 1,344 students</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/sierra-vista-high/">Sierra Vista High</a><span class="sub">High · 9–12 · 1,551 students</span></td><td class="n">12</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/east-valley-adventist/">East Valley Adventist</a><span class="sub">Private · K–8 · 17 students</span></td><td class="n">12</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/sierra-vista-middle/">Sierra Vista Middle</a><span class="sub">Middle · 6–8 · 692 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/tracy-elementary/">Tracy Elementary</a><span class="sub">Elementary · K–5 · 453 students</span></td><td class="n">11</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/st-john-the-baptist-school/">St. John the Baptist School</a><span class="sub">Private · K–8 · 236 students</span></td><td class="n">9</td><td class="n hide-s">4</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/charles-bursch-elementary/">Charles Bursch Elementary</a><span class="sub">Elementary · K–5 · 365 students</span></td><td class="n">8</td><td class="n hide-s">4</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/kenmore-elementary/">Kenmore Elementary</a><span class="sub">Elementary · K–5 · 424 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/bp-stem-academy/">BP STEM Academy</a><span class="sub">Middle · 3–8 · 541 students</span></td><td class="n">7</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/ernest-r-geddes-elementary/">Ernest R. Geddes Elementary</a><span class="sub">Elementary · K–5 · 630 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/north-park-continuation-high/">North Park Continuation High</a><span class="sub">Continuation · 9–12 · 147 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/walnut-elementary/">Walnut Elementary</a><span class="sub">Elementary · K–5 · 531 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/olive-middle/">Olive Middle</a><span class="sub">Middle · 6–8 · 465 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/de-anza-elementary/">De Anza Elementary</a><span class="sub">Elementary · K–5 · 417 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="covina">
+      <summary>Covina <span>· 19 schools · <a href="/sgv/covina/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/covina-high/">Covina High</a><span class="sub">High · 9–12 · 1,001 students</span></td><td class="n">11</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/fairvalley-high-continuation-covina-valley-learning-options-academy/">Fairvalley High (Continuation) / Covina-Valley Learning Options Academy</a> †<span class="sub">Continuation / Alternative Schools of Choice · 9–12 · 162 students</span></td><td class="n">10</td><td class="n hide-s">0</td><td class="n hide-s">14</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/gladstone-middle/">Gladstone Middle</a> †<span class="sub">Middle · 6–8 · 1,253 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/legacy-christian-psp/">Legacy Christian PSP</a><span class="sub">Private · K–12 · 509 students</span></td><td class="n">8</td><td class="n hide-s">0</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/barranca-elementary/">Barranca Elementary</a><span class="sub">Elementary · K–5 · 516 students</span></td><td class="n">8</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/las-palmas-middle/">Las Palmas Middle</a> †<span class="sub">Middle · 6–8 · 890 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/firm-foundation-christian-academy/">Firm Foundation Christian Academy</a><span class="sub">Private · K–12 · 52 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/sierra-vista-middle-covina/">Sierra Vista Middle</a> †<span class="sub">Middle · 6–8 · 764 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/sonrise-christian/">Sonrise Christian</a><span class="sub">Private · K–8 · 342 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/northview-high/">Northview High</a> †<span class="sub">High · 9–12 · 1,236 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/sacred-heart-elementary/">Sacred Heart Elementary</a><span class="sub">Private · K–8 · 253 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/cedargrove-elementary/">Cedargrove Elementary</a> †<span class="sub">Elementary · K–6 · 569 students</span></td><td class="n">4</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/ben-lomond-elementary/">Ben Lomond Elementary</a> †<span class="sub">Elementary · K–5 · 487 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/cypress-elementary/">Cypress Elementary</a> †<span class="sub">Elementary · K–5 · 521 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/charter-oak-high/">Charter Oak High</a> †<span class="sub">High · 9–12 · 1,241 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/royal-oak-middle/">Royal Oak Middle</a> †<span class="sub">Middle · 7–8 · 613 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/glen-oak-elementary/">Glen Oak Elementary</a> †<span class="sub">Elementary · K–6 · 403 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/st-louise-de-marillac-school/">St. Louise de Marillac School</a> †<span class="sub">Private · K–8 · 238 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/badillo-elementary/">Badillo Elementary</a> †<span class="sub">Elementary · K–6 · 410 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="duarte">
+      <summary>Duarte <span>· 8 schools · <a href="/sgv/duarte/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/opportunities-for-learning-duarte/">Opportunities for Learning - Duarte</a><span class="sub">K-12 · K–12 · 206 students</span></td><td class="n">10</td><td class="n hide-s">6</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/duarte-high/">Duarte High</a><span class="sub">High · 9–12 · 692 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/anita-oaks-dba-foothill-oaks-academy/">Anita Oaks DBA Foothill Oaks Academy</a> †<span class="sub">Private · K–7 · 35 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/mt-olive-innovation-and-technology-high/">Mt. Olive Innovation and Technology High</a><span class="sub">Continuation · 9–12 · 55 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/california-school-of-the-arts-san-gabriel-valley/">California School of the Arts - San Gabriel Valley</a><span class="sub">High · 9–12 · 1,022 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/beardslee-dual-language-immersion-academy-pk-8/">Beardslee Dual Language Immersion Academy (PK-8)</a><span class="sub">Elementary · K–8 · 440 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/berean-baptist-academy/">Berean Baptist Academy</a> †<span class="sub">Private · K–12 · 25 students</span></td><td class="n">2</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/valley-view-academy-of-technology-and-creative-learning-tk-6/">Valley View Academy of Technology and Creative Learning (TK-6)</a><span class="sub">Elementary · K–6 · 314 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="el-monte">
+      <summary>El Monte <span>· 27 schools · <a href="/sgv/el-monte/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/willard-f-payne-elementary/">Willard F. Payne Elementary</a><span class="sub">Elementary · K–6 · 481 students</span></td><td class="n">30</td><td class="n hide-s">7</td><td class="n hide-s">19</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/parkview-elementary/">Parkview Elementary</a><span class="sub">Elementary · K–8 · 877 students</span></td><td class="n">28</td><td class="n hide-s">4</td><td class="n hide-s">18</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/el-monte-high/">El Monte High</a><span class="sub">High · 9–12 · 1,294 students</span></td><td class="n">27</td><td class="n hide-s">8</td><td class="n hide-s">12</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/new-life-christian-school/">New Life Christian School</a><span class="sub">Private · K–12 · 32 students</span></td><td class="n">21</td><td class="n hide-s">4</td><td class="n hide-s">15</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/baker-elementary/">Baker Elementary</a><span class="sub">Elementary · K–6 · 562 students</span></td><td class="n">20</td><td class="n hide-s">6</td><td class="n hide-s">17</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/columbia-elementary/">Columbia Elementary</a><span class="sub">Elementary · K–8 · 719 students</span></td><td class="n">19</td><td class="n hide-s">9</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/wright-elementary/">Wright Elementary</a><span class="sub">Elementary · K–8 · 575 students</span></td><td class="n">17</td><td class="n hide-s">1</td><td class="n hide-s">14</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/nativity/">Nativity</a><span class="sub">Private · K–8 · 197 students</span></td><td class="n">15</td><td class="n hide-s">4</td><td class="n hide-s">13</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/maxson-elementary/">Maxson Elementary</a><span class="sub">Elementary · K–6 · 428 students</span></td><td class="n">13</td><td class="n hide-s">5</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/legore-elementary/">Legore Elementary</a><span class="sub">Elementary · K–6 · 478 students</span></td><td class="n">11</td><td class="n hide-s">6</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/shirpser-elementary/">Shirpser Elementary</a><span class="sub">Elementary · K–6 · 400 students</span></td><td class="n">10</td><td class="n hide-s">5</td><td class="n hide-s">17</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/wilkerson-elementary/">Wilkerson Elementary</a><span class="sub">Elementary · K–6 · 286 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">13</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/cortada-elementary/">Cortada Elementary</a><span class="sub">Elementary · K–6 · 277 students</span></td><td class="n">10</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/mountain-view-high/">Mountain View High</a> †<span class="sub">High · 9–12 · 1,124 students</span></td><td class="n">10</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/new-lexington-elementary/">New Lexington Elementary</a><span class="sub">Elementary · K–6 · 329 students</span></td><td class="n">9</td><td class="n hide-s">5</td><td class="n hide-s">13</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/twin-lakes-elementary/">Twin Lakes Elementary</a><span class="sub">Elementary · 3–8 · 435 students</span></td><td class="n">9</td><td class="n hide-s">1</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">17</td><td><a href="/schools/gidley-elementary/">Gidley Elementary</a><span class="sub">Elementary · K–8 · 418 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">17</td><td><a href="/schools/potrero-elementary/">Potrero Elementary</a><span class="sub">Elementary · K–8 · 593 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/arroyo-high/">Arroyo High</a> †<span class="sub">High · 9–12 · 1,610 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/el-monte-union-high-school-community-day/">El Monte Union High School Community Day</a> †<span class="sub">Community Day · 9–12 · 24 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/shield-of-faith-christian-school-ehe/">Shield of Faith Christian School-EHE</a> †<span class="sub">Private · K–10 · 57 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">22</td><td><a href="/schools/fernando-r-ledesma-continuation-high/">Fernando R. Ledesma Continuation High</a><span class="sub">Continuation · 10–12 · 231 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/la-primaria-elementary/">La Primaria Elementary</a><span class="sub">Elementary · K–3 · 220 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">24</td><td><a href="/schools/durfee-elementary/">Durfee Elementary</a><span class="sub">Elementary · K–8 · 1,127 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">24</td><td><a href="/schools/thompson-elementary/">Thompson Elementary</a><span class="sub">Special Education · K–8 · 26 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">24</td><td><a href="/schools/rio-vista-elementary/">Rio Vista Elementary</a><span class="sub">Elementary · K–6 · 260 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/cherrylee-elementary/">Cherrylee Elementary</a><span class="sub">Elementary · K–6 · 260 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="glendora">
+      <summary>Glendora <span>· 15 schools · <a href="/sgv/glendora/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/hope-lutheran-elementary/">Hope Lutheran Elementary</a><span class="sub">Private · K–8 · 149 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/la-fetra-elementary/">La Fetra Elementary</a><span class="sub">Elementary · K–5 · 589 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/st-dorothy-elementary-school/">St. Dorothy Elementary School</a><span class="sub">Private · K–8 · 209 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/whitcomb-continuation-high/">Whitcomb Continuation High</a><span class="sub">Continuation · 9–12 · 85 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/sandburg-middle/">Sandburg Middle</a><span class="sub">Middle · 6–8 · 734 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/cullen-elementary/">Cullen Elementary</a><span class="sub">Elementary · K–5 · 551 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/stanton-elementary/">Stanton Elementary</a> †<span class="sub">Elementary · K–5 · 532 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/glendora-high/">Glendora High</a><span class="sub">High · 9–12 · 1,998 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/sellers-elementary/">Sellers Elementary</a><span class="sub">Elementary · K–5 · 528 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/goddard-middle/">Goddard Middle</a><span class="sub">Middle · 6–8 · 746 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/st-lucy-s-priory-high-school/">St. Lucy&#39;s Priory High School</a><span class="sub">Private · 9–12 · 240 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/washington-elementary/">Washington Elementary</a><span class="sub">Elementary · K–6 · 415 students</span></td><td class="n">2</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/foothill-christian/">Foothill Christian</a><span class="sub">Private · K–8 · 487 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/oak-knoll-alternative-arrow-high-continuation-bridges-community-day/">Oak Knoll Alternative / Arrow High (Continuation) / Bridges Community Day</a><span class="sub">Alternative Schools of Choice / Continuation / Community Day · K–12 · 165 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/willow-elementary/">Willow Elementary</a> †<span class="sub">Elementary · K–6 · 383 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="irwindale">
+      <summary>Irwindale <span>· 2 schools · <a href="/sgv/irwindale/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/opportunities-for-learning-baldwin-park/">Opportunities for Learning - Baldwin Park</a><span class="sub">High · 9–12 · 244 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/merwin-elementary/">Merwin Elementary</a> †<span class="sub">Elementary · K–5 · 459 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="la-puente">
+      <summary>La Puente <span>· 12 schools · <a href="/sgv/la-puente/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/fairgrove-academy/">Fairgrove Academy</a> †<span class="sub">Elementary · PK–8 · 739 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/st-joseph-elementary/">St. Joseph Elementary</a> †<span class="sub">Private · K–8 · 210 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/sierra-vista-middle-la-puente/">Sierra Vista Middle</a><span class="sub">Middle · 6–8 · 249 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/nelson-elementary/">Nelson Elementary</a> †<span class="sub">Elementary · PK–5 · 299 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/lassalette/">Lassalette</a> †<span class="sub">Elementary · PK–5 · 268 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/la-puente-high/">La Puente High</a> †<span class="sub">High · 9–12 · 753 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/workman-elementary/">Workman Elementary</a> †<span class="sub">Elementary · PK–5 · 301 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/new-montessori-school/">New Montessori School</a> †<span class="sub">Private · K–3 · 9 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/hurley-elementary/">Hurley Elementary</a> †<span class="sub">Elementary · K–6 · 359 students</span></td><td class="n">2</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/st-louis-of-france/">St. Louis of France</a> †<span class="sub">Private · K–8 · 132 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/bassett-senior-high/">Bassett Senior High</a> †<span class="sub">High · 9–12 · 703 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/sunkist-elementary/">Sunkist Elementary</a> †<span class="sub">Elementary · K–5 · 307 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="monrovia">
+      <summary>Monrovia <span>· 15 schools · <a href="/sgv/monrovia/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/calvary-road-baptist-academy/">Calvary Road Baptist Academy</a><span class="sub">Private · K–12 · 33 students</span></td><td class="n">13</td><td class="n hide-s">5</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/monroe-elementary/">Monroe Elementary</a><span class="sub">Elementary · K–6 · 484 students</span></td><td class="n">13</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/santa-fe-computer-science-magnet/">Santa Fe Computer Science Magnet</a> †<span class="sub">Middle · 7–8 · 259 students</span></td><td class="n">10</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/clifton-middle/">Clifton Middle</a><span class="sub">Middle · 7–8 · 449 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/calvary-chapel-monrovia-psp/">Calvary Chapel Monrovia PSP</a><span class="sub">Private · K–12 · 24 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/mayflower-elementary/">Mayflower Elementary</a><span class="sub">Elementary · K–6 · 572 students</span></td><td class="n">6</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/monrovia-high/">Monrovia High</a><span class="sub">High · 9–12 · 1,355 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/canyon-oaks-high/">Canyon Oaks High</a><span class="sub">Continuation · 9–12 · 32 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/mountain-park/">Mountain Park</a><span class="sub">K-12 · K–12 · 45 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/wild-rose-school-of-creative/">Wild Rose School of Creative</a><span class="sub">Elementary · K–6 · 477 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/excellence-in-education-academy/">Excellence In Education Academy</a> †<span class="sub">Private · 1–12 · 300 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/oasis-trilingual-community-school/">Oasis Trilingual Community School</a><span class="sub">Private · K–8 · 81 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/plymouth-elementary/">Plymouth Elementary</a> †<span class="sub">Elementary · K–6 · 617 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/immaculate-conception/">Immaculate Conception</a><span class="sub">Private · K–8 · 108 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/bradoaks-elementary-science-academy/">Bradoaks Elementary Science Academy</a> †<span class="sub">Elementary · K–6 · 397 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="monterey-park">
+      <summary>Monterey Park <span>· 14 schools · <a href="/sgv/monterey-park/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/st-thomas-aquinas-school/">St. Thomas Aquinas School</a><span class="sub">Private · K–8 · 147 students</span></td><td class="n">9</td><td class="n hide-s">4</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/robert-hill-lane-elementary/">Robert Hill Lane Elementary</a> †<span class="sub">Elementary · K–6 · 230 students</span></td><td class="n">9</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/ynez-elementary/">Ynez Elementary</a><span class="sub">Elementary · K–8 · 672 students</span></td><td class="n">8</td><td class="n hide-s">2</td><td class="n hide-s">21</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/happy-day-school-inc/">Happy DAy School Inc.</a><span class="sub">Private · K–8 · 150 students</span></td><td class="n">6</td><td class="n hide-s">3</td><td class="n hide-s">14</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/alpha-shen-kindergarten/">Alpha Shen Kindergarten</a><span class="sub">Private · K · 7 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/bella-vista-elementary/">Bella Vista Elementary</a> †<span class="sub">Elementary · K–5 · 505 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/pacific-baptist-school/">Pacific Baptist School</a> †<span class="sub">Private · K–12 · 6 students</span></td><td class="n">4</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/meher-montessori-school/">Meher Montessori School</a><span class="sub">Private · K–6 · 38 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/repetto-elementary/">Repetto Elementary</a><span class="sub">Elementary · K–8 · 753 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/monterey-vista-elementary/">Monterey Vista Elementary</a> †<span class="sub">Elementary · K–6 · 519 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/macy-intermediate/">Macy Intermediate</a><span class="sub">Middle · 6–8 · 571 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/brightwood-elementary/">Brightwood Elementary</a><span class="sub">Elementary · K–8 · 797 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/monterey-highlands-elementary/">Monterey Highlands Elementary</a><span class="sub">Elementary · K–8 · 931 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/hillcrest-elementary/">Hillcrest Elementary</a> †<span class="sub">Elementary · K–6 · 412 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="pasadena">
+      <summary>Pasadena <span>· 47 schools · <a href="/sgv/pasadena/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/st-andrew-catholic-school/">St. Andrew Catholic School</a><span class="sub">Private · K–8 · 159 students</span></td><td class="n">16</td><td class="n hide-s">5</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/octavia-e-butler-magnet/">Octavia E. Butler Magnet</a><span class="sub">Middle · 6–8 · 504 students</span></td><td class="n">13</td><td class="n hide-s">4</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/washington-elementary-stem-magnet/">Washington Elementary STEM Magnet</a><span class="sub">Elementary · PK–5 · 404 students</span></td><td class="n">12</td><td class="n hide-s">5</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/blair-high/">Blair High</a><span class="sub">K-12 · 6–12 · 951 students</span></td><td class="n">12</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/walden-school/">Walden School </a><span class="sub">Private · K–6 · 173 students</span></td><td class="n">12</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/learning-works/">Learning Works</a><span class="sub">High · 6–12 · 238 students</span></td><td class="n">11</td><td class="n hide-s">5</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/pasadena-christian-school/">Pasadena Christian School</a><span class="sub">Private · K–8 · 275 students</span></td><td class="n">11</td><td class="n hide-s">4</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/westridge-school-for-girls/">Westridge School for Girls</a><span class="sub">Private · 4–12 · 550 students</span></td><td class="n">10</td><td class="n hide-s">7</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/john-muir-high/">John Muir High</a> †<span class="sub">High · 9–12 · 1,282 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/new-horizon-school-pasadena/">New Horizon School Pasadena</a><span class="sub">Private · K–8 · 196 students</span></td><td class="n">10</td><td class="n hide-s">0</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/options-for-youth-duarte-inc/">Options For Youth - Duarte, Inc</a> †<span class="sub">High · 7–12 · 3,355 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/bridge-global-academy/">Bridge Global Academy</a><span class="sub">Private · K–2 · 8 students</span></td><td class="n">9</td><td class="n hide-s">0</td><td class="n hide-s">21</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/villa-esperanza-services/">Villa Esperanza Services</a><span class="sub">Private · K–12 · 44 students</span></td><td class="n">9</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/madison-elementary/">Madison Elementary</a><span class="sub">Elementary · PK–5 · 430 students</span></td><td class="n">8</td><td class="n hide-s">4</td><td class="n hide-s">17</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/alma-fuerte-public-aveson-school-of-leaders/">Alma Fuerte Public / Aveson School of Leaders</a><span class="sub">Elementary · K–8 · 387 students</span></td><td class="n">8</td><td class="n hide-s">4</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/teaching-great-children/">Teaching Great Children </a><span class="sub">Private · K–12 · 6 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/assumption-of-the-blessed-virgin-mary/">Assumption of the Blessed Virgin Mary</a><span class="sub">Private · K–8 · 108 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/mckinley/">McKinley</a><span class="sub">Elementary · K–8 · 504 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/fusion-academy-pasadena-downtown/">Fusion Academy Pasadena Downtown</a><span class="sub">Private · 6–12 · 31 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">18</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/mayfield-senior-school/">Mayfield Senior School</a><span class="sub">Private · 9–12 · 310 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/tabernacle-of-david-christian-academy/">Tabernacle Of David Christian Academy</a> †<span class="sub">Private · K–6 · 43 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">19</td><td><a href="/schools/harriet-tubman/">Harriet Tubman</a> †<span class="sub">Private · K–2 · 13 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/norma-coombs-elementary/">Norma Coombs Elementary</a><span class="sub">Elementary · K–5 · 387 students</span></td><td class="n">6</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/st-gregory-s-a-and-m-hovsepian-school/">St. Gregory&#39;s A. &amp; M. Hovsepian School</a><span class="sub">Private · K–8 · 182 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/thurgood-marshall-secondary/">Thurgood Marshall Secondary</a><span class="sub">K-12 · 6–12 · 1,605 students</span></td><td class="n">6</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/twentieth-street-elementary/">Twentieth Street Elementary</a><span class="sub">Elementary · K–5 · 445 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/longfellow-henry-w-elementary/">Longfellow (Henry W.) Elementary</a><span class="sub">Elementary · PK–5 · 536 students</span></td><td class="n">5</td><td class="n hide-s">4</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/international-school-of-los-angeles-pas/">International School of Los Angeles-PAS</a><span class="sub">Private · K–5 · 96 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/maranatha-high-school/">Maranatha High School</a><span class="sub">Private · 9–12 · 554 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/sequoyah-school/">Sequoyah School</a><span class="sub">Private · K–12 · 451 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/mayfield-junior-school/">Mayfield Junior School</a><span class="sub">Private · K–8 · 547 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">32</td><td><a href="/schools/ef-academy-pasadena/">EF Academy Pasadena</a> †<span class="sub">Private · 9–12 · 264 students</span></td><td class="n">4</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">32</td><td><a href="/schools/willard-elementary/">Willard Elementary</a> †<span class="sub">Elementary · PK–5 · 412 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">32</td><td><a href="/schools/cis-academy-aveson-global-leadership-academy-rose-city-high-continuati/">CIS Academy / Aveson Global Leadership Academy / Rose City High (Continuation)</a> †<span class="sub">Alternative Schools of Choice / K-12 / Continuation · K–12 · 465 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">32</td><td><a href="/schools/pasadena-high/">Pasadena High</a><span class="sub">High · 9–12 · 1,197 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">32</td><td><a href="/schools/marianne-frostig-center-of-educational-therapy/">Marianne Frostig Center of Educational Therapy</a><span class="sub">Private · 1–12 · 138 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">37</td><td><a href="/schools/st-philip-the-apostle/">St. Philip the Apostle</a><span class="sub">Private · K–8 · 541 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">37</td><td><a href="/schools/polytechnic-school/">Polytechnic School</a><span class="sub">Private · K–12 · 881 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">37</td><td><a href="/schools/hamilton-elementary/">Hamilton Elementary</a> †<span class="sub">Elementary · PK–5 · 489 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">37</td><td><a href="/schools/la-salle-high-school/">La Salle High School</a><span class="sub">Private · 9–12 · 659 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">41</td><td><a href="/schools/chandler-school/">Chandler School</a><span class="sub">Private · K–8 · 448 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">41</td><td><a href="/schools/westmoreland-academy/">Westmoreland Academy</a><span class="sub">Private · K–12 · 84 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">43</td><td><a href="/schools/field-eugene-elementary/">Field (Eugene) Elementary</a><span class="sub">Elementary · PK–5 · 419 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">43</td><td><a href="/schools/pasadena-rosebud-academy/">Pasadena Rosebud Academy</a> †<span class="sub">Elementary · K–8 · 187 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">43</td><td><a href="/schools/don-benito-fundamental/">Don Benito Fundamental</a> †<span class="sub">Elementary · K–5 · 347 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td><a href="/schools/san-rafael-elementary/">San Rafael Elementary</a><span class="sub">Elementary · PK–5 · 428 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">46</td><td><a href="/schools/odyssey-charter/">Odyssey Charter</a> †<span class="sub">Elementary · K–8 · 315 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="rosemead">
+      <summary>Rosemead <span>· 16 schools · <a href="/sgv/rosemead/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/rosemead-high/">Rosemead High</a><span class="sub">High · 9–12 · 1,648 students</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/emerson-ralph-waldo-elementary/">Emerson (Ralph Waldo) Elementary</a><span class="sub">Elementary · K–6 · 385 students</span></td><td class="n">12</td><td class="n hide-s">6</td><td class="n hide-s">29</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/muscatel-middle/">Muscatel Middle</a><span class="sub">Middle · 7–8 · 541 students</span></td><td class="n">12</td><td class="n hide-s">4</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/duff-language-magnet-academy/">Duff Language Magnet Academy</a><span class="sub">Elementary · K–6 · 323 students</span></td><td class="n">12</td><td class="n hide-s">3</td><td class="n hide-s">22</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/garvey-richard-intermediate/">Garvey (Richard) Intermediate</a><span class="sub">Middle · 7–8 · 705 students</span></td><td class="n">11</td><td class="n hide-s">5</td><td class="n hide-s">22</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/bitely-arlene-elementary/">Bitely (Arlene) Elementary</a><span class="sub">Elementary · K–6 · 377 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">20</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/encinita-elementary/">Encinita Elementary</a><span class="sub">Elementary · PK–6 · 438 students</span></td><td class="n">11</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/willard-frances-e-elementary/">Willard (Frances E.) Elementary</a><span class="sub">Elementary · K–6 · 277 students</span></td><td class="n">11</td><td class="n hide-s">2</td><td class="n hide-s">16</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/emma-w-shuey-elementary/">Emma W. Shuey Elementary</a><span class="sub">Elementary · PK–6 · 423 students</span></td><td class="n">11</td><td class="n hide-s">1</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/savannah-elementary/">Savannah Elementary</a><span class="sub">Elementary · PK–6 · 334 students</span></td><td class="n">11</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/sanchez-george-i-elementary/">Sanchez (George I.) Elementary</a><span class="sub">Elementary · K–6 · 283 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">11</td></tr>
+          <tr><td class="s">11</td><td><a href="/schools/temple-roger-w-intermediate/">Temple (Roger W.) Intermediate</a><span class="sub">Middle · 7–8 · 280 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/rosemead-education-center/">ROSEMEAD EDUCATION CENTER</a><span class="sub">Private · K–6 · 8 students</span></td><td class="n">9</td><td class="n hide-s">6</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/rice-eldridge-elementary/">Rice (Eldridge) Elementary</a> †<span class="sub">Elementary · K–6 · 292 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/mildred-b-janson-elementary/">Mildred B. Janson Elementary</a><span class="sub">Elementary · PK–6 · 511 students</span></td><td class="n">5</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">16</td><td><a href="/schools/don-bosco-technical-institute/">Don Bosco Technical Institute</a> †<span class="sub">Private · 9–12 · 351 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="san-gabriel">
+      <summary>San Gabriel <span>· 14 schools · <a href="/sgv/san-gabriel/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/roosevelt-elementary/">Roosevelt Elementary</a> †<span class="sub">Elementary · K–5 · 319 students</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/jefferson-middle/">Jefferson Middle</a> †<span class="sub">Middle · 6–8 · 994 students</span></td><td class="n">12</td><td class="n hide-s">4</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/beach-cities-learning-san-gabriel/">Beach Cities Learning, San Gabriel</a><span class="sub">Private · K–12 · 67 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/dewey-avenue-elementary/">Dewey Avenue Elementary</a><span class="sub">Elementary · K–6 · 283 students</span></td><td class="n">11</td><td class="n hide-s">3</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/del-mar-high/">Del Mar High</a><span class="sub">Continuation · 10–12 · 40 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/san-gabriel-christian/">San Gabriel Christian</a> †<span class="sub">Private · K–8 · 212 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/gabrielino-high/">Gabrielino High</a><span class="sub">High · 9–12 · 1,368 students</span></td><td class="n">9</td><td class="n hide-s">5</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/st-anthony/">St. Anthony</a><span class="sub">Private · K–8 · 161 students</span></td><td class="n">9</td><td class="n hide-s">3</td><td class="n hide-s">13</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/mckinley-elementary/">McKinley Elementary</a><span class="sub">Elementary · K–5 · 599 students</span></td><td class="n">9</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/san-gabriel-mission-high-school/">San Gabriel Mission High School</a><span class="sub">Private · 9–12 · 112 students</span></td><td class="n">9</td><td class="n hide-s">2</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/san-gabriel-mission-elementary/">San Gabriel Mission Elementary</a><span class="sub">Private · K–8 · 152 students</span></td><td class="n">9</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/options-for-youth-san-gabriel/">Options for Youth San Gabriel</a><span class="sub">High · 7–12 · 221 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">13</td><td><a href="/schools/washington-elementary-san-gabriel/">Washington Elementary</a><span class="sub">Elementary · K–5 · 415 students</span></td><td class="n">4</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">14</td><td><a href="/schools/coolidge-elementary/">Coolidge Elementary</a><span class="sub">Elementary · K–5 · 212 students</span></td><td class="n">2</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="san-marino">
+      <summary>San Marino <span>· 6 schools · <a href="/sgv/san-marino/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/san-marino-high/">San Marino High</a><span class="sub">High · 9–12 · 961 students</span></td><td class="n">7</td><td class="n hide-s">3</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/huntington-middle/">Huntington Middle</a><span class="sub">Middle · 6–8 · 759 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/valentine-elementary/">Valentine Elementary</a><span class="sub">Elementary · K–5 · 737 students</span></td><td class="n">5</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/southwestern-academy/">Southwestern Academy</a><span class="sub">Private · 7–12 · 67 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/saints-felicitas-and-perpetua-school/">Saints Felicitas and Perpetua School</a> †<span class="sub">Private · K–8 · 99 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/carver-elementary/">Carver Elementary</a> †<span class="sub">Elementary · K–5 · 804 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="sierra-madre">
+      <summary>Sierra Madre <span>· 6 schools · <a href="/sgv/sierra-madre/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/bethany-christian-school/">Bethany Christian School</a><span class="sub">Private · K–8 · 113 students</span></td><td class="n">3</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/sierra-madre-elementary/">Sierra Madre Elementary</a><span class="sub">Elementary · PK–5 · 649 students</span></td><td class="n">3</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/gooden-school-the/">Gooden School, The</a><span class="sub">Private · K–8 · 184 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">1</td><td><a href="/schools/st-rita-school/">St. Rita School</a><span class="sub">Private · K–8 · 136 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/alverno-heights-academy/">Alverno Heights Academy</a><span class="sub">Private · K–8 · 276 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/sierra-madre-middle/">Sierra Madre Middle</a><span class="sub">Middle · 6–8 · 592 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="south-el-monte">
+      <summary>South El Monte <span>· 6 schools · <a href="/sgv/south-el-monte/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/miramonte-elementary/">Miramonte Elementary</a><span class="sub">Elementary · K–6 · 396 students</span></td><td class="n">15</td><td class="n hide-s">1</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/monte-vista-elementary/">Monte Vista Elementary</a><span class="sub">Elementary · K–8 · 728 students</span></td><td class="n">10</td><td class="n hide-s">0</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/new-temple/">New Temple</a><span class="sub">Elementary · K–5 · 575 students</span></td><td class="n">8</td><td class="n hide-s">2</td><td class="n hide-s">10</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/epiphany-catholic/">Epiphany Catholic</a><span class="sub">Private · K–8 · 91 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">9</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/south-el-monte-high/">South El Monte High</a> †<span class="sub">High · 9–12 · 1,080 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/dean-l-shively/">Dean L. Shively</a><span class="sub">Middle · 6–8 · 274 students</span></td><td class="n">4</td><td class="n hide-s">1</td><td class="n hide-s">6</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="south-pasadena">
+      <summary>South Pasadena <span>· 7 schools · <a href="/sgv/south-pasadena/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/marengo-elementary/">Marengo Elementary</a><span class="sub">Elementary · K–5 · 767 students</span></td><td class="n">8</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/south-pasadena-middle/">South Pasadena Middle</a><span class="sub">Middle · 6–8 · 1,128 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">3</td><td><a href="/schools/south-pasadena-senior-high/">South Pasadena Senior High</a><span class="sub">High · 9–12 · 1,496 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/holy-family-catholic-school/">Holy Family Catholic School</a><span class="sub">Private · K–8 · 312 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">5</td><td><a href="/schools/arroyo-vista-elementary/">Arroyo Vista Elementary</a> †<span class="sub">Elementary · K–5 · 657 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/institute-for-the-redesign-of-learning-almansor-academy/">Institute for the Redesign of Learning, Almansor Academy</a><span class="sub">Private · K–12 · 146 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/monterey-hills-elementary/">Monterey Hills Elementary</a><span class="sub">Elementary · K–5 · 601 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">1</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="temple-city">
+      <summary>Temple City <span>· 10 schools · <a href="/risk/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/st-luke-catholic-school/">St. Luke Catholic School</a><span class="sub">Private · K–8 · 61 students</span></td><td class="n">14</td><td class="n hide-s">3</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/dr-doug-sears-learning-center-temple-city-alternative/">Dr. Doug Sears Learning Center / Temple City Alternative</a><span class="sub">Continuation / Alternative Schools of Choice · 9–12 · 38 students</span></td><td class="n">13</td><td class="n hide-s">3</td><td class="n hide-s">12</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/longden-elementary/">Longden Elementary</a><span class="sub">Elementary · K–6 · 936 students</span></td><td class="n">13</td><td class="n hide-s">1</td><td class="n hide-s">8</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/foothill-preparatory-school/">Foothill Preparatory School</a> †<span class="sub">Private · 9–12 · 22 students</span></td><td class="n">10</td><td class="n hide-s">4</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/cloverly-elementary/">Cloverly Elementary</a><span class="sub">Elementary · 4–6 · 464 students</span></td><td class="n">10</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">6</td><td><a href="/schools/la-rosa-elementary/">La Rosa Elementary</a><span class="sub">Elementary · K–3 · 515 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">7</td><td><a href="/schools/temple-city-high/">Temple City High</a> †<span class="sub">High · 9–12 · 1,803 students</span></td><td class="n">6</td><td class="n hide-s">4</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/oak-avenue-intermediate/">Oak Avenue Intermediate</a> †<span class="sub">Middle · 7–8 · 854 students</span></td><td class="n">5</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/cleminson-elementary/">Cleminson Elementary</a> †<span class="sub">Elementary · K–6 · 295 students</span></td><td class="n">4</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">9</td><td><a href="/schools/ark-christian-academy/">Ark Christian Academy</a> †<span class="sub">Private · K · 20 students</span></td><td class="n">4</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+    <details id="west-covina">
+      <summary>West Covina <span>· 31 schools · <a href="/sgv/west-covina/">intersection risk scores</a></span></summary>
+      <table class="rank num">
+        <thead><tr><th scope="col">#</th><th scope="col">School</th><th scope="col" class="n">After-school kid crashes ≤ ½ mi</th><th scope="col" class="n hide-s">≤ ¼ mi</th><th scope="col" class="n hide-s">Walk/bike KSI ≤ ½ mi</th></tr></thead>
+        <tbody>
+          <tr><td class="s">1</td><td><a href="/schools/wescove-elementary/">Wescove Elementary</a><span class="sub">Elementary · K–2 · 209 students</span></td><td class="n">14</td><td class="n hide-s">2</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/traweek-middle/">Traweek Middle</a><span class="sub">Middle · 6–8 · 607 students</span></td><td class="n">12</td><td class="n hide-s">7</td><td class="n hide-s">7</td></tr>
+          <tr><td class="s">2</td><td><a href="/schools/cameron-elementary/">Cameron Elementary</a><span class="sub">Elementary · K–5 · 361 students</span></td><td class="n">12</td><td class="n hide-s">4</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/west-covina-high/">West Covina High</a><span class="sub">High · 9–12 · 1,797 students</span></td><td class="n">11</td><td class="n hide-s">4</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/vine-elementary/">Vine Elementary</a><span class="sub">Elementary · K–5 · 375 students</span></td><td class="n">11</td><td class="n hide-s">1</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/workman-avenue-elementary/">Workman Avenue Elementary</a><span class="sub">Elementary · K–5 · 443 students</span></td><td class="n">11</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">4</td><td><a href="/schools/california-elementary/">California Elementary</a><span class="sub">Elementary · 3–6 · 239 students</span></td><td class="n">11</td><td class="n hide-s">0</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/monte-vista-elementary-west-covina/">Monte Vista Elementary</a> †<span class="sub">Elementary · K–6 · 455 students</span></td><td class="n">10</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">8</td><td><a href="/schools/rowland-avenue-elementary/">Rowland Avenue Elementary</a><span class="sub">Elementary · K–5 · 429 students</span></td><td class="n">10</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/edgewood-high-edgewood-middle/">Edgewood High / Edgewood Middle</a><span class="sub">High / Middle · 9–12 · 1,210 students</span></td><td class="n">9</td><td class="n hide-s">3</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">10</td><td><a href="/schools/st-martha-elementary-school/">St. Martha Elementary School</a> †<span class="sub">Private · K–8 · 177 students</span></td><td class="n">9</td><td class="n hide-s">1</td><td class="n hide-s">5</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/mesa-elementary/">Mesa Elementary</a><span class="sub">Elementary · K–5 · 721 students</span></td><td class="n">8</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/hollencrest-middle/">Hollencrest Middle</a><span class="sub">Middle · 6–8 · 758 students</span></td><td class="n">8</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">12</td><td><a href="/schools/merlinda-elementary/">Merlinda Elementary</a> †<span class="sub">Elementary · K–6 · 475 students</span></td><td class="n">8</td><td class="n hide-s">2</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/orangewood-elementary/">Orangewood Elementary</a><span class="sub">Elementary · K–5 · 580 students</span></td><td class="n">7</td><td class="n hide-s">2</td><td class="n hide-s">6</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/mt-sac-early-college-academy-at-west-covina/">Mt. SAC Early College Academy at West Covina</a><span class="sub">Alternative Schools of Choice · 9–12 · 265 students</span></td><td class="n">7</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">15</td><td><a href="/schools/jubilee-christian-school/">Jubilee Christian School</a> †<span class="sub">Private · K–8 · 153 students</span></td><td class="n">7</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">18</td><td><a href="/schools/grovecenter-elementary/">Grovecenter Elementary</a><span class="sub">Elementary · K–5 · 560 students</span></td><td class="n">6</td><td class="n hide-s">3</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">18</td><td><a href="/schools/merced-elementary/">Merced Elementary</a><span class="sub">Elementary · K–5 · 578 students</span></td><td class="n">6</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">18</td><td><a href="/schools/st-christopher-parish-school/">St. Christopher Parish School</a><span class="sub">Private · K–8 · 62 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">18</td><td><a href="/schools/walnut-grove-intermediate/">Walnut Grove Intermediate</a><span class="sub">Middle · 7–8 · 223 students</span></td><td class="n">6</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">22</td><td><a href="/schools/christ-lutheran-elementary/">Christ Lutheran Elementary</a><span class="sub">Private · K–8 · 66 students</span></td><td class="n">4</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/south-hills-high/">South Hills High</a><span class="sub">High · 9–12 · 1,625 students</span></td><td class="n">3</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/san-jose-charter-academy/">San Jose Charter Academy</a> †<span class="sub">Elementary · K–8 · 1,253 students</span></td><td class="n">3</td><td class="n hide-s">1</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/telesis-academy-of-science-and-math/">Telesis Academy of Science &amp; Math</a> †<span class="sub">Elementary · K–8 · 609 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">23</td><td><a href="/schools/hollingworth-elementary/">Hollingworth Elementary</a> †<span class="sub">Elementary · K–6 · 368 students</span></td><td class="n">3</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">27</td><td><a href="/schools/walnut-montessori-preschool-academy/">Walnut Montessori-Preschool Academy</a> †<span class="sub">Private · K–2 · 20 students</span></td><td class="n">2</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">28</td><td><a href="/schools/west-covina-hills-adventist-school/">West Covina Hills Adventist School</a> †<span class="sub">Private · K–8 · 48 students</span></td><td class="n">1</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">28</td><td><a href="/schools/south-hills-academy/">South Hills Academy</a> †<span class="sub">Private · K–12 · 258 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">4</td></tr>
+          <tr><td class="s">28</td><td><a href="/schools/coronado-high-continuation/">Coronado High (Continuation)</a> †<span class="sub">Continuation · 9–12 · 111 students</span></td><td class="n">1</td><td class="n hide-s">0</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">31</td><td><a href="/schools/giano-intermediate/">Giano Intermediate</a> †<span class="sub">Middle · 7–8 · 442 students</span></td><td class="n">0</td><td class="n hide-s">0</td><td class="n hide-s">0</td></tr>
+        </tbody>
+      </table>
+    </details>
+    
+  </section>
+
+  <section class="block" aria-labelledby="m-h">
+    <h2 id="m-h">How it's counted, and what it can't tell you</h2>
+    <div class="method">
+      <p>Each school is a point from the California Department of Education's school list (public 2025–26, private 2024–25; homeschool
+        programs, fully virtual schools and juvenile court schools left out). Around it, two straight-line circles: ¼ mile, the blocks
+        right next to campus, and ½ mile, a typical walk zone for an elementary school. Every police-reported injury crash from
+        Jan 2016 – Jun 2026 inside a circle counts, whichever of the 21 cities filed it, so a school near a city line sees both sides.</p>
+      <p>“After school” is weekdays 2–6 PM, all year, because the records don't mark school days. “Hurt a kid” means someone 17 or under
+        was injured or killed, walking, biking or riding in a car. These are counts, not rates: there are no counts of how many kids walk to
+        each school, so a school on a big arterial ranks high because of the arterial. Use the brief to start a conversation with the city's
+        traffic engineer about specific crossings, not to grade a school.</p>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer><div class="wrap">
+  
+  <p><b>Data.</b> Police-reported injury crashes, Jan 2016 – Jun 2026: Temple City from UC Berkeley TIMS (SWITRS), the other cities from CHP's Crash
+  Reporting System (CCRS) on data.ca.gov, freeway crashes left out. Schools: California Department of Education. Counts only, never dates,
+  names or report numbers.</p>
+
+  <p>Built by Dante Fernandez. A personal project, not affiliated with any city, school or school district. <a href="/">safer-temple-city.com</a></p>
+</div></footer>
+</body>
+</html>
