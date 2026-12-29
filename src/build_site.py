@@ -162,7 +162,8 @@ def short_links(sgv_slugs: list[str]) -> list[dict]:
     out = []
     for slug, dest in sorted(targets.items()):
         for name in sorted({slug, slug.replace("-", "")}):
-            out.append({"source": f"/{name}{{/}}?", "destination": dest, "permanent": False})
+            for src in (f"/{name}", f"/{name}/"):   # both spellings, so it works with trailingSlash on or off
+                out.append({"source": src, "destination": dest, "permanent": False})
     return out
 
 
