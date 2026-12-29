@@ -3,6 +3,15 @@
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
 
+
+## Dec 28 2026 (PC, late): Safer SGV as its own site
+- [x] PR #7 merged (672e65a): /sgv/, /schools/, short links live on safer-temple-city.com.
+- [x] `scripts/build_sgv_site.py` -> site-sgv/ (gitignored): standalone Safer SGV site built from site/ (no data needed).
+      / = pick your city (21 cards + comparison table), /<city>/, /temple-city/, /schools/, short links /elmonte.
+      0 broken internal links (the script checks), 1,728 pages, 33 MB.
+- Next: deploy site-sgv/ as its own Vercel project (`npx vercel deploy site-sgv --prod`, needs `npx vercel login` on PC).
+  Later: buy the domain, then switch the project to a Git build running this script.
+
 ## Dec 28 2026 (PC): TikTok series + city pages ready to share
 - [x] `scripts/tiktok_scripts.py`: one on-camera script per SGV city + an SGV opener, every number read off site/
       (never typed). Writes private/tiktok/ (gitignored). Re-run after any rebuild.
