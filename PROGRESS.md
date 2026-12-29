@@ -3,6 +3,13 @@
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
 
+## Dec 28 2026: tests + Stop hook (d-kit)
+- Done: `tests/test_core.py` (5 tests: name matching, reassignment rule, counts + 2015-21/2022-26 split, NB fit, AUC).
+  `.claude/hooks/check.py` runs them whenever Claude finishes and sends it back on a failure (proved in main + worktree).
+  `scipy` was missing from requirements.txt: added `scipy==1.17.1`. `CLAUDE.md` has the commands.
+- Next: Mac runs `python3 ~/.claude/d-kit/install.py --project . --apply` (hook settings are per machine).
+- Blockers: none. Note: `make` doesn't work on the PC (`.venv/bin/python` path).
+
 ## Dec 28 2026: TikTok series
 - Ep 1 script + shot list: ~/D/safer-series/ep01-las-tunas-rosemead.md (PC). Las Tunas & Rosemead is #3 by score,
   but #1 of 185 for people walking/biking hit (9) and for after-dark crashes (17 of 33). Use that hook, not "most dangerous".
