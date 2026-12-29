@@ -2,6 +2,12 @@
 
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
+
+## Dec 28 2026: TikTok series
+- Ep 1 script + shot list: ~/D/safer-series/ep01-las-tunas-rosemead.md (PC). Las Tunas & Rosemead is #3 by score,
+  but #1 of 185 for people walking/biking hit (9) and for after-dark crashes (17 of 33). Use that hook, not "most dangerous".
+- PR #7 (schools + /sgv/) is CLEAN + mergeable; /schools/ and /sgv/ 404 on prod until it merges. Needed for ep 5.
+
 ## Dec 23 2026: risk-report branch (Intersection Risk Score + Safety Reports)
 
 PR #6 (base `share-previews`, stacked on #5): https://github.com/donnib0i/safer-temple-city/pull/6
