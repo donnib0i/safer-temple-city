@@ -24,7 +24,8 @@ data/processed/
 outputs/
 flyer/social/
 
-# Claude Code local state
-.claude/
+# Claude Code local state (the Stop-hook script is shared; machine settings and worktrees are not)
+.claude/*
+!.claude/hooks/
 .claude/settings.local.json
 second-opinion.md
