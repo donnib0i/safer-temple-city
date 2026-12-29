@@ -67,7 +67,8 @@ def report(p: Path) -> dict:
     return dict(
         period=num(t, r"California · ([A-Z][a-z]{2} \d{4} – [A-Z][a-z]{2} \d{4})", str),
         of=num(t, r"Rank \d+ of ([\d,]+)"),
-        crashes=num(t, r"(\d+) injury crashes"), ksi=num(t, r"(\d+) killed or seriously injured"),
+        # read the Crashes block: "had 1 injury crash" is singular, and "0.11 injury crashes" would match "11"
+        crashes=num(t, r"Crashes (\d+) injury crash"), ksi=num(t, r"(\d+) killed or seriously injured"),
         killed=num(t, r"(\d+) people killed"), hurt=num(t, r"(\d+) people hurt or killed"),
         walking=num(t, r"(\d+) walking"), biking=num(t, r"(\d+) biking"),
         wb_ksi=num(t, r"Walking/biking and killed or seriously hurt (\d+)"),
