@@ -26,3 +26,5 @@ flyer/social/
 
 # Claude Code local state
 .claude/
+.claude/settings.local.json
+second-opinion.md
