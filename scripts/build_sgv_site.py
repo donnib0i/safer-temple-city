@@ -103,8 +103,9 @@ def vercel_json(slugs: list[str]) -> dict:
         for name in sorted({slug, slug.replace("-", "")} - {slug}):     # /elmonte -> /el-monte/
             redirects += [{"source": f"/{name}", "destination": f"/{slug}/", "permanent": False},
                           {"source": f"/{name}/", "destination": f"/{slug}/", "permanent": False}]
-    redirects += [{"source": "/sgv/:path*", "destination": "/:path*", "permanent": False},   # old-style links
-                  {"source": "/risk/:path*", "destination": "/temple-city/:path*", "permanent": False}]
+    # old-style links. The ending slash matters: trailingSlash adds it first, and "/sgv/:path*" alone then never matches
+    redirects += [{"source": "/sgv/:path*/", "destination": "/:path*/", "permanent": False},
+                  {"source": "/risk/:path*/", "destination": "/temple-city/:path*/", "permanent": False}]
     return {"cleanUrls": True, "trailingSlash": True, "redirects": redirects, "headers": [common, *caching]}
 
 

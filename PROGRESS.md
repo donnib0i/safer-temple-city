@@ -1,6 +1,7 @@
 # Safer Temple City: progress
 
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
+Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by `scripts/build_sgv_site.py`)
 
 
 
@@ -9,8 +10,14 @@ Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/r
 - [x] `scripts/build_sgv_site.py` -> site-sgv/ (gitignored): standalone Safer SGV site built from site/ (no data needed).
       / = pick your city (21 cards + comparison table), /<city>/, /temple-city/, /schools/, short links /elmonte.
       0 broken internal links (the script checks), 1,728 pages, 33 MB.
-- Next: deploy site-sgv/ as its own Vercel project (`npx vercel deploy site-sgv --prod`, needs `npx vercel login` on PC).
-  Later: buy the domain, then switch the project to a Git build running this script.
+- [x] Dec 29: LIVE at https://safer-sgv.vercel.app (own Vercel project `safer-sgv`, no Git connected, so pushes don't deploy it).
+      Checked live: 1,727 pages + 8 assets = 200 and identical to the local build; 22 short-link URLs (/elmonte ...) and
+      21 old-style links (/sgv/<city>/, /risk/) redirect to the right page. Fixed: old-style links 404'd on the first deploy.
+- To redeploy (the build wipes site-sgv/ and its Vercel link, so link again every time or it can land in the wrong project):
+      `python scripts/build_sgv_site.py`
+      `npx vercel link --cwd site-sgv --yes --scope donnys-projects-67cc244e --project safer-sgv`
+      `npx vercel deploy site-sgv --prod`
+- Next: buy the domain, then switch the project to a Git build running this script.
 
 ## Dec 28 2026 (PC): TikTok series + city pages ready to share
 - [x] `scripts/tiktok_scripts.py`: one on-camera script per SGV city + an SGV opener, every number read off site/
