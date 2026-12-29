@@ -6,6 +6,13 @@
 <title>{% block title %}{% endblock %}</title>
 <meta name="description" content="{% block description %}{% endblock %}">
 <meta name="author" content="Dante Fernandez">
+{# link previews (iMessage, group chats, TikTok bio link): reuse the page's own title + description.
+   No og:image on purpose: the only share card is Temple City's, which would be wrong for other cities. #}
+<meta property="og:site_name" content="Safer Temple City">
+<meta property="og:title" content="{{ self.title() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2b2e33">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">

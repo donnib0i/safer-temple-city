@@ -155,6 +155,17 @@ def check_templates():
             assert not missing, f"{folder.name}/{lang}.html.j2 is missing {sorted(missing)} (added to en.html.j2?)"
 
 
+def short_links(sgv_slugs: list[str]) -> list[dict]:
+    """/elmonte, /el-monte (with or without a trailing slash) -> /sgv/el-monte/. Temporary (307) redirects,
+    so a city can move later without browsers caching the old target forever."""
+    targets = dict({s: f"/sgv/{s}/" for s in sgv_slugs}, **{"temple-city": "/risk/"})
+    out = []
+    for slug, dest in sorted(targets.items()):
+        for name in sorted({slug, slug.replace("-", "")}):
+            out.append({"source": f"/{name}{{/}}?", "destination": dest, "permanent": False})
+    return out
+
+
 def sitemap(lastmod, extra: list[str] = ()) -> str:
     """Every landing page and map, each listing its four translations (so Google shows the right language)."""
     alts = lambda sub: "".join(
@@ -283,6 +294,8 @@ def main():
     hdr = lambda d: [{"key": k, "value": val} for k, val in d.items()]
     vercel = {
         "cleanUrls": True,
+        # short links you can say on camera: /elmonte and /el-monte -> /sgv/el-monte/ (also /templecity -> /risk/)
+        "redirects": short_links([p.name for p in (SITE / "sgv").iterdir() if (p / "index.html").exists()]),
         "functions": {"api/reviews.js": {"maxDuration": 10}},  # a slow or stalled request can't hold it open
         "trailingSlash": True,
         "headers": [

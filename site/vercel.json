@@ -1,5 +1,167 @@
 {
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/alhambra{/}?",
+      "destination": "/sgv/alhambra/",
+      "permanent": false
+    },
+    {
+      "source": "/arcadia{/}?",
+      "destination": "/sgv/arcadia/",
+      "permanent": false
+    },
+    {
+      "source": "/azusa{/}?",
+      "destination": "/sgv/azusa/",
+      "permanent": false
+    },
+    {
+      "source": "/baldwin-park{/}?",
+      "destination": "/sgv/baldwin-park/",
+      "permanent": false
+    },
+    {
+      "source": "/baldwinpark{/}?",
+      "destination": "/sgv/baldwin-park/",
+      "permanent": false
+    },
+    {
+      "source": "/covina{/}?",
+      "destination": "/sgv/covina/",
+      "permanent": false
+    },
+    {
+      "source": "/duarte{/}?",
+      "destination": "/sgv/duarte/",
+      "permanent": false
+    },
+    {
+      "source": "/el-monte{/}?",
+      "destination": "/sgv/el-monte/",
+      "permanent": false
+    },
+    {
+      "source": "/elmonte{/}?",
+      "destination": "/sgv/el-monte/",
+      "permanent": false
+    },
+    {
+      "source": "/glendora{/}?",
+      "destination": "/sgv/glendora/",
+      "permanent": false
+    },
+    {
+      "source": "/irwindale{/}?",
+      "destination": "/sgv/irwindale/",
+      "permanent": false
+    },
+    {
+      "source": "/la-puente{/}?",
+      "destination": "/sgv/la-puente/",
+      "permanent": false
+    },
+    {
+      "source": "/lapuente{/}?",
+      "destination": "/sgv/la-puente/",
+      "permanent": false
+    },
+    {
+      "source": "/monrovia{/}?",
+      "destination": "/sgv/monrovia/",
+      "permanent": false
+    },
+    {
+      "source": "/monterey-park{/}?",
+      "destination": "/sgv/monterey-park/",
+      "permanent": false
+    },
+    {
+      "source": "/montereypark{/}?",
+      "destination": "/sgv/monterey-park/",
+      "permanent": false
+    },
+    {
+      "source": "/pasadena{/}?",
+      "destination": "/sgv/pasadena/",
+      "permanent": false
+    },
+    {
+      "source": "/rosemead{/}?",
+      "destination": "/sgv/rosemead/",
+      "permanent": false
+    },
+    {
+      "source": "/san-gabriel{/}?",
+      "destination": "/sgv/san-gabriel/",
+      "permanent": false
+    },
+    {
+      "source": "/sangabriel{/}?",
+      "destination": "/sgv/san-gabriel/",
+      "permanent": false
+    },
+    {
+      "source": "/san-marino{/}?",
+      "destination": "/sgv/san-marino/",
+      "permanent": false
+    },
+    {
+      "source": "/sanmarino{/}?",
+      "destination": "/sgv/san-marino/",
+      "permanent": false
+    },
+    {
+      "source": "/sierra-madre{/}?",
+      "destination": "/sgv/sierra-madre/",
+      "permanent": false
+    },
+    {
+      "source": "/sierramadre{/}?",
+      "destination": "/sgv/sierra-madre/",
+      "permanent": false
+    },
+    {
+      "source": "/south-el-monte{/}?",
+      "destination": "/sgv/south-el-monte/",
+      "permanent": false
+    },
+    {
+      "source": "/southelmonte{/}?",
+      "destination": "/sgv/south-el-monte/",
+      "permanent": false
+    },
+    {
+      "source": "/south-pasadena{/}?",
+      "destination": "/sgv/south-pasadena/",
+      "permanent": false
+    },
+    {
+      "source": "/southpasadena{/}?",
+      "destination": "/sgv/south-pasadena/",
+      "permanent": false
+    },
+    {
+      "source": "/temple-city{/}?",
+      "destination": "/risk/",
+      "permanent": false
+    },
+    {
+      "source": "/templecity{/}?",
+      "destination": "/risk/",
+      "permanent": false
+    },
+    {
+      "source": "/west-covina{/}?",
+      "destination": "/sgv/west-covina/",
+      "permanent": false
+    },
+    {
+      "source": "/westcovina{/}?",
+      "destination": "/sgv/west-covina/",
+      "permanent": false
+    }
+  ],
   "functions": {
     "api/reviews.js": {
       "maxDuration": 10

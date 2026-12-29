@@ -2,6 +2,16 @@
 
 Live: https://www.safer-temple-city.com (Vercel, static site in `site/` + `api/reviews.js`)
 
+
+## Dec 28 2026 (PC): TikTok series + city pages ready to share
+- [x] `scripts/tiktok_scripts.py`: one on-camera script per SGV city + an SGV opener, every number read off site/
+      (never typed). Writes private/tiktok/ (gitignored). Re-run after any rebuild.
+- [x] Short links: /elmonte, /el-monte, /templecity ... -> city page (307). In build_site.py AND hand-applied to
+      site/vercel.json so they work before the next rebuild.
+- [x] Link previews: og:title/description on every /risk/ and /sgv/ page (site_src/risk/_base.html.j2). Takes effect
+      on the next rebuild (needs the SGV data, so Mac only). No og:image: the only card is Temple City's.
+- Next: Mac rebuild (`make site`) to pick up the og tags; per-city share card images (og_image.py) would be the upgrade.
+
 ## Dec 23 2026 (late): safer-expand branch (Safe Routes to School + SGV hub + model upgrade)
 
 PR base = main (#5 and #6 are merged): `gh pr view safer-expand`. Vercel preview only, nothing merged or deployed to prod.
