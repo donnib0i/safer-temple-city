@@ -6,23 +6,33 @@ Set CHECKS to the real commands for this repo.
 """
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
-
-import os
-
-# venv python lives in a different place on Windows vs Mac; this file is shared by both
-VENV_PY = os.path.join(".venv", "Scripts" if os.name == "nt" else "bin", "python")
-CHECKS = [
-    f'"{VENV_PY}" -m pytest -q -p no:cacheprovider tests',  # ~5s, synthetic data only
-]
 
 
 def git(cwd, *args):
     r = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True,
                        encoding="utf-8", errors="replace")
     return r.stdout.strip()
+
+
+def venv_python():
+    """This checkout's .venv, else the main checkout's (worktrees don't get a .venv)."""
+    here = Path(__file__).resolve().parents[2]
+    common = git(here, "rev-parse", "--path-format=absolute", "--git-common-dir")
+    sub = ("Scripts", "python.exe") if os.name == "nt" else ("bin", "python")
+    for base in (here, Path(common).parent if common else here):
+        p = base.joinpath(".venv", *sub)
+        if p.exists():
+            return str(p)
+    return "python"
+
+
+CHECKS = [
+    f'"{venv_python()}" -m pytest -q -p no:cacheprovider tests',  # ~5s, synthetic data only
+]
 
 
 def fingerprint(root):
