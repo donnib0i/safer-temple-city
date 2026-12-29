@@ -5,6 +5,18 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 29 2026: Safer SGV redesign (branch vk/7a74-safer-sgv-deploy, nothing live changed)
+- [x] Audit. SGV crash data rebuilt on the PC from public CHP CCRS (`git archive origin/safer-sgv` -> ../safer-sgv-wt, then
+      ccrs_fetch -> intersections -> ccrs -> load_data -> validate -> match). El Monte matches the live page: same 759 intersections;
+      1 newly filed crash since (3,253 vs 3,252 for 2017-25; Valley Blvd 613 vs 612).
+- [x] `src/city_map_data.py`: one city's map data + every page figure (reuses build_map.crash_payload). El Monte 80 KB gzipped.
+- [x] 3 directions, El Monte, real data: open `mockups/index.html` (A Until Morning, B The Crossing, C Street Atlas).
+      Checked phone + desktop: 6 filter counts = data, tap, paging, Escape, keyboard, full screen, reduced motion, no console errors.
+- Next: **Dante picks A, B or C.** Then finish El Monte (schools + heat + risk circles + feedback form), Vercel preview, approval, all cities.
+- Bug on the live sites: corridor cards say "49 killed or seriously hurt" but that number counts crashes, not people. Fix in the rollout
+      for Safer SGV; safer-temple-city.com needs Dante's OK (site_src/risk/index.html.j2).
+- Blockers: Safer SGV has no feedback form or storage (/api/reviews is 404 there). Testing + deleting an entry needs Supabase access.
+
 ## Dec 28 2026 (PC, late): Safer SGV as its own site
 - [x] PR #7 merged (672e65a): /sgv/, /schools/, short links live on safer-temple-city.com.
 - [x] `scripts/build_sgv_site.py` -> site-sgv/ (gitignored): standalone Safer SGV site built from site/ (no data needed).

@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>{city} crash map · Until Morning (mockup A)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,300;7..72,400;7..72,500&display=swap">
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="base.css">
+<style>
+:root{--night:#1a2350;--night2:#232d63;--violet:#4a3f7d;--plum:#8a5487;--rose:#d98a86;--peach:#f8c69a;--sky:#dcebf4;--ink:#1b2145;--lamp:#ffd28a;--moon:#e9edff;--dim:#b3bce6;
+ --city:#ffb35c;--sans:"Albert Sans",system-ui,sans-serif;--serif:"Literata",Georgia,serif}
+body{background:var(--night);color:var(--moon);font:400 17px/1.55 var(--sans)}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:6px}
+.w{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,5vw,56px)}
+header a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}header .logo{font:500 20px/1 var(--serif)}header .logo i{width:9px;height:9px;border-radius:50%;background:var(--city);box-shadow:0 0 14px 3px var(--city);margin-right:10px}
+.hero h1{font:300 clamp(2.35rem,7.4vw,5.2rem)/1.03 var(--serif);letter-spacing:-.03em;max-width:15ch}
+.hero .sub{margin:12px 0 16px;color:var(--dim);max-width:46ch}.hero .sub b{color:var(--lamp);font-weight:600}
+@media(max-width:899px){.hero .t{padding:6px 20px 0}.hero h1{font-size:clamp(2rem,8.6vw,3.4rem)}.hero .sub{margin:10px 0 14px}.chips{padding-bottom:10px}}#stage{height:min(58svh,640px);min-height:380px}
+@media(min-width:900px){.hero{display:grid;grid-template-columns:minmax(360px,5fr) 8fr;align-items:stretch;min-height:calc(100svh - 72px)}.hero .t{padding:4vh 24px 110px clamp(20px,5vw,56px);align-self:center;position:relative;z-index:3}#stage{height:auto;max-height:none;min-height:560px}}
+#stage::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,var(--night));pointer-events:none;z-index:450}
+@media(min-width:900px){#stage::before{content:"";position:absolute;inset:0 auto 0 0;width:120px;background:linear-gradient(90deg,var(--night),transparent);pointer-events:none;z-index:450}}
+body.full #stage::before,body.full #stage::after{display:none}
+.chips{padding:2px 20px 14px;margin:0 -20px}@media(min-width:900px){.chips{flex-wrap:wrap;margin:22px 0 0;padding:0}}
+.chips button{border-radius:22px;border:1px solid #57639f;color:var(--moon);font-weight:500;font-size:15.5px;transition:background .25s,color .25s}.chips button:hover{border-color:var(--lamp)}.chips button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#2a1c05;font-weight:600}
+#count{color:var(--dim);font-size:15.5px}#count b{color:var(--moon);font-weight:600;font-variant-numeric:tabular-nums}
+.zoom{right:14px;top:14px;z-index:600;background:#202a5fee;border-radius:14px}#explore{position:absolute;z-index:600;left:50%;bottom:22px;transform:translateX(-50%);background:var(--moon);color:var(--ink);font-weight:600;min-height:48px;padding:0 24px;border-radius:24px;white-space:nowrap;box-shadow:0 8px 30px #0b0f2b80}
+@media(pointer:fine){#explore{left:auto;right:14px;transform:none}}
+.key{position:absolute;z-index:500;left:16px;top:14px;font-size:13.5px;line-height:1.75;color:var(--moon);background:#1a2350d9;border-radius:12px;padding:8px 12px}@media(min-width:900px){.key{left:auto;right:74px}}.key i{display:inline-block;border-radius:50%;margin-right:8px;vertical-align:middle}
+.leaflet-popup-content-wrapper{background:#fdf6ea;color:var(--ink);border-radius:18px;box-shadow:0 18px 60px #0a0e2a99,0 0 0 1px #fff3}.leaflet-popup-tip{background:#fdf6ea}
+.cc-sev{font-weight:600;font-size:14.5px}.cc-sev i{box-shadow:0 0 0 3px #1b214522}.cc.s0 .cc-sev i{background:#fff!important;box-shadow:0 0 0 3px var(--ink)}.cc h3{font:500 20px/1.2 var(--serif);letter-spacing:-.01em;margin-top:6px}.cc dt{font-size:13px;color:#5f6485}.cc dd{font-weight:500}.cc-nav{font-size:14px;color:#5f6485}
+.sec{padding:clamp(56px,10vw,120px) 0}
+h2{font:300 clamp(1.9rem,4.6vw,3.3rem)/1.08 var(--serif);letter-spacing:-.025em;max-width:19ch}
+.toll{background:linear-gradient(var(--night),var(--violet))}
+.toll p.big{font:300 clamp(1.6rem,4.2vw,3.1rem)/1.28 var(--serif);letter-spacing:-.02em;max-width:24ch}.toll p.big b{font-weight:500;color:var(--lamp);font-variant-numeric:tabular-nums}
+.toll .why{margin-top:28px;max-width:52ch;color:#d9dcf7;font-size:18px}
+.streets{background:linear-gradient(var(--violet),var(--plum))}.streets .g{display:grid;gap:36px}@media(min-width:900px){.streets .g{grid-template-columns:4fr 7fr;gap:72px}}
+.streets p{color:#efe6f6;margin-top:16px;max-width:44ch}
+#corridors button{grid-template-columns:1fr auto;gap:2px 16px;padding:16px 0;border-bottom:1px solid #ffffff2e}#corridors .nm{font:400 23px/1.2 var(--serif)}#corridors .ct b{font-weight:600;font-size:19px;font-variant-numeric:tabular-nums}#corridors .bar{grid-column:1/-1;height:5px;border-radius:3px;background:#ffffff24;margin:9px 0 5px}#corridors .bar i{background:var(--lamp);border-radius:3px;box-shadow:0 0 12px #ffd28a}#corridors .mt{font-size:15px;color:#efe6f6}#corridors button:hover .nm{color:var(--lamp)}
+.dark{background:linear-gradient(var(--plum),var(--rose));color:#fff}.dark .g{display:grid;gap:32px}@media(min-width:900px){.dark .g{grid-template-columns:1fr 1fr;gap:72px;align-items:end}}
+.dark p{margin-top:16px;font-size:18px;max-width:44ch;color:#fff}.dark{background:linear-gradient(var(--plum),#b0657f)}
+#hours{height:170px;gap:3px;margin-top:8px}#hours i{background:#ffffff59;border-radius:3px 3px 0 0}#hours i.nt{background:#2b2558}#hours i.pm{background:var(--lamp)}.ax{display:flex;justify-content:space-between;font-size:14px;margin-top:8px}
+.lg{font-size:14.5px;margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 18px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.dawn{background:#b0657f;margin:0;overflow:hidden}.dawn svg{width:100%;height:clamp(300px,42vw,560px)}
+.morning{background:var(--sky);color:var(--ink)}.morning h2{max-width:16ch}.morning .g{display:grid;gap:44px;margin-top:36px}@media(min-width:900px){.morning .g{grid-template-columns:7fr 5fr;gap:72px}}
+#corners button{grid-template-columns:34px 1fr auto;gap:1px 8px;padding:14px 0;border-bottom:1px solid #1b214526}#corners .rk{font:400 22px/1.2 var(--serif);color:#5a6390;grid-row:1/3}#corners .nm{font-weight:600}#corners .ct{font-variant-numeric:tabular-nums}#corners .mt{grid-column:2/-1;font-size:15px;color:#4a5279}#corners button:hover .nm{text-decoration:underline;text-underline-offset:4px}
+.act{background:#fff;border-radius:24px;padding:28px 26px;align-self:start}.act h3{font:500 24px/1.2 var(--serif)}.act li{padding:14px 0;border-bottom:1px solid #1b21451f}.act li:last-child{border:0;padding-bottom:0}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:25px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none;margin-top:18px}
+footer{background:var(--sky);color:#3b426b;font-size:15px;padding:1px 0 64px}footer p{max-width:76ch;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){.walk{animation:wk 16s cubic-bezier(.3,0,.4,1) both paused}.in .walk{animation-play-state:running}@keyframes wk{from{transform:translateX(-120px)}}.sun{transform:translateY(120px);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}.in .sun{transform:none}.bikeg{animation:bk 14s linear both paused}.in .bikeg{animation-play-state:running}@keyframes bk{from{transform:translateX(260px)}}}
+</style></head><body>
+<a class="skip" href="#figures">Skip the map</a>
+<header><a class="logo" href="#"><i></i>Safer SGV</a><a href="https://safer-sgv.vercel.app/">All 21 cities</a></header>
+<main>
+<section class="hero"><div class="t">
+  <h1>Every light here is a crash that hurt someone in El Monte.</h1>
+  <p class="sub"><b data-n="crashes"></b> crashes from <span data-n="first"></span> to <span data-n="last"></span>. Tap a light to see what happened.</p>
+  <div class="chips" role="group" aria-label="Show"><button data-view="all" aria-pressed="true">All</button><button data-view="walkbike" aria-pressed="false">Walking or biking</button><button data-view="dark" aria-pressed="false">After dark</button><button data-view="after" aria-pressed="false">After school</button><button data-view="kids" aria-pressed="false">Kids hurt</button><button data-view="seniors" aria-pressed="false">Age 65+</button></div>
+  <p id="count" aria-live="polite"></p></div>
+  <div id="stage"><div id="map" tabindex="0" role="application" aria-label="Crash map of El Monte. Arrow keys move, plus and minus zoom, Enter opens the nearest crash."></div>
+    <div class="key"><i style="width:12px;height:12px;background:#fff;box-shadow:0 0 0 2px #1a2350,0 0 0 3.5px #fff"></i>Killed<br><i style="width:11px;height:11px;background:#ff8a4c"></i>Serious injury<br><i style="width:8px;height:8px;background:#ffd28a;margin:0 10px 0 1px"></i>Visible injury<br><i style="width:6px;height:6px;background:#93a2ea;margin:0 11px 0 2px"></i>Pain</div>
+    <div class="zoom"><button data-zoom="1" aria-label="Zoom in">+</button><button data-zoom="-1" aria-label="Zoom out">&minus;</button><button data-city aria-label="Whole city" style="font-size:17px">&#8962;</button></div><button id="explore" type="button" aria-pressed="false">Explore the map</button></div>
+</section>
+<section class="sec toll" id="figures"><div class="w ease">
+  <p class="big"><b data-n="killed" data-count></b> people were killed. <b data-n="serious" data-count></b> were seriously injured. Of those <b data-n="ksi"></b> people, <b data-n="wb_ksi" data-count></b> were walking or on a bike.</p>
+  <p class="why">People on foot and on bikes are <b data-n="wb_hurt/hurt"></b>% of everyone hurt here, but <b data-n="wb_ksi/ksi"></b>% of those killed or seriously injured. These are neighbors, on streets that can be fixed.</p></div></section>
+<section class="sec streets"><div class="w g"><div class="ease"><h2>A few streets carry most of it</h2><p>Pick one to light it up on the map. Counts are crashes at that street's intersections.</p></div><ol id="corridors" class="ease"></ol></div></section>
+<section class="sec dark"><div class="w g"><div class="ease"><h2>The worst crashes cluster after dark</h2><p>Dark hours had <b data-n="dark/crashes"></b>% of all crashes, but <b data-n="dark_ksi/ksi_crashes"></b>% of the ones that killed or seriously injured someone. Better street lighting and shorter crossings are things a city can build.</p></div>
+  <div class="ease"><div id="hours"></div><div class="ax" aria-hidden="true"><span>12 AM</span><span>6 AM</span><span>Noon</span><span>6 PM</span><span>11 PM</span></div><p class="lg" style="font-size:14.5px"><span><i style="background:#ffd28a"></i>3 to 6 PM</span><span><i style="background:#2b2558"></i>7 PM to 6 AM</span></p></div></div></section>
+<div class="dawn ease" style="opacity:1;transform:none"><svg viewBox="0 0 1400 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: sunrise behind the San Gabriel Mountains. A parent and child walk across a crosswalk, and someone rides a bike.">
+ <defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b0657f"/><stop offset=".38" stop-color="#e39a8d"/><stop offset=".68" stop-color="#f9cf9f"/><stop offset="1" stop-color="#fbe6c4"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#fff3d0"/><stop offset="1" stop-color="#fff3d0" stop-opacity="0"/></radialGradient></defs>
+ <rect width="1400" height="560" fill="url(#sk)"/><g class="sun"><circle cx="820" cy="262" r="200" fill="url(#gl)"/><circle cx="820" cy="262" r="54" fill="#fff6dc"/></g>
+ <path d="M0 262 90 214l70 22 92-74 66 44 84-84 58 52 60-28 96 82 74-46 82 62 76-34 88 50 92-88 70 58 66-40 90 76 80-34 66 30v300H0z" fill="#b57895"/>
+ <path d="M0 316 120 262l98 40 110-66 92 58 104-34 120 62 130-44 118 48 112-56 126 52 110-46 160 56v260H0z" fill="#85609a"/>
+ <g fill="#4c4683"><path d="M0 380h1400v180H0z"/><path d="M30 384v-44l46-26 46 26v44zM150 384v-60h92v60zM262 384v-38l40-24 40 24v38zM372 384v-72h70v72zM1000 384v-46l48-28 48 28v46zM1120 384v-66h96v66zM1236 384v-40l44-26 44 26v40zM1340 384v-56h60v56z"/>
+ <g stroke="#4c4683" stroke-width="7" stroke-linecap="round" fill="none"><path d="M480 390q6-90-4-176M952 390q-6-80 6-150M1180 390q4-110-4-200"/></g>
+ <g id="palmA"><path d="M476 214q-34-26-58-4 32-6 58 8-34 0-44 28 22-22 46-24-12 22-4 42 4-26 10-40 20 14 24 38 6-28-16-42 28-2 42 22-6-34-48-28 20-18 48-10-28-24-58 10z"/><path d="M958 240q-30-24-52-4 30-6 52 8-30 0-40 26 20-20 42-22-10 20-4 38 4-24 10-36 18 12 22 34 4-26-16-38 26-2 40 20-6-30-46-24 18-18 44-10-26-22-52 8z"/><path d="M1176 190q-36-28-62-4 34-6 62 8-36 0-48 30 24-24 50-26-12 24-4 46 4-28 10-44 22 16 26 42 6-30-18-46 30-2 46 24-6-36-52-30 22-20 52-10-30-26-62 10z"/></g></g>
+ <g fill="#ffdf9e"><path d="M52 352h14v14H52zM88 352h14v14H88zM170 342h16v16h-16zM206 342h16v16h-16zM392 330h12v16h-12zM1034 352h14v14h-14zM1142 336h16v18h-16zM1178 336h16v18h-16zM1266 354h14v14h-14z"/></g>
+ <path d="M0 418h1400v142H0z" fill="#3a3a6b"/><path d="M0 412h1400v12H0z" fill="#c69aa0"/>
+ <g fill="#fdf1dd"><path d="M470 440h56l-60 120h-76zM580 440h56l-26 120h-76zM690 440h56l8 120h-76zM800 440h56l42 120h-76zM910 440h56l76 120h-76z"/></g>
+ <g fill="#f6cf8f"><path d="M40 486h120v7H40zM230 486h120v7H230zM1080 486h120v7h-120zM1270 486h120v7h-120z"/></g>
+ <g class="walk" fill="#1b2145" stroke="#1b2145" stroke-linecap="round" stroke-linejoin="round">
+  <g><circle cx="650" cy="330" r="17"/><path d="M636 322q-10 22-4 36 10-6 12-22z"/><path stroke-width="4" d="M634 356q16-10 32 0l8 62-46 4z"/><path stroke-width="13" fill="none" d="M642 418l-14 42-14 34M658 418l16 38 20 32M640 366l-16 34 8 22M662 366l24 30 22 16"/><path d="M604 494h20v7h-24zM688 488l18-6 4 8-18 6z"/></g>
+  <g fill="#c8464f" stroke="#c8464f"><path stroke-width="4" d="M712 418q12-8 24 0l4 36h-32z"/></g><circle cx="724" cy="398" r="14"/><path stroke-width="9" fill="none" d="M718 456l-8 34M732 456l12 32M714 424l-6-12M736 426l14 16"/><path d="M699 414h14v26h-14z" fill="#f2a24a" stroke="#f2a24a" stroke-width="4"/></g>
+ <g class="bikeg" fill="none" stroke="#1b2145" stroke-linecap="round" stroke-linejoin="round"><g stroke-width="5"><circle cx="1010" cy="478" r="31"/><circle cx="1106" cy="478" r="31"/><path d="M1010 478l28-46h50l18 46M1038 432l22 46h-50M1060 478l28-46M1034 424h-16M1088 432l-6-14h-14"/></g><path stroke-width="13" d="M1084 412l-26 26 4 36"/><path stroke-width="17" d="M1078 404l-22-44"/><path stroke-width="10" d="M1056 366l-22 24-14 30"/><circle cx="1046" cy="336" r="15" fill="#1b2145" stroke="none"/><path d="M1030 332q2-18 20-17 14 2 14 16z" fill="#f2a24a" stroke="none"/></g>
+</svg></div>
+<section class="sec morning"><div class="w"><div class="ease"><h2>Start with one corner</h2><p class="rank">Ranked by risk score, which weighs each corner's record against similar corners.</p></div><div class="g"><div class="ease"><ol id="corners"></ol></div>
+ <div class="act ease"><h3>Help get it fixed</h3><ul><li>Find the corner you worry about on the map.</li><li>Print its one-page safety report.</li><li>Bring it to a City Council meeting and ask what the plan is.</li></ul><a class="btn" href="https://safer-sgv.vercel.app/el-monte/">Get a corner report</a></div></div></div></section>
+</main>
+<footer><div class="w"><p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov), <span data-n="first"></span> to <span data-n="last"></span>, city streets only. <span data-n="unmapped"></span> of <span data-n="crashes"></span> crashes have no usable location, so the map shows <span data-n="mapped"></span>. Crashes at the same spot are fanned out so you can count them. 2016 looks under-reported.</p><p>To protect people, crashes show the month and hour, never the exact date. More crashes can also mean more traffic.</p><p>Built by Dante Fernandez. Not affiliated with the City of El Monte.</p></div></footer>
+<script src="vendor/leaflet.js"></script><script src="el-monte.js"></script><script src="crashmap.js"></script>
+<script>
+var lamp={};function glow(c,r){var k=c+r;if(lamp[k])return lamp[k];var s=document.createElement('canvas');s.width=s.height=r*2;var g=s.getContext('2d'),q=g.createRadialGradient(r,r,0,r,r,r);q.addColorStop(0,c+'66');q.addColorStop(.4,c+'22');q.addColorStop(1,c+'00');g.fillStyle=q;g.fillRect(0,0,r*2,r*2);return lamp[k]=s;}
+SaferSGV.page(CITY,{reveal:'radial',dur:3000,r:[5.4,4,2.5,1.8],sev:['#ffffff','#ff8a4c','#ffd28a','#93a2ea'],off:'#3a457f',ring:'#1a2350',sel:'#fff',
+ outside:'#1a2350',land:'#212b61',fade:'#1a2350b3',minor:'#2f3a78',minorCase:null,free:'#2b356e',freeCase:null,major:'#4a5699',majorCase:null,mw:2.6,edge:'#7d89cc',edgeW:1.4,edgeDash:[2,6],
+ hot:'#ffd28a',hotCase:'#ffd28a33',hotLabel:'#ffe9c4',label:'#c3cbf2',halo:'#1a2350',font:'500 $ "Albert Sans",sans-serif',
+ pad:function(){return innerWidth<900||document.body.classList.contains('full')?[20,14,56,14]:[40,50,60,60]},
+ under:function(g,ds,at,p,W,H,rad){g.globalCompositeOperation='lighter';ds.forEach(function(d){if(!d.on||d.s>2)return;var e=Math.max(0,Math.min(1,(p*1.18-d.t)/.18));if(!e)return;var q=at(d),r=Math.round(rad(d.s)*(d.s===2?3.4:5));if(q[0]<-r||q[1]<-r||q[0]>W+r||q[1]>H+r)return;g.globalAlpha=e*(d.s===2?.5:1);g.drawImage(glow(['#ffffff','#ff8a4c','#ffd28a'][d.s],r),q[0]-r,q[1]-r);});}});
+</script></body></html>
