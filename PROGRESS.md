@@ -5,6 +5,19 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Last session: 2026-12-29 (PC) - START HERE
+Branch `vk/7a74-safer-sgv-deploy` (not merged). Nothing live changed since Safer SGV went up at safer-sgv.vercel.app.
+Next: **open `mockups/index.html`, pick A, B or C** (Claude's pick: A, backup B). Tell Claude the letter, then it does:
+1. Finish El Monte in that direction: schools, heat map, risk circles, legend, feedback form, self-hosted fonts, page text in the HTML.
+2. Vercel PREVIEW link + phone/desktop screenshots. Stop for Dante's OK.
+3. All 21 cities: `bash scripts/sgv_city_data.sh "Rosemead"` per city (Git Bash, public data, no Mac needed; Temple City = TIMS, Mac only).
+   Check map count = page count for each, rerun the link check, label cities with missing locations or low years.
+4. Only when Dante says go: production deploy (steps in the Dec 28 entry below).
+Checks: `scripts/mockup_checks/README.md`.
+Dante decides: (a) A/B/C, (b) Supabase access so a test feedback entry can be confirmed and deleted, (c) OK to fix the
+"49 killed or seriously hurt" label on safer-temple-city.com (it counts crashes, not people).
+Watch out: `main` has a newer commit (e8cbf2b, tiktok_scripts); merge it in first. Merging to main redeploys safer-temple-city.com.
+
 ## Dec 29 2026: Safer SGV redesign (branch vk/7a74-safer-sgv-deploy, nothing live changed)
 - [x] Audit. SGV crash data rebuilt on the PC from public CHP CCRS (`git archive origin/safer-sgv` -> ../safer-sgv-wt, then
       ccrs_fetch -> intersections -> ccrs -> load_data -> validate -> match). El Monte matches the live page: same 759 intersections;
