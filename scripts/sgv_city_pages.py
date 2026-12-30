@@ -152,7 +152,7 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
     gap = table is not None and table != sum(n for y, n in zip(f["years"], f["by_year"]) if 2017 <= y <= 2025)
     listed = (site_city / "index.html").read_text(encoding="utf-8")
     for c in corners:
-        at = locate(c["name"], d)
+        at = (c["lat"], c["lon"]) if c.get("lat") else locate(c["name"], d)     # sgv_corner_points.py, else the reports
         c["lat"], c["lon"] = at if at else (None, None)
         c["url"] = f"/{d['slug']}/{c['slug']}/" if c["slug"] and (site_city / c["slug"] / "index.html").exists() else None
         m = re.search(rf'/{re.escape(c["slug"] or "?")}/">.*?</td><td class="n">[^<]*</td><td class="n hide-s">([\d,]+)<', listed)
