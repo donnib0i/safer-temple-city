@@ -14,3 +14,8 @@
 **Locked before the final run (from 2016-2021 only):** the route's model trusts the counted volumes halfway (log scale) between the count
 and the typical volume for that kind of road. Fully trusting them looked best on the main check (30% lower risk than the fastest route)
 but almost vanished with rough volumes (4%), so part of that gain was probably errors in the volumes. Halfway had the best worst case.
+
+**Walking, rules written before its run:** same trips-and-cap test, on crashes that hurt a person walking. Nobody counts walkers here, so
+"per walk" needs a guess of how many more people walk a big road than a side street: the route's model assumes 4 times, and the check is
+repeated at 1 (no difference), 4 and 10 times. Pass = beats the best of "avoid big roads" and "stay on big roads", interval not touching
+zero at 4, same direction at 1 and 10. Biking is not tested: no bike volumes and no bike-lane data in the model.
