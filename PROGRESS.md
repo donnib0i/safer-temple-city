@@ -5,7 +5,29 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## School + commute pages (branch `sgv-local-pages`, Dec 29 2026, PC) - START HERE
+## Safer SGV launch branch (branch `sgv-launch`, Dec 30 2026, PC) - START HERE
+City maps, schools, commutes and the near-miss form in one build, and Temple City has the same page as the other 20. Not deployed, not merged.
+
+- Build everything: `../safer-temple-city/.venv/Scripts/python.exe -X utf8 scripts/build_sgv_site.py` (about 2 minutes)
+- Look at it: `../safer-temple-city/.venv/Scripts/python.exe scripts/serve.py 8123 site-sgv` -> http://127.0.0.1:8123
+- Temple City's data file: `src/temple_city_public.py` -> `data/sgv/temple-city.js`. Reads only pages already published in `site/`.
+
+### Done
+- [x] `/temple-city/` = crash map page. Ranked list at `/temple-city/corners/`, old `/risk/...` links and `/temple-city/<corner>/` still work.
+- [x] Its source is TIMS from Jan 2015, the others are CHP from Jan 2016. The page, the home card and the home footer say so, and the home total
+      (34,927 in 20 cities) leaves it out. School and road counts are unchanged.
+- [x] Left out on purpose: after dark, and who was involved (the card shows the kind of collision). Neither is in the published data.
+- [x] Same header and footer links on every new page. Near-miss is off (`config/near_miss.json`): no page mentions it.
+
+### Next
+1. Dante opens `/temple-city/` on his phone.
+2. Decide the two things below, set the domain in `config/sgv_site.toml`, then deploy (steps in the Dec 28 entry).
+### Blockers / Dante decides
+- Irwindale Arrow Hwy & Live Oak: how to count the 31 crashes with no coordinates. Not touched.
+- Near-miss: needs `docs/near_miss.md` steps 1 to 4 before it can be switched on.
+- With the raw TIMS file from the Mac, Temple City could get the after-dark filter too.
+
+## School + commute pages (branch `sgv-local-pages`, Dec 29 2026, PC)
 `/schools/<school>/` (326) and `/commute/<road>/` (15), built on design A. Nothing deployed, nothing merged, `site/` untouched.
 
 - Counts: `python -X utf8 src/local_pages_data.py` (PC only, needs the raw city data, about 3 minutes) -> `data/local/`
@@ -38,8 +60,7 @@ Built, tested locally, **switched off**. Not deployed; no Supabase project touch
 - [x] Form and buttons stay hidden unless `/api/near-miss` says storage works. Switch: `config/near_miss.json` (off = site output is byte-identical).
 - [x] Broken signal -> that city's own report page (`site_src/sgv_near_miss/city_contacts.json`, sources + date).
 - Preview: `scripts/build_sgv_site.py --near-miss`, `node scripts/api_dev.js`, `scripts/serve.py 8124 site-sgv`. Checks: `scripts/mockup_checks/near_miss.mjs`.
-- Known gaps: no contact address on the site for delete requests; Temple City has no crash map, so approved reports there don't show yet (the
-  thank-you says so); Duarte + Monrovia link to the city's main site and Azusa's form wasn't opened (their sites block scripts: check by hand);
+- Known gaps: no contact address on the site for delete requests; Duarte + Monrovia link to the city's main site and Azusa's form wasn't opened (their sites block scripts: check by hand);
   English only; no email alert for new reports.
 
 ## Safer SGV design A (branch `sgv-design-a`, Dec 29 2026, PC)
@@ -76,7 +97,6 @@ Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is un
 4. Web Analytics is off on the safer-sgv Vercel project (its script is a 404 there). Turn it on, then add the script tag to `_base.html.j2`.
 
 ### Blockers / caveats
-- Temple City says "Map coming": its data is TIMS and only on the Mac.
 - House numbers from police reports (about 70 locations, some already block numbers) are still in this PUBLIC repo's history: `mockups/el-monte.js` and commit
   bcfada4 on this branch. It's public state data, but squash the branch when merging, and clean the mockup file.
 - The printable reports and /compare/ are from the Dec 23 build, so a count there can be a crash or two off. The page says so where it applies.
