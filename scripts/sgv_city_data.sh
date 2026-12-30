@@ -16,3 +16,4 @@ fi
   for s in intersections sources/ccrs load_data validate match city_stats; do echo "== $s"; "$PY" src/$s.py --city "$CITY" > "$SLUG.log" 2>&1 || { tail -20 "$SLUG.log"; exit 1; }; done )
 "$PY" src/risk_report.py --city "$SLUG" > /dev/null
 "$PY" src/city_map_data.py --city "$SLUG" --out "$OUT/$SLUG.js" --report "outputs/reports/$SLUG/index.html"
+"$PY" scripts/sgv_corner_points.py "$OUT/$SLUG.js"

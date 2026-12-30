@@ -23,7 +23,11 @@ Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is un
       corner + school cards with report links, own fonts, text in the HTML, under-counted-years note.
 - [x] Ranked lists moved from `/<city>/` to `/<city>/corners/`; the comparison table is at `/compare/`. Corner reports, /schools/,
       short links and old /sgv/ + /risk/ links still work.
-CITIES
+- [x] All 20 cities with CHP data are in (every one but Temple City). Map crashes vs the published table for 2017-25: 18 match
+      exactly, El Monte is +1 and Pasadena is -3 (the state added or revised reports since; nothing was adjusted).
+- [x] Top-ranked corners sit on the intersection the model scored (`scripts/sgv_corner_points.py`). Guessing from police wording put
+      one Glendora corner 825 m off, so the guess is only a fallback now.
+- [x] House numbers in crash locations are shown as the block (`src/public_place.py`), and the build fails if one gets through.
 
 ### Next
 1. Dante looks at it on his phone, then says go for the deploy (steps are in the Dec 28 entry).
@@ -33,8 +37,9 @@ CITIES
 
 ### Blockers / caveats
 - Temple City says "Map coming": its data is TIMS and only on the Mac.
-- El Monte has 1 crash more than the published table (3,253 vs 3,252 for 2017-25): filed after the table was made.
-- The printable reports are from the Dec 23 build, so a count there can be a crash or two off the map. The page says so where it applies.
+- House numbers from police reports (about 70 locations, some already block numbers) are still in this PUBLIC repo's history: `mockups/el-monte.js` and commit
+  bcfada4 on this branch. It's public state data, but squash the branch when merging, and clean the mockup file.
+- The printable reports and /compare/ are from the Dec 23 build, so a count there can be a crash or two off. The page says so where it applies.
 - Arcadia, Baldwin Park, Irwindale and Sierra Madre are missing a location on 16 to 26% of crashes. The pages say how many.
 
 ## Last session: 2026-12-29 (PC)
