@@ -49,6 +49,9 @@ AM, PM = (6, 7, 8), (15, 16, 17, 18)                # weekdays 6 to 9 AM and 3 t
 AM_BIT, PM_BIT = 128, 256             # added to the flags of the published rows
 TOP_WATCH, TOP_CORNERS = 3, 8
 NOT_A_CORNER = re.compile(r"FREEWAY|EXPRESSLANE|\bRAMP\b|BUSWAY")
+# 31 of the 35 crashes at the west end were placed there from street names alone and may belong to the other end, 1.7 miles
+# away. Until Dante decides how to count them, neither end is named as a corner to watch or a top corner.
+UNSURE_CORNERS = {("irwindale", frozenset({"ARROW HWY", "LIVE OAK AVE"}))}
 SAME_CORNER_FT = 150.0                # an intersection on a city line is in both cities' files
 
 
@@ -98,6 +101,7 @@ def corners(slug: str, c: pd.DataFrame) -> pd.DataFrame:
     for k, s in dict(crashes=g.size(), wb=g["wb"].sum(), ksi=g["is_ksi"].sum(), kid=g["kid"].sum()).items():
         it[k] = it["intersection_id"].map(s).fillna(0).astype(int)
     it = it[[not any(NOT_A_CORNER.search(n) for n in names) for names in it["street_names"]]].copy()
+    it = it[[(slug, frozenset(n)) not in UNSURE_CORNERS for n in it["street_names"]]].copy()
     it["city"] = slug
     it["title"] = it["name"].map(rr.title_name)       # the same wording (and web address) as the printable reports
     return it

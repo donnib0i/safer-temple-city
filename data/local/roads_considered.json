@@ -1,0 +1,249 @@
+{
+ "rule": {
+  "min_miles": 5.0,
+  "min_cities": 2,
+  "top_n": 15
+ },
+ "roads": [
+  {
+   "slug": "valley-blvd",
+   "title": "Valley Blvd",
+   "miles": 18.9,
+   "cities": 6,
+   "crashes": 1613,
+   "page": true
+  },
+  {
+   "slug": "garvey-ave",
+   "title": "Garvey Ave",
+   "miles": 11.5,
+   "cities": 6,
+   "crashes": 1276,
+   "page": true
+  },
+  {
+   "slug": "huntington-dr",
+   "title": "Huntington Dr",
+   "miles": 14.3,
+   "cities": 6,
+   "crashes": 1049,
+   "page": true
+  },
+  {
+   "slug": "santa-anita-ave",
+   "title": "Santa Anita Ave",
+   "miles": 10.5,
+   "cities": 4,
+   "crashes": 828,
+   "page": true
+  },
+  {
+   "slug": "san-gabriel-blvd",
+   "title": "San Gabriel Blvd",
+   "miles": 8.6,
+   "cities": 4,
+   "crashes": 746,
+   "page": true
+  },
+  {
+   "slug": "peck-rd",
+   "title": "Peck Rd",
+   "miles": 8.2,
+   "cities": 4,
+   "crashes": 728,
+   "page": true
+  },
+  {
+   "slug": "azusa-ave",
+   "title": "Azusa Ave",
+   "miles": 11.0,
+   "cities": 4,
+   "crashes": 698,
+   "page": true
+  },
+  {
+   "slug": "fair-oaks-ave",
+   "title": "Fair Oaks Ave",
+   "miles": 6.1,
+   "cities": 2,
+   "crashes": 688,
+   "page": true
+  },
+  {
+   "slug": "las-tunas-dr-main-st",
+   "title": "Las Tunas Dr / Main St",
+   "miles": 7.7,
+   "cities": 3,
+   "crashes": 667,
+   "page": true
+  },
+  {
+   "slug": "garfield-ave",
+   "title": "Garfield Ave",
+   "miles": 6.6,
+   "cities": 4,
+   "crashes": 666,
+   "page": true
+  },
+  {
+   "slug": "colorado-blvd",
+   "title": "Colorado Blvd",
+   "miles": 9.6,
+   "cities": 2,
+   "crashes": 616,
+   "page": true
+  },
+  {
+   "slug": "atlantic-blvd",
+   "title": "Atlantic Blvd",
+   "miles": 5.5,
+   "cities": 2,
+   "crashes": 578,
+   "page": true
+  },
+  {
+   "slug": "orange-grove-blvd",
+   "title": "Orange Grove Blvd",
+   "miles": 6.4,
+   "cities": 1,
+   "crashes": 578,
+   "page": false
+  },
+  {
+   "slug": "ramona-blvd",
+   "title": "Ramona Blvd",
+   "miles": 6.6,
+   "cities": 3,
+   "crashes": 574,
+   "page": true
+  },
+  {
+   "slug": "baldwin-ave",
+   "title": "Baldwin Ave",
+   "miles": 7.4,
+   "cities": 3,
+   "crashes": 505,
+   "page": true
+  },
+  {
+   "slug": "mission-rd",
+   "title": "Mission Rd / Mission Dr",
+   "miles": 6.1,
+   "cities": 3,
+   "crashes": 500,
+   "page": true
+  },
+  {
+   "slug": "amar-rd",
+   "title": "Amar Rd",
+   "miles": 8.1,
+   "cities": 3,
+   "crashes": 493,
+   "page": false
+  },
+  {
+   "slug": "arrow-hwy",
+   "title": "Arrow Hwy",
+   "miles": 9.8,
+   "cities": 5,
+   "crashes": 491,
+   "page": false
+  },
+  {
+   "slug": "grand-ave",
+   "title": "Grand Ave",
+   "miles": 8.0,
+   "cities": 3,
+   "crashes": 463,
+   "page": false
+  },
+  {
+   "slug": "duarte-rd",
+   "title": "Duarte Rd",
+   "miles": 7.6,
+   "cities": 4,
+   "crashes": 452,
+   "page": false
+  },
+  {
+   "slug": "foothill-blvd",
+   "title": "Foothill Blvd",
+   "miles": 7.3,
+   "cities": 3,
+   "crashes": 445,
+   "page": false
+  },
+  {
+   "slug": "merced-ave",
+   "title": "Merced Ave",
+   "miles": 6.7,
+   "cities": 2,
+   "crashes": 411,
+   "page": false
+  },
+  {
+   "slug": "rosemead-blvd",
+   "title": "Rosemead Blvd",
+   "miles": 7.9,
+   "cities": 3,
+   "crashes": 410,
+   "page": false
+  },
+  {
+   "slug": "del-mar-ave",
+   "title": "Del Mar Ave",
+   "miles": 4.8,
+   "cities": 3,
+   "crashes": 376,
+   "page": false
+  },
+  {
+   "slug": "francisquito-ave",
+   "title": "Francisquito Ave",
+   "miles": 5.7,
+   "cities": 3,
+   "crashes": 372,
+   "page": false
+  },
+  {
+   "slug": "badillo-st",
+   "title": "Badillo St",
+   "miles": 7.6,
+   "cities": 3,
+   "crashes": 358,
+   "page": false
+  },
+  {
+   "slug": "puente-ave",
+   "title": "Puente Ave",
+   "miles": 6.6,
+   "cities": 4,
+   "crashes": 356,
+   "page": false
+  },
+  {
+   "slug": "lower-azusa-rd",
+   "title": "Lower Azusa Rd",
+   "miles": 5.6,
+   "cities": 4,
+   "crashes": 327,
+   "page": false
+  },
+  {
+   "slug": "sunset-ave",
+   "title": "Sunset Ave",
+   "miles": 4.2,
+   "cities": 2,
+   "crashes": 307,
+   "page": false
+  },
+  {
+   "slug": "live-oak-ave",
+   "title": "Live Oak Ave",
+   "miles": 6.9,
+   "cities": 3,
+   "crashes": 257,
+   "page": false
+  }
+ ]
+}
