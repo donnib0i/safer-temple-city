@@ -1,8 +1,9 @@
 {% extends "_base.html.j2" %}
 {% import "_parts.html.j2" as parts %}
+{% import "_nav.html.j2" as nav %}
 {% block body %}
 <a class="skip" href="#strip-h">Skip the map</a>
-{{ parts.head([('/commute/', 'All roads'), ('/', 'All cities')]) }}
+{{ nav.head('Commutes') }}
 <main class="road">
 <section class="hero"><div class="t">
   <h1>Crashes along {% for p in r.title.split(' / ') %}<span style="white-space:nowrap">{{ name(p) }}{{ '' if loop.last else ' /' }}</span>{{ '' if loop.last else ' ' }}{% endfor %}</h1>
@@ -19,7 +20,7 @@
     <button id="explore" type="button" aria-pressed="false">Explore the map</button></div>
 </section>
 <section class="sec miles"><div class="w g"><div><h2 id="strip-h">Mile by mile</h2><p>From the {{ r.start }} end in {{ r.reach[0] }} to the {{ r.end }} end in {{ r.reach[1] }}. Mile {{ n('busy.mile') }} had the most, with {{ n('busy.crashes') }}.</p>
-  <p class="how">A busy mile has more crashes partly because more people drive it.{% if r.tc_miles %} {{ n('tc_miles') }} miles run through Temple City. Its crashes come from a different source and are not included yet.{% endif %}{% if r.out_miles %} {{ n('out_miles') }} miles run through county areas or cities we don't have records for.{% endif %}{% if r.break_miles %} For {{ n('break_miles') }} miles there's no street by this name on our map.{% endif %}</p></div>
+  <p class="how">A busy mile has more crashes partly because more people drive it.{% if r.tc_miles %} {{ n('tc_miles') }} miles run through Temple City. Its crashes come from a different source and are not included in this road's counts yet.{% endif %}{% if r.out_miles %} {{ n('out_miles') }} miles run through county areas or cities we don't have records for.{% endif %}{% if r.break_miles %} For {{ n('break_miles') }} miles there's no street by this name on our map.{% endif %}</p></div>
   <ol class="strip">{% for m in r.strip %}{% for e in m.enter %}<li class="line{{ '' if e.known else ' un' }}"><span>{% if e.area == 'temple-city' %}Temple City, not included yet{% elif e.area == 'outside' %}Outside our cities, no records{% elif e.area == 'break' %}No street by this name here{% else %}{{ e.name }}{% endif %}</span></li>{% endfor %}<li class="m{{ ' none' if m.off > 0.97 and not m.crashes }}" style="--t:linear-gradient({{ m.stops }})"><span class="mn">Mile {{ n('strip.%d.mile' % m.i) }}</span>{% if m.off > 0.97 and not m.crashes %}<span class="mc">No records</span>{% else %}<span class="bar" aria-hidden="true"><i style="--w:{{ m.w }}%;--i:{{ m.i }}"></i></span><span class="mc">{{ n('strip.%d.crashes' % m.i, 'b') }}<span class="sr"> {{ one(m.crashes, 'crash', 'crashes') }}</span>{% if m.ksi %}<small>{{ n('strip.%d.ksi' % m.i) }} severe</small>{% endif %}{% if m.off > 0.15 %}<small>partial records</small>{% endif %}</span>{% endif %}</li>{% endfor %}</ol></div>
   <div class="w"><p class="how">Severe means the crash killed or seriously hurt someone. Partial records means part of that mile is outside our cities.{% if r.strip[-1].long < 1 %} The last mile is {{ n('strip.%d.long' % (r.strip | length - 1)) }} miles long.{% endif %}</p></div></section>
 <section class="sec dark"><div class="w g"><div class="ease"><h2>The weekday commute</h2><p>{{ n('figures.am', 'b') }} crashes happened on weekday mornings from 6 to 9 AM and {{ n('figures.pm', 'b') }} on weekday evenings from 3 to 7 PM. That's {{ n('pct.am') }}% and {{ n('pct.pm') }}% of the {{ n('figures.weekday') }} weekday crashes on this road.</p></div>
@@ -29,7 +30,7 @@
   <h3>By city</h3><ul class="cities">{% for c in r.by_city %}<li><a href="/{{ c.slug }}/">{{ c.name }}</a><span>{{ n('by_city.%d.crashes' % loop.index0) }} {{ one(c.crashes, 'crash', 'crashes') }}</span></li>{% endfor %}</ul>{% if r.stray %}<p class="how">{{ n('stray') }} more {{ one(r.stray, 'was', 'were') }} filed by a city next door.</p>{% endif %}<p class="how">Miles in each city differ, so these don't rank the cities.</p></div></div>
   {% if r.schools %}<details class="sch"><summary>Schools within a quarter mile of this road</summary><ul>{% for x in r.schools %}<li><a href="/schools/{{ x.slug }}/">{{ name(x.name) }}</a> <span class="mt">{{ x.city }}</span></li>{% endfor %}</ul></details>{% endif %}</div></section>
 </main>
-<footer><div class="w"><p><b>Freeways are not in this data.</b> Only crashes on city streets are counted, so nothing here covers the 10, the 210, the 60, the 605 or the 710, or their ramps.</p>
+<footer><div class="w">{{ nav.foot() }}<p><b>Freeways are not in this data.</b> Only crashes on city streets are counted, so nothing here covers the 10, the 210, the 60, the 605 or the 710, or their ramps.</p>
 <p><b>How a crash counts as on this road.</b> The police report names {{ name(r.title) }} as one of the two streets, and the crash is within 250 feet of it. A crash at a corner belongs to both streets, so don't add two roads together. When a report has no map point, the crash is placed at the two streets it names. Miles are measured along the street and rounded.</p>
 <p><b>Known gaps.</b> {% if F.noplace %}{{ n('figures.noplace') }} {{ one(F.noplace, 'report names', 'reports name') }} this road without a usable location.{% endif %}{% for l in r.low %} {{ l.city }}'s records look under-counted in {{ n('low.%d.years' % loop.index0) }}.{% endfor %} Police don't get a report for every crash.</p>
 <p><b>Source.</b> California Highway Patrol crash records (CCRS, data.ca.gov), {{ n('first') }} to {{ n('last') }}. The map shows the month and hour, never the exact date. These are past crashes, not predictions. Map lines: OpenStreetMap contributors.</p><p>Built by Dante Fernandez. Not affiliated with any city.</p></div></footer>

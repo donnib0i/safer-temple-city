@@ -1,11 +1,12 @@
 {% extends "_base.html.j2" %}
+{% import "_nav.html.j2" as nav %}
 {% block body %}
 <a class="skip" href="#cities">Skip to the city list</a>
-<header><a class="logo" href="/"><i></i>Safer SGV</a><nav aria-label="Main" style="display:flex;gap:20px"><a href="/schools/">Schools</a><a href="/commute/">Commutes</a></nav></header>
+{{ nav.head('Cities') }}
 <main>
 <section class="hero home"><div class="t">
   <h1>Every light is a spot where a crash hurt someone.</h1>
-  <p class="sub">{{ n('total.crashes', 'b') }} crashes in {{ n('total.cities') }} San Gabriel Valley cities, {{ n('total.first') }} to {{ n('total.last') }}. Pick your city to see its corners.</p>
+  <p class="sub">{{ n('total.crashes', 'b') }} crashes in {{ n('total.cities') }} San Gabriel Valley cities, {{ n('total.first') }} to {{ n('total.last') }}. Pick your city to see its corners.{% if temple %} Temple City has {{ n('temple.crashes', 'b') }} more since {{ n('temple.first') }}, counted from a different source.{% endif %}</p>
   <form id="find" role="search" action="#cities"><label for="q">Find your city</label><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="El Monte" enterkeyhint="go"></form><p id="found" class="sr" aria-live="polite"></p></div>
   <div id="valley"><svg viewBox="0 0 {{ H.w }} {{ H.h }}" aria-hidden="true" focusable="false">
     <g class="land">{% for c in H.cities %}<a href="/{{ c.slug }}/" tabindex="-1" data-slug="{{ c.slug }}"{% if not c.crashes %} class="soon"{% endif %}><path d="{{ c.d }}"/></a>{% endfor %}</g>
@@ -14,15 +15,16 @@
     <a id="pick" class="btn" href="#cities" hidden></a><p class="cap">Brighter spots had more crashes. Each covers about {{ cell_ft }} feet.</p></div>
 </section>
 <section class="sec pickcity" id="cities"><div class="w"><h2>Pick your city</h2>
-  <ul id="list">{% for c in cities %}<li data-name="{{ c.name | lower }}"><a href="/{{ c.slug }}/"><b>{{ name(c.name) }}</b>{% if c.crashes %}<span class="mt">{{ n('cities.%d.crashes' % loop.index0) }} crashes</span><span class="mt">{{ n('cities.%d.ksi' % loop.index0) }} people killed or seriously hurt</span>{% if c.low %}<span class="mt lowtag">Under-counted in some years</span>{% endif %}{% else %}<span class="mt">Map coming</span><span class="mt">Ranked corners and reports are ready</span>{% endif %}</a></li>{% endfor %}</ul>
+  <ul id="list">{% for c in cities %}<li data-name="{{ c.name | lower }}"><a href="/{{ c.slug }}/"><b>{{ name(c.name) }}</b>{% if c.crashes %}<span class="mt">{{ n('cities.%d.crashes' % loop.index0) }} crashes{% if c.apart %} since {{ n('cities.%d.first' % loop.index0) }}{% endif %}</span><span class="mt">{{ n('cities.%d.ksi' % loop.index0) }} people killed or seriously hurt</span>{% if c.low %}<span class="mt lowtag">Under-counted in some years</span>{% endif %}{% if c.apart %}<span class="mt lowtag">Different source and dates</span>{% endif %}{% else %}<span class="mt">Map coming</span><span class="mt">Ranked corners and reports are ready</span>{% endif %}</a></li>{% endfor %}</ul>
   <p id="none" hidden>No city by that name here. Safer SGV covers the cities listed above when the search is empty.</p>
   <p class="listnote">Listed A to Z, not ranked. Bigger cities have more people and more crashes, so totals don't show which city is safer. <a href="/compare/">Compare cities by population</a></p></div></section>
 <div class="dawn">{% include "_dawn.svg.j2" %}</div>
 <section class="sec morning"><div class="w"><h2>What you can do here</h2><div class="g3">
-  <div><h3>See your corners</h3><p>Open your city's map and tap a light to see when a crash happened and who was involved.</p><a class="more" href="#cities">Pick a city</a></div>
+  <div><h3>See your corners</h3><p>Open your city's map and tap a light to see when a crash happened and how bad it was.</p><a class="more" href="#cities">Pick a city</a></div>
   <div><h3>Check your school</h3><p>See the crashes within half a mile of any school and the corners to watch. Prints on one page.</p><a class="more" href="/schools/">Find a school</a></div>
   <div><h3>Bring it to the city</h3><p>Print the report for a corner and ask the City Council what the plan is.</p><a class="more" href="/compare/">Compare cities</a></div></div></div></section>
 </main>
-<footer><div class="w"><p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov), {{ n('total.first') }} to {{ n('total.last') }}: crashes police reported on city streets where someone was hurt. Freeway crashes are left out. {{ n('total.unmapped') }} of {{ n('total.crashes') }} crashes have no usable location and aren't on the map. {% if H.soon %}{{ H.soon }} {{ 'is' if H.n_soon == 1 else 'are' }} not in these totals yet.{% endif %}</p>
+<footer><div class="w">{{ nav.foot() }}<p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov), {{ n('total.first') }} to {{ n('total.last') }}: crashes police reported on city streets where someone was hurt. Freeway crashes are left out. {{ n('total.unmapped') }} of {{ n('total.crashes') }} crashes have no usable location and aren't on the map. {% if H.soon %}{{ H.soon }} {{ 'is' if H.n_soon == 1 else 'are' }} not in these totals yet.{% endif %}</p>
+{% if temple %}<p>Temple City is not in those totals. Its {{ n('temple.crashes') }} crashes come from UC Berkeley's TIMS, {{ n('temple.first') }} to {{ n('temple.last') }}. {{ n('temple.unmapped') }} of them were recorded far outside the city and aren't on the map. Don't compare its count with the other cities.</p>{% endif %}
 <p>These are past crashes, not predictions.</p><p>Built by Dante Fernandez. Not affiliated with any city.</p></div></footer>
 {% endblock %}

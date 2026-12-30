@@ -1,5 +1,6 @@
 {% extends "_base.html.j2" %}
 {% import "_parts.html.j2" as parts %}
+{% import "_nav.html.j2" as nav %}
 {% set q = s.q %}{% set h = s.h %}
 {% macro cell(z, k) %}{% if k in s[z] %}{{ n(z ~ '.' ~ k) }}{% else %}<span class="na">not split out</span>{% endif %}{% endmacro %}
 {% macro table() %}<table class="near"><thead><tr><th scope="col">Crashes, {{ n('first') }} to {{ n('last') }}</th><th scope="col"><span class="sr">Within </span>¼ mile</th><th scope="col"><span class="sr">Within </span>½ mile</th></tr></thead><tbody>
@@ -15,7 +16,7 @@
 {% macro gaps() %}{% if s.published %}Part of this circle is in Temple City, whose records come from a different source: UC Berkeley's TIMS. The numbers here add both sources, as counted for the printed brief in December.{% endif %}{% if s.cover < 0.9 %} Only {{ n('cover_pct') }}% of the half-mile circle is inside a city we have records for, so the real numbers are likely higher.{% endif %}{% for m in s.missing %} In {{ m.city }}, {{ n('missing.%d.none' % loop.index0) }} of {{ n('missing.%d.all' % loop.index0) }} crashes have no usable location, so they can't be counted near any school.{% endfor %}{% for l in s.low_list %} {{ l.city }}'s records look under-counted in {{ n('low_list.%d.years' % loop.index0) }}.{% endfor %}{% endmacro %}
 {% block body %}
 <a class="skip" href="#corners-h">Skip the map</a>
-{{ parts.head([('/schools/', 'All schools'), ('/' ~ s.city ~ '/', s.city_name)]) }}
+{{ nav.head('Schools') }}
 <main class="school">
 <section class="top"><div class="t"><h1>Crashes near {{ name(s.name) }}</h1>
   <p class="sub">{{ n('h.n', 'b') }} {{ one(h.n, 'crash', 'crashes') }} hurt someone within half a mile, {{ n('first') }} to {{ n('last') }}.{% if s.corners %} {{ 'This is the corner' if s.corners | length == 1 else 'These are the corners' }} to watch on the way there.{% endif %}{% if s.cover < 0.9 %} We only have records for part of this area, so the real number is likely higher.{% endif %}</p></div>
@@ -37,9 +38,9 @@
   <li>Driving? Drop off on the school's side of the street so nobody has to cross.</li>
   <li>See a faded crosswalk or a broken signal? Report it to {{ s.city_name }} and tell the school.</li></ul></div>
   <div class="act"><h3>Take it to the PTA</h3><p>The print version fits on one page and has a code that opens this page.</p><p class="row"><button type="button" class="btn" data-print hidden>Print one page</button> {{ parts.share('Share this page') }}</p>
-  <p class="more-l"><a href="/schools/#{{ s.city }}">Other schools in {{ s.city_name }}</a><a href="/{{ s.city }}/">{{ s.city_name }}{{ ' risk scores' if s.city == 'temple-city' else ' crash map' }}</a>{% for r in s.roads %}<a href="/commute/{{ r.slug }}/">{{ name(r.title) }}, mile by mile</a>{% endfor %}</p></div></div></section>
+  <p class="more-l"><a href="/schools/#{{ s.city }}">Other schools in {{ s.city_name }}</a><a href="/{{ s.city }}/">{{ s.city_name }} crash map</a>{% for r in s.roads %}<a href="/commute/{{ r.slug }}/">{{ name(r.title) }}, mile by mile</a>{% endfor %}</p></div></div></section>
 </main>
-<footer><div class="w"><p><b>What this can and can't tell you.</b> These are past crashes that police reported, not predictions and not a grade for the school. A school next to a busy road has more crashes nearby because of the road, whatever the school does.</p>
+<footer><div class="w">{{ nav.foot([('/' ~ s.city ~ '/', s.city_name)]) }}<p><b>What this can and can't tell you.</b> These are past crashes that police reported, not predictions and not a grade for the school. A school next to a busy road has more crashes nearby because of the road, whatever the school does.</p>
 <p><b>How it's counted.</b> Crashes on city streets where someone was hurt, within a straight line of the school's point on the state's school list. That point can be the front office, not the gate your kid uses. When a police report has no map point, the crash is placed at the two streets it names. Freeway crashes are left out. {{ gaps() }}</p>
 <p><b>Source.</b> {% if s.published %}California Highway Patrol (CCRS, data.ca.gov) and UC Berkeley TIMS (Temple City){% else %}California Highway Patrol crash records (CCRS, data.ca.gov){% endif %}, {{ n('first') }} to {{ n('last') }}. Schools: California Department of Education. Map lines: OpenStreetMap contributors. We never show dates or anything about the people involved.</p>
 <p>Built by Dante Fernandez. Not affiliated with {{ name(s.name) }}, any school district or any city.</p></div></footer>

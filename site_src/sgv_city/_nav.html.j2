@@ -1,0 +1,3 @@
+{# The same header and footer links on every new page: home, cities, schools, roads, /report/. here = the section you're in. #}
+{% macro head(here='') %}<header><a class="logo" href="/"><i></i>Safer SGV</a><nav aria-label="Main">{% for u, t in [('/', 'Cities'), ('/schools/', 'Schools'), ('/commute/', 'Commutes')] %}<a href="{{ u }}"{% if t == here %} aria-current="true"{% endif %}>{{ t }}</a>{% endfor %}</nav></header>{% endmacro %}
+{% macro foot(first=()) %}<nav aria-label="More">{% for u, t in [('/', 'All cities')] + (first | list) + [('/schools/', 'Schools'), ('/commute/', 'Commutes'), ('/compare/', 'Compare cities')] %}<a href="{{ u }}">{{ t }}</a>{% endfor %}</nav>{% endmacro %}

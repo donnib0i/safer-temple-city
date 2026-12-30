@@ -45,6 +45,8 @@ body{background:var(--night);color:var(--moon);font:400 17px/1.55 var(--sans)}
 .w{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
 header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,5vw,56px)}
 header a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}header .logo{font:500 20px/1 var(--serif)}header .logo i{width:9px;height:9px;border-radius:50%;background:var(--city);box-shadow:0 0 14px 3px var(--city);margin-right:10px}
+header nav{display:flex;gap:18px}header nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+@media(max-width:380px){header{gap:8px;padding-left:16px;padding-right:16px}header nav{gap:12px;font-size:15px}}
 .hero h1{font:300 clamp(2.35rem,7.4vw,5.2rem)/1.03 var(--serif);letter-spacing:-.03em;max-width:15ch}
 .hero .sub{margin:12px 0 16px;color:var(--dim);max-width:46ch}.hero .sub b{color:var(--lamp);font-weight:600}
 @media(max-width:899px){.hero .t{padding:6px 20px 0}.hero h1{font-size:clamp(2rem,8.6vw,3.4rem)}.hero .sub{margin:10px 0 14px}.chips{padding-bottom:10px}}#stage{height:min(58svh,640px);min-height:380px}

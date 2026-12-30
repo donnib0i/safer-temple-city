@@ -3,7 +3,7 @@
 {% extends "_base.html.j2" %}
 {% block body %}
 <a class="skip" href="#nm">{{ p.h1 }}</a>
-<header><a class="logo" href="/"><i></i>Safer SGV</a><a href="/">{{ p.all_cities }}</a></header>
+{% import "_nav.html.j2" as nav %}{{ nav.head() }}
 <main class="nm">
 <p class="sos"><b>{{ p.emergency }}</b> <a href="tel:911">{{ p.emergency_link }}</a></p>
 <div class="top"><h1>{{ p.h1 }}</h1><p class="sub">{{ p.sub }}</p></div>
