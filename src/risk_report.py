@@ -199,7 +199,8 @@ def svg_years(by_year: list[int], years: list[int], partial: bool) -> str:
 
 
 def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None = None,
-          max_pages: int | None = None, max_corridors: int | None = None, keep_table: bool = False) -> dict:
+          max_pages: int | None = None, max_corridors: int | None = None, keep_table: bool = False,
+          unsure: dict | None = None) -> dict:
     """max_pages / max_corridors: only the top N get their own page (the SGV hub ships top 50 per city
     so the static deploy stays small); the index still lists every intersection, unlinked past N.
     keep_table: return the scored table (for the Safe Routes pages) under "table"."""
@@ -244,7 +245,7 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         shutil.rmtree(out_dir)
     out_dir.mkdir(parents=True)
     common = dict(city=city, period=period, years_n=info["years"], N=N, base=base_url,
-                  validation=validation, partial=partial, last_year=years[-1])
+                  validation=validation, partial=partial, last_year=years[-1], unsure=unsure)
 
     exploded = sc.explode("street_names")
     # corridor = a street with 4+ intersections whose every intersection involves a collector or bigger road
