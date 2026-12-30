@@ -155,3 +155,18 @@ def test_every_city_file_in_the_repo_adds_up():
 def test_schools_file_matches_the_published_briefs():
     s = json.loads((P.SRC / "schools.json").read_text(encoding="utf-8"))
     assert sum(map(len, s.values())) == sum(p.is_dir() for p in (ROOT / "site" / "schools").iterdir())
+
+
+def test_the_scored_intersection_beats_the_guess(tmp_path):
+    d = city()
+    d["corners"][0].update(lat=34.002, lon=-118.001)
+    C, _ = render(tmp_path, d)
+    assert (C["corners"][0]["lat"], C["corners"][0]["lon"]) == (34.002, -118.001)
+    assert C["corners"][1]["lat"] is None                       # nothing places it: listed, but no map button
+
+
+def test_short_house_numbers_are_dropped():
+    from public_place import public_place
+    assert public_place("49 S Rosemead Blvd, 42 ft W of Rosemead Blvd") == "S Rosemead Blvd, 42 ft W of Rosemead Blvd"
+    for same in ("10 Off Ramp & New Ave", "5th Ave & Main St", "1500 block of Dove Ct"):
+        assert public_place(same) == same
