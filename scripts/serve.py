@@ -1,7 +1,8 @@
 """Serve site/ locally with the same headers, clean URLs and 404 page as site/vercel.json.
 /api/ requests are forwarded to the local API (node scripts/api_dev.js, port 8766).
 
-    .venv/bin/python scripts/serve.py [port]      -> http://127.0.0.1:8000
+    .venv/bin/python scripts/serve.py [port] [folder]      -> http://127.0.0.1:8000
+    folder: site (default) or site-sgv. Redirects in its vercel.json (short links) work too.
 """
 from __future__ import annotations
 
@@ -24,6 +25,14 @@ def rules():
     """Re-read on every request: a rebuild changes the map's CSP script hashes."""
     config = json.loads((SITE / "vercel.json").read_text())
     return [(re.compile("^" + r["source"] + "$"), r["headers"]) for r in config["headers"]]
+
+
+def redirect(path: str) -> str | None:
+    for r in json.loads((SITE / "vercel.json").read_text()).get("redirects", []):
+        m = re.fullmatch(re.escape(r["source"]).replace("/:path\\*", "(?:/(.*))?"), path)
+        if m:
+            return r["destination"].replace(":path*", (m.group(1) or "") if m.groups() else "").replace("//", "/")
+    return None
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -58,6 +67,13 @@ class Handler(SimpleHTTPRequestHandler):
         target = (SITE / path.lstrip("/")).resolve()
         if not target.is_relative_to(SITE) or target.name.lower() in HIDDEN or target.name.startswith("."):
             return self._not_found()
+        to = redirect(path)
+        if to:
+            self.send_response(307)
+            self.send_header("Location", to)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return None
         if not target.exists() and target.with_suffix(".html").is_file():  # cleanUrls: /404 -> 404.html
             target = target.with_suffix(".html")
             self.path = "/" + str(target.relative_to(SITE))
@@ -127,6 +143,8 @@ def _exact_case(rel: Path) -> bool:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        SITE = Path(__file__).resolve().parents[1] / sys.argv[2]
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     print(f"serving {SITE} on http://127.0.0.1:{port}")
     ThreadingHTTPServer(("127.0.0.1", port), partial(Handler, directory=str(SITE))).serve_forever()

@@ -1,11 +1,14 @@
 """Assemble the standalone Safer SGV site (site-sgv/) from the already-built pages in site/.
 
-No crash data needed: it lifts the SGV city pages, the school briefs and Temple City's risk pages out of
-site/, moves them to SGV-first paths, rebrands them, and adds a pick-your-city front page.
+It lifts the ranked lists, corner reports, school briefs and Temple City's risk pages out of site/, moves them
+to SGV-first paths and rebrands them. Then sgv_city_pages.py adds the crash maps (design A) from data/sgv/<city>.js.
 
-    /                  pick your city (all 21) + the city comparison table
-    /<city>/           that city's risk scores + corner reports   (was safer-temple-city.com/sgv/<city>/)
-    /temple-city/      Temple City's risk scores + reports          (was /risk/)
+    /                  the valley map + pick your city
+    /<city>/           crash map + story for that city     (a city with no data file yet keeps its ranked list here)
+    /<city>/corners/   every ranked corner                 (was safer-temple-city.com/sgv/<city>/)
+    /<city>/<corner>/  printable corner reports
+    /temple-city/      Temple City's risk scores + reports (was /risk/)
+    /compare/          the city comparison table
     /schools/          Safe Routes to School briefs
     /elmonte, ...      short links to say on camera
 
@@ -17,7 +20,11 @@ import html
 import json
 import re
 import shutil
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sgv_city_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -59,6 +66,16 @@ def rewrite(s: str, temple_city: bool) -> str:
     return s
 
 
+def to_corners(s: str, mapped: list[str], own: str | None = None) -> str:
+    """/<city>/ is the crash map now, so links that meant the ranked list go to /<city>/corners/."""
+    for slug in mapped:
+        s = re.sub(rf'(<a (?!class="city")[^>]*href="/{slug}/)(["#])', r"\1corners/\2", s)
+    if own:
+        s, k = re.subn(r'(<nav aria-label="Main">)', rf'\1<a href="/{own}/">Crash map</a>', s, count=1)
+        assert k == 1, own
+    return s
+
+
 def cell_text(c: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", c))).strip()
 
@@ -93,15 +110,15 @@ a.city span.r{color:var(--ink);font-variant-numeric:tabular-nums}
 """
 
 
-def landing(hub: str) -> str:
+def landing(hub: str, h1: str) -> str:
     s = rewrite(hub, temple_city=False)
-    s = re.sub(r"<title>.*?</title>", f"<title>{BRAND}: crash risk for every San Gabriel Valley city</title>", s, flags=re.S)
+    s = re.sub(r"<title>.*?</title>", f"<title>Compare San Gabriel Valley cities | {BRAND}</title>", s, flags=re.S)
     s = re.sub(r'<meta name="description" content="[^"]*">',
                '<meta name="description" content="Pick your San Gabriel Valley city and see its highest-risk '
                'intersections, who gets hurt, and when. Every reported injury crash in 21 cities, free, no sign-up.">', s)
     s = s.replace("</style>", GRID_CSS + "</style>", 1)
     s = s.replace('<p class="kicker">San Gabriel Valley</p>', f'<p class="kicker">{BRAND}</p>', 1)
-    s = re.sub(r"<h1>.*?</h1>", "<h1>Pick your city.</h1>", s, count=1, flags=re.S)
+    s = re.sub(r"<h1>.*?</h1>", f"<h1>{h1}</h1>", s, count=1, flags=re.S)
     s = re.sub(r'<p class="lede">.*?</p>',
                '<p class="lede">I mapped every reported injury crash in 21 San Gabriel Valley cities. Pick yours to see '
                'which corners need fixing first, who gets hurt there, and when. Free, no sign-up.</p>'
@@ -114,7 +131,10 @@ def landing(hub: str) -> str:
 def vercel_json(slugs: list[str]) -> dict:
     src = json.loads((SITE / "vercel.json").read_text())
     common = next(h for h in src["headers"] if h["source"] == "/(.*)")
+    common = json.loads(json.dumps(common))          # own copy
     caching = [h for h in src["headers"] if h["source"] in ("/(.*)\\.(svg|txt|xml|png|pdf)", "/fonts/(.*)\\.woff2")]
+    forever = next(h for h in caching if h["source"].startswith("/fonts/"))["headers"]
+    caching += [{"source": f"/{d}/(.*)\\.js", "headers": forever} for d in ("assets", "data")]    # hash in the name
     redirects = []
     for slug in sorted(slugs):
         for name in sorted({slug, slug.replace("-", "")} - {slug}):     # /elmonte -> /el-monte/
@@ -142,10 +162,20 @@ def main() -> None:
         tc = p.is_relative_to(OUT / "temple-city")
         p.write_text(rewrite(p.read_text(encoding="utf-8"), tc), encoding="utf-8")
         n += 1
-    (OUT / "index.html").write_text(landing((SITE / "sgv" / "index.html").read_text(encoding="utf-8")), encoding="utf-8")
-    notfound = landing((SITE / "sgv" / "index.html").read_text(encoding="utf-8"))
-    notfound = re.sub(r"<h1>.*?</h1>", "<h1>That page isn't here. Pick your city.</h1>", notfound, count=1, flags=re.S)
-    (OUT / "404.html").write_text(notfound, encoding="utf-8")
+    mapped = sorted(p.stem for p in sgv_city_pages.DATA.glob("*.js"))
+    for slug in mapped:
+        (OUT / slug / "corners").mkdir()
+        (OUT / slug / "index.html").rename(OUT / slug / "corners" / "index.html")
+    for p in OUT.rglob("*.html"):
+        top = p.relative_to(OUT).parts[0]
+        t = p.read_text(encoding="utf-8")
+        p.write_text(to_corners(t, mapped, top if top in mapped else None), encoding="utf-8")
+    hub = (SITE / "sgv" / "index.html").read_text(encoding="utf-8")
+    (OUT / "compare").mkdir()
+    (OUT / "compare" / "index.html").write_text(to_corners(landing(hub, "Compare San Gabriel Valley cities"), mapped), encoding="utf-8")
+    (OUT / "404.html").write_text(to_corners(landing(hub, "That page isn't here. Pick your city."), mapped), encoding="utf-8")
+    names = {s: s.replace("-", " ").title() for s in slugs + ["temple-city"]}
+    n += len(sgv_city_pages.build(OUT, names)) + 1
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n")
     (OUT / "vercel.json").write_text(json.dumps(vercel_json(slugs + ["temple-city"]), indent=2) + "\n")
 
@@ -157,8 +187,10 @@ def main() -> None:
         t = p.read_text(encoding="utf-8")
         assert "safer-temple-city.com/sgv" not in t and 'href="/sgv/' not in t and 'href="/risk/' not in t, p
         assert ksi_labels(t) == t, f"{p}: a crash count is still worded as people"
-        for h in re.findall(r'href="(/[^"#?]*)', t):
-            if h.startswith(("/fonts/", "/favicon")) or "." in h.rsplit("/", 1)[-1]:
+        for h in re.findall(r'(?:href|src)="(/(?!_vercel/)[^"#?]*)', t):
+            if "." in h.rsplit("/", 1)[-1]:           # a file, not a page
+                if not (OUT / h.lstrip("/")).is_file():
+                    broken.add(h)
                 continue
             if h not in pages:
                 broken.add(h)

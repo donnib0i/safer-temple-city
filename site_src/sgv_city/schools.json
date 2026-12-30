@@ -1,0 +1,2652 @@
+{
+"alhambra": [
+{
+"slug": "william-northrup-elementary",
+"name": "William Northrup Elementary",
+"kind": "Elementary · K–8 · 814 students",
+"kids": 11,
+"lat": 34.086305,
+"lon": -118.135012
+},
+{
+"slug": "martha-baldwin-elementary",
+"name": "Martha Baldwin Elementary",
+"kind": "Elementary · K–8 · 914 students",
+"kids": 11,
+"lat": 34.085005,
+"lon": -118.115912
+},
+{
+"slug": "alhambra-high",
+"name": "Alhambra High",
+"kind": "High · 9–12 · 2,042 students",
+"kids": 10,
+"lat": 34.092905,
+"lon": -118.128812
+},
+{
+"slug": "lily-s-garden-preschool-and-kindergarten",
+"name": "Lily's Garden Preschool and Kindergarten",
+"kind": "Private · K · 38 students",
+"kids": 9,
+"lat": 34.089726,
+"lon": -118.11935
+},
+{
+"slug": "all-souls-world-language-catholic-school",
+"name": "All Souls World Language Catholic School",
+"kind": "Private · K–8 · 289 students",
+"kids": 8,
+"lat": 34.090433,
+"lon": -118.14059
+},
+{
+"slug": "fremont-elementary",
+"name": "Fremont Elementary",
+"kind": "Elementary · K–8 · 666 students",
+"kids": 8,
+"lat": 34.070705,
+"lon": -118.150912
+},
+{
+"slug": "angel-s-montessori-preschool-inc",
+"name": "Angel's Montessori Preschool, Inc.",
+"kind": "Private · K–1 · 12 students",
+"kids": 8,
+"lat": 34.096875,
+"lon": -118.127642
+},
+{
+"slug": "emmaus-lutheran",
+"name": "Emmaus Lutheran",
+"kind": "Private · K–8 · 115 students",
+"kids": 8,
+"lat": 34.086337,
+"lon": -118.11567
+},
+{
+"slug": "mark-keppel-high",
+"name": "Mark Keppel High",
+"kind": "High · 9–12 · 2,181 students",
+"kids": 7,
+"lat": 34.070505,
+"lon": -118.115612
+},
+{
+"slug": "marguerita-elementary",
+"name": "Marguerita Elementary",
+"kind": "Elementary · K–8 · 467 students",
+"kids": 7,
+"lat": 34.074905,
+"lon": -118.138512
+},
+{
+"slug": "ramona-elementary",
+"name": "Ramona Elementary",
+"kind": "Elementary · K–8 · 629 students",
+"kids": 7,
+"lat": 34.076205,
+"lon": -118.128612
+},
+{
+"slug": "sierra-school-of-alhambra",
+"name": "Sierra School of Alhambra",
+"kind": "Private · K–12 · 81 students",
+"kids": 6,
+"lat": 34.098206,
+"lon": -118.121785
+},
+{
+"slug": "granada-elementary",
+"name": "Granada Elementary",
+"kind": "Elementary · K–8 · 351 students",
+"kids": 5,
+"lat": 34.098405,
+"lon": -118.116712
+},
+{
+"slug": "park-elementary",
+"name": "Park Elementary",
+"kind": "Elementary · K–8 · 569 students",
+"kids": 5,
+"lat": 34.095305,
+"lon": -118.142912
+},
+{
+"slug": "ramona-convent-secondary-school",
+"name": "Ramona Convent Secondary School",
+"kind": "Private · 9–12 · 296 students",
+"kids": 5,
+"lat": 34.071786,
+"lon": -118.141487
+},
+{
+"slug": "garfield-elementary",
+"name": "Garfield Elementary",
+"kind": "Elementary · K–8 · 583 students",
+"kids": 4,
+"lat": 34.101105,
+"lon": -118.132912
+},
+{
+"slug": "st-thomas-more-catholic-elementary",
+"name": "St. Thomas More Catholic Elementary",
+"kind": "Private · K–8 · 34 students",
+"kids": 4,
+"lat": 34.064163,
+"lon": -118.147179
+},
+{
+"slug": "st-therese-school",
+"name": "St. Therese School",
+"kind": "Private · K–8 · 121 students",
+"kids": 4,
+"lat": 34.105944,
+"lon": -118.11847
+},
+{
+"slug": "san-gabriel-high",
+"name": "San Gabriel High",
+"kind": "High · 9–12 · 1,726 students",
+"kids": 3,
+"lat": 34.093305,
+"lon": -118.108712
+},
+{
+"slug": "oneonta-montessori-school",
+"name": "Oneonta Montessori School",
+"kind": "Private · K–5 · 54 students",
+"kids": 3,
+"lat": 34.0921,
+"lon": -118.148081
+},
+{
+"slug": "emery-park-elementary",
+"name": "Emery Park Elementary",
+"kind": "Elementary · K–8 · 371 students",
+"kids": 2,
+"lat": 34.088105,
+"lon": -118.154712
+},
+{
+"slug": "bell-tower-trilingual-school",
+"name": "Bell Tower Trilingual School",
+"kind": "Private · K–8 · 71 students",
+"kids": 1,
+"lat": 34.094268,
+"lon": -118.158708
+}
+],
+"arcadia": [
+{
+"slug": "first-avenue-middle",
+"name": "First Avenue Middle",
+"kind": "Middle · 6–8 · 799 students",
+"kids": 11,
+"lat": 34.13625,
+"lon": -118.028977
+},
+{
+"slug": "holly-avenue-elementary",
+"name": "Holly Avenue Elementary",
+"kind": "Elementary · K–5 · 776 students",
+"kids": 10,
+"lat": 34.126936,
+"lon": -118.045242
+},
+{
+"slug": "excelsior-school",
+"name": "Excelsior School",
+"kind": "Private · 8–12 · 72 students",
+"kids": 9,
+"lat": 34.142175,
+"lon": -118.033231
+},
+{
+"slug": "arroyo-pacific-academy",
+"name": "Arroyo Pacific Academy",
+"kind": "Private · K–12 · 133 students",
+"kids": 8,
+"lat": 34.143985,
+"lon": -118.03181
+},
+{
+"slug": "holy-angels",
+"name": "Holy Angels ",
+"kind": "Private · K–8 · 224 students",
+"kids": 7,
+"lat": 34.130378,
+"lon": -118.044739
+},
+{
+"slug": "our-lady-of-the-angels-academy",
+"name": "Our Lady of the Angels Academy",
+"kind": "Private · K–8 · 38 students",
+"kids": 6,
+"lat": 34.124174,
+"lon": -118.064784
+},
+{
+"slug": "rancho-learning-center-alternative",
+"name": "Rancho Learning Center (Alternative)",
+"kind": "Alternative Schools of Choice · K–12 · 74 students",
+"kids": 6,
+"lat": 34.138386,
+"lon": -118.023294
+},
+{
+"slug": "arcadia-college-preparatory",
+"name": "Arcadia College Preparatory",
+"kind": "Private · 9–12 · 11 students",
+"kids": 5,
+"lat": 34.130712,
+"lon": -118.026118
+},
+{
+"slug": "richard-henry-dana-middle",
+"name": "Richard Henry Dana Middle",
+"kind": "Middle · 6–8 · 764 students",
+"kids": 5,
+"lat": 34.124015,
+"lon": -118.029452
+},
+{
+"slug": "arcadia-montessori-school",
+"name": "Arcadia Montessori School",
+"kind": "Private · K · 24 students",
+"kids": 5,
+"lat": 34.123833,
+"lon": -118.030565
+},
+{
+"slug": "longley-way-elementary",
+"name": "Longley Way Elementary",
+"kind": "Elementary · K–5 · 538 students",
+"kids": 3,
+"lat": 34.108925,
+"lon": -118.041915
+},
+{
+"slug": "arcadia-high",
+"name": "Arcadia High",
+"kind": "High · 9–12 · 2,881 students",
+"kids": 3,
+"lat": 34.130048,
+"lon": -118.038781
+},
+{
+"slug": "foothills-middle",
+"name": "Foothills Middle",
+"kind": "Middle · 6–8 · 641 students",
+"kids": 3,
+"lat": 34.153361,
+"lon": -118.025765
+},
+{
+"slug": "camino-grove-elementary",
+"name": "Camino Grove Elementary",
+"kind": "Elementary · K–5 · 695 students",
+"kids": 3,
+"lat": 34.12496,
+"lon": -118.017026
+},
+{
+"slug": "arcadia-christian-school",
+"name": "Arcadia Christian School",
+"kind": "Private · K–12 · 109 students",
+"kids": 3,
+"lat": 34.117416,
+"lon": -118.029312
+},
+{
+"slug": "baldwin-stocker-elementary",
+"name": "Baldwin Stocker Elementary",
+"kind": "Elementary · PK–5 · 673 students",
+"kids": 2,
+"lat": 34.117866,
+"lon": -118.047184
+},
+{
+"slug": "barnhart-school",
+"name": "Barnhart School",
+"kind": "Private · K–8 · 114 students",
+"kids": 1,
+"lat": 34.14534,
+"lon": -118.040296
+},
+{
+"slug": "hugo-reid-elementary",
+"name": "Hugo Reid Elementary",
+"kind": "Elementary · K–5 · 567 students",
+"kids": 1,
+"lat": 34.137607,
+"lon": -118.063672
+},
+{
+"slug": "highland-oaks-elementary",
+"name": "Highland Oaks Elementary",
+"kind": "Elementary · K–5 · 671 students",
+"kids": 0,
+"lat": 34.159728,
+"lon": -118.030997
+},
+{
+"slug": "rio-hondo-preparatory",
+"name": "Rio Hondo Preparatory",
+"kind": "Private · 7–12 · 183 students",
+"kids": 0,
+"lat": 34.099808,
+"lon": -118.019804
+}
+],
+"azusa": [
+{
+"slug": "clifford-d-murray-elementary",
+"name": "Clifford D. Murray Elementary",
+"kind": "Elementary · K–5 · 354 students",
+"kids": 9,
+"lat": 34.111405,
+"lon": -117.902612
+},
+{
+"slug": "christbridge-academy",
+"name": "Christbridge Academy",
+"kind": "Private · K–12 · 9 students",
+"kids": 9,
+"lat": 34.115883,
+"lon": -117.908182
+},
+{
+"slug": "st-frances-of-rome-elementary",
+"name": "St. Frances of Rome Elementary",
+"kind": "Private · K–8 · 86 students",
+"kids": 8,
+"lat": 34.134717,
+"lon": -117.90216
+},
+{
+"slug": "valleydale-elementary",
+"name": "Valleydale Elementary",
+"kind": "Elementary · K–5 · 502 students",
+"kids": 8,
+"lat": 34.109105,
+"lon": -117.916012
+},
+{
+"slug": "charles-h-lee-elementary",
+"name": "Charles H. Lee Elementary",
+"kind": "Elementary · K–5 · 346 students",
+"kids": 7,
+"lat": 34.131005,
+"lon": -117.899212
+},
+{
+"slug": "paramount-elementary",
+"name": "Paramount Elementary",
+"kind": "Elementary · K–5 · 479 students",
+"kids": 7,
+"lat": 34.118905,
+"lon": -117.912212
+},
+{
+"slug": "henry-dalton-elementary",
+"name": "Henry Dalton Elementary",
+"kind": "Elementary · K–5 · 342 students",
+"kids": 6,
+"lat": 34.138505,
+"lon": -117.901512
+},
+{
+"slug": "azusa-high",
+"name": "Azusa High",
+"kind": "High · 9–12 · 1,535 students",
+"kids": 5,
+"lat": 34.125505,
+"lon": -117.897612
+},
+{
+"slug": "victor-f-hodge-elementary",
+"name": "Victor F. Hodge Elementary",
+"kind": "Elementary · K–5 · 484 students",
+"kids": 3,
+"lat": 34.141905,
+"lon": -117.915212
+},
+{
+"slug": "auburn-academy",
+"name": "Auburn Academy",
+"kind": "Private · 1–11 · 6 students",
+"kids": 3,
+"lat": 34.140681,
+"lon": -117.905785
+},
+{
+"slug": "sierra-high",
+"name": "Sierra High",
+"kind": "Continuation · 9–12 · 122 students",
+"kids": 2,
+"lat": 34.11363,
+"lon": -117.886234
+},
+{
+"slug": "magnolia-elementary",
+"name": "Magnolia Elementary",
+"kind": "Elementary · K–5 · 375 students",
+"kids": 1,
+"lat": 34.117105,
+"lon": -117.888612
+}
+],
+"baldwin-park": [
+{
+"slug": "foster-elementary",
+"name": "Foster Elementary",
+"kind": "Elementary · K–5 · 431 students",
+"kids": 15,
+"lat": 34.071505,
+"lon": -117.972212
+},
+{
+"slug": "charles-d-jones-middle",
+"name": "Charles D. Jones Middle",
+"kind": "Middle · 6–8 · 387 students",
+"kids": 15,
+"lat": 34.075505,
+"lon": -117.966412
+},
+{
+"slug": "vineland-elementary",
+"name": "Vineland Elementary",
+"kind": "Elementary · K–8 · 561 students",
+"kids": 15,
+"lat": 34.079905,
+"lon": -117.961612
+},
+{
+"slug": "baldwin-park-high",
+"name": "Baldwin Park High",
+"kind": "High · 9–12 · 1,344 students",
+"kids": 14,
+"lat": 34.083905,
+"lon": -117.948612
+},
+{
+"slug": "sierra-vista-high",
+"name": "Sierra Vista High",
+"kind": "High · 9–12 · 1,551 students",
+"kids": 12,
+"lat": 34.076105,
+"lon": -117.980312
+},
+{
+"slug": "east-valley-adventist",
+"name": "East Valley Adventist",
+"kind": "Private · K–8 · 17 students",
+"kids": 12,
+"lat": 34.077047,
+"lon": -117.969047
+},
+{
+"slug": "sierra-vista-middle",
+"name": "Sierra Vista Middle",
+"kind": "Middle · 6–8 · 692 students",
+"kids": 11,
+"lat": 34.076705,
+"lon": -117.979712
+},
+{
+"slug": "tracy-elementary",
+"name": "Tracy Elementary",
+"kind": "Elementary · K–5 · 453 students",
+"kids": 11,
+"lat": 34.072005,
+"lon": -117.984212
+},
+{
+"slug": "st-john-the-baptist-school",
+"name": "St. John the Baptist School",
+"kind": "Private · K–8 · 236 students",
+"kids": 9,
+"lat": 34.082744,
+"lon": -117.966804
+},
+{
+"slug": "charles-bursch-elementary",
+"name": "Charles Bursch Elementary",
+"kind": "Elementary · K–5 · 365 students",
+"kids": 8,
+"lat": 34.089805,
+"lon": -117.974412
+},
+{
+"slug": "kenmore-elementary",
+"name": "Kenmore Elementary",
+"kind": "Elementary · K–5 · 424 students",
+"kids": 8,
+"lat": 34.081505,
+"lon": -117.974512
+},
+{
+"slug": "bp-stem-academy",
+"name": "BP STEM Academy",
+"kind": "Middle · 3–8 · 541 students",
+"kids": 7,
+"lat": 34.098805,
+"lon": -117.964212
+},
+{
+"slug": "ernest-r-geddes-elementary",
+"name": "Ernest R. Geddes Elementary",
+"kind": "Elementary · K–5 · 630 students",
+"kids": 4,
+"lat": 34.096905,
+"lon": -117.957312
+},
+{
+"slug": "north-park-continuation-high",
+"name": "North Park Continuation High",
+"kind": "Continuation · 9–12 · 147 students",
+"kids": 4,
+"lat": 34.095805,
+"lon": -117.957112
+},
+{
+"slug": "walnut-elementary",
+"name": "Walnut Elementary",
+"kind": "Elementary · K–5 · 531 students",
+"kids": 3,
+"lat": 34.098105,
+"lon": -117.976412
+},
+{
+"slug": "olive-middle",
+"name": "Olive Middle",
+"kind": "Middle · 6–8 · 465 students",
+"kids": 1,
+"lat": 34.100405,
+"lon": -117.976012
+},
+{
+"slug": "de-anza-elementary",
+"name": "De Anza Elementary",
+"kind": "Elementary · K–5 · 417 students",
+"kids": 1,
+"lat": 34.069405,
+"lon": -117.995912
+}
+],
+"covina": [
+{
+"slug": "covina-high",
+"name": "Covina High",
+"kind": "High · 9–12 · 1,001 students",
+"kids": 11,
+"lat": 34.081647,
+"lon": -117.89969
+},
+{
+"slug": "fairvalley-high-continuation-covina-valley-learning-options-academy",
+"name": "Fairvalley High (Continuation) / Covina-Valley Learning Options Academy",
+"kind": "Continuation / Alternative Schools of Choice · 9–12 · 162 students",
+"kids": 10,
+"lat": 34.10157,
+"lon": -117.904247
+},
+{
+"slug": "gladstone-middle",
+"name": "Gladstone Middle",
+"kind": "Middle · 6–8 · 1,253 students",
+"kids": 8,
+"lat": 34.104605,
+"lon": -117.913512
+},
+{
+"slug": "legacy-christian-psp",
+"name": "Legacy Christian PSP",
+"kind": "Private · K–12 · 509 students",
+"kids": 8,
+"lat": 34.089574,
+"lon": -117.909057
+},
+{
+"slug": "barranca-elementary",
+"name": "Barranca Elementary",
+"kind": "Elementary · K–5 · 516 students",
+"kids": 8,
+"lat": 34.075994,
+"lon": -117.882296
+},
+{
+"slug": "las-palmas-middle",
+"name": "Las Palmas Middle",
+"kind": "Middle · 6–8 · 890 students",
+"kids": 6,
+"lat": 34.091296,
+"lon": -117.917607
+},
+{
+"slug": "firm-foundation-christian-academy",
+"name": "Firm Foundation Christian Academy",
+"kind": "Private · K–12 · 52 students",
+"kids": 6,
+"lat": 34.080026,
+"lon": -117.895592
+},
+{
+"slug": "sierra-vista-middle-covina",
+"name": "Sierra Vista Middle",
+"kind": "Middle · 6–8 · 764 students",
+"kids": 5,
+"lat": 34.083014,
+"lon": -117.874837
+},
+{
+"slug": "sonrise-christian",
+"name": "Sonrise Christian",
+"kind": "Private · K–8 · 342 students",
+"kids": 5,
+"lat": 34.089125,
+"lon": -117.865537
+},
+{
+"slug": "northview-high",
+"name": "Northview High",
+"kind": "High · 9–12 · 1,236 students",
+"kids": 4,
+"lat": 34.094369,
+"lon": -117.911091
+},
+{
+"slug": "sacred-heart-elementary",
+"name": "Sacred Heart Elementary",
+"kind": "Private · K–8 · 253 students",
+"kids": 4,
+"lat": 34.07441,
+"lon": -117.896059
+},
+{
+"slug": "cedargrove-elementary",
+"name": "Cedargrove Elementary",
+"kind": "Elementary · K–6 · 569 students",
+"kids": 4,
+"lat": 34.101009,
+"lon": -117.864404
+},
+{
+"slug": "ben-lomond-elementary",
+"name": "Ben Lomond Elementary",
+"kind": "Elementary · K–5 · 487 students",
+"kids": 3,
+"lat": 34.099999,
+"lon": -117.878294
+},
+{
+"slug": "cypress-elementary",
+"name": "Cypress Elementary",
+"kind": "Elementary · K–5 · 521 students",
+"kids": 3,
+"lat": 34.096716,
+"lon": -117.895259
+},
+{
+"slug": "charter-oak-high",
+"name": "Charter Oak High",
+"kind": "High · 9–12 · 1,241 students",
+"kids": 2,
+"lat": 34.098413,
+"lon": -117.861444
+},
+{
+"slug": "royal-oak-middle",
+"name": "Royal Oak Middle",
+"kind": "Middle · 7–8 · 613 students",
+"kids": 1,
+"lat": 34.083602,
+"lon": -117.864932
+},
+{
+"slug": "glen-oak-elementary",
+"name": "Glen Oak Elementary",
+"kind": "Elementary · K–6 · 403 students",
+"kids": 1,
+"lat": 34.096852,
+"lon": -117.845627
+},
+{
+"slug": "st-louise-de-marillac-school",
+"name": "St. Louise de Marillac School",
+"kind": "Private · K–8 · 238 students",
+"kids": 1,
+"lat": 34.098598,
+"lon": -117.853064
+},
+{
+"slug": "badillo-elementary",
+"name": "Badillo Elementary",
+"kind": "Elementary · K–6 · 410 students",
+"kids": 0,
+"lat": 34.087051,
+"lon": -117.854551
+}
+],
+"duarte": [
+{
+"slug": "opportunities-for-learning-duarte",
+"name": "Opportunities for Learning - Duarte",
+"kind": "K-12 · K–12 · 206 students",
+"kids": 10,
+"lat": 34.13884,
+"lon": -117.979481
+},
+{
+"slug": "duarte-high",
+"name": "Duarte High",
+"kind": "High · 9–12 · 692 students",
+"kids": 7,
+"lat": 34.136969,
+"lon": -117.970911
+},
+{
+"slug": "anita-oaks-dba-foothill-oaks-academy",
+"name": "Anita Oaks DBA Foothill Oaks Academy",
+"kind": "Private · K–7 · 35 students",
+"kids": 5,
+"lat": 34.142262,
+"lon": -117.95969
+},
+{
+"slug": "mt-olive-innovation-and-technology-high",
+"name": "Mt. Olive Innovation and Technology High",
+"kind": "Continuation · 9–12 · 55 students",
+"kids": 5,
+"lat": 34.137268,
+"lon": -117.955204
+},
+{
+"slug": "california-school-of-the-arts-san-gabriel-valley",
+"name": "California School of the Arts - San Gabriel Valley",
+"kind": "High · 9–12 · 1,022 students",
+"kids": 5,
+"lat": 34.13639,
+"lon": -117.96858
+},
+{
+"slug": "beardslee-dual-language-immersion-academy-pk-8",
+"name": "Beardslee Dual Language Immersion Academy (PK-8)",
+"kind": "Elementary · K–8 · 440 students",
+"kids": 3,
+"lat": 34.128505,
+"lon": -117.979399
+},
+{
+"slug": "berean-baptist-academy",
+"name": "Berean Baptist Academy",
+"kind": "Private · K–12 · 25 students",
+"kids": 2,
+"lat": 34.123355,
+"lon": -117.989699
+},
+{
+"slug": "valley-view-academy-of-technology-and-creative-learning-tk-6",
+"name": "Valley View Academy of Technology and Creative Learning (TK-6)",
+"kind": "Elementary · K–6 · 314 students",
+"kids": 0,
+"lat": 34.149261,
+"lon": -117.940198
+}
+],
+"el-monte": [
+{
+"slug": "willard-f-payne-elementary",
+"name": "Willard F. Payne Elementary",
+"kind": "Elementary · K–6 · 481 students",
+"kids": 30,
+"lat": 34.062009,
+"lon": -118.02205
+},
+{
+"slug": "parkview-elementary",
+"name": "Parkview Elementary",
+"kind": "Elementary · K–8 · 877 students",
+"kids": 28,
+"lat": 34.055623,
+"lon": -118.024578
+},
+{
+"slug": "el-monte-high",
+"name": "El Monte High",
+"kind": "High · 9–12 · 1,294 students",
+"kids": 27,
+"lat": 34.064305,
+"lon": -118.033812
+},
+{
+"slug": "new-life-christian-school",
+"name": "New Life Christian School",
+"kind": "Private · K–12 · 32 students",
+"kids": 21,
+"lat": 34.070937,
+"lon": -118.029066
+},
+{
+"slug": "baker-elementary",
+"name": "Baker Elementary",
+"kind": "Elementary · K–6 · 562 students",
+"kids": 20,
+"lat": 34.066228,
+"lon": -118.015928
+},
+{
+"slug": "columbia-elementary",
+"name": "Columbia Elementary",
+"kind": "Elementary · K–8 · 719 students",
+"kids": 19,
+"lat": 34.071505,
+"lon": -118.033512
+},
+{
+"slug": "wright-elementary",
+"name": "Wright Elementary",
+"kind": "Elementary · K–8 · 575 students",
+"kids": 17,
+"lat": 34.085905,
+"lon": -118.022512
+},
+{
+"slug": "nativity",
+"name": "Nativity",
+"kind": "Private · K–8 · 197 students",
+"kids": 15,
+"lat": 34.078138,
+"lon": -118.034741
+},
+{
+"slug": "maxson-elementary",
+"name": "Maxson Elementary",
+"kind": "Elementary · K–6 · 428 students",
+"kids": 13,
+"lat": 34.050119,
+"lon": -118.020705
+},
+{
+"slug": "legore-elementary",
+"name": "Legore Elementary",
+"kind": "Elementary · K–6 · 478 students",
+"kids": 11,
+"lat": 34.081005,
+"lon": -118.029412
+},
+{
+"slug": "shirpser-elementary",
+"name": "Shirpser Elementary",
+"kind": "Elementary · K–6 · 400 students",
+"kids": 10,
+"lat": 34.079653,
+"lon": -118.049579
+},
+{
+"slug": "wilkerson-elementary",
+"name": "Wilkerson Elementary",
+"kind": "Elementary · K–6 · 286 students",
+"kids": 10,
+"lat": 34.061505,
+"lon": -118.044412
+},
+{
+"slug": "cortada-elementary",
+"name": "Cortada Elementary",
+"kind": "Elementary · K–6 · 277 students",
+"kids": 10,
+"lat": 34.065305,
+"lon": -118.056312
+},
+{
+"slug": "mountain-view-high",
+"name": "Mountain View High",
+"kind": "High · 9–12 · 1,124 students",
+"kids": 10,
+"lat": 34.053905,
+"lon": -118.011612
+},
+{
+"slug": "new-lexington-elementary",
+"name": "New Lexington Elementary",
+"kind": "Elementary · K–6 · 329 students",
+"kids": 9,
+"lat": 34.064005,
+"lon": -118.044612
+},
+{
+"slug": "twin-lakes-elementary",
+"name": "Twin Lakes Elementary",
+"kind": "Elementary · 3–8 · 435 students",
+"kids": 9,
+"lat": 34.071042,
+"lon": -118.004789
+},
+{
+"slug": "gidley-elementary",
+"name": "Gidley Elementary",
+"kind": "Elementary · K–8 · 418 students",
+"kids": 8,
+"lat": 34.091005,
+"lon": -118.043712
+},
+{
+"slug": "potrero-elementary",
+"name": "Potrero Elementary",
+"kind": "Elementary · K–8 · 593 students",
+"kids": 8,
+"lat": 34.059905,
+"lon": -118.056112
+},
+{
+"slug": "arroyo-high",
+"name": "Arroyo High",
+"kind": "High · 9–12 · 1,610 students",
+"kids": 7,
+"lat": 34.093905,
+"lon": -118.022512
+},
+{
+"slug": "el-monte-union-high-school-community-day",
+"name": "El Monte Union High School Community Day",
+"kind": "Community Day · 9–12 · 24 students",
+"kids": 7,
+"lat": 34.094462,
+"lon": -118.025777
+},
+{
+"slug": "shield-of-faith-christian-school-ehe",
+"name": "Shield of Faith Christian School-EHE",
+"kind": "Private · K–10 · 57 students",
+"kids": 7,
+"lat": 34.095434,
+"lon": -118.025303
+},
+{
+"slug": "fernando-r-ledesma-continuation-high",
+"name": "Fernando R. Ledesma Continuation High",
+"kind": "Continuation · 10–12 · 231 students",
+"kids": 5,
+"lat": 34.077205,
+"lon": -118.002212
+},
+{
+"slug": "la-primaria-elementary",
+"name": "La Primaria Elementary",
+"kind": "Elementary · K–3 · 220 students",
+"kids": 4,
+"lat": 34.075688,
+"lon": -118.002347
+},
+{
+"slug": "durfee-elementary",
+"name": "Durfee Elementary",
+"kind": "Elementary · K–8 · 1,127 students",
+"kids": 3,
+"lat": 34.082305,
+"lon": -118.003012
+},
+{
+"slug": "thompson-elementary",
+"name": "Thompson Elementary",
+"kind": "Special Education · K–8 · 26 students",
+"kids": 3,
+"lat": 34.082205,
+"lon": -118.002712
+},
+{
+"slug": "rio-vista-elementary",
+"name": "Rio Vista Elementary",
+"kind": "Elementary · K–6 · 260 students",
+"kids": 3,
+"lat": 34.083805,
+"lon": -118.040212
+},
+{
+"slug": "cherrylee-elementary",
+"name": "Cherrylee Elementary",
+"kind": "Elementary · K–6 · 260 students",
+"kids": 1,
+"lat": 34.093205,
+"lon": -118.008912
+}
+],
+"glendora": [
+{
+"slug": "hope-lutheran-elementary",
+"name": "Hope Lutheran Elementary",
+"kind": "Private · K–8 · 149 students",
+"kids": 10,
+"lat": 34.136859,
+"lon": -117.847081
+},
+{
+"slug": "la-fetra-elementary",
+"name": "La Fetra Elementary",
+"kind": "Elementary · K–5 · 589 students",
+"kids": 8,
+"lat": 34.140305,
+"lon": -117.874237
+},
+{
+"slug": "st-dorothy-elementary-school",
+"name": "St. Dorothy Elementary School",
+"kind": "Private · K–8 · 209 students",
+"kids": 6,
+"lat": 34.133945,
+"lon": -117.838084
+},
+{
+"slug": "whitcomb-continuation-high",
+"name": "Whitcomb Continuation High",
+"kind": "Continuation · 9–12 · 85 students",
+"kids": 5,
+"lat": 34.12476,
+"lon": -117.869047
+},
+{
+"slug": "sandburg-middle",
+"name": "Sandburg Middle",
+"kind": "Middle · 6–8 · 734 students",
+"kids": 5,
+"lat": 34.140273,
+"lon": -117.878739
+},
+{
+"slug": "cullen-elementary",
+"name": "Cullen Elementary",
+"kind": "Elementary · K–5 · 551 students",
+"kids": 5,
+"lat": 34.142351,
+"lon": -117.853832
+},
+{
+"slug": "stanton-elementary",
+"name": "Stanton Elementary",
+"kind": "Elementary · K–5 · 532 students",
+"kids": 4,
+"lat": 34.126131,
+"lon": -117.878394
+},
+{
+"slug": "glendora-high",
+"name": "Glendora High",
+"kind": "High · 9–12 · 1,998 students",
+"kids": 3,
+"lat": 34.134162,
+"lon": -117.836103
+},
+{
+"slug": "sellers-elementary",
+"name": "Sellers Elementary",
+"kind": "Elementary · K–5 · 528 students",
+"kids": 3,
+"lat": 34.14396,
+"lon": -117.845438
+},
+{
+"slug": "goddard-middle",
+"name": "Goddard Middle",
+"kind": "Middle · 6–8 · 746 students",
+"kids": 3,
+"lat": 34.147642,
+"lon": -117.849759
+},
+{
+"slug": "st-lucy-s-priory-high-school",
+"name": "St. Lucy's Priory High School",
+"kind": "Private · 9–12 · 240 students",
+"kids": 3,
+"lat": 34.146999,
+"lon": -117.874428
+},
+{
+"slug": "washington-elementary",
+"name": "Washington Elementary",
+"kind": "Elementary · K–6 · 415 students",
+"kids": 2,
+"lat": 34.114581,
+"lon": -117.868561
+},
+{
+"slug": "foothill-christian",
+"name": "Foothill Christian",
+"kind": "Private · K–8 · 487 students",
+"kids": 2,
+"lat": 34.121009,
+"lon": -117.867364
+},
+{
+"slug": "oak-knoll-alternative-arrow-high-continuation-bridges-community-day",
+"name": "Oak Knoll Alternative / Arrow High (Continuation) / Bridges Community Day",
+"kind": "Alternative Schools of Choice / Continuation / Community Day · K–12 · 165 students",
+"kids": 2,
+"lat": 34.11191,
+"lon": -117.847855
+},
+{
+"slug": "willow-elementary",
+"name": "Willow Elementary",
+"kind": "Elementary · K–6 · 383 students",
+"kids": 2,
+"lat": 34.11301,
+"lon": -117.840597
+}
+],
+"irwindale": [
+{
+"slug": "opportunities-for-learning-baldwin-park",
+"name": "Opportunities for Learning - Baldwin Park",
+"kind": "High · 9–12 · 244 students",
+"kids": 1,
+"lat": 34.079098,
+"lon": -117.994073
+},
+{
+"slug": "merwin-elementary",
+"name": "Merwin Elementary",
+"kind": "Elementary · K–5 · 459 students",
+"kids": 0,
+"lat": 34.096506,
+"lon": -117.930599
+}
+],
+"la-puente": [
+{
+"slug": "fairgrove-academy",
+"name": "Fairgrove Academy",
+"kind": "Elementary · PK–8 · 739 students",
+"kids": 9,
+"lat": 34.040705,
+"lon": -117.946512
+},
+{
+"slug": "st-joseph-elementary",
+"name": "St. Joseph Elementary",
+"kind": "Private · K–8 · 210 students",
+"kids": 7,
+"lat": 34.027776,
+"lon": -117.950383
+},
+{
+"slug": "sierra-vista-middle-la-puente",
+"name": "Sierra Vista Middle",
+"kind": "Middle · 6–8 · 249 students",
+"kids": 7,
+"lat": 34.031305,
+"lon": -117.946812
+},
+{
+"slug": "nelson-elementary",
+"name": "Nelson Elementary",
+"kind": "Elementary · PK–5 · 299 students",
+"kids": 7,
+"lat": 34.033805,
+"lon": -117.966212
+},
+{
+"slug": "lassalette",
+"name": "Lassalette",
+"kind": "Elementary · PK–5 · 268 students",
+"kids": 6,
+"lat": 34.044605,
+"lon": -117.971012
+},
+{
+"slug": "la-puente-high",
+"name": "La Puente High",
+"kind": "High · 9–12 · 753 students",
+"kids": 4,
+"lat": 34.025305,
+"lon": -117.954612
+},
+{
+"slug": "workman-elementary",
+"name": "Workman Elementary",
+"kind": "Elementary · PK–5 · 301 students",
+"kids": 3,
+"lat": 34.021405,
+"lon": -117.947512
+},
+{
+"slug": "new-montessori-school",
+"name": "New Montessori School",
+"kind": "Private · K–3 · 9 students",
+"kids": 3,
+"lat": 34.029298,
+"lon": -117.961182
+},
+{
+"slug": "hurley-elementary",
+"name": "Hurley Elementary",
+"kind": "Elementary · K–6 · 359 students",
+"kids": 2,
+"lat": 34.013105,
+"lon": -117.928512
+},
+{
+"slug": "st-louis-of-france",
+"name": "St. Louis of France",
+"kind": "Private · K–8 · 132 students",
+"kids": 1,
+"lat": 34.048724,
+"lon": -117.977813
+},
+{
+"slug": "bassett-senior-high",
+"name": "Bassett Senior High",
+"kind": "High · 9–12 · 703 students",
+"kids": 1,
+"lat": 34.051795,
+"lon": -117.977154
+},
+{
+"slug": "sunkist-elementary",
+"name": "Sunkist Elementary",
+"kind": "Elementary · K–5 · 307 students",
+"kids": 0,
+"lat": 34.056506,
+"lon": -117.975308
+}
+],
+"monrovia": [
+{
+"slug": "calvary-road-baptist-academy",
+"name": "Calvary Road Baptist Academy",
+"kind": "Private · K–12 · 33 students",
+"kids": 13,
+"lat": 34.145049,
+"lon": -118.006341
+},
+{
+"slug": "monroe-elementary",
+"name": "Monroe Elementary",
+"kind": "Elementary · K–6 · 484 students",
+"kids": 13,
+"lat": 34.145375,
+"lon": -118.008159
+},
+{
+"slug": "santa-fe-computer-science-magnet",
+"name": "Santa Fe Computer Science Magnet",
+"kind": "Middle · 7–8 · 259 students",
+"kids": 10,
+"lat": 34.131924,
+"lon": -118.002766
+},
+{
+"slug": "clifton-middle",
+"name": "Clifton Middle",
+"kind": "Middle · 7–8 · 449 students",
+"kids": 10,
+"lat": 34.149739,
+"lon": -117.998471
+},
+{
+"slug": "calvary-chapel-monrovia-psp",
+"name": "Calvary Chapel Monrovia PSP",
+"kind": "Private · K–12 · 24 students",
+"kids": 9,
+"lat": 34.137643,
+"lon": -118.001212
+},
+{
+"slug": "mayflower-elementary",
+"name": "Mayflower Elementary",
+"kind": "Elementary · K–6 · 572 students",
+"kids": 6,
+"lat": 34.154111,
+"lon": -118.009268
+},
+{
+"slug": "monrovia-high",
+"name": "Monrovia High",
+"kind": "High · 9–12 · 1,355 students",
+"kids": 6,
+"lat": 34.146452,
+"lon": -118.017191
+},
+{
+"slug": "canyon-oaks-high",
+"name": "Canyon Oaks High",
+"kind": "Continuation · 9–12 · 32 students",
+"kids": 6,
+"lat": 34.141962,
+"lon": -117.98509
+},
+{
+"slug": "mountain-park",
+"name": "Mountain Park",
+"kind": "K-12 · K–12 · 45 students",
+"kids": 6,
+"lat": 34.141815,
+"lon": -117.985352
+},
+{
+"slug": "wild-rose-school-of-creative",
+"name": "Wild Rose School of Creative",
+"kind": "Elementary · K–6 · 477 students",
+"kids": 5,
+"lat": 34.149933,
+"lon": -117.993222
+},
+{
+"slug": "excellence-in-education-academy",
+"name": "Excellence In Education Academy",
+"kind": "Private · 1–12 · 300 students",
+"kids": 4,
+"lat": 34.117315,
+"lon": -118.00067
+},
+{
+"slug": "oasis-trilingual-community-school",
+"name": "Oasis Trilingual Community School",
+"kind": "Private · K–8 · 81 students",
+"kids": 4,
+"lat": 34.150738,
+"lon": -117.994265
+},
+{
+"slug": "plymouth-elementary",
+"name": "Plymouth Elementary",
+"kind": "Elementary · K–6 · 617 students",
+"kids": 3,
+"lat": 34.116291,
+"lon": -118.006495
+},
+{
+"slug": "immaculate-conception",
+"name": "Immaculate Conception",
+"kind": "Private · K–8 · 108 students",
+"kids": 2,
+"lat": 34.143754,
+"lon": -117.990195
+},
+{
+"slug": "bradoaks-elementary-science-academy",
+"name": "Bradoaks Elementary Science Academy",
+"kind": "Elementary · K–6 · 397 students",
+"kids": 1,
+"lat": 34.146598,
+"lon": -117.984197
+}
+],
+"monterey-park": [
+{
+"slug": "st-thomas-aquinas-school",
+"name": "St. Thomas Aquinas School",
+"kind": "Private · K–8 · 147 students",
+"kids": 9,
+"lat": 34.045356,
+"lon": -118.140952
+},
+{
+"slug": "robert-hill-lane-elementary",
+"name": "Robert Hill Lane Elementary",
+"kind": "Elementary · K–6 · 230 students",
+"kids": 9,
+"lat": 34.040061,
+"lon": -118.152054
+},
+{
+"slug": "ynez-elementary",
+"name": "Ynez Elementary",
+"kind": "Elementary · K–8 · 672 students",
+"kids": 8,
+"lat": 34.061405,
+"lon": -118.128612
+},
+{
+"slug": "happy-day-school-inc",
+"name": "Happy DAy School Inc.",
+"kind": "Private · K–8 · 150 students",
+"kids": 6,
+"lat": 34.067335,
+"lon": -118.132541
+},
+{
+"slug": "alpha-shen-kindergarten",
+"name": "Alpha Shen Kindergarten",
+"kind": "Private · K · 7 students",
+"kids": 6,
+"lat": 34.069194,
+"lon": -118.130097
+},
+{
+"slug": "bella-vista-elementary",
+"name": "Bella Vista Elementary",
+"kind": "Elementary · K–5 · 505 students",
+"kids": 5,
+"lat": 34.034705,
+"lon": -118.137312
+},
+{
+"slug": "pacific-baptist-school",
+"name": "Pacific Baptist School",
+"kind": "Private · K–12 · 6 students",
+"kids": 4,
+"lat": 34.033711,
+"lon": -118.135805
+},
+{
+"slug": "meher-montessori-school",
+"name": "Meher Montessori School",
+"kind": "Private · K–6 · 38 students",
+"kids": 3,
+"lat": 34.040198,
+"lon": -118.129663
+},
+{
+"slug": "repetto-elementary",
+"name": "Repetto Elementary",
+"kind": "Elementary · K–8 · 753 students",
+"kids": 3,
+"lat": 34.053605,
+"lon": -118.128312
+},
+{
+"slug": "monterey-vista-elementary",
+"name": "Monterey Vista Elementary",
+"kind": "Elementary · K–6 · 519 students",
+"kids": 3,
+"lat": 34.055805,
+"lon": -118.109812
+},
+{
+"slug": "macy-intermediate",
+"name": "Macy Intermediate",
+"kind": "Middle · 6–8 · 571 students",
+"kids": 3,
+"lat": 34.039805,
+"lon": -118.125412
+},
+{
+"slug": "brightwood-elementary",
+"name": "Brightwood Elementary",
+"kind": "Elementary · K–8 · 797 students",
+"kids": 2,
+"lat": 34.046105,
+"lon": -118.152612
+},
+{
+"slug": "monterey-highlands-elementary",
+"name": "Monterey Highlands Elementary",
+"kind": "Elementary · K–8 · 931 students",
+"kids": 1,
+"lat": 34.057805,
+"lon": -118.154912
+},
+{
+"slug": "hillcrest-elementary",
+"name": "Hillcrest Elementary",
+"kind": "Elementary · K–6 · 412 students",
+"kids": 0,
+"lat": 34.047105,
+"lon": -118.109612
+}
+],
+"pasadena": [
+{
+"slug": "st-andrew-catholic-school",
+"name": "St. Andrew Catholic School",
+"kind": "Private · K–8 · 159 students",
+"kids": 16,
+"lat": 34.150096,
+"lon": -118.149728
+},
+{
+"slug": "octavia-e-butler-magnet",
+"name": "Octavia E. Butler Magnet",
+"kind": "Middle · 6–8 · 504 students",
+"kids": 13,
+"lat": 34.171907,
+"lon": -118.146925
+},
+{
+"slug": "washington-elementary-stem-magnet",
+"name": "Washington Elementary STEM Magnet",
+"kind": "Elementary · PK–5 · 404 students",
+"kids": 12,
+"lat": 34.171605,
+"lon": -118.148712
+},
+{
+"slug": "blair-high",
+"name": "Blair High",
+"kind": "K-12 · 6–12 · 951 students",
+"kids": 12,
+"lat": 34.126457,
+"lon": -118.146346
+},
+{
+"slug": "walden-school",
+"name": "Walden School ",
+"kind": "Private · K–6 · 173 students",
+"kids": 12,
+"lat": 34.14483,
+"lon": -118.094163
+},
+{
+"slug": "learning-works",
+"name": "Learning Works",
+"kind": "High · 6–12 · 238 students",
+"kids": 11,
+"lat": 34.147593,
+"lon": -118.092665
+},
+{
+"slug": "pasadena-christian-school",
+"name": "Pasadena Christian School",
+"kind": "Private · K–8 · 275 students",
+"kids": 11,
+"lat": 34.171787,
+"lon": -118.143085
+},
+{
+"slug": "westridge-school-for-girls",
+"name": "Westridge School for Girls",
+"kind": "Private · 4–12 · 550 students",
+"kids": 10,
+"lat": 34.127413,
+"lon": -118.157748
+},
+{
+"slug": "john-muir-high",
+"name": "John Muir High",
+"kind": "High · 9–12 · 1,282 students",
+"kids": 10,
+"lat": 34.178301,
+"lon": -118.160215
+},
+{
+"slug": "new-horizon-school-pasadena",
+"name": "New Horizon School Pasadena",
+"kind": "Private · K–8 · 196 students",
+"kids": 10,
+"lat": 34.15545,
+"lon": -118.156661
+},
+{
+"slug": "options-for-youth-duarte-inc",
+"name": "Options For Youth - Duarte, Inc",
+"kind": "High · 7–12 · 3,355 students",
+"kids": 9,
+"lat": 34.145932,
+"lon": -118.084854
+},
+{
+"slug": "bridge-global-academy",
+"name": "Bridge Global Academy",
+"kind": "Private · K–2 · 8 students",
+"kids": 9,
+"lat": 34.152944,
+"lon": -118.134328
+},
+{
+"slug": "villa-esperanza-services",
+"name": "Villa Esperanza Services",
+"kind": "Private · K–12 · 44 students",
+"kids": 9,
+"lat": 34.15395,
+"lon": -118.106684
+},
+{
+"slug": "madison-elementary",
+"name": "Madison Elementary",
+"kind": "Elementary · PK–5 · 430 students",
+"kids": 8,
+"lat": 34.159143,
+"lon": -118.13997
+},
+{
+"slug": "alma-fuerte-public-aveson-school-of-leaders",
+"name": "Alma Fuerte Public / Aveson School of Leaders",
+"kind": "Elementary · K–8 · 387 students",
+"kids": 8,
+"lat": 34.170615,
+"lon": -118.161955
+},
+{
+"slug": "teaching-great-children",
+"name": "Teaching Great Children ",
+"kind": "Private · K–12 · 6 students",
+"kids": 8,
+"lat": 34.1466,
+"lon": -118.102272
+},
+{
+"slug": "assumption-of-the-blessed-virgin-mary",
+"name": "Assumption of the Blessed Virgin Mary",
+"kind": "Private · K–8 · 108 students",
+"kids": 8,
+"lat": 34.157993,
+"lon": -118.095336
+},
+{
+"slug": "mckinley",
+"name": "McKinley",
+"kind": "Elementary · K–8 · 504 students",
+"kids": 8,
+"lat": 34.139836,
+"lon": -118.135501
+},
+{
+"slug": "fusion-academy-pasadena-downtown",
+"name": "Fusion Academy Pasadena Downtown",
+"kind": "Private · 6–12 · 31 students",
+"kids": 7,
+"lat": 34.146748,
+"lon": -118.133014
+},
+{
+"slug": "mayfield-senior-school",
+"name": "Mayfield Senior School",
+"kind": "Private · 9–12 · 310 students",
+"kids": 7,
+"lat": 34.130145,
+"lon": -118.161506
+},
+{
+"slug": "tabernacle-of-david-christian-academy",
+"name": "Tabernacle Of David Christian Academy",
+"kind": "Private · K–6 · 43 students",
+"kids": 7,
+"lat": 34.168459,
+"lon": -118.118763
+},
+{
+"slug": "harriet-tubman",
+"name": "Harriet Tubman",
+"kind": "Private · K–2 · 13 students",
+"kids": 7,
+"lat": 34.180619,
+"lon": -118.151624
+},
+{
+"slug": "norma-coombs-elementary",
+"name": "Norma Coombs Elementary",
+"kind": "Elementary · K–5 · 387 students",
+"kids": 6,
+"lat": 34.158862,
+"lon": -118.097328
+},
+{
+"slug": "st-gregory-s-a-and-m-hovsepian-school",
+"name": "St. Gregory's A. & M. Hovsepian School",
+"kind": "Private · K–8 · 182 students",
+"kids": 6,
+"lat": 34.146666,
+"lon": -118.104519
+},
+{
+"slug": "thurgood-marshall-secondary",
+"name": "Thurgood Marshall Secondary",
+"kind": "K-12 · 6–12 · 1,605 students",
+"kids": 6,
+"lat": 34.163124,
+"lon": -118.11256
+},
+{
+"slug": "twentieth-street-elementary",
+"name": "Twentieth Street Elementary",
+"kind": "Elementary · K–5 · 445 students",
+"kids": 6,
+"lat": 34.149204,
+"lon": -118.122331
+},
+{
+"slug": "longfellow-henry-w-elementary",
+"name": "Longfellow (Henry W.) Elementary",
+"kind": "Elementary · PK–5 · 536 students",
+"kids": 5,
+"lat": 34.169454,
+"lon": -118.128922
+},
+{
+"slug": "international-school-of-los-angeles-pas",
+"name": "International School of Los Angeles-PAS",
+"kind": "Private · K–5 · 96 students",
+"kids": 5,
+"lat": 34.146292,
+"lon": -118.117973
+},
+{
+"slug": "maranatha-high-school",
+"name": "Maranatha High School",
+"kind": "Private · 9–12 · 554 students",
+"kids": 5,
+"lat": 34.142779,
+"lon": -118.157006
+},
+{
+"slug": "sequoyah-school",
+"name": "Sequoyah School",
+"kind": "Private · K–12 · 451 students",
+"kids": 5,
+"lat": 34.136485,
+"lon": -118.154807
+},
+{
+"slug": "mayfield-junior-school",
+"name": "Mayfield Junior School",
+"kind": "Private · K–8 · 547 students",
+"kids": 5,
+"lat": 34.138793,
+"lon": -118.143256
+},
+{
+"slug": "ef-academy-pasadena",
+"name": "EF Academy Pasadena",
+"kind": "Private · 9–12 · 264 students",
+"kids": 4,
+"lat": 34.172065,
+"lon": -118.119448
+},
+{
+"slug": "willard-elementary",
+"name": "Willard Elementary",
+"kind": "Elementary · PK–5 · 412 students",
+"kids": 4,
+"lat": 34.141705,
+"lon": -118.081989
+},
+{
+"slug": "cis-academy-aveson-global-leadership-academy-rose-city-high-continuati",
+"name": "CIS Academy / Aveson Global Leadership Academy / Rose City High (Continuation)",
+"kind": "Alternative Schools of Choice / K-12 / Continuation · K–12 · 465 students",
+"kids": 4,
+"lat": 34.140685,
+"lon": -118.080277
+},
+{
+"slug": "pasadena-high",
+"name": "Pasadena High",
+"kind": "High · 9–12 · 1,197 students",
+"kids": 4,
+"lat": 34.162037,
+"lon": -118.092108
+},
+{
+"slug": "marianne-frostig-center-of-educational-therapy",
+"name": "Marianne Frostig Center of Educational Therapy",
+"kind": "Private · 1–12 · 138 students",
+"kids": 4,
+"lat": 34.16268,
+"lon": -118.098872
+},
+{
+"slug": "st-philip-the-apostle",
+"name": "St. Philip the Apostle",
+"kind": "Private · K–8 · 541 students",
+"kids": 3,
+"lat": 34.142973,
+"lon": -118.121725
+},
+{
+"slug": "polytechnic-school",
+"name": "Polytechnic School",
+"kind": "Private · K–12 · 881 students",
+"kids": 3,
+"lat": 34.135146,
+"lon": -118.128634
+},
+{
+"slug": "hamilton-elementary",
+"name": "Hamilton Elementary",
+"kind": "Elementary · PK–5 · 489 students",
+"kids": 3,
+"lat": 34.141179,
+"lon": -118.107212
+},
+{
+"slug": "la-salle-high-school",
+"name": "La Salle High School",
+"kind": "Private · 9–12 · 659 students",
+"kids": 3,
+"lat": 34.161182,
+"lon": -118.068902
+},
+{
+"slug": "chandler-school",
+"name": "Chandler School",
+"kind": "Private · K–8 · 448 students",
+"kids": 2,
+"lat": 34.159665,
+"lon": -118.163155
+},
+{
+"slug": "westmoreland-academy",
+"name": "Westmoreland Academy",
+"kind": "Private · K–12 · 84 students",
+"kids": 2,
+"lat": 34.152281,
+"lon": -118.160685
+},
+{
+"slug": "field-eugene-elementary",
+"name": "Field (Eugene) Elementary",
+"kind": "Elementary · PK–5 · 419 students",
+"kids": 1,
+"lat": 34.160912,
+"lon": -118.076695
+},
+{
+"slug": "pasadena-rosebud-academy",
+"name": "Pasadena Rosebud Academy",
+"kind": "Elementary · K–8 · 187 students",
+"kids": 1,
+"lat": 34.170162,
+"lon": -118.071784
+},
+{
+"slug": "don-benito-fundamental",
+"name": "Don Benito Fundamental",
+"kind": "Elementary · K–5 · 347 students",
+"kids": 1,
+"lat": 34.170849,
+"lon": -118.071888
+},
+{
+"slug": "san-rafael-elementary",
+"name": "San Rafael Elementary",
+"kind": "Elementary · PK–5 · 428 students",
+"kids": 0,
+"lat": 34.136639,
+"lon": -118.173214
+},
+{
+"slug": "odyssey-charter",
+"name": "Odyssey Charter",
+"kind": "Elementary · K–8 · 315 students",
+"kids": 0,
+"lat": 34.199336,
+"lon": -118.161284
+}
+],
+"rosemead": [
+{
+"slug": "rosemead-high",
+"name": "Rosemead High",
+"kind": "High · 9–12 · 1,648 students",
+"kids": 14,
+"lat": 34.084805,
+"lon": -118.071812
+},
+{
+"slug": "emerson-ralph-waldo-elementary",
+"name": "Emerson (Ralph Waldo) Elementary",
+"kind": "Elementary · K–6 · 385 students",
+"kids": 12,
+"lat": 34.066005,
+"lon": -118.104812
+},
+{
+"slug": "muscatel-middle",
+"name": "Muscatel Middle",
+"kind": "Middle · 7–8 · 541 students",
+"kids": 12,
+"lat": 34.082805,
+"lon": -118.075912
+},
+{
+"slug": "duff-language-magnet-academy",
+"name": "Duff Language Magnet Academy",
+"kind": "Elementary · K–6 · 323 students",
+"kids": 12,
+"lat": 34.067779,
+"lon": -118.098367
+},
+{
+"slug": "garvey-richard-intermediate",
+"name": "Garvey (Richard) Intermediate",
+"kind": "Middle · 7–8 · 705 students",
+"kids": 11,
+"lat": 34.061605,
+"lon": -118.103312
+},
+{
+"slug": "bitely-arlene-elementary",
+"name": "Bitely (Arlene) Elementary",
+"kind": "Elementary · K–6 · 377 students",
+"kids": 11,
+"lat": 34.059905,
+"lon": -118.105412
+},
+{
+"slug": "encinita-elementary",
+"name": "Encinita Elementary",
+"kind": "Elementary · PK–6 · 438 students",
+"kids": 11,
+"lat": 34.087205,
+"lon": -118.068412
+},
+{
+"slug": "willard-frances-e-elementary",
+"name": "Willard (Frances E.) Elementary",
+"kind": "Elementary · K–6 · 277 students",
+"kids": 11,
+"lat": 34.065705,
+"lon": -118.083412
+},
+{
+"slug": "emma-w-shuey-elementary",
+"name": "Emma W. Shuey Elementary",
+"kind": "Elementary · PK–6 · 423 students",
+"kids": 11,
+"lat": 34.084105,
+"lon": -118.084612
+},
+{
+"slug": "savannah-elementary",
+"name": "Savannah Elementary",
+"kind": "Elementary · PK–6 · 334 students",
+"kids": 11,
+"lat": 34.076105,
+"lon": -118.064012
+},
+{
+"slug": "sanchez-george-i-elementary",
+"name": "Sanchez (George I.) Elementary",
+"kind": "Elementary · K–6 · 283 students",
+"kids": 10,
+"lat": 34.058705,
+"lon": -118.084012
+},
+{
+"slug": "temple-roger-w-intermediate",
+"name": "Temple (Roger W.) Intermediate",
+"kind": "Middle · 7–8 · 280 students",
+"kids": 10,
+"lat": 34.058382,
+"lon": -118.08279
+},
+{
+"slug": "rosemead-education-center",
+"name": "ROSEMEAD EDUCATION CENTER",
+"kind": "Private · K–6 · 8 students",
+"kids": 9,
+"lat": 34.060769,
+"lon": -118.0813
+},
+{
+"slug": "rice-eldridge-elementary",
+"name": "Rice (Eldridge) Elementary",
+"kind": "Elementary · K–6 · 292 students",
+"kids": 5,
+"lat": 34.052805,
+"lon": -118.086812
+},
+{
+"slug": "mildred-b-janson-elementary",
+"name": "Mildred B. Janson Elementary",
+"kind": "Elementary · PK–6 · 511 students",
+"kids": 5,
+"lat": 34.074405,
+"lon": -118.080512
+},
+{
+"slug": "don-bosco-technical-institute",
+"name": "Don Bosco Technical Institute",
+"kind": "Private · 9–12 · 351 students",
+"kids": 0,
+"lat": 34.041337,
+"lon": -118.08626
+}
+],
+"san-gabriel": [
+{
+"slug": "roosevelt-elementary",
+"name": "Roosevelt Elementary",
+"kind": "Elementary · K–5 · 319 students",
+"kids": 14,
+"lat": 34.097305,
+"lon": -118.084312
+},
+{
+"slug": "jefferson-middle",
+"name": "Jefferson Middle",
+"kind": "Middle · 6–8 · 994 students",
+"kids": 12,
+"lat": 34.102005,
+"lon": -118.078212
+},
+{
+"slug": "beach-cities-learning-san-gabriel",
+"name": "Beach Cities Learning, San Gabriel",
+"kind": "Private · K–12 · 67 students",
+"kids": 11,
+"lat": 34.090802,
+"lon": -118.093912
+},
+{
+"slug": "dewey-avenue-elementary",
+"name": "Dewey Avenue Elementary",
+"kind": "Elementary · K–6 · 283 students",
+"kids": 11,
+"lat": 34.077605,
+"lon": -118.093312
+},
+{
+"slug": "del-mar-high",
+"name": "Del Mar High",
+"kind": "Continuation · 10–12 · 40 students",
+"kids": 10,
+"lat": 34.098505,
+"lon": -118.099212
+},
+{
+"slug": "san-gabriel-christian",
+"name": "San Gabriel Christian",
+"kind": "Private · K–8 · 212 students",
+"kids": 10,
+"lat": 34.104362,
+"lon": -118.092847
+},
+{
+"slug": "gabrielino-high",
+"name": "Gabrielino High",
+"kind": "High · 9–12 · 1,368 students",
+"kids": 9,
+"lat": 34.082805,
+"lon": -118.091812
+},
+{
+"slug": "st-anthony",
+"name": "St. Anthony",
+"kind": "Private · K–8 · 161 students",
+"kids": 9,
+"lat": 34.074305,
+"lon": -118.091787
+},
+{
+"slug": "mckinley-elementary",
+"name": "McKinley Elementary",
+"kind": "Elementary · K–5 · 599 students",
+"kids": 9,
+"lat": 34.082705,
+"lon": -118.101812
+},
+{
+"slug": "san-gabriel-mission-high-school",
+"name": "San Gabriel Mission High School",
+"kind": "Private · 9–12 · 112 students",
+"kids": 9,
+"lat": 34.098501,
+"lon": -118.10757
+},
+{
+"slug": "san-gabriel-mission-elementary",
+"name": "San Gabriel Mission Elementary",
+"kind": "Private · K–8 · 152 students",
+"kids": 9,
+"lat": 34.098296,
+"lon": -118.108993
+},
+{
+"slug": "options-for-youth-san-gabriel",
+"name": "Options for Youth San Gabriel",
+"kind": "High · 7–12 · 221 students",
+"kids": 8,
+"lat": 34.100235,
+"lon": -118.110532
+},
+{
+"slug": "washington-elementary-san-gabriel",
+"name": "Washington Elementary",
+"kind": "Elementary · K–5 · 415 students",
+"kids": 4,
+"lat": 34.106405,
+"lon": -118.103012
+},
+{
+"slug": "coolidge-elementary",
+"name": "Coolidge Elementary",
+"kind": "Elementary · K–5 · 212 students",
+"kids": 2,
+"lat": 34.109105,
+"lon": -118.112312
+}
+],
+"san-marino": [
+{
+"slug": "san-marino-high",
+"name": "San Marino High",
+"kind": "High · 9–12 · 961 students",
+"kids": 7,
+"lat": 34.125239,
+"lon": -118.098854
+},
+{
+"slug": "huntington-middle",
+"name": "Huntington Middle",
+"kind": "Middle · 6–8 · 759 students",
+"kids": 5,
+"lat": 34.118115,
+"lon": -118.114466
+},
+{
+"slug": "valentine-elementary",
+"name": "Valentine Elementary",
+"kind": "Elementary · K–5 · 737 students",
+"kids": 5,
+"lat": 34.117553,
+"lon": -118.116469
+},
+{
+"slug": "southwestern-academy",
+"name": "Southwestern Academy",
+"kind": "Private · 7–12 · 67 students",
+"kids": 4,
+"lat": 34.11461,
+"lon": -118.132837
+},
+{
+"slug": "saints-felicitas-and-perpetua-school",
+"name": "Saints Felicitas and Perpetua School",
+"kind": "Private · K–8 · 99 students",
+"kids": 3,
+"lat": 34.12748,
+"lon": -118.092827
+},
+{
+"slug": "carver-elementary",
+"name": "Carver Elementary",
+"kind": "Elementary · K–5 · 804 students",
+"kids": 1,
+"lat": 34.125767,
+"lon": -118.089524
+}
+],
+"sierra-madre": [
+{
+"slug": "bethany-christian-school",
+"name": "Bethany Christian School",
+"kind": "Private · K–8 · 113 students",
+"kids": 3,
+"lat": 34.164063,
+"lon": -118.053083
+},
+{
+"slug": "sierra-madre-elementary",
+"name": "Sierra Madre Elementary",
+"kind": "Elementary · PK–5 · 649 students",
+"kids": 3,
+"lat": 34.164778,
+"lon": -118.055889
+},
+{
+"slug": "gooden-school-the",
+"name": "Gooden School, The",
+"kind": "Private · K–8 · 184 students",
+"kids": 3,
+"lat": 34.165282,
+"lon": -118.052184
+},
+{
+"slug": "st-rita-school",
+"name": "St. Rita School",
+"kind": "Private · K–8 · 136 students",
+"kids": 3,
+"lat": 34.16778,
+"lon": -118.052084
+},
+{
+"slug": "alverno-heights-academy",
+"name": "Alverno Heights Academy",
+"kind": "Private · K–8 · 276 students",
+"kids": 1,
+"lat": 34.165929,
+"lon": -118.066861
+},
+{
+"slug": "sierra-madre-middle",
+"name": "Sierra Madre Middle",
+"kind": "Middle · 6–8 · 592 students",
+"kids": 1,
+"lat": 34.164577,
+"lon": -118.044481
+}
+],
+"south-el-monte": [
+{
+"slug": "miramonte-elementary",
+"name": "Miramonte Elementary",
+"kind": "Elementary · K–6 · 396 students",
+"kids": 15,
+"lat": 34.056971,
+"lon": -118.041241
+},
+{
+"slug": "monte-vista-elementary",
+"name": "Monte Vista Elementary",
+"kind": "Elementary · K–8 · 728 students",
+"kids": 10,
+"lat": 34.04547,
+"lon": -118.035019
+},
+{
+"slug": "new-temple",
+"name": "New Temple",
+"kind": "Elementary · K–5 · 575 students",
+"kids": 8,
+"lat": 34.041841,
+"lon": -118.042937
+},
+{
+"slug": "epiphany-catholic",
+"name": "Epiphany Catholic",
+"kind": "Private · K–8 · 91 students",
+"kids": 7,
+"lat": 34.046304,
+"lon": -118.040687
+},
+{
+"slug": "south-el-monte-high",
+"name": "South El Monte High",
+"kind": "High · 9–12 · 1,080 students",
+"kids": 4,
+"lat": 34.036205,
+"lon": -118.044012
+},
+{
+"slug": "dean-l-shively",
+"name": "Dean L. Shively",
+"kind": "Middle · 6–8 · 274 students",
+"kids": 4,
+"lat": 34.044482,
+"lon": -118.047243
+}
+],
+"south-pasadena": [
+{
+"slug": "marengo-elementary",
+"name": "Marengo Elementary",
+"kind": "Elementary · K–5 · 767 students",
+"kids": 8,
+"lat": 34.109505,
+"lon": -118.146412
+},
+{
+"slug": "south-pasadena-middle",
+"name": "South Pasadena Middle",
+"kind": "Middle · 6–8 · 1,128 students",
+"kids": 6,
+"lat": 34.108005,
+"lon": -118.149512
+},
+{
+"slug": "south-pasadena-senior-high",
+"name": "South Pasadena Senior High",
+"kind": "High · 9–12 · 1,496 students",
+"kids": 5,
+"lat": 34.109405,
+"lon": -118.153412
+},
+{
+"slug": "holy-family-catholic-school",
+"name": "Holy Family Catholic School",
+"kind": "Private · K–8 · 312 students",
+"kids": 4,
+"lat": 34.108641,
+"lon": -118.154291
+},
+{
+"slug": "arroyo-vista-elementary",
+"name": "Arroyo Vista Elementary",
+"kind": "Elementary · K–5 · 657 students",
+"kids": 3,
+"lat": 34.113805,
+"lon": -118.167012
+},
+{
+"slug": "institute-for-the-redesign-of-learning-almansor-academy",
+"name": "Institute for the Redesign of Learning, Almansor Academy",
+"kind": "Private · K–12 · 146 students",
+"kids": 0,
+"lat": 34.102627,
+"lon": -118.152271
+},
+{
+"slug": "monterey-hills-elementary",
+"name": "Monterey Hills Elementary",
+"kind": "Elementary · K–5 · 601 students",
+"kids": 0,
+"lat": 34.103905,
+"lon": -118.164412
+}
+],
+"temple-city": [
+{
+"slug": "st-luke-catholic-school",
+"name": "St. Luke Catholic School",
+"kind": "Private · K–8 · 61 students",
+"kids": 14,
+"lat": 34.100985,
+"lon": -118.063442
+},
+{
+"slug": "dr-doug-sears-learning-center-temple-city-alternative",
+"name": "Dr. Doug Sears Learning Center / Temple City Alternative",
+"kind": "Continuation / Alternative Schools of Choice · 9–12 · 38 students",
+"kids": 13,
+"lat": 34.106212,
+"lon": -118.057823
+},
+{
+"slug": "longden-elementary",
+"name": "Longden Elementary",
+"kind": "Elementary · K–6 · 936 students",
+"kids": 13,
+"lat": 34.112365,
+"lon": -118.065332
+},
+{
+"slug": "foothill-preparatory-school",
+"name": "Foothill Preparatory School",
+"kind": "Private · 9–12 · 22 students",
+"kids": 10,
+"lat": 34.099453,
+"lon": -118.069538
+},
+{
+"slug": "cloverly-elementary",
+"name": "Cloverly Elementary",
+"kind": "Elementary · 4–6 · 464 students",
+"kids": 10,
+"lat": 34.0994,
+"lon": -118.061809
+},
+{
+"slug": "la-rosa-elementary",
+"name": "La Rosa Elementary",
+"kind": "Elementary · K–3 · 515 students",
+"kids": 7,
+"lat": 34.093302,
+"lon": -118.064913
+},
+{
+"slug": "temple-city-high",
+"name": "Temple City High",
+"kind": "High · 9–12 · 1,803 students",
+"kids": 6,
+"lat": 34.118176,
+"lon": -118.064003
+},
+{
+"slug": "oak-avenue-intermediate",
+"name": "Oak Avenue Intermediate",
+"kind": "Middle · 7–8 · 854 students",
+"kids": 5,
+"lat": 34.118609,
+"lon": -118.069103
+},
+{
+"slug": "cleminson-elementary",
+"name": "Cleminson Elementary",
+"kind": "Elementary · K–6 · 295 students",
+"kids": 4,
+"lat": 34.099205,
+"lon": -118.032812
+},
+{
+"slug": "ark-christian-academy",
+"name": "Ark Christian Academy",
+"kind": "Private · K · 20 students",
+"kids": 4,
+"lat": 34.117646,
+"lon": -118.073531
+}
+],
+"west-covina": [
+{
+"slug": "wescove-elementary",
+"name": "Wescove Elementary",
+"kind": "Elementary · K–2 · 209 students",
+"kids": 14,
+"lat": 34.059939,
+"lon": -117.940491
+},
+{
+"slug": "traweek-middle",
+"name": "Traweek Middle",
+"kind": "Middle · 6–8 · 607 students",
+"kids": 12,
+"lat": 34.079718,
+"lon": -117.903719
+},
+{
+"slug": "cameron-elementary",
+"name": "Cameron Elementary",
+"kind": "Elementary · K–5 · 361 students",
+"kids": 12,
+"lat": 34.061905,
+"lon": -117.918912
+},
+{
+"slug": "west-covina-high",
+"name": "West Covina High",
+"kind": "High · 9–12 · 1,797 students",
+"kids": 11,
+"lat": 34.062305,
+"lon": -117.912812
+},
+{
+"slug": "vine-elementary",
+"name": "Vine Elementary",
+"kind": "Elementary · K–5 · 375 students",
+"kids": 11,
+"lat": 34.058105,
+"lon": -117.904712
+},
+{
+"slug": "workman-avenue-elementary",
+"name": "Workman Avenue Elementary",
+"kind": "Elementary · K–5 · 443 students",
+"kids": 11,
+"lat": 34.076022,
+"lon": -117.90447
+},
+{
+"slug": "california-elementary",
+"name": "California Elementary",
+"kind": "Elementary · 3–6 · 239 students",
+"kids": 11,
+"lat": 34.055905,
+"lon": -117.946912
+},
+{
+"slug": "monte-vista-elementary-west-covina",
+"name": "Monte Vista Elementary",
+"kind": "Elementary · K–6 · 455 students",
+"kids": 10,
+"lat": 34.082205,
+"lon": -117.940112
+},
+{
+"slug": "rowland-avenue-elementary",
+"name": "Rowland Avenue Elementary",
+"kind": "Elementary · K–5 · 429 students",
+"kids": 10,
+"lat": 34.079923,
+"lon": -117.917838
+},
+{
+"slug": "edgewood-high-edgewood-middle",
+"name": "Edgewood High / Edgewood Middle",
+"kind": "High / Middle · 9–12 · 1,210 students",
+"kids": 9,
+"lat": 34.062042,
+"lon": -117.950536
+},
+{
+"slug": "st-martha-elementary-school",
+"name": "St. Martha Elementary School",
+"kind": "Private · K–8 · 177 students",
+"kids": 9,
+"lat": 34.025714,
+"lon": -117.916881
+},
+{
+"slug": "mesa-elementary",
+"name": "Mesa Elementary",
+"kind": "Elementary · K–5 · 721 students",
+"kids": 8,
+"lat": 34.066158,
+"lon": -117.881914
+},
+{
+"slug": "hollencrest-middle",
+"name": "Hollencrest Middle",
+"kind": "Middle · 6–8 · 758 students",
+"kids": 8,
+"lat": 34.054405,
+"lon": -117.901012
+},
+{
+"slug": "merlinda-elementary",
+"name": "Merlinda Elementary",
+"kind": "Elementary · K–6 · 475 students",
+"kids": 8,
+"lat": 34.055505,
+"lon": -117.924612
+},
+{
+"slug": "orangewood-elementary",
+"name": "Orangewood Elementary",
+"kind": "Elementary · K–5 · 580 students",
+"kids": 7,
+"lat": 34.061005,
+"lon": -117.953612
+},
+{
+"slug": "mt-sac-early-college-academy-at-west-covina",
+"name": "Mt. SAC Early College Academy at West Covina",
+"kind": "Alternative Schools of Choice · 9–12 · 265 students",
+"kids": 7,
+"lat": 34.066843,
+"lon": -117.89733
+},
+{
+"slug": "jubilee-christian-school",
+"name": "Jubilee Christian School",
+"kind": "Private · K–8 · 153 students",
+"kids": 7,
+"lat": 34.085549,
+"lon": -117.934941
+},
+{
+"slug": "grovecenter-elementary",
+"name": "Grovecenter Elementary",
+"kind": "Elementary · K–5 · 560 students",
+"kids": 6,
+"lat": 34.085498,
+"lon": -117.917294
+},
+{
+"slug": "merced-elementary",
+"name": "Merced Elementary",
+"kind": "Elementary · K–5 · 578 students",
+"kids": 6,
+"lat": 34.054505,
+"lon": -117.912912
+},
+{
+"slug": "st-christopher-parish-school",
+"name": "St. Christopher Parish School",
+"kind": "Private · K–8 · 62 students",
+"kids": 6,
+"lat": 34.065694,
+"lon": -117.929907
+},
+{
+"slug": "walnut-grove-intermediate",
+"name": "Walnut Grove Intermediate",
+"kind": "Middle · 7–8 · 223 students",
+"kids": 6,
+"lat": 34.057205,
+"lon": -117.932812
+},
+{
+"slug": "christ-lutheran-elementary",
+"name": "Christ Lutheran Elementary",
+"kind": "Private · K–8 · 66 students",
+"kids": 4,
+"lat": 34.068099,
+"lon": -117.891201
+},
+{
+"slug": "south-hills-high",
+"name": "South Hills High",
+"kind": "High · 9–12 · 1,625 students",
+"kids": 3,
+"lat": 34.062077,
+"lon": -117.882672
+},
+{
+"slug": "san-jose-charter-academy",
+"name": "San Jose Charter Academy",
+"kind": "Elementary · K–8 · 1,253 students",
+"kids": 3,
+"lat": 34.062383,
+"lon": -117.960468
+},
+{
+"slug": "telesis-academy-of-science-and-math",
+"name": "Telesis Academy of Science & Math",
+"kind": "Elementary · K–8 · 609 students",
+"kids": 3,
+"lat": 34.006372,
+"lon": -117.883845
+},
+{
+"slug": "hollingworth-elementary",
+"name": "Hollingworth Elementary",
+"kind": "Elementary · K–6 · 368 students",
+"kids": 3,
+"lat": 34.007705,
+"lon": -117.879312
+},
+{
+"slug": "walnut-montessori-preschool-academy",
+"name": "Walnut Montessori-Preschool Academy",
+"kind": "Private · K–2 · 20 students",
+"kids": 2,
+"lat": 34.017532,
+"lon": -117.888743
+},
+{
+"slug": "west-covina-hills-adventist-school",
+"name": "West Covina Hills Adventist School",
+"kind": "Private · K–8 · 48 students",
+"kids": 1,
+"lat": 34.070988,
+"lon": -117.868844
+},
+{
+"slug": "south-hills-academy",
+"name": "South Hills Academy",
+"kind": "Private · K–12 · 258 students",
+"kids": 1,
+"lat": 34.049595,
+"lon": -117.911966
+},
+{
+"slug": "coronado-high-continuation",
+"name": "Coronado High (Continuation)",
+"kind": "Continuation · 9–12 · 111 students",
+"kids": 1,
+"lat": 34.049924,
+"lon": -117.914109
+},
+{
+"slug": "giano-intermediate",
+"name": "Giano Intermediate",
+"kind": "Middle · 7–8 · 442 students",
+"kids": 0,
+"lat": 34.014905,
+"lon": -117.908012
+}
+]
+}
