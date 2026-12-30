@@ -5,6 +5,15 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## PAUSED Dec 30 2026 (PC): Safer route (branch `sgv-safer-route`), Phase 1 nearly done
+Brief: `~/D/prompts/sgv-safer-route.md`. Results so far, unreviewed: `outputs/safer_route_final.json` (driving), `outputs/safer_route_walk_final.json` (walking), PC only.
+### Next
+1. Check the driving result with fresh eyes (quant-checker) before anyone repeats a number, then write the results table into `docs/safer_route.md`.
+2. Walking: the agent said its crash weight was set too weak (+0.05 min) and wanted to fix it and "run the final once". But a walking final file from
+   11:53 already exists. Find out whether it came before or after that fix. If 2022-2026 was looked at before the fix, say so in the write-up; don't call the rerun a clean test.
+3. The brief's prior-art check ("nobody has this") has no write-up on this branch yet.
+4. Only then Phase 2: the `/route/` page, off by default. Nothing of it is built.
+
 ## Dec 30 2026 (PC): Irwindale settled, everything combined on `sgv-launch` (nothing live changed)
 ### Done
 - [x] Dante said yes: 34 crashes at Arrow Hwy & Live Oak Ave that don't say which of the two crossings count as location unknown
