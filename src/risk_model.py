@@ -75,6 +75,7 @@ class City:
     test: tuple[int, int]
     publish: bool
     exposure: bool = False
+    merge_split: bool = False
 
 
 def _path(p: str | None) -> Path | None:
@@ -92,11 +93,31 @@ def load_city(slug: str) -> City:
     return City(c["name"], c["slug"], c.get("source", ""), _path(c["processed_dir"]),
                 _path(c.get("schools")), _path(c.get("bus_stops")),
                 tuple(c.get("train", [2015, 2021])), tuple(c.get("test", [2022, 2026])),
-                bool(c.get("publish", False)), bool(c.get("exposure", False)))
+                bool(c.get("publish", False)), bool(c.get("exposure", False)),
+                bool(c.get("merge_split_junctions", False)))
 
 
 def all_slugs() -> list[str]:
     return sorted(p.stem for p in CONFIG_DIR.glob("*.toml"))
+
+
+SPLIT_FT = 600     # Arrow Hwy & Live Oak Ave, Irwindale: the two ends of one long merge are 499 ft apart
+
+
+def split_junctions(inters: pd.DataFrame) -> dict[str, str]:
+    """{leftover id: the junction it belongs to}. Where two divided roads merge at a shallow angle, OpenStreetMap has
+    a second node far past the 45 ft consolidation radius, so one junction shows up twice. The leftover has 2 legs
+    (nothing crosses there) and the same street names as a real junction nearby. Two 3-leg nodes with the same
+    names are an offset street crossing: two real corners, left alone."""
+    key = inters["street_names"].map(lambda s: " & ".join(sorted(s)))
+    out = {}
+    for _, g in inters[inters["street_names"].map(len) >= 2].groupby(key):
+        real = g[g["legs"] >= 3]
+        for _, r in g[g["legs"] <= 2].iterrows():
+            ft = np.hypot(real["x_ft"] - r["x_ft"], real["y_ft"] - r["y_ft"])
+            if len(ft) and ft.min() <= SPLIT_FT:
+                out[r["intersection_id"]] = real.loc[ft.idxmin(), "intersection_id"]
+    return out
 
 
 def load_frames(city: City) -> dict[str, pd.DataFrame]:
@@ -110,6 +131,10 @@ def load_frames(city: City) -> dict[str, pd.DataFrame]:
     crashes = crashes.merge(matched, on="CASE_ID", how="left")
     inters = inters.merge(counts, on="intersection_id", how="left")
     inters = inters[inters["match_eligible"].fillna(False)].reset_index(drop=True)
+    if city.merge_split:
+        same = split_junctions(inters)
+        crashes["intersection_id"] = crashes["intersection_id"].replace(same)
+        inters = inters[~inters["intersection_id"].isin(same)].reset_index(drop=True)
     if city.exposure:
         inters = pd.concat([inters, exposure_features(city, inters)], axis=1)
     return {"crashes": crashes, "inters": inters, "victims": victims}

@@ -57,6 +57,26 @@ def slugify(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s.lower().replace("&", " and ")).strip("-")
 
 
+FAR_FT = 1000
+
+
+def end_labels(sc: pd.DataFrame) -> pd.Series:
+    """Two streets that meet twice far apart are two corners with one name. Say which end each one is:
+    'Arrow Hwy & Live Oak Ave (west end)'. Nearer pairs (offset side streets) keep the plain name."""
+    out = sc["title"].copy()
+    for _, g in sc.groupby("title"):
+        if len(g) != 2:
+            continue
+        dx, dy = (float(g[c].iloc[1] - g[c].iloc[0]) for c in ("x_ft", "y_ft"))
+        if math.hypot(dx, dy) < FAR_FT:
+            continue
+        a, b = ("west", "east") if abs(dx) >= abs(dy) else ("south", "north")
+        first_is_a = (dx if abs(dx) >= abs(dy) else dy) > 0
+        for i, end in zip(g.index, (a, b) if first_is_a else (b, a)):
+            out[i] = f"{out[i]} ({end} end)"
+    return out
+
+
 def feet(lat1, lon1, lat2, lon2):
     """Haversine distance in feet (vectorized over the second point)."""
     r = 20_902_231.0
@@ -208,6 +228,8 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         used.add(s)
         slugs.append(s)
     sc["slug"] = slugs
+    if city.merge_split:               # after the slugs, so page addresses already shared keep working
+        sc["title"] = end_labels(sc)
     sc["has_page"] = (sc["obs"] > 0) & ((sc["rank"] <= max_pages) if max_pages is not None else True)
     sc["ped_bike"] = 0
 

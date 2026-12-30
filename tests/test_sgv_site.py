@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_sgv_site as B
+import risk_model as RM
 import risk_report as RR
 import sgv_city_check as K
 
@@ -85,3 +86,39 @@ def test_nine_year_total_and_low_years():
     assert K.nine_year_total("361.3") == 3252
     by = {y: 100 for y in range(2016, 2027)} | {2016: 74, 2017: 75, 2020: 10, 2026: 5}
     assert K.low_years(by) == [2016]              # under 75% of the median; 2020-21 and the partial year don't count
+
+
+def _nodes():
+    return pd.DataFrame([   # Irwindale's real shape: two junctions 1.7 mi apart, plus the far end of the east one's merge
+        ("WEST", ["ARROW HWY", "LIVE OAK AVE"], 3, 0, 0), ("EAST", ["ARROW HWY", "LIVE OAK AVE"], 3, 8536, -2242),
+        ("LEFTOVER", ["LIVE OAK AVE", "ARROW HWY"], 2, 9035, -2219),
+        ("T1", ["ELM ST", "OAK ST"], 3, 0, 5000), ("T2", ["ELM ST", "OAK ST"], 3, 100, 5000),   # offset side streets
+        ("BEND", ["ELM ST", "FIR ST"], 2, 50, 5000),                                             # 2 legs, no twin
+    ], columns=["intersection_id", "street_names", "legs", "x_ft", "y_ft"])
+
+
+def test_only_the_leftover_node_of_a_merge_is_joined():
+    assert RM.split_junctions(_nodes()) == {"LEFTOVER": "EAST"}
+
+
+def test_merge_moves_crashes_and_is_off_for_temple_city(tmp_path):
+    _nodes().assign(geometry=None).to_parquet(tmp_path / "intersections.parquet")
+    _nodes()[["intersection_id"]].assign(match_eligible=True).to_parquet(tmp_path / "intersection_crash_counts.parquet")
+    ids = ["WEST", "EAST", "LEFTOVER", "LEFTOVER", None]
+    cr = pd.DataFrame({"CASE_ID": range(5)})
+    cr.to_parquet(tmp_path / "crashes.parquet")
+    cr.to_parquet(tmp_path / "victims.parquet")
+    cr.assign(intersection_id=ids).to_parquet(tmp_path / "crashes_matched.parquet")
+    city = lambda on: SimpleNamespace(processed=tmp_path, exposure=False, merge_split=on)
+    on, off = RM.load_frames(city(True)), RM.load_frames(city(False))
+    assert on["crashes"]["intersection_id"].value_counts().to_dict() == {"EAST": 3, "WEST": 1}   # none lost
+    assert len(on["crashes"]) == 5 and "LEFTOVER" not in set(on["inters"]["intersection_id"])
+    assert off["crashes"]["intersection_id"].value_counts()["LEFTOVER"] == 2 and len(off["inters"]) == 6
+    assert not RM.load_city("temple-city").merge_split and RM.load_city("irwindale").merge_split
+
+
+def test_far_apart_corners_with_one_name_say_which_end():
+    sc = _nodes().query("intersection_id != 'LEFTOVER'").assign(title=lambda d: d["street_names"].map(" & ".join))
+    t = dict(zip(sc["intersection_id"], RR.end_labels(sc)))
+    assert t["WEST"] == "ARROW HWY & LIVE OAK AVE (west end)" and t["EAST"].endswith("(east end)")
+    assert t["T1"] == t["T2"] == "ELM ST & OAK ST"

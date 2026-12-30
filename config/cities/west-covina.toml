@@ -8,3 +8,4 @@ schools = "../safer-sgv-wt/data/cities/west-covina/reference/schools.geojson"
 train = [2016, 2021]
 test = [2022, 2026]
 publish = true
+merge_split_junctions = true
