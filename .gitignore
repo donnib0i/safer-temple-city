@@ -30,3 +30,7 @@ flyer/social/
 .claude/settings.local.json
 second-opinion.md
 site-sgv/
+
+# Raw city map data: police locations can hold house numbers, and this repo is public
+mockups/*.js
+!mockups/crashmap.js

@@ -63,6 +63,8 @@ def main() -> None:
     print("| City | All crashes in map file (2016-Jun 2026) | Dots on map | Map 2017-25 | Page 2017-25 | Match | Missing a location | Low years |")
     print("|---|---|---|---|---|---|---|---|")
     for js in sorted(Path(sys.argv[1]).glob("*.js")):
+        if js.stem not in pages:      # crashmap.js is code, not a city
+            continue
         r = check(js, pages[js.stem])
         print(f"| {r['city']} | {r['total']:,} | {r['dots']:,} | {r['map']:,} | {r['page']:,} | "
               f"{'yes' if not r['diff'] else format(r['diff'], '+d')} | {r['missing']:.1f}% | "
