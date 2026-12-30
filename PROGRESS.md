@@ -5,6 +5,18 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 30 2026 (PC): Irwindale settled, everything combined on `sgv-launch` (nothing live changed)
+### Done
+- [x] Dante said yes: 34 crashes at Arrow Hwy & Live Oak Ave that don't say which of the two crossings count as location unknown
+      (750 total unchanged, 521 mapped, 229 not). New #1: Arrow Hwy & Irwindale Ave, 29 crashes. The page says both Live Oak ends could rank higher.
+      Fix is `scripts/patches/ccrs-two-crossings.patch` (applied by `sgv_city_data.sh`); `scripts/sgv_city_reports.py <city>` rebuilds one city's reports.
+- [x] Temple City has the new map page. Design, schools, commutes, near-miss (off) and Irwindale build together: 1,769 pages, 0 broken links, 115 tests pass.
+### Next
+1. Dante looks at it, says deploy.
+2. Same guess, smaller, if these cities are ever re-run: Alhambra (Huntington & Main, 4 crashes), La Puente (Francisquito & Hacienda, 3).
+### Blockers
+- Old Irwindale notes below (HOLD, 35 crashes at the west end) are out of date.
+
 ## Safer SGV launch branch (branch `sgv-launch`, Dec 30 2026, PC) - START HERE
 City maps, schools, commutes and the near-miss form in one build, and Temple City has the same page as the other 20. Not deployed, not merged.
 
