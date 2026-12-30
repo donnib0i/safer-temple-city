@@ -3,8 +3,8 @@
   "page": {
     "title": "Report a near-miss | Safer SGV",
     "description": "Almost got hit? Drop a pin. Crash data only shows crashes with a police report. No account, no name.",
-    "emergency": "Emergency or someone hurt? Call 911.",
-    "emergency_link": "Call 911",
+    "emergency": "Emergency or someone hurt?",
+    "emergency_link": "Call 911.",
     "h1": "Report a near-miss",
     "sub": "Crash records only have crashes police wrote up. Tell us what they miss.",
     "all_cities": "All cities",

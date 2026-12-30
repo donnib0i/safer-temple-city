@@ -42,7 +42,7 @@
         L.DomUtil.setTransform(this.c, map.getSize().multiplyBy(.8 * -s).add(map.project(this.at, z)).subtract(map._getNewPixelOrigin(at, z)), s); },
       draw() {
         const size = map.getSize(), W = Math.round(size.x * 1.6), H = Math.round(size.y * 1.6), dpr = Math.min(devicePixelRatio || 1, 2), z = this.z = map.getZoom(), g = this.c.getContext('2d');
-        this.at = map.getCenter(); this.c.width = W * dpr; this.c.height = H * dpr; this.c.style.width = W + 'px'; this.c.style.height = H + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        this.at = map.getCenter(); this.c.width = W * dpr; this.c.height = H * dpr; this.c.style.width = W + 'px'; this.c.style.height = H + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0); this.put(this.at, z);
         const o = map.project(this.at, z), ox = o.x - W / 2, oy = o.y - H / 2, xy = (lat, lon) => { const p = map.project([lat, lon], z); return [p.x - ox, p.y - oy]; };
         const path = (a) => { for (let i = 0; i < a.length; i += 2) { const p = xy(a[i + 1], a[i]); i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]); } };
         const lines = (set, col, w, dash) => { g.beginPath(); set.forEach(path); g.setLineDash(dash || []); g.strokeStyle = col; g.lineWidth = w; g.stroke(); g.setLineDash([]); };
@@ -96,6 +96,14 @@
         C = c; layer.draw(); hint(pin ? '' : T.tap_map); lists(); tell(); return true;
       }, () => { if (n === seq) { slug = ''; citySel.value = ''; hint(T.map_failed); } return false; });
     }
+    function edgeCity(lat, lon) {   // the city whose line runs within 60 m of a spot that's outside all of them
+      const k = Math.cos(lat * Math.PI / 180) * 111200; let best = null, bd = 60;
+      Object.keys(V).forEach((s) => V[s].boundary.forEach((b) => { for (let i = 0; i + 3 < b.length; i += 2) {
+        const ax = (b[i] - lon) * k, ay = (b[i + 1] - lat) * 111200, dx = (b[i + 2] - b[i]) * k, dy = (b[i + 3] - b[i + 1]) * 111200;
+        const t = Math.max(0, Math.min(1, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1))), m = Math.hypot(ax + t * dx, ay + t * dy); if (m < bd) { bd = m; best = s; }
+      } }));
+      return best;
+    }
     const cityAt = (lat, lon) => Object.keys(V).find((s) => inside(lat, lon, V[s].boundary));
 
     // ---- the pin ----
@@ -103,12 +111,12 @@
       html: '<svg viewBox="0 0 44 56" aria-hidden="true"><path d="M22 53C22 53 40 33 40 20.500A18 18 0 1 0 4 20.500C4 33 22 53 22 53Z" fill="#ffd28a" stroke="#1a2350" stroke-width="3"/><circle cx="22" cy="20.500" r="7" fill="#1a2350"/></svg>' });
     function near(lat, lon) { return C.corners.map((c) => ({ c, m: metres(lat, lon, c[1], c[2]) })).sort((a, b) => a.m - b.m); }
     function drop(lat, lon) {   // -> did the pin land somewhere we can take
-      let s = cityAt(lat, lon);
-      if (!s && C && near(lat, lon)[0].m <= 40) s = slug;     // far curb of a street that is the city line
+      const home = cityAt(lat, lon), s = home || edgeCity(lat, lon);     // or the far curb of a street that is the city line
       if (!s) { bad(T.errors.outside, lat, lon); return Promise.resolve(false); }
       return openCity(s, true).then((ok) => {
         if (!ok) return false;
         const n = near(lat, lon);
+        if (!home && n[0].m > 40) { bad(T.errors.outside, lat, lon); return false; }
         if (n[0].m > 500) { bad(T.errors['no-street'], lat, lon); return false; }
         pin = { lat, lon }; put(lat, lon); hint(''); spot.className = '';
         const name = n[0].m <= 120 ? n[0].c[0] : fill(T.near, { corner: n[0].c[0] });

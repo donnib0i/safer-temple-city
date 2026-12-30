@@ -1,7 +1,7 @@
 /* /report/ : on top of sgv_city/app.css (same night colours, same fonts) */
 .nm{max-width:1180px;margin:0 auto;padding:0 20px 72px}
 .nm [hidden]{display:none!important}
-.sos{background:#fdf6ea;color:var(--ink);border-radius:14px;padding:4px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 16px;font-size:16px}
+.sos{background:#fdf6ea;color:var(--ink);border-radius:14px;padding:4px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;font-size:16px}
 .sos a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:#a3231d;text-underline-offset:4px}
 .nm h1{font:300 clamp(2rem,7vw,3.4rem)/1.05 var(--serif);letter-spacing:-.025em;margin-top:18px}.nm .sub{color:var(--dim);margin:6px 0 16px;max-width:52ch}
 .shut{border:1px solid #57639f;border-radius:18px;padding:22px;margin-top:12px;max-width:60ch}.shut h2{font-size:1.7rem;margin-bottom:8px}
