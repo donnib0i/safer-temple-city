@@ -1,12 +1,13 @@
 #!/usr/bin/env bash
 # One SGV city: public CHP crash records -> page figures -> map data file. No login, no Mac needed. Run in Git Bash.
-#   bash scripts/sgv_city_data.sh "El Monte" [out-folder, default mockups]
+#   bash scripts/sgv_city_data.sh "El Monte" [out-folder, default outputs/maps (gitignored)]
 # Raw records stay in ../safer-sgv-wt (outside this repo): never commit them. Rerun = uses the cached download.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-CITY="$1"; OUT="${2:-mockups}"; SLUG=$(echo "$CITY" | tr 'A-Z ' 'a-z-'); WT=../safer-sgv-wt
+CITY="$1"; OUT="${2:-outputs/maps}"; SLUG=$(echo "$CITY" | tr 'A-Z ' 'a-z-'); WT=../safer-sgv-wt
 PY=${PY:-$(git rev-parse --path-format=absolute --git-common-dir)/../.venv/Scripts/python.exe}
 export PYTHONUTF8=1
+mkdir -p "$OUT"
 if [ ! -d "$WT/src" ]; then
   mkdir -p "$WT"; git archive origin/safer-sgv | tar -x -C "$WT"
   sed -i 's|safer-sgv-pipeline/1.0 (research; python-requests)|python-requests|' "$WT/src/sources/ccrs_fetch.py"  # generic name in requests
