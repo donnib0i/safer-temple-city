@@ -91,7 +91,7 @@
   },
   "city_page": {
     "h": "Almost got hit here?",
-    "p": "Close calls never make it into crash records. Drop a pin so they count for something.",
+    "p": "Close calls never make it into crash records. Drop a pin to put them on record.",
     "button": "Report a near-miss",
     "layer": "Neighbor reports, not verified",
     "layer_title": "Reported by neighbors, not verified",
