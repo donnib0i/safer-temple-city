@@ -458,10 +458,12 @@ def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[
     for r in roads:
         img[f"commute/{r['slug']}"] = card(f"commute/{r['slug']}", n(r["figures"]["crashes"]), "crashes that hurt someone on", r["title"], f"{r['from']} to {r['to']}, {span}")
     for slug, c in cities.items():
-        img[slug] = card(f"city/{slug}", n(c["figures"]["crashes"]), "crashes that hurt someone on city streets in", c["name"], span)
+        f = c["figures"]            # its own months: Temple City starts a year before the others
+        img[slug] = card(f"city/{slug}", n(f["crashes"]), "crashes that hurt someone on city streets in", c["name"], f"{f['first']} to {f['last']}")
+    chp = [c for c in cities.values() if not c["say"]["tims"]]       # the home total leaves Temple City's source out
     img["schools"] = card("schools", n(len(schools)), "San Gabriel Valley schools:", "Crashes near your school", span)
     img["commute"] = card("commute", n(len(roads)), "San Gabriel Valley roads:", "Crashes on your commute", span)
-    img[""] = card("home", n(sum(c["figures"]["crashes"] for c in cities.values())), "crashes that hurt someone in", "San Gabriel Valley", f"{len(cities)} cities, {span}")
+    img[""] = card("home", n(sum(c["figures"]["crashes"] for c in chp)), "crashes that hurt someone in", "San Gabriel Valley", f"{len(chp)} cities, {span}")
     thin = {f"schools/{s['slug']}" for s in schools if s["thin"]}
     urls, titles = [], {}
     for p in sorted(out.rglob("*.html")):
@@ -492,7 +494,8 @@ def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[
 
 
 def build(out: Path, cities: dict[str, dict]) -> tuple[list[dict], list[dict]]:
-    """cities: what sgv_city_pages.build() returned (their pages are written already)."""
+    """cities: what sgv_city_pages.build() returned (their pages are written already), minus Temple City: these counts leave it out."""
+    assert not any(c["say"]["tims"] for c in cities.values()), "Temple City's source doesn't mix with these counts"
     data = json.loads((DATA / "schools.json").read_text(encoding="utf-8"))
     roads = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "roads").glob("*.json")), key=lambda r: -r["figures"]["crashes"])
     js = P.asset(out, "assets", "local", "js", (SRC / "local.js").read_text(encoding="utf-8"))

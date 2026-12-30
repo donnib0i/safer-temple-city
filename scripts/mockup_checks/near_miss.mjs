@@ -74,7 +74,7 @@ const TC = [34.1062, -118.0601];
   await tab('kind'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await tab('who'); await p.keyboard.press('Space'); await tab('time'); await p.keyboard.press('Space'); await tab('day'); await p.keyboard.press('Space');
   await tab('send'); await p.keyboard.press('Enter'); await p.waitForTimeout(700); const r = rows().at(-1);
   check('keyboard only: saved', await p.locator('#thanks').isVisible() && r.city === 'temple-city' && r.place === 'Las Tunas Dr & Rosemead Blvd' && r.kind === 'signal' && r.who[0] === 'walking', JSON.stringify(r));
-  check('Temple City: says there is no map yet', (await p.textContent('#thanks')).includes("doesn't have a crash map here yet")); check('thanks repeats the city contact for a signal', (await p.textContent('#tell2')).includes('(626) 285-7187')); await p.screenshot({ path: `${out}/desk-thanks-signal.png` });
+  check('Temple City has a map now, so no such note', !(await p.locator('#nomap').isVisible())); check('thanks repeats the city contact for a signal', (await p.textContent('#tell2')).includes('(626) 285-7187')); await p.screenshot({ path: `${out}/desk-thanks-signal.png` });
   await p.click('#again'); await p.waitForTimeout(300); await p.focus('#pinmap'); for (let i = 0; i < 6; i++) await p.keyboard.press('+'); await p.waitForTimeout(400); await p.keyboard.press('Enter'); await p.waitForTimeout(400); check('Enter on the map drops the pin', !!(await state(p)).pin);
   check('no console errors (keyboard)', !errs.length, errs); await c.close();
 }
@@ -94,8 +94,8 @@ const TC = [34.1062, -118.0601];
     check(`${name}: card says neighbors, not verified; months and kinds only`, t.includes('Reported by neighbors, not verified') && t.includes('Nov 2026') && t.includes('Speeding') && !t.includes('Driver turned') && !t.includes('Hidden'), t); check(`${name}: crash count unchanged`, (await p.textContent('#count')) === count);
     if (name === 'desk') await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' })); await p.waitForTimeout(300); await p.screenshot({ path: `${out}/${name}-layer-card.png` }); await p.keyboard.press('Escape'); await p.waitForTimeout(400); check(`${name}: Escape closes the card`, !(await p.locator('.cc-pop').count())); check(`${name}: no console errors (map)`, !errs.length, errs); await c.close();
   }
-  const { c, p, errs } = await open(PHONE, '/temple-city/'); check('Temple City has the button too', await p.locator('#nm-ask a').isVisible() && await wide(p)); await p.screenshot({ path: `${out}/phone-temple-city-button.png` }); // that page already loads Vercel Analytics, which only exists on Vercel
-  const ours = errs.filter((e) => !e.includes('/_vercel/')); check('no console errors (Temple City, but for Vercel Analytics)', ours.length <= 1 && ours.every((e) => e.startsWith('Failed to load')), errs); await c.close();
+  const { c, p, errs } = await open(PHONE, '/temple-city/'); check('Temple City has the button too', await p.locator('#nm-ask a').isVisible() && await wide(p)); await p.screenshot({ path: `${out}/phone-temple-city-button.png` });
+  check('no console errors (Temple City)', !errs.length, errs); await c.close();
 }
 { // storage not set up: no form, no button
   for (const path of ['/report/#el-monte', '/el-monte/', '/temple-city/']) { const c = await b.newContext(PHONE), p = await c.newPage(); await p.route('**/api/near-miss*', (x) => x.fulfill({ json: { open: false, reports: [] } })); await p.goto(base + path); await p.waitForTimeout(1200);

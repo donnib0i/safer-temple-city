@@ -26,9 +26,9 @@ import sgv_city_pages as pages
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site_src" / "sgv_near_miss"
 PLACES = ROOT / "api" / "_near-miss-places.json"
-EXTRA = ROOT / "data" / "near_miss"             # streets for a city with no crash map yet (Temple City)
+EXTRA = ROOT / "data" / "near_miss"             # streets for a city with no crash map yet (none now)
 MAP_PAGE = '<section class="sec toll" id="figures">'   # city page: right after the map
-LIST_PAGE = "<main>"                                    # a city with no map (Temple City): top of the page
+LIST_PAGE = "<main>"                                    # a city with no map yet: top of the page
 GEO = "camera=(), microphone=(), geolocation=(self), payment=(), usb=(), interest-cohort=()"
 
 

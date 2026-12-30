@@ -3,6 +3,8 @@
     build_sgv_site.py calls build(); nothing here is run by hand.
 
 Data in:  data/sgv/<slug>.js  (src/city_map_data.py; same records as the ranked lists)
+          data/sgv/temple-city.js  (src/temple_city_public.py; another source and date range, marked "tims". It gets the
+          same page minus what its published data doesn't have, and is never added to the other cities' totals)
           site_src/sgv_city/schools.json (scripts/sgv_schools.py)
 Every number on a page is printed by n('path.in.the.data'), which leaves a data-n="path" mark in the HTML.
 check_page() then reads the finished HTML back and fails the build if a marked number differs from the data, or if
@@ -49,6 +51,13 @@ def check_data(d: dict) -> None:
     f, rows = d["figures"], d["rows"]
     un = f["crashes"] - f["mapped"]
     assert f["mapped"] == len(rows) and un == f["unmapped"] >= 0, "mapped"
+    for c in d["corners"] + d["corridors"]:
+        assert c["ksi"] <= c["crashes"] <= f["crashes"], c["name"]
+    assert all(not re.search(r"\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\b\d{1,2}, \d{4}", r[4]) for r in rows), "exact date"
+    house = [p for p in d["places"] if public_place(p) != p]
+    assert not house, f"house number shown: {house[:3]} (run src/public_place.py on the data file)"
+    if d.get("tims"):
+        return check_tims(f, rows)
     assert sum(f["by_year"]) == f["crashes"] and len(f["by_year"]) == len(f["years"]), "by_year"
     assert sum(f["by_hour"]) <= f["crashes"], "by_hour"
     assert f["killed"] + f["serious"] == f["ksi"] <= f["hurt"] and f["wb_ksi"] <= f["wb_hurt"] <= f["hurt"], "people"
@@ -60,11 +69,26 @@ def check_data(d: dict) -> None:
         assert v <= f[k] and (k == "killed" or f[k] - v <= un), f"{k}: {v} on the map, {f[k]} on the page, {un} unmapped"
     for i, y in enumerate(f["years"]):
         assert 0 <= f["by_year"][i] - sum(r[9] == y for r in rows) <= un, y
-    for c in d["corners"] + d["corridors"]:
-        assert c["ksi"] <= c["crashes"] <= f["crashes"], c["name"]
-    assert all(not re.search(r"\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\b\d{1,2}, \d{4}", r[4]) for r in rows), "exact date"
-    house = [p for p in d["places"] if public_place(p) != p]
-    assert not house, f"house number shown: {house[:3]} (run src/public_place.py on the data file)"
+
+
+def check_tims(f: dict, rows: list) -> None:
+    """Temple City: everything but the published totals (crashes, killed, serious) is an exact recount of the mapped crashes."""
+    severe = [r for r in rows if r[2] <= 1]
+    on_map = dict(killed_mapped=sum(r[6] for r in rows), fatal_crashes=sum(r[2] == 0 for r in rows), serious_crashes=sum(r[2] == 1 for r in rows),
+                  ksi_crashes=len(severe), wb=sum(bool(r[3] & WALKBIKE) for r in rows), wb_ksi_crashes=sum(bool(r[3] & WALKBIKE) for r in severe),
+                  after=sum(bool(r[3] & AFTER) for r in rows), by_year=[sum(r[9] == y for r in rows) for y in f["years"]], by_hour=by_hour(rows))
+    for k, v in on_map.items():
+        assert f[k] == v, f"{k}: {v} on the map, {f[k]} on the page"
+    assert sum(f["by_year"]) == sum(f["by_hour"]) == f["mapped"], "a crash with no year or hour"
+    assert f["killed_mapped"] <= f["killed"] and f["killed"] + f["serious"] == f["ksi"] >= f["ksi_crashes"], "people"
+    assert "dark" not in f and not any(r[3] & DARK for r in rows), "Temple City has no after-dark record: don't show one"
+
+
+def by_hour(rows: list) -> list[int]:
+    """'Jan 2015 · 4 PM–5 PM' -> hour 16."""
+    h = [re.search(r"· (\d+) ([AP])M", r[4]) for r in rows]
+    h = [int(m[1]) % 12 + 12 * (m[2] == "P") for m in h]
+    return [h.count(i) for i in range(24)]
 
 
 def inside(lat: float, lon: float, rings: list) -> bool:
@@ -145,10 +169,11 @@ def years_text(ys: list[int]) -> str:
 
 def context(d: dict, schools: dict, pages: dict) -> dict:
     """The data file + what's worked out from it. The template and the check both read this."""
-    f = d["figures"]
-    site_city = SITE / "sgv" / d["slug"]
+    f, tims = d["figures"], bool(d.get("tims"))
+    site_city = SITE / ("risk" if tims else f"sgv/{d['slug']}")
+    row = pages[d["slug"]] if not tims else dict(starred=False)     # that table counts Temple City from CHP records, like every other city
     corners = [dict(c, rank=i + 1) for i, c in enumerate(d["corners"][:TOP_CORNERS])]
-    table = pages[d["slug"]].get("crashes")               # the published comparison table, 2017-25
+    table = row.get("crashes")               # the published comparison table, 2017-25
     gap = table is not None and table != sum(n for y, n in zip(f["years"], f["by_year"]) if 2017 <= y <= 2025)
     listed = (site_city / "index.html").read_text(encoding="utf-8")
     for c in corners:
@@ -160,21 +185,28 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
     pct = lambda a, b: round(100 * f[a] / f[b]) if f[b] else 0
     C = dict(d, corners=corners, corridors=sorted((c for c in d["corridors"] if c["crashes"]), key=lambda c: -c["crashes"])[:TOP_STREETS],
              schools=sorted(schools.get(d["slug"], []), key=lambda s: (-s["kids"], s["name"])), view=view(d),
-             busiest=f["by_hour"].index(max(f["by_hour"])), low_years=under_counted(dict(zip(f["years"], f["by_year"])), pages[d["slug"]]["starred"]),
+             busiest=f["by_hour"].index(max(f["by_hour"])), low_years=under_counted(dict(zip(f["years"], f["by_year"])), row["starred"]),
+             school_first=d.get("school_first", f["first"]),
              outside=sum(not inside(r[0], r[1], d["boundary"]) for r in d["rows"]),
-             pct=dict(wb_hurt=pct("wb_hurt", "hurt"), wb_ksi=pct("wb_ksi", "ksi"), dark=pct("dark", "crashes"),
+             pct=dict(wb=pct("wb", "mapped"), wb_ksi=pct("wb_ksi_crashes", "ksi_crashes"), after=pct("after", "mapped")) if tims else
+             dict(wb_hurt=pct("wb_hurt", "hurt"), wb_ksi=pct("wb_ksi", "ksi"), dark=pct("dark", "crashes"),
                       dark_ksi=pct("dark_ksi", "ksi_crashes")))
     C["low"] = years_text(C["low_years"]) if C["low_years"] else ""
-    assert bool(C["low_years"]) >= pages[d["slug"]]["starred"], f"{d['slug']}: the comparison table marks it under-counted, this page doesn't"
+    assert bool(C["low_years"]) >= row["starred"], f"{d['slug']}: the comparison table marks it under-counted, this page doesn't"
     names = [c["name"] for c in C["corridors"]]
     share = sum(any(n in d["places"][r[5]] for n in names) for r in d["rows"]) / len(d["rows"])
     p = C["pct"]
+    streets_h = "A few streets carry most of it" if share > .5 else "These streets stand out"
+    if tims:
+        C["say"] = dict(tims=True, low=bool(C["low"]), report_gap=gap, streets_h=streets_h, dark_h="When crashes happen",
+                        wb_more=f["ksi_crashes"] >= SMALL and p["wb_ksi"] > p["wb"])
+        return C
     C["say"] = dict(
-        low=bool(C["low"]), report_gap=gap,
+        tims=False, low=bool(C["low"]), report_gap=gap,
         wb_more=f["ksi"] >= SMALL and p["wb_ksi"] > p["wb_hurt"],
         dark_pct=f["ksi_crashes"] >= SMALL, dark_more=p["dark_ksi"] > p["dark"],
         # headlines are claims too: only say what this city's numbers show
-        streets_h="A few streets carry most of it" if share > .5 else "These streets stand out",
+        streets_h=streets_h,
         dark_h="Most of the worst crashes happen after dark" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] > 50
         else "After dark, crashes do more harm" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] >= p["dark"] + 5
         else "When crashes happen")
@@ -235,7 +267,7 @@ def small_css(*files: str) -> Markup:
 
 def city_page(out: Path, C: dict, libs: list[str]) -> int:
     f = C["figures"]
-    keep = ("name", "slug", "rows", "who", "places", "boundary", "major", "minor", "freeway", "corners", "corridors", "schools", "view")
+    keep = ("name", "slug", *(["who_label"] if "who_label" in C else []), "rows", "who", "places", "boundary", "major", "minor", "freeway", "corners", "corridors", "schools", "view")
     js = asset(out, "data", C["slug"], "js", "window.CITY=" + json.dumps({k: C[k] for k in keep}, separators=(",", ":"), ensure_ascii=False) + ";\n")
     page = env_for(C).get_template("city.html.j2").render(
         C=C, F=f, S=C["say"], css=small_css("vendor/leaflet.css", "app.css"), top_schools=TOP_SCHOOLS, scripts=[libs[0], js, libs[1]],
@@ -290,18 +322,23 @@ def home_map(cities: dict[str, dict], outlines: dict[str, list]) -> dict:
 
 def home_page(out: Path, cities: dict[str, dict], names: dict[str, str], outlines: dict[str, list]) -> int:
     soon = [names[s] for s in sorted(names) if s not in cities]
-    fig = [c["figures"] for c in cities.values()]
+    apart = {s: c for s, c in cities.items() if c["say"]["tims"]}       # another source, another start: its own line, never in the total
+    assert set(apart) <= {"temple-city"}, "only Temple City comes from another source"
+    fig = [c["figures"] for s, c in cities.items() if s not in apart]
     assert len({(f["first"], f["last"]) for f in fig}) == 1, "cities cover different months: say so per city, not once"
     ctx = dict(total=dict(crashes=sum(f["crashes"] for f in fig), unmapped=sum(f["unmapped"] for f in fig), cities=len(fig),
                           first=fig[0]["first"], last=fig[0]["last"]),
                cities=[dict(name=names[s], slug=s, crashes=cities[s]["figures"]["crashes"], ksi=cities[s]["figures"]["ksi"],
-                            low=cities[s]["say"]["low"]) if s in cities else dict(name=names[s], slug=s) for s in sorted(names)])
+                            low=cities[s]["say"]["low"], first=cities[s]["figures"]["first"], apart=s in apart) if s in cities else dict(name=names[s], slug=s) for s in sorted(names)])
+    if apart:
+        t = apart["temple-city"]["figures"]
+        ctx["temple"] = dict(crashes=t["crashes"], unmapped=t["unmapped"], first=t["first"], last=t["last"])
     H = home_map(cities, outlines)
     H["n_soon"], H["soon"] = len(soon), soon[0] if len(soon) == 1 else ", ".join(soon[:-1]) + " and " + soon[-1] if soon else ""
     js = asset(out, "assets", "home", "js", (SRC / "home.js").read_text(encoding="utf-8"))
     t = ctx["total"]
     page = env_for(ctx).get_template("home.html.j2").render(
-        H=H, cities=ctx["cities"], css=small_css("app.css"), scripts=[js], cell_ft=round(CELL_M * 3.281 / 50) * 50,
+        H=H, cities=ctx["cities"], temple=ctx.get("temple"), css=small_css("app.css"), scripts=[js], cell_ft=round(CELL_M * 3.281 / 50) * 50,
         title="Safer SGV: crash maps for San Gabriel Valley cities",
         description=f"{t['crashes']:,} crashes that hurt someone in {t['cities']} San Gabriel Valley cities, {t['first']} to {t['last']}. "
                     "Pick your city and see its highest-risk corners. Free, no sign-up.")
@@ -311,7 +348,7 @@ def home_page(out: Path, cities: dict[str, dict], names: dict[str, str], outline
 
 
 def temple_city_outline() -> list:
-    """The city line only, from the published Temple City map. Its crash data is another source (TIMS) and stays out."""
+    """The city line only, from the published Temple City map (for maps that leave its crashes out: another source, TIMS)."""
     s = (SITE / "map" / "index.html").read_text(encoding="utf-8")
     g, _ = json.JSONDecoder().raw_decode(s[re.search(r'"boundary": ?', s).end():])
     out = []

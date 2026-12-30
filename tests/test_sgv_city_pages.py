@@ -149,7 +149,9 @@ def test_every_city_file_in_the_repo_adds_up():
     for js in files:
         d = P.load(js)
         P.check_data(d)
-        assert d["slug"] == js.stem and "temple" not in js.stem     # Temple City's data is another source and stays out
+        # Temple City used to be kept out by name: its source isn't the others'. It has a page now, so it must carry the mark
+        # that keeps it out of their totals (test_temple_city.py checks the totals), and no other city may.
+        assert d["slug"] == js.stem and bool(d.get("tims")) == (js.stem == "temple-city")
 
 
 def test_schools_file_matches_the_published_briefs():

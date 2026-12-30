@@ -4,10 +4,9 @@ It lifts the ranked lists, corner reports, school briefs and Temple City's risk 
 to SGV-first paths and rebrands them. Then sgv_city_pages.py adds the crash maps (design A) from data/sgv/<city>.js.
 
     /                  the valley map + pick your city
-    /<city>/           crash map + story for that city     (a city with no data file yet keeps its ranked list here)
-    /<city>/corners/   every ranked corner                 (was safer-temple-city.com/sgv/<city>/)
+    /<city>/           crash map + story for that city, Temple City included (its data is another source: src/temple_city_public.py)
+    /<city>/corners/   every ranked corner                 (was safer-temple-city.com/sgv/<city>/, Temple City's was /risk/)
     /<city>/<corner>/  printable corner reports
-    /temple-city/      Temple City's risk scores + reports (was /risk/)
     /compare/          the city comparison table
     /schools/          every school: past crashes nearby, corners to watch, one page to print
     /commute/          main roads followed across city lines, mile by mile
@@ -55,10 +54,10 @@ def ksi_labels(s: str) -> str:
 def rewrite(s: str, temple_city: bool) -> str:
     s = s.replace('href="/sgv/"', 'href="/"').replace('href="/sgv/', 'href="/')
     s = s.replace('href="/risk/', 'href="/temple-city/')
+    s = s.replace('<a href="/schools/">Schools</a>', '<a href="/schools/">Schools</a><a href="/commute/">Commutes</a>')   # shared nav
     s = ksi_labels(s)
-    # the crash map only exists for Temple City and lives on its own site
-    s = s.replace('<a href="/map/">Crash map</a>',
-                  f'<a href="{TC_SITE}/map/">Crash map</a>' if temple_city else "")
+    # the old crash map lives on Temple City's own site
+    s = s.replace('<a href="/map/">Crash map</a>', "")       # to_corners() adds the link to the city's map here
     s = s.replace('href="/map/', f'href="{TC_SITE}/map/')
     s = s.replace('<a class="sign" href="/">Safer Temple City</a>', f'<a class="sign" href="/">{BRAND}</a>')
     s = s.replace('<a href="/">safer-temple-city.com</a>', f'<a href="/">{BRAND}</a>')
@@ -179,7 +178,8 @@ def main() -> None:
     (OUT / "404.html").write_text(to_corners(landing(hub, "That page isn't here. Pick your city."), mapped), encoding="utf-8")
     names = {s: s.replace("-", " ").title() for s in slugs + ["temple-city"]}
     cities = sgv_city_pages.build(OUT, names)
-    schools, roads = local_pages.build(OUT, cities)         # replaces the copied /schools/ pages, adds /commute/
+    chp = {s: c for s, c in cities.items() if not c["say"]["tims"]}     # school and road counts still leave Temple City's source out
+    schools, roads = local_pages.build(OUT, chp)            # replaces the copied /schools/ pages, adds /commute/
     n += len(cities) + 1 + len(roads) + 1
     near_miss = near_miss_pages.is_on()
     if near_miss:       # after the city pages exist: it adds a button to them. Before finish(), so /report/ gets its canonical link

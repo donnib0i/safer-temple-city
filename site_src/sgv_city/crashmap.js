@@ -105,8 +105,8 @@
               if (len < tw * 0.8) continue;
               var x = (x1 + x2) / 2, y = (y1 + y2) / 2, r = Math.max(tw / 2, 10);
               if (x < mx + r || x > self.W - mx - r || y < my + 12 || y > self.H - my - 12) continue;
-              if (boxes.some(function (b) { return Math.hypot(b[0] - x, b[1] - y) < (b[2] + r) * .82; })) continue;
-              boxes.push([x, y, r]); put++;
+              if (boxes.some(function (b) { return Math.hypot(b[0] - x, b[1] - y) < (b[2] + r) * (b[3] === txt ? 2 : .82); })) continue;
+              boxes.push([x, y, r, txt]); put++;  // the same street's name twice needs more room
               var t = Math.atan2(y2 - y1, x2 - x1); if (t > Math.PI / 2) t -= Math.PI; if (t < -Math.PI / 2) t += Math.PI;
               g.save(); g.translate(x, y); g.rotate(t); 
               g.lineWidth = 3.5; g.lineJoin = 'round'; g.strokeStyle = T.halo; g.strokeText(txt, 0, -8 - T.mw * Math.pow(1.5, z - 13) / 2); g.fillStyle = m.n === hot ? T.hotLabel || T.label : T.label; g.fillText(txt, 0, -8 - T.mw * Math.pow(1.5, z - 13) / 2); g.restore();
@@ -189,7 +189,7 @@
         '<p class="cc-sev"><i style="background:' + T.sev[d.s] + '"></i>' + SEV[d.s] + '</p>' +
         '<h3>' + esc(C.places[r[5]]) + '</h3>' +
         '<dl><div><dt>When</dt><dd>' + esc(r[4].replace(' · ', ', ')) + '</dd></div>' +
-        '<div><dt>Who was involved</dt><dd>' + esc(C.who[r[8]]) + '</dd></div>' +
+        '<div><dt>' + (C.who_label || 'Who was involved') + '</dt><dd>' + esc(C.who[r[8]]) + '</dd></div>' +
         '<div><dt>Outcome</dt><dd>' + hurt.join(', ') + '</dd></div></dl>' +
         (n > 1 ? '<div class="cc-nav"><button type="button" data-d="-1" aria-label="Previous crash at this spot">&#8592;</button><span aria-live="polite">' + (j + 1) + ' of ' + n + ' at this spot</span><button type="button" data-d="1" aria-label="Next crash at this spot">&#8594;</button></div>' : '') +
         '</article>';
