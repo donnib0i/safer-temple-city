@@ -22,6 +22,8 @@ def one(seg: str) -> str:
     seg = re.sub(r"(?:- ?| )[A-Z][a-z]+- Ca \d{5}$", "", seg)               # '... Rosemead- Ca 91770'
     if m := re.fullmatch(r"(\d{3,5}) (.*[A-Za-z].*)", seg):
         seg = f"{block(m[1])} of {m[2]}"
+    elif m := re.fullmatch(r"\d{1,2} ((?:[NSEW] )?[A-Z].*\b(?:Blvd|Ave|St|Dr|Rd|Ct|Pl|Ln|Way|Cir|Ter))", seg):
+        seg = m[1]                                                          # '49 S Rosemead Blvd'
     elif m := re.fullmatch(r"(?:(.*[\w.]) )?(\d{3,5})(?: Block)?", seg):
         seg = f"{m[1]}, {block(m[2])}" if m[1] else block(m[2])
     return re.sub(r"(?<= )(\d{4,5})(?=-)", lambda m: block(m[1]), seg)      # 'Garvey Ave - 10366- Priv Prop'
