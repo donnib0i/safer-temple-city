@@ -10,3 +10,7 @@
    volumes are swapped for rough ones (typical volume per kind of road; small streets at half and at double the guess).
    Reason: a wrong volume would be wrong in both the fit and the check, so it could fake a win.
 6. Under-counted city-years are left out of both sides, and each city is scaled for crashes with no location.
+
+**Locked before the final run (from 2016-2021 only):** the route's model trusts the counted volumes halfway (log scale) between the count
+and the typical volume for that kind of road. Fully trusting them looked best on the main check (30% lower risk than the fastest route)
+but almost vanished with rough volumes (4%), so part of that gain was probably errors in the volumes. Halfway had the best worst case.

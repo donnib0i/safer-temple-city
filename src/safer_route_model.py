@@ -100,12 +100,14 @@ def assign(g: G.Graph) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- places
-def elements(g: G.Graph, scale_small: float = 1.0, typical_only: bool = False) -> pd.DataFrame:
-    """Every junction and street segment with what it IS (no crash history) and its daily vehicles."""
+def elements(g: G.Graph, scale_small: float = 1.0, typical_only: bool = False, trust: float = 1.0) -> pd.DataFrame:
+    """Every junction and street segment with what it IS (no crash history) and its daily vehicles.
+    trust: 1 = the counted volume as it is, 0 = the typical one for that kind of road, .5 = halfway (on a log scale)."""
     s = g.seg[g.seg["drive"] & ~g.seg["inside"]]
     v = "vol_typ" if typical_only else "vol"
     small = ["residential", "unclassified", "living_street"]
-    sv = s[v] * np.where(s["cls"].isin(small) & ((s["vol_src"] == "typical") | typical_only), scale_small, 1.0)
+    base = s[v] if typical_only else s["vol"] ** trust * s["vol_typ"] ** (1 - trust)
+    sv = base * np.where(s["cls"].isin(small) & ((s["vol_src"] == "typical") | typical_only), scale_small, 1.0)
     mid = np.array([LineString(g.geom[i]).interpolate(.5, normalized=True).coords[0] for i in s.index])
     S = pd.DataFrame(dict(el=[f"S{i}" for i in s.index], kind="S", x=mid[:, 0], y=mid[:, 1], vol=sv.to_numpy(), ft=s["ft"].to_numpy(),
                           rank=s["cls"].map({c: 7 - i for i, c in enumerate(G.STREETS)}).to_numpy(), lanes=s["lanes"].to_numpy(),

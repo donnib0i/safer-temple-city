@@ -172,6 +172,12 @@ def boot(H: dict, pairs: list[tuple[str, str]], rng, n: int = N_BOOT) -> dict:
 
 VOLUMES = {"counted volumes (main check)": {}, "typical volume per kind of road": dict(typical_only=True),
            "small streets at half": dict(scale_small=.5), "small streets at double": dict(scale_small=2.0)}
+# How far the route's own model trusts the counted volumes (1 = fully). The inner run tries all and picks the one whose WORST
+# result over the yardsticks above is best; the final run uses only that one.
+FORMS = {"lower-crash route": 1.0, "volumes trusted 3/4": .75, "volumes trusted half": .5, "volumes trusted 1/4": .25, "typical volumes only": 0.0}
+CHOSEN = 0.5          # inner run, Dec 30 2026: worst case -9.8% at .5, -9.6% at .75, -5.2% at 1, -4.6% at .25, -2.0% at 0
+RAW = "plain count of past crashes on the route (no volumes)"           # for information, not part of the pass rule
+HALF = "volumes halfway between counted and typical"
 BASE = ("avoid big roads", "fewest left turns", "stay on big roads")
 
 
@@ -182,9 +188,14 @@ def main(mode: str) -> None:
     share = D.C.attrs["share"]
     E = M.elements(D.g)
     yr_fit, yr_chk = M.exposure_years(share, fitw), M.exposure_years(share, chk)
-    rates = M.fit_rates(E, M.counts(D.C, E, fitw), yr_fit)
-    risk = {"lower-crash route": arc_values(D, E, pd.Series(M.per_trip(rates["eb"], E["vol"]), index=E.index)),
-            "road type only (no crash history)": arc_values(D, E, pd.Series(M.per_trip(rates["spf"], E["vol"]), index=E.index))}
+    risk = {}
+    for name, trust in (FORMS if mode == "inner" else {"lower-crash route": CHOSEN}).items():
+        V = M.elements(D.g, trust=trust)
+        r = M.fit_rates(V, M.counts(D.C, V, fitw), yr_fit)
+        risk[name] = arc_values(D, V, pd.Series(M.per_trip(r["eb"], V["vol"]), index=V.index))
+        if name == "lower-crash route":
+            rates = r
+            risk["road type only (no crash history)"] = arc_values(D, V, pd.Series(M.per_trip(r["spf"], V["vol"]), index=V.index))
     keep = inside_cities(D, E)
     O, T_, S = sample_trips(D, E, keep, rng, N_TRIPS, 2.5, .7, 10)
     T = Trips(D, E, keep, O, T_)
@@ -198,7 +209,8 @@ def main(mode: str) -> None:
     n_chk = M.counts(D.C, E, chk)
     yrs = E["city"].map(yr_chk).fillna(0).to_numpy(float)
     cell = pd.factorize(pd.Series(list(zip((E["x"] // CELL_FT).astype(int), (E["y"] // CELL_FT).astype(int)))))[0]
-    home = E["city"].reindex([f"S{D.arcs['seg'].iat[p[0]]}" for p in T.fast]).to_numpy(object)
+    where = E["city"].to_dict()          # a trip belongs to the city of its first street piece that isn't inside a junction
+    home = np.array([next((where[k] for k in (f"S{D.arcs['seg'].iat[x]}" for x in p) if k in where), "outside") for p in T.fast])
     tc = arc_values(D, E, (E["city"] == "temple-city").astype(float)) > 0
     no_tc = np.array([not any(tc[x] for p in P.values() for x in p[t]) for t in range(len(T.fast))])
     out = dict(mode=mode, fit=fitw, check=chk, trips=len(T.fast), median_minutes=float(np.median(fs) / 60), model=rates.attrs["info"], methods={}, checks={}, frontier={}, cities=[])
@@ -206,14 +218,15 @@ def main(mode: str) -> None:
         s = T.seconds(p)
         out["methods"][k] = dict(minutes_added=float((s - fs).mean() / 60), minutes_added_changed=float((s - fs)[[a != b for a, b in zip(p, T.fast)]].mean() / 60) if k != "fastest" else 0,
                                  changed=float(np.mean([a != b for a, b in zip(p, T.fast)])), lefts=float(T.lefts(p).mean()), minutes=float(s.mean() / 60))
-    pairs = [(k, "fastest") for k in P if k != "fastest"] + [("lower-crash route", b) for b in P if b not in ("fastest", "lower-crash route")]
-    for name, kw in VOLUMES.items():
-        V = E["vol"] if not kw else M.elements(D.g, **kw)["vol"].reindex(E["el"])
+    forms = [k for k in risk if k not in ("lower-crash route", "road type only (no crash history)")]
+    pairs = [(f, b) for f in forms for b in BASE] + [(k, "fastest") for k in P if k != "fastest"] + [("lower-crash route", b) for b in P if b not in ("fastest", "lower-crash route", *forms)]
+    for name, kw in {**VOLUMES, HALF: dict(trust=.5), RAW: None}.items():
+        V = pd.Series(1e6 / 365, index=E.index) if kw is None else E["vol"] if not kw else M.elements(D.g, **kw)["vol"].reindex(E["el"])
         real = pd.Series(np.where(yrs > 0, M.per_trip(n_chk / np.maximum(yrs, 1e-9), V), 0), index=E.index)
         H = {k: cell_matrix(p, D, E, real, cell, cell.max() + 1) for k, p in P.items()}
         res = dict(mean={k: float(h.sum() / h.shape[0]) for k, h in H.items()}, pairs=boot(H, pairs, np.random.default_rng(SEED)))
         out["checks"][name] = res
-        if not kw:
+        if kw == {}:
             out["checks"]["without trips through Temple City (other source)"] = dict(trips=int(no_tc.sum()), pairs=boot({k: h[no_tc] for k, h in H.items()}, pairs, np.random.default_rng(SEED)))
             rv = arc_values(D, E, real)
             for k, ps in cand.items():
@@ -226,8 +239,9 @@ def main(mode: str) -> None:
                 out["cities"].append(dict(city=c, trips=int(m.sum()), **b, better=float((s_[m] < f_[m]).mean()), worse=float((s_[m] > f_[m]).mean()),
                                           best_base=float(min(v[m].sum() for v in b_.values()) / f_[m].sum() - 1)))
             out["per_trip"] = dict(better=float((s_ < f_).mean()), same=float((s_ == f_).mean()), worse=float((s_ > f_).mean()))
-        # the fairest number: refit the route on nothing, only the yardstick changes
-    # pedestrian crashes only and severe crashes only, same routes, main volumes
+    if mode == "inner":
+        out["choice"] = {f: max(max(out["checks"][v]["pairs"][f"{f} vs {b}"]["change"] for b in BASE) for v in VOLUMES) for f in FORMS}
+        print("worst result against the best baseline, over the volume checks:", {k: f"{v:+.1%}" for k, v in out["choice"].items()})
     M.ROOT.joinpath("outputs").mkdir(exist_ok=True)
     (M.ROOT / "outputs" / f"safer_route_{mode}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     report(out)
