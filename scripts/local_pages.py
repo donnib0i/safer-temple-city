@@ -279,7 +279,7 @@ def school_pages(out: Path, data: dict, cities: dict[str, dict], roads: list[dic
             s=s, css=css, scripts=[js], map=Markup(school_map(s, st, np.vstack([pts, tc]))),
             qr=Markup(segno.make(s["url"], error="m").svg_inline(scale=3, border=2, dark="#000", light="#fff")),
             title=f"Crashes near {s['name']}, {s['city_name']} | Safer SGV",
-            description=f"{h['n']:,} {'crash' if h['n'] == 1 else 'crashes'} that hurt someone within half a mile of {s['name']} in {s['city_name']}, {s['first']} to {s['last']}. "
+            description=f"{h['n']:,} {'crash' if h['n'] == 1 else 'crashes'} that hurt someone within half a mile of {s['name']} in {s['city_name']}, {s['first']} to {s['last']}{', from partial records' if s['cover'] < 0.9 else ''}. "
                         "See the corners to watch and when crashes happened, on one page you can print.")
         total += checked(page, s, s["slug"])
         write(out, f"schools/{s['slug']}", page)
@@ -335,6 +335,8 @@ def road_context(r: dict, cities: dict[str, dict], out: Path) -> dict:
             if p["area"] != prev:
                 lines.append(p["area"])
                 prev = p["area"]
+        # a road weaving along a border names each city once, unless there's a stretch without records in between
+        lines = [a for j, a in enumerate(lines) if a not in lines[j + 1:] or any(b not in cities for b in lines[j + 1:len(lines) - lines[::-1].index(a)])]
         off = sum(p["b"] - p["a"] for p in m["parts"] if p["area"] not in cities)
         stops = ", ".join(f"var(--{'on' if p['area'] in cities else 'off'}) {100 * p['a']:.0f}% {100 * p['b']:.0f}%" for p in m["parts"])
         strip.append(dict(mile=i, i=i - 1, crashes=m["crashes"], ksi=m["ksi"], w=round(100 * m["crashes"] / top, 1), long=m["long"], stops=stops, off=off,
@@ -451,7 +453,8 @@ def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[
     span = f"{schools[0]['first']} to {schools[0]['last']}"
     for s in schools:
         h = s["h"]["n"]
-        img[f"schools/{s['slug']}"] = card(f"schools/{s['slug']}", n(h), f"{'crash' if h == 1 else 'crashes'} that hurt someone within half a mile of", s["name"], f"{s['city_name']}, {span}")
+        img[f"schools/{s['slug']}"] = card(f"schools/{s['slug']}", n(h), f"{'crash' if h == 1 else 'crashes'} that hurt someone within half a mile of", s["name"],
+                                       f"{s['city_name']}, {span}{', partial records' if s['cover'] < 0.9 else ''}")
     for r in roads:
         img[f"commute/{r['slug']}"] = card(f"commute/{r['slug']}", n(r["figures"]["crashes"]), "crashes that hurt someone on", r["title"], f"{r['from']} to {r['to']}, {span}")
     for slug, c in cities.items():

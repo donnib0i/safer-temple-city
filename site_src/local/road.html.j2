@@ -5,7 +5,7 @@
 {{ parts.head([('/commute/', 'All roads'), ('/', 'All cities')]) }}
 <main class="road">
 <section class="hero"><div class="t">
-  <h1>Crashes along {{ name(r.title) }}</h1>
+  <h1>Crashes along {% for p in r.title.split(' / ') %}<span style="white-space:nowrap">{{ name(p) }}{{ '' if loop.last else ' /' }}</span>{{ '' if loop.last else ' ' }}{% endfor %}</h1>
   <p class="sub">{{ n('figures.crashes', 'b') }} crashes hurt someone on the {{ n('have') }} miles we have records for, {{ n('first') }} to {{ n('last') }}. {{ r.reach[0] }} to {{ r.reach[1] }}, {{ r.start }} to {{ r.end }}.</p>
   <div class="chips" role="group" aria-label="Show"><button type="button" data-view="all" aria-pressed="true">All</button><button type="button" data-view="am" aria-pressed="false">Morning commute</button><button type="button" data-view="pm" aria-pressed="false">Evening commute</button><button type="button" data-view="walkbike" aria-pressed="false">Walking or biking</button><button type="button" data-view="dark" aria-pressed="false">After dark</button></div>
   <p id="count" aria-live="polite">{{ n('figures.crashes', 'b') }} crashes on the map</p>

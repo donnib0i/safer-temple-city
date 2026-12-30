@@ -21,7 +21,7 @@
   all('[data-print]').forEach(function (b) { b.hidden = false; b.addEventListener('click', function () { print(); }); });
 
   // road list: hover or focus a name to light its road on the map
-  all('.slist [data-road]').forEach(function (a) {
+  all('.picks [data-road]').forEach(function (a) {
     var line = document.querySelector('.rr [data-road="' + a.dataset.road + '"]'), on = function (v) { return function () { line.classList.toggle('lit', v); }; };
     ['mouseenter', 'focus'].forEach(function (e) { a.addEventListener(e, on(true)); }); ['mouseleave', 'blur'].forEach(function (e) { a.addEventListener(e, on(false)); });
   });
@@ -29,7 +29,7 @@
   var q = document.getElementById('sq'); if (!q) return;
   var sel = document.getElementById('sc'), note = document.getElementById('sn'), none = document.getElementById('none'), start = note.innerHTML;
   var norm = function (s) { return s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 ]/g, ''); };
-  var groups = all('.slist .city').map(function (g) { return { el: g, slug: g.dataset.city, items: Array.prototype.map.call(g.querySelectorAll('li'), function (li) { return { el: li, n: norm(li.dataset.name) }; }) }; });
+  var groups = all('.picks .town').map(function (g) { return { el: g, slug: g.dataset.city, items: Array.prototype.map.call(g.querySelectorAll('li'), function (li) { return { el: li, n: norm(li.dataset.name) }; }) }; });
   function filter() {
     var words = norm(q.value).split(' ').filter(Boolean), city = sel.value, total = 0;
     groups.forEach(function (g) {
@@ -41,7 +41,7 @@
   }
   function fromLink() { var c = location.hash.slice(1); if (groups.some(function (g) { return g.slug === c; })) { sel.value = c; filter(); scrollTo(0, 0); } }
   document.getElementById('sf').hidden = false;
-  document.getElementById('sf').addEventListener('submit', function (e) { e.preventDefault(); var a = document.querySelector('.city:not([hidden]) li:not([hidden]) a'); if (q.value && a && /^1 /.test(note.textContent)) location.href = a.href; else document.getElementById('list').scrollIntoView(); });
+  document.getElementById('sf').addEventListener('submit', function (e) { e.preventDefault(); var a = document.querySelector('.town:not([hidden]) li:not([hidden]) a'); if (q.value && a && /^1 /.test(note.textContent)) location.href = a.href; else document.getElementById('all').scrollIntoView(); });
   q.addEventListener('input', filter); sel.addEventListener('change', function () { history.replaceState(null, '', sel.value ? '#' + sel.value : location.pathname); filter(); });
   addEventListener('hashchange', fromLink); fromLink();
 })();

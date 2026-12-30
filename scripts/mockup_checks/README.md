@@ -7,3 +7,4 @@ Browser checks for `mockups/` (uses the Edge already on the PC). Run from the re
 The built Safer SGV site (after `scripts/build_sgv_site.py`, with `scripts/serve.py 8123 site-sgv` running):
 
     node scripts/mockup_checks/site.mjs http://127.0.0.1:8123 outputs/shots home el-monte pasadena   # checks + phone/desktop screenshots
+    node scripts/mockup_checks/local.mjs http://127.0.0.1:8123 outputs/shots schools commute schools/willard-f-payne-elementary commute/valley-blvd   # school + road pages, print = one page

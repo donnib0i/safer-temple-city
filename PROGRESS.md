@@ -5,7 +5,30 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## Safer SGV design A (branch `sgv-design-a`, Dec 29 2026, PC) - START HERE
+## School + commute pages (branch `sgv-local-pages`, Dec 29 2026, PC) - START HERE
+`/schools/<school>/` (326) and `/commute/<road>/` (15), built on design A. Nothing deployed, nothing merged, `site/` untouched.
+
+- Counts: `python -X utf8 src/local_pages_data.py` (PC only, needs the raw city data, about 3 minutes) -> `data/local/`
+- Pages: `python -X utf8 scripts/build_sgv_site.py`, then `python scripts/serve.py 8137 site-sgv`
+- Domain for links, share images and the sitemap: one line, `config/sgv_site.toml`. Which roads get a page: `config/roads.toml`.
+
+### Done
+- [x] School pages: map, corners to watch, crashes at arriving/leaving hours, parent checklist, one-page print with a code.
+- [x] Road pages: whole road, mile by mile with city lines, commute hours, corners in driving order. Rule: at least 5 miles and
+      2 cities, then the 15 with the most crashes. Freeways aren't in this data and every road page says so.
+- [x] Share image per page, canonical links, sitemap.xml, robots.txt. 6 thin school pages are kept out of Google.
+- [x] The build recounts the figures from the city map rows and fails if a page and the data disagree. Tests: `test_corridors.py`,
+      `test_local_pages.py`.
+
+### Next
+1. Dante looks at Valley Blvd and one school page on a phone, then decides on merge + deploy.
+2. Set the final domain in `config/sgv_site.toml` before deploy.
+### Blockers / Dante decides
+- Irwindale Arrow Hwy & Live Oak is left out of every "corner to watch" list (`UNSURE_CORNERS`) until he picks how to count it.
+- Temple City stretches of Baldwin, Las Tunas and Santa Anita say "not included yet" (different source, TIMS).
+- 21 schools near Temple City keep the published counts that add both sources; no 1/4 mile arrival split for those.
+
+## Safer SGV design A (branch `sgv-design-a`, Dec 29 2026, PC)
 Dante picked mockup A. It's now a generated site: `/` = valley map + pick your city, `/<city>/` = design A for that city.
 Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is untouched.
 

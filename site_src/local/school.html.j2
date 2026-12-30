@@ -28,8 +28,8 @@
 </section>
 <section class="sec bell"><div class="w g"><div><h2>Getting there and going home</h2><div class="scroll">{{ table() }}</div>
   <p class="how">Every line counts crashes, not people. Weekdays include summer and holidays, because the records don't say which days had school.</p></div>
-  <div><h3>Weekday crashes by hour, within half a mile</h3><div class="hrs" role="img" aria-label="Weekday crashes by hour from 6 AM to 9 PM: {% for v in s.hours %}{{ hour(loop.index0 + 6) }} {{ v }}{{ '' if loop.last else ', ' }}{% endfor %}.">{% for v in s.hours %}<i class="{{ 'go' if loop.index0 in (1, 2) else 'home' if 8 <= loop.index0 < 12 else '' }}" style="--h:{{ (100 * v / s.top_hour) | round(1) }}%"></i>{% endfor %}</div><div class="ax" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>9 PM</span></div>
-  <p class="lg"><span><i class="go"></i>7 to 9 AM</span><span><i class="home"></i>2 to 6 PM</span></p></div></div></section>
+  <div><h3>Weekday crashes by hour, within half a mile</h3>{% if s.hours | sum >= 20 %}<div class="hrs" role="img" aria-label="Weekday crashes by hour from 6 AM to 9 PM: {% for v in s.hours %}{{ hour(loop.index0 + 6) }} {{ v }}{{ '' if loop.last else ', ' }}{% endfor %}.">{% for v in s.hours %}<i class="{{ 'go' if loop.index0 in (1, 2) else 'home' if 8 <= loop.index0 < 12 else '' }}" style="--h:{{ (100 * v / s.top_hour) | round(1) }}%"></i>{% endfor %}</div><div class="ax" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>9 PM</span></div>
+  <p class="lg"><span><i class="go"></i>7 to 9 AM</span><span><i class="home"></i>2 to 6 PM</span></p>{% else %}<p class="how">Too few weekday crashes here to show a pattern by hour.</p>{% endif %}</div></div></section>
 <section class="sec morning"><div class="w g"><div><h2>Before the next school day</h2><ul class="check">
   <li>Walk the route with your kid once, at the time they'll really walk it.</li>
   {% if s.corners %}<li>Stop at {{ 'the corner' if s.corners | length == 1 else 'each corner' }} above and agree on how to cross there.</li>{% else %}<li>Pick the crossings together and agree on how to use them.</li>{% endif %}

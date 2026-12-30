@@ -57,8 +57,8 @@ def card(number: str, what: str, place: str, foot: str) -> bytes:
     d = ImageDraw.Draw(im)
     d.ellipse((PAD, 74, PAD + 16, 90), fill="#ffb35c")
     d.text((PAD + 32, 82), "Safer SGV", font=font("literata", 34, 500), fill=MOON, anchor="lm")
-    d.text((PAD - 8, 238), number, font=font("literata", 190, 400), fill=LAMP, anchor="lm")
-    y = 362
+    d.text((PAD - 8, 226), number, font=font("literata", 190, 400), fill=LAMP, anchor="lm")
+    y = 370
     d.text((PAD, y), what, font=font("albert", 36, 400), fill=DIM, anchor="lm")
     for size in (66, 58, 50, 42, 36):       # the longest school name still fits on two lines
         f = font("literata", size, 400)
