@@ -22,7 +22,8 @@ from statistics import median
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
+from public_place import public_place
 from sgv_city_check import low_years, page_rows
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -62,6 +63,8 @@ def check_data(d: dict) -> None:
     for c in d["corners"] + d["corridors"]:
         assert c["ksi"] <= c["crashes"] <= f["crashes"], c["name"]
     assert all(not re.search(r"\d{1,2}[/-]\d{1,2}[/-]\d{2,4}|\b\d{1,2}, \d{4}", r[4]) for r in rows), "exact date"
+    house = [p for p in d["places"] if public_place(p) != p]
+    assert not house, f"house number shown: {house[:3]} (run src/public_place.py on the data file)"
 
 
 def inside(lat: float, lon: float, rings: list) -> bool:
@@ -136,7 +139,7 @@ def years_text(ys: list[int]) -> str:
             runs[-1].append(y)
         else:
             runs.append([y])
-    t = [str(r[0]) if len(r) == 1 else f"{r[0]} and {r[1]}" if len(r) == 2 and len(runs) == 1 else f"{r[0]} to {r[-1]}" for r in runs]
+    t = [x for r in runs for x in ([f"{r[0]} to {r[-1]}"] if len(r) > 2 else map(str, r))]
     return t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]
 
 
@@ -145,7 +148,8 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
     f = d["figures"]
     site_city = SITE / "sgv" / d["slug"]
     corners = [dict(c, rank=i + 1) for i, c in enumerate(d["corners"][:TOP_CORNERS])]
-    gap = False
+    table = pages[d["slug"]].get("crashes")               # the published comparison table, 2017-25
+    gap = table is not None and table != sum(n for y, n in zip(f["years"], f["by_year"]) if 2017 <= y <= 2025)
     listed = (site_city / "index.html").read_text(encoding="utf-8")
     for c in corners:
         at = locate(c["name"], d)

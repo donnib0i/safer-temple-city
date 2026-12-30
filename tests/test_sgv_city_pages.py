@@ -92,6 +92,19 @@ def test_build_fails_on_an_exact_date():
         P.check_data(d)
 
 
+@pytest.mark.parametrize("report,shown", [
+    ("1505 Dove Ct, 50 ft N of Villa Highlands Dr", "1500 block of Dove Ct, 50 ft N of Villa Highlands Dr"),
+    ("Virginia Rd & Virginia Rd 1115", "Virginia Rd, 1100 block"),
+    ("8640 Rush St Rosemead- Ca 91770, 35 ft S of Rush St", "8600 block of Rush St, 35 ft S of Rush St"),
+    ("3818 Peck Rd & Not Stated", "3800 block of Peck Rd"),
+    ("Rte 66 & Rte 66 422", "Rte 66, 400 block"),
+    ("Peck Rd & Valley Blvd", "Peck Rd & Valley Blvd"), ("Lone Hill Ave, 100 ft N of Rt 210", "Lone Hill Ave, 100 ft N of Rt 210"),
+    ("Avenue 64 & La Loma Rd", "Avenue 64 & La Loma Rd"), ("Ramona Blvd & 710 S On Ramp", "Ramona Blvd & 710 S On Ramp"),
+])
+def test_no_house_numbers(report, shown):
+    assert P.public_place(report) == shown and P.public_place(shown) == shown      # cleaning twice changes nothing
+
+
 def test_corner_is_placed_where_its_reports_are():
     d = city()
     assert P.locate("Oak St & Elm St", d) == (34.0, -118.0)
@@ -110,6 +123,7 @@ def test_under_counted_years():
     small = {y: 12 for y in range(2016, 2027)} | {2024: 8}
     assert P.under_counted(small, False) == [] and P.under_counted(small, True) == [2024]
     assert P.years_text([2016]) == "2016" and P.years_text([2023, 2024]) == "2023 and 2024"
+    assert P.years_text([2019, 2022, 2023]) == "2019, 2022 and 2023"
     assert P.years_text([2016, 2017, 2018, 2023]) == "2016 to 2018 and 2023"
 
 

@@ -328,7 +328,7 @@
   page(window.CITY, { dur: 2600, r: [5.4, 4, 2.5, 1.8], sev: ['#ffffff', '#ff8a4c', '#ffd28a', '#93a2ea'], off: '#3a457f', ring: '#1a2350', sel: '#fff', corner: '#ffd28a', school: '#7fe3c4',
     outside: '#1a2350', land: '#212b61', fade: '#1a2350b3', minor: '#2f3a78', free: '#2b356e', major: '#4a5699', mw: 2.6, edge: '#7d89cc', edgeW: 1.4, edgeDash: [2, 6],
     hot: '#ffd28a', hotCase: '#ffd28a33', hotLabel: '#ffe9c4', label: '#c3cbf2', halo: '#1a2350', font: '500 $ "Albert Sans",sans-serif',
-    pad: function () { return innerWidth < 900 || document.body.classList.contains('full') ? [26, 22, 74, 22] : [50, 60, 70, 60]; },
+    pad: function () { return innerWidth < 900 || document.body.classList.contains('full') ? [84, 22, 78, 22] : [50, 60, 70, 60]; },
     under: function (g, ds, at, p, W, H, rad) {
       g.globalCompositeOperation = 'lighter';
       ds.forEach(function (d) { if (!d.on || d.s > 2) return; var e = Math.max(0, Math.min(1, (p * 1.18 - d.t) / .18)); if (!e) return; var q = at(d), r = Math.round(rad(d.s) * (d.s === 2 ? 3.4 : 5)); if (q[0] < -r || q[1] < -r || q[0] > W + r || q[1] > H + r) return; g.globalAlpha = e * (d.s === 2 ? .5 : 1); g.drawImage(glow(['#ffffff', '#ff8a4c', '#ffd28a'][d.s], r), q[0] - r, q[1] - r); });

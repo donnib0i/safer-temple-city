@@ -5,7 +5,39 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## Last session: 2026-12-29 (PC) - START HERE
+## Safer SGV design A (branch `sgv-design-a`, Dec 29 2026, PC) - START HERE
+Dante picked mockup A. It's now a generated site: `/` = valley map + pick your city, `/<city>/` = design A for that city.
+Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is untouched.
+
+- Build all of it: `../safer-temple-city/.venv/Scripts/python.exe -X utf8 scripts/build_sgv_site.py` (about a minute)
+- Look at it: `../safer-temple-city/.venv/Scripts/python.exe scripts/serve.py 8123 site-sgv` -> http://127.0.0.1:8123
+- Add or refresh a city: `bash scripts/sgv_city_data.sh "Pasadena" data/sgv`, then `scripts/sgv_city_check.py data/sgv`, then build.
+- Browser checks: `scripts/mockup_checks/site.mjs` (see the README there).
+
+### Done
+- [x] `scripts/sgv_city_pages.py` + `site_src/sgv_city/`: one template, one data file per city (`data/sgv/<slug>.js`).
+      The build recounts the figures from the crash rows, reads every number back out of the finished HTML, and fails on a
+      mismatch or on a number that was typed in. Headlines change with the data ("most of the worst crashes happen after
+      dark" only shows where that's over half).
+- [x] Added to the mockup: numbered top-ranked corners, heat map, schools (326 of 326 placed, CDE points), legend, layers panel,
+      corner + school cards with report links, own fonts, text in the HTML, under-counted-years note.
+- [x] Ranked lists moved from `/<city>/` to `/<city>/corners/`; the comparison table is at `/compare/`. Corner reports, /schools/,
+      short links and old /sgv/ + /risk/ links still work.
+CITIES
+
+### Next
+1. Dante looks at it on his phone, then says go for the deploy (steps are in the Dec 28 entry).
+2. Feedback form: left out on purpose, Safer SGV has no storage yet.
+3. Share cards (og:image) per city, and Spanish + Chinese versions.
+4. Web Analytics is off on the safer-sgv Vercel project (its script is a 404 there). Turn it on, then add the script tag to `_base.html.j2`.
+
+### Blockers / caveats
+- Temple City says "Map coming": its data is TIMS and only on the Mac.
+- El Monte has 1 crash more than the published table (3,253 vs 3,252 for 2017-25): filed after the table was made.
+- The printable reports are from the Dec 23 build, so a count there can be a crash or two off the map. The page says so where it applies.
+- Arcadia, Baldwin Park, Irwindale and Sierra Madre are missing a location on 16 to 26% of crashes. The pages say how many.
+
+## Last session: 2026-12-29 (PC)
 Branch `vk/7a74-safer-sgv-deploy` (not merged). Nothing live changed since Safer SGV went up at safer-sgv.vercel.app.
 Next: **open `mockups/index.html`, pick A, B or C** (Claude's pick: A, backup B). Tell Claude the letter, then it does:
 1. Finish El Monte in that direction: schools, heat map, risk circles, legend, feedback form, self-hosted fonts, page text in the HTML.

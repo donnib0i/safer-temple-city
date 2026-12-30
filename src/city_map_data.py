@@ -21,6 +21,7 @@ import audience
 import build_map as bm
 import risk_model as rm
 import risk_report as rr
+from public_place import clean
 
 ROOT = Path(__file__).resolve().parents[1]
 MAJOR = {"primary", "secondary", "tertiary"}
@@ -114,7 +115,7 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--report", help="that city's index.html from risk_report.py: corners + corridors are read from it")
     a = ap.parse_args()
-    d = build(a.city)
+    d = clean(build(a.city))        # no house numbers
     if a.report:
         import html
         import re
