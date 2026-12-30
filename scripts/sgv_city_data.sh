@@ -11,9 +11,8 @@ if [ ! -d "$WT/src" ]; then
   mkdir -p "$WT"; git archive origin/safer-sgv | tar -x -C "$WT"
   sed -i 's|safer-sgv-pipeline/1.0 (research; python-requests)|python-requests|' "$WT/src/sources/ccrs_fetch.py"  # generic name in requests
 fi
-( cd "$WT"; pids=()
-  for r in 2016-2017 2018-2019 2020-2021 2022-2023 2024-2026; do "$PY" src/sources/ccrs_fetch.py --city "$CITY" --years $r & pids+=($!); done
-  for p in "${pids[@]}"; do wait "$p"; done          # stops here if any batch failed
+( cd "$WT"  # two downloads at a time: polite to data.ca.gov, light on RAM. Stops here if any batch failed
+  printf '%s\n' 2016-2017 2018-2019 2020-2021 2022-2023 2024-2026 | xargs -P 2 -I{} "$PY" src/sources/ccrs_fetch.py --city "$CITY" --years {}
   for s in intersections sources/ccrs load_data validate match city_stats; do echo "== $s"; "$PY" src/$s.py --city "$CITY" > "$SLUG.log" 2>&1 || { tail -20 "$SLUG.log"; exit 1; }; done )
 "$PY" src/risk_report.py --city "$SLUG" > /dev/null
 "$PY" src/city_map_data.py --city "$SLUG" --out "$OUT/$SLUG.js" --report "outputs/reports/$SLUG/index.html"
