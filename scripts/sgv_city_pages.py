@@ -154,7 +154,7 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
         m = re.search(rf'/{re.escape(c["slug"] or "?")}/">.*?</td><td class="n">[^<]*</td><td class="n hide-s">([\d,]+)<', listed)
         gap |= bool(m) and int(m[1].replace(",", "")) != c["crashes"]
     pct = lambda a, b: round(100 * f[a] / f[b]) if f[b] else 0
-    C = dict(d, corners=corners, corridors=[c for c in d["corridors"] if c["crashes"]][:TOP_STREETS],
+    C = dict(d, corners=corners, corridors=sorted((c for c in d["corridors"] if c["crashes"]), key=lambda c: -c["crashes"])[:TOP_STREETS],
              schools=sorted(schools.get(d["slug"], []), key=lambda s: (-s["kids"], s["name"])), view=view(d),
              busiest=f["by_hour"].index(max(f["by_hour"])), low_years=under_counted(dict(zip(f["years"], f["by_year"])), pages[d["slug"]]["starred"]),
              outside=sum(not inside(r[0], r[1], d["boundary"]) for r in d["rows"]),

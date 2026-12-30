@@ -30,7 +30,7 @@ def city(n=60, fatal=1, unmapped=2):
                 boundary=[[-118.01, 33.99, -117.99, 33.99, -117.99, 34.01, -118.01, 34.01]], major=[], minor=[], freeway=[],
                 corners=[dict(name="Oak St & Elm St", slug="oak-st-and-elm-st", score=100, crashes=48, ksi=1, wb=12),
                          dict(name="Fir St & Ash St", slug=None, score=90, crashes=1, ksi=0, wb=0)],
-                corridors=[dict(name="Oak St", slug="oak-st", corners=2, crashes=60, ksi=1)])
+                corridors=[dict(name="Elm St", slug="elm-st", corners=1, crashes=48, ksi=1), dict(name="Oak St", slug="oak-st", corners=2, crashes=60, ksi=1)])
 
 
 def render(tmp_path, d, schools=None):
@@ -52,6 +52,7 @@ def test_page_text_is_in_the_html_and_counts_are_labelled(tmp_path):
     assert "62 crashes from Jan 2016 to Jun 2026" in t and "60 crashes on the map" in t and "2 more have no usable location" in t
     assert "1 person was killed." in t and "Of those" not in t
     assert "1 crashNone hit someone walking or biking" in t                    # one crash, not "1 crashes"
+    assert [c["name"] for c in C["corridors"]] == ["Oak St", "Elm St"] and "--w:100.0%" in page     # busiest street first, longest bar
     assert "Near school" not in t and 'name="schools"' not in page              # no schools: no empty section, no dead switch
     assert "<b>" not in C["say"]["dark_h"] and "%" not in t                     # 1 severe crash: counts, not percentages
 
