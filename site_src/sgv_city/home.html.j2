@@ -1,7 +1,7 @@
 {% extends "_base.html.j2" %}
 {% block body %}
 <a class="skip" href="#cities">Skip to the city list</a>
-<header><a class="logo" href="/"><i></i>Safer SGV</a><a href="/schools/">Schools</a></header>
+<header><a class="logo" href="/"><i></i>Safer SGV</a><nav aria-label="Main" style="display:flex;gap:20px"><a href="/schools/">Schools</a><a href="/commute/">Commutes</a></nav></header>
 <main>
 <section class="hero home"><div class="t">
   <h1>Every light is a spot where a crash hurt someone.</h1>
@@ -20,7 +20,7 @@
 <div class="dawn">{% include "_dawn.svg.j2" %}</div>
 <section class="sec morning"><div class="w"><h2>What you can do here</h2><div class="g3">
   <div><h3>See your corners</h3><p>Open your city's map and tap a light to see when a crash happened and who was involved.</p><a class="more" href="#cities">Pick a city</a></div>
-  <div><h3>Check your school</h3><p>Each school has a one-page brief on the crashes within half a mile that hurt a kid.</p><a class="more" href="/schools/">Find a school</a></div>
+  <div><h3>Check your school</h3><p>See the crashes within half a mile of any school and the corners to watch. Prints on one page.</p><a class="more" href="/schools/">Find a school</a></div>
   <div><h3>Bring it to the city</h3><p>Print the report for a corner and ask the City Council what the plan is.</p><a class="more" href="/compare/">Compare cities</a></div></div></div></section>
 </main>
 <footer><div class="w"><p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov), {{ n('total.first') }} to {{ n('total.last') }}: crashes police reported on city streets where someone was hurt. Freeway crashes are left out. {{ n('total.unmapped') }} of {{ n('total.crashes') }} crashes have no usable location and aren't on the map. {% if H.soon %}{{ H.soon }} {{ 'is' if H.n_soon == 1 else 'are' }} not in these totals yet.{% endif %}</p>
