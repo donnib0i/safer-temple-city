@@ -24,6 +24,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import near_miss_pages
 import sgv_city_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -176,8 +177,13 @@ def main() -> None:
     (OUT / "404.html").write_text(to_corners(landing(hub, "That page isn't here. Pick your city."), mapped), encoding="utf-8")
     names = {s: s.replace("-", " ").title() for s in slugs + ["temple-city"]}
     n += len(sgv_city_pages.build(OUT, names)) + 1
+    near_miss = near_miss_pages.is_on()
+    if near_miss:       # after every page exists: it adds a button to them
+        near_miss_pages.build(OUT)
+        n += 1
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n")
-    (OUT / "vercel.json").write_text(json.dumps(vercel_json(slugs + ["temple-city"]), indent=2) + "\n")
+    config = vercel_json(slugs + ["temple-city"])
+    (OUT / "vercel.json").write_text(json.dumps(near_miss_pages.vercel(config) if near_miss else config, indent=2) + "\n")
 
     # every internal link must land on a page in site-sgv/
     pages = {"/" + p.parent.relative_to(OUT).as_posix().strip(".") for p in OUT.rglob("index.html")}

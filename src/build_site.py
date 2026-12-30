@@ -263,7 +263,7 @@ def main():
         p.write_text(html_)
     for f in fonts:
         shutil.copyfile(f, SITE / "fonts" / f.name)
-    shutil.copytree(ROOT / "api", SITE / "api")  # serverless function for reviews (runs on Vercel, not in the browser)
+    shutil.copytree(ROOT / "api", SITE / "api", ignore=shutil.ignore_patterns("*near-miss*"))  # near-miss is Safer SGV only. Serverless function for reviews (runs on Vercel, not in the browser)
     if shutil.which("node"):
         subprocess.run(["node", "--check", str(SITE / "api" / "reviews.js")], check=True)  # a syntax error would 500 every post
     landing_hashes = {tuple(script_hashes(pg)) for pg in landing_pages.values()}
