@@ -14,6 +14,9 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 ### Next
 1. [x] LIVE Dec 30 at https://safer-sgv.vercel.app (Dante's go). 300 sampled pages identical to the build, 20 URLs + live browser checks ok.
    Roll back: `vercel rollback https://safer-a56v2lg61-donnys-projects-67cc244e.vercel.app --scope donnys-projects-67cc244e`
+   Dec 30, later: 1,401 older pages (corner + street reports, ranked corners, compare, 404) restyled to match (`scripts/old_pages_skin.py`) and live.
+   Phone check: `node scripts/mockup_checks/mobile.mjs <shots> https://safer-sgv.vercel.app 320,390`. Print layout unchanged. Not tested on a real iPhone.
+   Undo only the restyle: `vercel rollback https://safer-fc6v3fjea-donnys-projects-67cc244e.vercel.app --scope donnys-projects-67cc244e`
    Still old: safer-temple-city.com/sgv/irwindale/ (updates only when this branch is merged to main).
 2. Same guess, smaller, if these cities are ever re-run: Alhambra (Huntington & Main, 4 crashes), La Puente (Francisquito & Hacienda, 3).
 ### Blockers
