@@ -122,7 +122,7 @@ def main() -> None:
         txt = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
         num = lambda x: int(x.replace(",", ""))
         d["corridors"] = [dict(name=html.unescape(n), slug=sl, corners=num(i), crashes=num(k), ksi=num(q)) for sl, n, i, k, q in re.findall(
-            r'corridor/([a-z0-9-]+)/"><b>([^<]+)</b><span>([\d,]+) intersections · ([\d,]+) crashes · ([\d,]+) killed', s)]
+            r'corridor/([a-z0-9-]+)/"><b>([^<]+)</b><span>([\d,]+) intersections · ([\d,]+) crashes · ([\d,]+) (?:that )?killed', s)]
         body = s.split("<tbody>")[1].split("</tbody>")[0]
         d["corners"] = []
         for tr in re.findall(r"<tr>(.*?)</tr>", body, flags=re.S)[:10]:

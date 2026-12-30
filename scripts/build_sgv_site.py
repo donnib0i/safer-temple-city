@@ -26,9 +26,26 @@ TC_SITE = "https://www.safer-temple-city.com"
 BRAND = "Safer SGV"
 
 
+# (built wording, right wording). These numbers count crashes, but the pages in site/ word them as people.
+# Fixed here, not in site_src/risk/, because safer-temple-city.com uses those templates too.
+KSI_LABELS = [
+    (r"(· [\d,]+) killed or seriously hurt</span>", r"\1 that killed or seriously hurt someone</span>"),          # corridor cards
+    (r"(injury crashes, [\d,]+) killed or seriously injured \(", r"\1 that killed or seriously injured someone ("),  # descriptions
+    (r"(<b>[\d,]+</b><span>)killed or seriously injured</span>",
+     r"\1crashes that killed or seriously injured someone</span>"),                                                 # report tiles
+]
+
+
+def ksi_labels(s: str) -> str:
+    for old, new in KSI_LABELS:
+        s = re.sub(old, new, s)
+    return s
+
+
 def rewrite(s: str, temple_city: bool) -> str:
     s = s.replace('href="/sgv/"', 'href="/"').replace('href="/sgv/', 'href="/')
     s = s.replace('href="/risk/', 'href="/temple-city/')
+    s = ksi_labels(s)
     # the crash map only exists for Temple City and lives on its own site
     s = s.replace('<a href="/map/">Crash map</a>',
                   f'<a href="{TC_SITE}/map/">Crash map</a>' if temple_city else "")
@@ -139,6 +156,7 @@ def main() -> None:
     for p in OUT.rglob("*.html"):
         t = p.read_text(encoding="utf-8")
         assert "safer-temple-city.com/sgv" not in t and 'href="/sgv/' not in t and 'href="/risk/' not in t, p
+        assert ksi_labels(t) == t, f"{p}: a crash count is still worded as people"
         for h in re.findall(r'href="(/[^"#?]*)', t):
             if h.startswith(("/fonts/", "/favicon")) or "." in h.rsplit("/", 1)[-1]:
                 continue
