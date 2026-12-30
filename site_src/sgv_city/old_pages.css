@@ -1,0 +1,64 @@
+/* Design A for the pages the older templates make: corner and street reports, ranked corners, compare, 404.
+   Screen only on purpose: the printed one-page report keeps its own black on white layout. */
+@media screen{
+@font-face{font-family:"Albert Sans";font-weight:400 700;font-display:swap;src:url(/fonts/albert-sans-v4.woff2) format("woff2")}
+@font-face{font-family:"Literata V";font-weight:300 500;font-display:swap;src:url(/fonts/literata-v40.woff2) format("woff2")}
+:root{--night:#1a2350;--moon:#e9edff;--dim:#b3bce6;--lamp:#ffd28a;--sky:#dcebf4;--ink:#1b2145;--muted:#4a5279;--concrete:#c3d3e2;--concrete-2:#b4c4d8;
+ --paint:#fff;--asphalt:#4a3f7d;--sign:#2b3a94;--sign-2:#1b2145;--alert:#9c2f55;--sans:"Albert Sans",system-ui,sans-serif;--serif:"Literata V",Georgia,serif}
+body{background:var(--sky);font-size:17px;overflow-x:clip}
+a{text-underline-offset:4px}:focus-visible{outline-color:#2b3a94}
+.wrap,.report{max-width:1120px;padding-left:clamp(20px,5vw,56px);padding-right:clamp(20px,5vw,56px)}
+header.site,.crumb,.hero,.report .head{background:var(--night);color:var(--moon)}
+header.site :focus-visible,.crumb :focus-visible,.hero :focus-visible{outline-color:var(--lamp)}
+header.site{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(20px,5vw,56px)}
+header.site a{color:inherit;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+header.site .logo{font:500 20px/1 var(--serif);white-space:nowrap}header.site .logo i{width:9px;height:9px;border-radius:50%;background:#ffb35c;box-shadow:0 0 14px 3px #ffb35c;margin-right:10px}
+header.site nav{display:flex;gap:18px}header.site nav [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.crumb{display:flex;flex-wrap:wrap;gap:0 22px;padding:0 max(clamp(20px,5vw,56px),calc((100% - 1120px)/2 + 56px))}.crumb a{color:var(--lamp);font-weight:600;font-size:16px;min-height:44px;display:inline-flex;align-items:center}
+/* the dark band runs edge to edge while its text stays on the page's column */
+.hero,.report .head{border-image:conic-gradient(var(--night) 0 0) fill 0//0 100vmax}.hero+.block{border-top:0}
+.kicker{color:var(--dim);text-transform:none;letter-spacing:0;font-weight:500;font-size:15.5px}
+h1{font:300 clamp(2rem,6vw,4rem)/1.06 var(--serif);letter-spacing:-.03em;max-width:18ch}
+h2{font:400 clamp(1.45rem,3vw,1.9rem)/1.15 var(--serif);letter-spacing:-.02em}
+.hero{padding:14px 0 40px}.lede{font:400 17px/1.55 var(--sans);color:var(--dim)}
+.proof{border-top:1px solid #ffffff2e}.proof b{font:300 clamp(2rem,3.6vw,2.7rem)/1 var(--serif);color:var(--lamp)}.proof span{color:var(--dim);font-size:15px}
+.report{background:none;border-radius:0;padding-top:0}
+.report .head{border-bottom:0;padding:14px 0 34px}.head .where{color:var(--dim);font-weight:400}
+.score b{font:300 4.6rem/.95 var(--serif);color:var(--lamp)}.score b small{color:var(--dim);font-weight:400}.score span{color:var(--dim);font-size:15px;margin-top:8px}
+.meter{background:#ffffff24}.meter i{background:var(--lamp)}
+.why{padding:30px 0}.why p{font:400 17px/1.6 var(--sans)}.why ul{font-size:16px}.why li{padding:9px 0;border-bottom-style:solid}
+.grid{padding:30px 0;gap:36px 40px}.near{padding-top:30px;gap:30px 40px}
+.print{max-width:1120px;padding:0 clamp(20px,5vw,56px)}.score span{max-width:30ch}
+.kpis div b{font:400 2rem/1 var(--serif)}.kpis div span,.note,.print,.bar{font-size:14.5px}.kpis div span{line-height:1.35}
+table.t,.near ul{font-size:16px}table.t td{padding:9px 0}table.t td a,.near li a{display:inline-flex;align-items:center;min-height:32px}.near li{padding:4px 0}
+.bar{margin:9px 0}.chips{gap:10px;margin-top:22px}.chips a{font-size:15.5px;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:22px;background:var(--ink);color:#fff}
+svg.yrs rect[fill="#2b2e33"]{fill:#4a3f7d}
+section.block{padding:clamp(36px,6vw,64px) 0}
+table.rank{font-size:16px;background:none;border-radius:0}table.rank th,table.rank td{padding:12px 12px 12px 0}table.rank th{font-size:14.5px}
+table.rank td.s{font:400 22px/1.3 var(--serif);color:#5a6390}table.rank td a{font-weight:600}
+summary{min-height:48px;padding:12px 0}
+.cors a{border-radius:18px;padding:18px 20px}.cors b{font:500 20px/1.2 var(--serif)}.cors span{display:block;font-size:15px;margin-top:4px}
+.method{font:400 17px/1.65 var(--sans)}.notes{font-size:15px}
+.cities{gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+a.city{background:none;border:0;border-bottom:1px solid #ffffff2e;border-radius:0;padding:16px 0;color:var(--moon)}a.city:hover{transform:none;color:var(--lamp);border-color:var(--lamp)}
+a.city b{font:400 25px/1.2 var(--serif)}a.city span,a.city span.r{font-size:15px;color:var(--dim)}a.city span.r{color:var(--moon)}
+footer{color:#3b426b;font-size:15px;line-height:1.55}footer p{max-width:76ch;margin-top:10px}
+}
+@media screen and (max-width:430px){header.site{gap:8px}header.site nav{gap:12px;font-size:16px}header.site nav a{min-width:44px;justify-content:center}}
+@media screen and (max-width:380px){header.site{padding-left:16px;padding-right:16px}header.site nav{gap:9px;font-size:14.5px}}
+@media screen and (max-width:340px){header.site .logo{font-size:16px}header.site nav{gap:4px}}
+@media screen and (max-width:760px){
+.report .head{gap:22px}table.rank td.s{width:58px}table.rank .n{padding-right:0}
+/* the city list here is only a shortcut on a phone: the same facts are in the cards below it */
+.cities{grid-template-columns:1fr 1fr;gap:0 20px}a.city{padding:0;min-height:52px;display:flex;align-items:center}a.city b{font-size:19px}a.city span,a.city span.r{display:none}
+.score b small{font-size:1.3rem}
+/* compare: each city becomes a small card, so nothing hides off the right edge */
+.scroll{overflow:visible}.scroll table.rank{min-width:0;display:block}.scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.scroll tbody{display:block}.scroll tr{display:grid;grid-template-columns:34px 1fr auto;gap:0 8px;padding:18px 0;border-bottom:1px solid var(--concrete-2)}
+.scroll table.rank td{border:0;padding:3px 0;width:auto;grid-column:2/-1;display:flex;justify-content:space-between;gap:16px;text-align:left}
+.scroll table.rank td:nth-child(1){grid-column:1;grid-row:1}.scroll table.rank td:nth-child(2){grid-column:2/-1;grid-row:1;display:block;font-size:19px}
+.scroll td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:400;font-size:15.5px;font-family:var(--sans)}
+.scroll table.rank td:nth-child(8),.scroll table.rank td:nth-child(9){display:block}.scroll td:nth-child(8)::before{display:block}
+.scroll table.rank td a{display:inline-flex;align-items:center;min-height:44px}.scroll table.rank .links a{margin-right:20px}
+}
+@media print{header.site,.crumb{display:none}}

@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import local_pages
 import near_miss_pages
+import old_pages_skin
 import sgv_city_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -181,6 +182,8 @@ def main() -> None:
     chp = {s: c for s, c in cities.items() if not c["say"]["tims"]}     # school and road counts still leave Temple City's source out
     schools, roads = local_pages.build(OUT, chp)            # replaces the copied /schools/ pages, adds /commute/
     n += len(cities) + 1 + len(roads) + 1
+    skinned = old_pages_skin.build(OUT, names)      # reports, ranked corners, compare and 404 in the new design
+    print(f"{skinned} older pages restyled")
     near_miss = near_miss_pages.is_on()
     if near_miss:       # after the city pages exist: it adds a button to them. Before finish(), so /report/ gets its canonical link
         near_miss_pages.build(OUT)
