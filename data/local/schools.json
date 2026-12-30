@@ -20547,10 +20547,10 @@
 "arrive_kid": 0
 },
 "h": {
-"n": 65,
+"n": 64,
 "ksi": 4,
 "killed": 2,
-"after": 16,
+"after": 15,
 "kid": 7,
 "after_kid": 4,
 "kids_hurt": 10,
@@ -20574,7 +20574,7 @@
 1,
 2,
 5,
-3,
+2,
 2,
 6,
 3,
@@ -20612,7 +20612,7 @@
 "feet": 3370,
 "walk": true,
 "url": "/irwindale/live-oak-ave-and-longden-ave/",
-"crashes": 17,
+"crashes": 16,
 "wb": 1,
 "ksi": 2,
 "kid": 0

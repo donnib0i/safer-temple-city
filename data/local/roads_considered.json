@@ -142,19 +142,19 @@
    "page": false
   },
   {
-   "slug": "arrow-hwy",
-   "title": "Arrow Hwy",
-   "miles": 9.8,
-   "cities": 5,
-   "crashes": 491,
-   "page": false
-  },
-  {
    "slug": "grand-ave",
    "title": "Grand Ave",
    "miles": 8.0,
    "cities": 3,
    "crashes": 463,
+   "page": false
+  },
+  {
+   "slug": "arrow-hwy",
+   "title": "Arrow Hwy",
+   "miles": 9.8,
+   "cities": 5,
+   "crashes": 457,
    "page": false
   },
   {
@@ -242,7 +242,7 @@
    "title": "Live Oak Ave",
    "miles": 6.9,
    "cities": 3,
-   "crashes": 257,
+   "crashes": 225,
    "page": false
   }
  ]

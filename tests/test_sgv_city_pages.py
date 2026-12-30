@@ -172,3 +172,18 @@ def test_short_house_numbers_are_dropped():
     assert public_place("49 S Rosemead Blvd, 42 ft W of Rosemead Blvd") == "S Rosemead Blvd, 42 ft W of Rosemead Blvd"
     for same in ("10 Off Ramp & New Ave", "5th Ave & Main St", "1500 block of Dove Ct"):
         assert public_place(same) == same
+
+
+def test_streets_that_cross_twice():
+    """Irwindale's Arrow Hwy & Live Oak Ave: the pin goes to the named end, and unplaceable crashes are counted once, apart."""
+    import pandas as pd
+    import sgv_corner_points as cp
+    west, east = (34.113, -117.991), (34.107, -117.963)
+    assert cp.far_end([west, east], "east") == east and cp.far_end([west, east], "west") == west
+    assert cp.far_end([west, east], "north") == west and cp.far_end([west, east], "south") == east
+    df = pd.DataFrame(dict(PRIMARY_RD=["ARROW HWY", "LIVE OAK AV", "ARROW HWY", "ARROW HWY", "ARROW HWY"],
+                           SECONDARY_RD=["LIVE OAK AV", "ARROW HWY", "LIVE OAK AV", "MAINE AV", None],
+                           GEOCODE_METHOD=["pair_ambiguous", "pair_ambiguous", "name_pair", "pair_ambiguous", "pair_ambiguous"],
+                           lat=[None, 34.1, 34.107, None, None], coord_outlier=[False, True, False, False, False]))
+    assert cp.unsure(df, [{"name": "Arrow Hwy & Live Oak Ave (east end)"}]) == dict(name="Arrow Hwy & Live Oak Ave", crashes=2)
+    assert cp.unsure(df, [{"name": "Arrow Hwy & Maine Ave"}]) is None

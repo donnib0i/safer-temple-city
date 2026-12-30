@@ -49,8 +49,8 @@ AM, PM = (6, 7, 8), (15, 16, 17, 18)                # weekdays 6 to 9 AM and 3 t
 AM_BIT, PM_BIT = 128, 256             # added to the flags of the published rows
 TOP_WATCH, TOP_CORNERS = 3, 8
 NOT_A_CORNER = re.compile(r"FREEWAY|EXPRESSLANE|\bRAMP\b|BUSWAY")
-# 31 of the 35 crashes at the west end were placed there from street names alone and may belong to the other end, 1.7 miles
-# away. Until Dante decides how to count them, neither end is named as a corner to watch or a top corner.
+# These streets cross twice, 1.7 miles apart, and most reports don't say which crossing. Those crashes count as location
+# unknown (Dante, Dec 30 2026), so both ends run low and neither is named as a corner to watch or a top corner.
 UNSURE_CORNERS = {("irwindale", frozenset({"ARROW HWY", "LIVE OAK AVE"}))}
 SAME_CORNER_FT = 150.0                # an intersection on a city line is in both cities' files
 

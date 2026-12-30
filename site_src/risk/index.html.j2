@@ -82,6 +82,8 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of {{ city.name }}'s intersections.
         It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
         because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
+      {% if unsure %}<p>{{ unsure.crashes }} more crashes were reported at {{ unsure.name }}, but those streets cross in two places and the reports
+        don't say which. They aren't counted at either corner, so both could rank higher.</p>{% endif %}
     </div>
   </section>
 </div>
