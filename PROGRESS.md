@@ -12,7 +12,9 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
       Fix is `scripts/patches/ccrs-two-crossings.patch` (applied by `sgv_city_data.sh`); `scripts/sgv_city_reports.py <city>` rebuilds one city's reports.
 - [x] Temple City has the new map page. Design, schools, commutes, near-miss (off) and Irwindale build together: 1,769 pages, 0 broken links, 115 tests pass.
 ### Next
-1. Dante looks at it, says deploy.
+1. [x] LIVE Dec 30 at https://safer-sgv.vercel.app (Dante's go). 300 sampled pages identical to the build, 20 URLs + live browser checks ok.
+   Roll back: `vercel rollback https://safer-a56v2lg61-donnys-projects-67cc244e.vercel.app --scope donnys-projects-67cc244e`
+   Still old: safer-temple-city.com/sgv/irwindale/ (updates only when this branch is merged to main).
 2. Same guess, smaller, if these cities are ever re-run: Alhambra (Huntington & Main, 4 crashes), La Puente (Francisquito & Hacienda, 3).
 ### Blockers
 - Old Irwindale notes below (HOLD, 35 crashes at the west end) are out of date.
