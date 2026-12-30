@@ -24,7 +24,10 @@ Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is un
 - [x] Ranked lists moved from `/<city>/` to `/<city>/corners/`; the comparison table is at `/compare/`. Corner reports, /schools/,
       short links and old /sgv/ + /risk/ links still work.
 - [x] All 20 cities with CHP data are in (every one but Temple City). Map crashes vs the published table for 2017-25: 18 match
-      exactly, El Monte is +1 and Pasadena is -3 (the state added or revised reports since; nothing was adjusted).
+      exactly, El Monte is +1 and Pasadena is -3 (most likely ties: some reports have two entries with the same version and
+      `src/sources/ccrs.py` on `safer-sgv` picks one arbitrarily; not proven, needs a fixed tie rule; nothing was adjusted).
+      HOLD before deploy: Irwindale's #1 corner (Arrow Hwy & Live Oak, west end) has 35 crashes but 31 have no coordinates
+      and may belong to the east end. Dante picks: count them as location unknown (recommended) or say so on the page.
 - [x] Top-ranked corners sit on the intersection the model scored (`scripts/sgv_corner_points.py`). Guessing from police wording put
       one Glendora corner 825 m off, so the guess is only a fallback now.
 - [x] House numbers in crash locations are shown as the block (`src/public_place.py`), and the build fails if one gets through.
