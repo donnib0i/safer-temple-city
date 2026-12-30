@@ -9,7 +9,8 @@ to SGV-first paths and rebrands them. Then sgv_city_pages.py adds the crash maps
     /<city>/<corner>/  printable corner reports
     /temple-city/      Temple City's risk scores + reports (was /risk/)
     /compare/          the city comparison table
-    /schools/          Safe Routes to School briefs
+    /schools/          every school: past crashes nearby, corners to watch, one page to print
+    /commute/          main roads followed across city lines, mile by mile
     /elmonte, ...      short links to say on camera
 
     python scripts/build_sgv_site.py        # then deploy site-sgv/ as its own Vercel project
@@ -24,6 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import local_pages
 import sgv_city_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -175,8 +177,11 @@ def main() -> None:
     (OUT / "compare" / "index.html").write_text(to_corners(landing(hub, "Compare San Gabriel Valley cities"), mapped), encoding="utf-8")
     (OUT / "404.html").write_text(to_corners(landing(hub, "That page isn't here. Pick your city."), mapped), encoding="utf-8")
     names = {s: s.replace("-", " ").title() for s in slugs + ["temple-city"]}
-    n += len(sgv_city_pages.build(OUT, names)) + 1
-    (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n")
+    cities = sgv_city_pages.build(OUT, names)
+    schools, roads = local_pages.build(OUT, cities)         # replaces the copied /schools/ pages, adds /commute/
+    n += len(cities) + 1 + len(roads) + 1
+    seen = local_pages.finish(OUT, cities, schools, roads)   # canonical links, share images, sitemap.xml, robots.txt
+    print(f"sitemap.xml: {seen['urls']} pages; {seen['noindex']} school pages marked noindex; {seen['images']} share images")
     (OUT / "vercel.json").write_text(json.dumps(vercel_json(slugs + ["temple-city"]), indent=2) + "\n")
 
     # every internal link must land on a page in site-sgv/

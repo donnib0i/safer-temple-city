@@ -1,0 +1,2 @@
+{% macro head(links) %}<header><a class="logo" href="/"><i></i>Safer SGV</a><nav aria-label="Main">{% for u, t in links %}<a href="{{ u }}">{{ t }}</a>{% endfor %}</nav></header>{% endmacro %}
+{% macro share(label) %}<button type="button" class="btn share" data-share hidden>{{ label }}</button><span class="said" data-said role="status"></span>{% endmacro %}

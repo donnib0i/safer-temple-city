@@ -1,0 +1,173 @@
+# Roads that could get a /commute/<slug>/ page. local_pages_data.py measures all of them and keeps the ones that pass
+# the rule: at least min_miles long, in at least min_cities of our cities, then the top_n with the most crashes.
+#   names   = what the street is called on the map (OpenStreetMap). Two names = the road changes its name on the way.
+#   also    = other names police reports use for it (a state route number)
+#   cities  = only these cities' streets and crashes count as this road (another road elsewhere has the same name)
+#   only    = the same, for one of the names
+#   max_gap = longest stretch in miles, with no street on file, that can still be the same road
+[rule]
+min_miles = 5.0
+min_cities = 2
+top_n = 15
+
+[valley-blvd]
+title = "Valley Blvd"
+names = ["VALLEY BLVD"]
+axis = "we"
+max_gap = 5            # City of Industry, between El Monte and La Puente
+
+[garvey-ave]
+title = "Garvey Ave"
+names = ["GARVEY AVE"]
+axis = "we"            # Garvey Ave North and South in West Covina are frontage roads of the I-10: not this road
+
+[huntington-dr]
+title = "Huntington Dr"
+names = ["HUNTINGTON DR"]
+axis = "we"
+
+[las-tunas-dr-main-st]
+title = "Las Tunas Dr / Main St"
+names = ["MAIN ST", "LAS TUNAS DR"]
+axis = "we"
+max_gap = 2.5          # Temple City
+only = {"MAIN ST" = ["alhambra", "san-gabriel"]}     # El Monte, La Puente and Irwindale have their own Main St
+
+[foothill-blvd]
+title = "Foothill Blvd"
+names = ["FOOTHILL BLVD"]
+axis = "we"
+cities = ["pasadena", "arcadia", "monrovia", "sierra-madre"]   # it stops in Monrovia; the one in Azusa is miles away
+
+[santa-anita-ave]
+title = "Santa Anita Ave"
+names = ["SANTA ANITA AVE"]
+axis = "sn"
+
+[azusa-ave]
+title = "Azusa Ave"
+names = ["AZUSA AVE"]
+also = ["RT 39"]
+axis = "sn"
+
+[garfield-ave]
+title = "Garfield Ave"
+names = ["GARFIELD AVE"]
+axis = "sn"
+cities = ["monterey-park", "alhambra", "south-pasadena", "san-marino"]   # Pasadena's and Monrovia's are other streets
+
+[san-gabriel-blvd]
+title = "San Gabriel Blvd"
+names = ["SAN GABRIEL BLVD"]
+axis = "sn"
+
+[peck-rd]
+title = "Peck Rd"
+names = ["PECK RD"]
+axis = "sn"
+
+[fair-oaks-ave]
+title = "Fair Oaks Ave"
+names = ["FAIR OAKS AVE"]
+axis = "sn"
+
+[colorado-blvd]
+title = "Colorado Blvd"
+names = ["COLORADO BLVD", "COLORADO ST", "COLORADO PL"]
+axis = "we"
+cities = ["pasadena", "arcadia"]       # Monrovia's and Glendora's are other streets
+
+[atlantic-blvd]
+title = "Atlantic Blvd"
+names = ["ATLANTIC BLVD"]
+axis = "sn"
+
+[ramona-blvd]
+title = "Ramona Blvd"
+names = ["RAMONA BLVD"]
+axis = "we"
+cities = ["el-monte", "baldwin-park", "irwindale"]     # the San Gabriel and Monterey Park pieces don't connect to it
+
+[baldwin-ave]
+title = "Baldwin Ave"
+names = ["BALDWIN AVE"]
+axis = "sn"
+
+[grand-ave]
+title = "Grand Ave"
+names = ["GRAND AVE"]
+axis = "sn"
+cities = ["glendora", "covina", "west-covina", "azusa"]
+
+[arrow-hwy]
+title = "Arrow Hwy"
+names = ["ARROW HWY"]
+axis = "we"
+
+[rosemead-blvd]
+title = "Rosemead Blvd"
+names = ["ROSEMEAD BLVD"]
+also = ["RT 164", "RT 19"]
+axis = "sn"
+max_gap = 4            # Temple City and a county area
+
+[lower-azusa-rd]
+title = "Lower Azusa Rd"
+names = ["LOWER AZUSA RD"]
+axis = "we"
+
+[duarte-rd]
+title = "Duarte Rd"
+names = ["DUARTE RD"]
+axis = "we"
+
+[live-oak-ave]
+title = "Live Oak Ave"
+names = ["LIVE OAK AVE"]
+axis = "we"
+
+[mission-rd]
+title = "Mission Rd / Mission Dr"
+names = ["MISSION RD", "MISSION DR"]
+axis = "we"
+
+[amar-rd]
+title = "Amar Rd"
+names = ["AMAR RD"]
+axis = "we"
+
+[badillo-st]
+title = "Badillo St"
+names = ["BADILLO ST"]
+axis = "we"
+
+[merced-ave]
+title = "Merced Ave"
+names = ["MERCED AVE"]
+axis = "sn"
+cities = ["west-covina", "baldwin-park"]     # South El Monte's is another street
+
+[del-mar-ave]
+title = "Del Mar Ave"
+names = ["DEL MAR AVE"]
+axis = "sn"
+
+[orange-grove-blvd]
+title = "Orange Grove Blvd"
+names = ["ORANGE GROVE BLVD"]
+axis = "sn"
+
+[puente-ave]
+title = "Puente Ave"
+names = ["PUENTE AVE"]
+axis = "sn"
+
+[francisquito-ave]
+title = "Francisquito Ave"
+names = ["FRANCISQUITO AVE"]
+axis = "we"
+
+[sunset-ave]
+title = "Sunset Ave"
+names = ["SUNSET AVE"]
+axis = "sn"

@@ -1,0 +1,3 @@
+# The ONE place for the Safer SGV web address. Canonical links, share images, QR codes, sitemap.xml and robots.txt all
+# read it. When the domain is bought: change this line, rebuild, deploy.
+base_url = "https://safer-sgv.vercel.app"

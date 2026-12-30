@@ -12,7 +12,7 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var SEV = ['Someone was killed', 'Serious injury', 'Visible injury', 'Complaint of pain'];
   var HEAT = [[74, 63, 125], [176, 101, 127], [255, 138, 76], [255, 210, 138], [255, 250, 235]];
-  var VIEWS = { all: 0, walkbike: 3, after: 32, kids: 8, seniors: 16, dark: 64 };
+  var VIEWS = { all: 0, walkbike: 3, after: 32, kids: 8, seniors: 16, dark: 64, am: 128, pm: 256 };
 
   function CrashMap(el, C, T) {
     var map = L.map(el, { zoomControl: false, attributionControl: false, zoomSnap: 0.25, zoomDelta: 0.75, minZoom: 10, maxZoom: 18,
@@ -42,7 +42,7 @@
       d.t = Math.max(0, Math.min(1, d.t));
     });
 
-    var PAD = 0.35, prog = RM ? 1 : 0, hot = null, sel = null, z, ox, oy;
+    var PAD = 0.35, prog = RM ? 1 : 0, hot = C.hot || null, sel = null, z, ox, oy;
     var rad = function (s) { var g = Math.pow(1.38, (z || 13) - 13); return Math.min(T.r[s] * g, T.r[s] * 3.4); };
     var step = function () { return (T.r[3] * 1.75) * Math.min(Math.pow(1.45, z - 13), 5); };
 
@@ -84,6 +84,7 @@
           var set = []; major.forEach(function (m) { if (m.c === q[0]) set.push.apply(set, m.l); });
           self.stroke(g, set, T.major, T.mw * q[1] * w);
         });
+        major.forEach(function (m) { if (m.c === 'gap') self.stroke(g, m.l, T.edge, 3, [1, 8]); });  // road pages: stretches with no records
         // fade what's outside the city, then draw the line
         g.beginPath(); g.rect(0, 0, W, H); bnd.forEach(function (b) { self.path(g, b); g.closePath(); }); g.fillStyle = T.fade; g.fill('evenodd');
         this.stroke(g, bnd, T.edge, T.edgeW || 2, T.edgeDash);
@@ -92,7 +93,7 @@
         this.labels(g);
       },
       labels: function (g) {
-        var self = this, k = this.k, boxes = [], rank = { primary: 0, secondary: 1, tertiary: 2 }, fs = z >= 15 ? 12.5 : 10.5;
+        var self = this, k = this.k, boxes = [], rank = { primary: 0, gap: 1, secondary: 2, tertiary: 3 }, fs = z >= 15 ? 12.5 : 10.5;
         g.font = T.font.replace('$', fs + 'px'); g.textAlign = 'center'; g.textBaseline = 'middle';
         var mx = this.W * PAD / (1 + 2 * PAD), my = this.H * PAD / (1 + 2 * PAD);
         major.slice().sort(function (a, b) { return (b.n === hot) - (a.n === hot) || rank[a.c] - rank[b.c]; }).forEach(function (m) {
@@ -209,7 +210,7 @@
     var row = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
     function openCorner(c, focus) {
       var o = c.o; sel = null;
-      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="Corner details"><p class="cc-sev"><b class="pin">' + o.rank + '</b>Risk score ' + o.score + ' of 100</p><h3>' + esc(o.name) + '</h3><dl>' +
+      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="Corner details"><p class="cc-sev"><b class="pin">' + o.rank + '</b>' + (o.score ? 'Risk score ' + o.score + ' of 100' : esc(o.city)) + '</p><h3>' + esc(o.name) + '</h3><dl>' +
         row('Crashes at this corner', o.crashes) + row('Killed or seriously hurt someone', o.ksi + ' of them') + row('Hit someone walking or biking', o.wb + ' of them') + '</dl>' +
         (o.url ? '<a class="cc-go" href="' + esc(o.url) + '">Printable safety report</a>' : '') + '</article>', focus);
     }
@@ -248,10 +249,10 @@
     fit(bounds); layer.addTo(map);
     var api = {
       map: map, dots: dots,
-      city: function () { hot = null; close(); fit(bounds, true); layer.base(); },
+      city: function () { hot = C.hot || null; close(); fit(bounds, true); layer.base(); },
       street: function (n) { var m = C.major.filter(function (m) { return m.n === n; })[0]; if (!m) return; hot = n; close(); var b = L.latLngBounds([]); dots.forEach(function (d) { if (C.places[d.r[5]].indexOf(n) >= 0 && bounds.contains([d.r[0], d.r[1]])) b.extend([d.r[0], d.r[1]]); }); fit(b.isValid() ? b : bounds, true); layer.base(); },
       corner: function (rank) {  // zoom to a ranked corner and open its card
-        var c = corners.filter(function (q) { return q.o.rank === rank; })[0]; if (!c) return false; close(); hot = null; var ll = [c.o.lat, c.o.lon];
+        var c = corners.filter(function (q) { return q.o.rank === rank; })[0]; if (!c) return false; close(); hot = C.hot || null; var ll = [c.o.lat, c.o.lon];
         map.once('moveend', function () { setTimeout(function () { layer.base(); openCorner(c); }, 60); });
         if (RM) map.setView(ll, 16.5, { animate: false }); else map.flyTo(ll, 16.5, { duration: 1.1 }); return true;
       },
@@ -284,7 +285,7 @@
     $('.ease').forEach(function (e) { io.observe(e); });
 
     var note = document.getElementById('count'), one = function (n, a, b) { return n === 1 ? a : b; };
-    var LBL = { all: ['crash on the map', 'crashes on the map'], walkbike: ['crash hit someone walking or biking', 'crashes hit someone walking or biking'], after: ['crash on a weekday, 3 to 6 PM', 'crashes on weekdays, 3 to 6 PM'], kids: ['crash hurt someone 17 or younger', 'crashes hurt someone 17 or younger'], seniors: ['crash hurt someone 65 or older', 'crashes hurt someone 65 or older'], dark: ['crash happened after dark', 'crashes happened after dark'] };
+    var LBL = { am: ['crash on a weekday, 6 to 9 AM', 'crashes on weekdays, 6 to 9 AM'], pm: ['crash on a weekday, 3 to 7 PM', 'crashes on weekdays, 3 to 7 PM'], all: ['crash on the map', 'crashes on the map'], walkbike: ['crash hit someone walking or biking', 'crashes hit someone walking or biking'], after: ['crash on a weekday, 3 to 6 PM', 'crashes on weekdays, 3 to 6 PM'], kids: ['crash hurt someone 17 or younger', 'crashes hurt someone 17 or younger'], seniors: ['crash hurt someone 65 or older', 'crashes hurt someone 65 or older'], dark: ['crash happened after dark', 'crashes happened after dark'] };
     $('[data-view]').forEach(function (b) { b.addEventListener('click', function () {
       var v = b.dataset.view, n = app.view(v); $('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === v)); });
       note.innerHTML = '<b>' + fmt(n) + '</b> ' + LBL[v][one(n, 0, 1)];

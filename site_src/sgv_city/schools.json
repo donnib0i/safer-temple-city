@@ -514,7 +514,7 @@
 "slug": "charles-bursch-elementary",
 "name": "Charles Bursch Elementary",
 "kind": "Elementary · K–5 · 365 students",
-"kids": 8,
+"kids": 7,
 "lat": 34.089805,
 "lon": -117.974412
 },
@@ -2040,7 +2040,7 @@
 "slug": "san-gabriel-christian",
 "name": "San Gabriel Christian",
 "kind": "Private · K–8 · 212 students",
-"kids": 10,
+"kids": 9,
 "lat": 34.104362,
 "lon": -118.092847
 },
@@ -2404,7 +2404,7 @@
 "slug": "wescove-elementary",
 "name": "Wescove Elementary",
 "kind": "Elementary · K–2 · 209 students",
-"kids": 14,
+"kids": 13,
 "lat": 34.059939,
 "lon": -117.940491
 },
@@ -2452,7 +2452,7 @@
 "slug": "california-elementary",
 "name": "California Elementary",
 "kind": "Elementary · 3–6 · 239 students",
-"kids": 11,
+"kids": 10,
 "lat": 34.055905,
 "lon": -117.946912
 },
@@ -2564,7 +2564,7 @@
 "slug": "walnut-grove-intermediate",
 "name": "Walnut Grove Intermediate",
 "kind": "Middle · 7–8 · 223 students",
-"kids": 6,
+"kids": 5,
 "lat": 34.057205,
 "lon": -117.932812
 },
