@@ -208,6 +208,7 @@
     function done(j) {
       const c = D.cities[j.city], at = fill(D.thanks_saved, { place: '\u0000', city: c.name }).split('\u0000');
       $('saved').replaceChildren(at[0], el('b', j.place), at[1]); tellBox($('tell2'));
+      $('nomap').hidden = c.map; $('nomap').textContent = fill(T.no_map, { city: c.name });
       $('back').href = '/' + j.city + '/'; $('back').textContent = fill(D.back, { city: c.name });
       form.hidden = true; document.querySelector('.nm .top').hidden = true; $('shared').textContent = ''; $('thanks').hidden = false;
       scrollTo({ top: 0, behavior: 'instant' }); $('thanks').focus({ preventScroll: true });

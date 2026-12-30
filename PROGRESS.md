@@ -5,6 +5,20 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Report a near-miss, Safer SGV (branch `sgv-near-miss`, Dec 29 2026, PC)
+Built, tested locally, **switched off**. Not deployed; no Supabase project touched. Next: Dante does `docs/near_miss.md` steps 1-4 (~20 min).
+
+- [x] `/report/`: pin or corner list -> what, who, when, note -> thank you. All 21 cities, Temple City included. Button on every city page.
+- [x] `api/near-miss.js` + `db/near_misses.sql`: same pattern as reviews. Exact pin never stored (nearest corner instead), not approved by default,
+      5/hour per connection, duplicate guard, notes never public and erased after 180 days.
+- [x] Approved reports = separate map layer, off by default, never in a count or score.
+- [x] Form and buttons stay hidden unless `/api/near-miss` says storage works. Switch: `config/near_miss.json` (off = site output is byte-identical).
+- [x] Broken signal -> that city's own report page (`site_src/sgv_near_miss/city_contacts.json`, sources + date).
+- Preview: `scripts/build_sgv_site.py --near-miss`, `node scripts/api_dev.js`, `scripts/serve.py 8124 site-sgv`. Checks: `scripts/mockup_checks/near_miss.mjs`.
+- Known gaps: no contact address on the site for delete requests; Temple City has no crash map, so approved reports there don't show yet (the
+  thank-you says so); Duarte + Monrovia link to the city's main site and Azusa's form wasn't opened (their sites block scripts: check by hand);
+  English only; no email alert for new reports.
+
 ## Safer SGV design A (branch `sgv-design-a`, Dec 29 2026, PC) - START HERE
 Dante picked mockup A. It's now a generated site: `/` = valley map + pick your city, `/<city>/` = design A for that city.
 Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is untouched.

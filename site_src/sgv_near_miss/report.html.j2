@@ -37,7 +37,7 @@
   </div>
 </form>
 
-<section id="thanks" tabindex="-1" hidden><h2>{{ p.thanks_h }}</h2><p id="saved"></p><ul>{% for x in p.thanks_next %}<li>{{ x }}</li>{% endfor %}</ul>
+<section id="thanks" tabindex="-1" hidden><h2>{{ p.thanks_h }}</h2><p id="saved"></p><ul>{% for x in p.thanks_next %}<li>{{ x }}</li>{% endfor %}<li id="nomap" hidden></li></ul>
   <div id="tell2" class="tell" hidden></div>
   <div class="after"><button type="button" id="share">{{ p.share }}</button><button type="button" id="again" class="ghost">{{ p.again }}</button><a id="back" class="ghost" href="/"></a></div><p id="shared" role="status"></p></section>
 </main>

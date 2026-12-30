@@ -65,7 +65,7 @@ def report_page(out: Path, places: dict, copy: dict, contacts: dict) -> None:
     for slug, c in places.items():
         data = pages.asset(out, "data", f"nm-{slug}", "json", dump(dict(streets(slug), corners=c["corners"])))
         k = contacts[slug]
-        cities[slug] = dict(name=c["name"], data=data, contact={x: k[x] for x in ("url", "phone", "phone_note", "confirmed") if x in k})
+        cities[slug] = dict(name=c["name"], data=data, map=(pages.DATA / f"{slug}.js").exists(), contact={x: k[x] for x in ("url", "phone", "phone_note", "confirmed") if x in k})
     valley = pages.asset(out, "data", "nm-valley", "json", dump({s: dict(boundary=c["boundary"], at=middle(c)) for s, c in places.items()}))
     leaflet = pages.asset(out, "assets", "leaflet", "js", re.sub(r"\n//# sourceMappingURL=.*", "", (pages.SRC / "vendor/leaflet.js").read_text(encoding="utf-8")))
     js = pages.asset(out, "assets", "report", "js", (SRC / "report.js").read_text(encoding="utf-8"))

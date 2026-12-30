@@ -44,7 +44,7 @@ const TC = [34.1062, -118.0601];
   await p.fill('#note', 'Driver turned right without looking. Call 626-555-0134'); await p.locator('#note').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/phone-questions.png` });
   check('nothing saved yet', !rows().length); await p.click('#send'); await p.waitForSelector('#thanks:not([hidden])'); const r = rows();
   check('saved once, unapproved, as the corner on screen', r.length === 1 && r[0].approved === false && r[0].place === corner && r[0].city === 'el-monte', JSON.stringify(r)); check('phone number removed', r[0].note.endsWith('Call [removed]'), r[0].note);
-  check('thanks names the place and says it is not public', (await p.textContent('#thanks')).includes(corner) && (await p.textContent('#thanks')).includes("isn't on the map yet")); check('thanks has focus', await p.evaluate(() => document.activeElement.id === 'thanks'));
+  check('thanks names the place and says it is not public', (await p.textContent('#thanks')).includes(corner) && (await p.textContent('#thanks')).includes("isn't on the map yet")); check('El Monte has a map, so no such note', !(await p.locator('#nomap').isVisible())); check('thanks has focus', await p.evaluate(() => document.activeElement.id === 'thanks'));
   await p.screenshot({ path: `${out}/phone-thanks.png` }); check('thanks fits 390px', await wide(p));
   await p.click('#again'); await p.waitForTimeout(600); check('report another starts clean', await p.locator('#nm').isVisible() && !(await state(p)).pin && !(await p.locator('.opts input:checked').count()));
   check('no console errors', !errs.length, errs); await p.waitForTimeout(600); check('streets are drawn after a second go', !(await drawn(p)), await drawn(p)); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: `${out}/phone-form-full.png`, fullPage: true }); await c.close();
@@ -74,7 +74,7 @@ const TC = [34.1062, -118.0601];
   await tab('kind'); await p.keyboard.press('ArrowDown'); await p.keyboard.press('ArrowDown'); await tab('who'); await p.keyboard.press('Space'); await tab('time'); await p.keyboard.press('Space'); await tab('day'); await p.keyboard.press('Space');
   await tab('send'); await p.keyboard.press('Enter'); await p.waitForTimeout(700); const r = rows().at(-1);
   check('keyboard only: saved', await p.locator('#thanks').isVisible() && r.city === 'temple-city' && r.place === 'Las Tunas Dr & Rosemead Blvd' && r.kind === 'signal' && r.who[0] === 'walking', JSON.stringify(r));
-  check('thanks repeats the city contact for a signal', (await p.textContent('#tell2')).includes('(626) 285-7187')); await p.screenshot({ path: `${out}/desk-thanks-signal.png` });
+  check('Temple City: says there is no map yet', (await p.textContent('#thanks')).includes("doesn't have a crash map here yet")); check('thanks repeats the city contact for a signal', (await p.textContent('#tell2')).includes('(626) 285-7187')); await p.screenshot({ path: `${out}/desk-thanks-signal.png` });
   await p.click('#again'); await p.waitForTimeout(300); await p.focus('#pinmap'); for (let i = 0; i < 6; i++) await p.keyboard.press('+'); await p.waitForTimeout(400); await p.keyboard.press('Enter'); await p.waitForTimeout(400); check('Enter on the map drops the pin', !!(await state(p)).pin);
   check('no console errors (keyboard)', !errs.length, errs); await c.close();
 }

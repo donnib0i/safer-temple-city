@@ -117,3 +117,9 @@ site until you approve it.
   with. A failed email never loses the note; it's in Supabase either way.
 - **Local test:** `make api` in one terminal and `make serve` in another. Notes go to
   `cache/reviews_dev.json`; set `"approved": true` on one to see it on the page.
+
+## Near-miss reports (Safer SGV only)
+
+`/report/` on Safer SGV: drop a pin, pick what happened, no account. Same pattern as Reviews: `api/near-miss.js` + `db/near_misses.sql`,
+nothing shown until approved in the Supabase table editor. Off by default (`config/near_miss.json`), and hidden in the browser whenever
+storage isn't working. Setup, approving, deleting and what is stored: `docs/near_miss.md`.

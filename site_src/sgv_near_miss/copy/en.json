@@ -48,7 +48,7 @@
     ],
     "share": "Share this page",
     "again": "Report another",
-    "back": "See the {city} map"
+    "back": "See {city}'s corners"
   },
   "kinds": {"near-miss": "Near-miss", "speeding": "Speeding", "signal": "Broken signal or crosswalk button", "blocked-view": "Can't see, blocked view", "other": "Something else"},
   "who": {"walking": "Walking", "biking": "Biking", "driving": "Driving", "school-kid": "Kid going to school"},
@@ -66,6 +66,7 @@
     "loc_failed": "We couldn't find you. Tap the map or pick a corner from the list.",
     "loc_rough": "That's a rough guess. Drag the pin to the right spot.",
     "map_failed": "The map for this city didn't load. Check your connection and pick the city again.",
+    "no_map": "{city} doesn't have a crash map here yet, so an approved report won't show until it does.",
     "tell_h": "Tell the city too",
     "tell": "Fixing signals is the city's job, and we can't pass this on. {city} takes reports here:",
     "tell_main": "Fixing signals is the city's job, and we can't pass this on. Start at {city}'s website:",
