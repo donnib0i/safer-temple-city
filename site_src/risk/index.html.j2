@@ -45,7 +45,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
     <table class="rank num">
       <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th><th scope="col" class="n hide-s">Walk/bike crashes</th></tr></thead>
       <tbody>{% for x in top %}
-        <tr><td class="s">{{ x.score }}</td><td>{% if x.has_page %}<a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</td><td class="n">{{ x.eb_per_yr | r1 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td><td class="n hide-s">{{ x.h.ped + x.h.bike }}</td></tr>{% endfor %}
+        <tr><td class="s">{{ x.score }}</td><td>{% if x.has_page %}<a href="{{ base }}/{{ x.slug }}/">{{ x.title }}</a>{% else %}{{ x.title }}{% endif %}</td><td class="n">{{ x.eb_per_yr | r1 }}</td><td class="n hide-s">{{ x.obs | n }}</td><td class="n hide-s">{{ x.obs_ksi | n }}</td><td class="n hide-s">{{ x.h.walk_bike }}</td></tr>{% endfor %}
       </tbody>
     </table>
     {% if rest %}

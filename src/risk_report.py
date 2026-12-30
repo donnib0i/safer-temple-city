@@ -133,6 +133,8 @@ def history(cr: pd.DataFrame, hv: pd.DataFrame, years: list[int]) -> dict:
     return dict(
         n=len(cr), ksi=int(cr["is_ksi"].sum()), killed=int(cr["number_killed"].sum()),
         ped=int(cr["is_pedestrian"].astype(bool).sum()), bike=int(cr["is_bicycle"].astype(bool).sum()),
+        # one crash can hit a person walking AND one biking: count it once, so this is never more than n
+        walk_bike=int((cr["is_pedestrian"].astype(bool) | cr["is_bicycle"].astype(bool)).sum()),
         moto=int(cr["is_motorcycle"].astype(bool).sum()),
         by_year=by_year, years=years, year_max=max(by_year) if by_year else 0,
         buckets=buckets, bucket_max=max([b for _, b in buckets] + [1]), untimed=int((~timed).sum()),
@@ -236,7 +238,7 @@ def build(slug: str, out_dir: Path, base_url: str = "", validation: dict | None 
         cr = crashes[crashes["intersection_id"] == r["intersection_id"]]
         hv = hv_all[hv_all["CASE_ID"].isin(cr["CASE_ID"])]
         h = history(cr, hv, years)
-        sc.loc[sc["intersection_id"] == r["intersection_id"], "ped_bike"] = h["ped"] + h["bike"]
+        sc.loc[sc["intersection_id"] == r["intersection_id"], "ped_bike"] = h["walk_bike"]
         row = dict(r)
         row["h"] = h
         rows.append(row)
