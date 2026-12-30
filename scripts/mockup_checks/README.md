@@ -8,3 +8,8 @@ The built Safer SGV site (after `scripts/build_sgv_site.py`, with `scripts/serve
 
     node scripts/mockup_checks/site.mjs http://127.0.0.1:8123 outputs/shots home el-monte pasadena   # checks + phone/desktop screenshots
     node scripts/mockup_checks/local.mjs http://127.0.0.1:8123 outputs/shots schools commute schools/willard-f-payne-elementary commute/valley-blvd   # school + road pages, print = one page
+
+
+"Report a near-miss" (build with `--near-miss`, run `node scripts/api_dev.js` and `scripts/serve.py 8124 site-sgv`). It empties `cache/near_miss_dev.json` first:
+
+    node scripts/mockup_checks/near_miss.mjs http://127.0.0.1:8124 outputs/near_miss
