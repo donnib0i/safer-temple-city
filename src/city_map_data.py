@@ -9,7 +9,9 @@ Every figure on the page is computed here, from the same frames the dots come fr
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -109,6 +111,21 @@ def build(slug: str) -> dict:
                 freeway=lines(st[st["highway"] == "motorway"], 15))
 
 
+def ranked(s: str) -> dict:
+    """The top 10 corners and every corridor, read off a city's ranked list page (risk_report.py)."""
+    txt = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    num = lambda x: int(x.replace(",", ""))
+    corridors = [dict(name=html.unescape(n), slug=sl, corners=num(i), crashes=num(k), ksi=num(q)) for sl, n, i, k, q in re.findall(
+        r'corridor/([a-z0-9-]+)/"><b>([^<]+)</b><span>([\d,]+) intersections · ([\d,]+) crashes · ([\d,]+) (?:that )?killed', s)]
+    corners = []
+    for tr in re.findall(r"<tr>(.*?)</tr>", s.split("<tbody>")[1].split("</tbody>")[0], flags=re.S)[:10]:
+        t = [txt(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
+        m = re.search(r'href="[^"]*/([a-z0-9-]+)/"', tr)
+        corners.append(dict(name=t[1], slug=m.group(1) if m else None, score=num(t[0]), crashes=num(t[3]), ksi=num(t[4]), wb=num(t[5])))
+    assert corridors and corners
+    return dict(corridors=corridors, corners=corners)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--city", required=True)
@@ -117,20 +134,7 @@ def main() -> None:
     a = ap.parse_args()
     d = clean(build(a.city))        # no house numbers
     if a.report:
-        import html
-        import re
-        s = Path(a.report).read_text(encoding="utf-8")
-        txt = lambda x: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
-        num = lambda x: int(x.replace(",", ""))
-        d["corridors"] = [dict(name=html.unescape(n), slug=sl, corners=num(i), crashes=num(k), ksi=num(q)) for sl, n, i, k, q in re.findall(
-            r'corridor/([a-z0-9-]+)/"><b>([^<]+)</b><span>([\d,]+) intersections · ([\d,]+) crashes · ([\d,]+) (?:that )?killed', s)]
-        body = s.split("<tbody>")[1].split("</tbody>")[0]
-        d["corners"] = []
-        for tr in re.findall(r"<tr>(.*?)</tr>", body, flags=re.S)[:10]:
-            t = [txt(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", tr, flags=re.S)]
-            m = re.search(r'href="[^"]*/([a-z0-9-]+)/"', tr)
-            d["corners"].append(dict(name=t[1], slug=m.group(1) if m else None, score=num(t[0]), crashes=num(t[3]), ksi=num(t[4]), wb=num(t[5])))
-        assert d["corridors"] and d["corners"]
+        d.update(ranked(Path(a.report).read_text(encoding="utf-8")))
     out = Path(a.out)
     out.write_text("window.CITY=" + json.dumps(d, separators=(",", ":"), ensure_ascii=False) + ";\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in d["figures"].items() if not isinstance(v, list)}))
