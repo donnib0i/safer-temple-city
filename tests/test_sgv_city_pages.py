@@ -24,7 +24,7 @@ def city(n=60, fatal=1, unmapped=2):
     by[0] += unmapped
     dark, wb = sum(bool(r[3] & 64) for r in rows), sum(bool(r[3] & 1) for r in rows)
     f = dict(crashes=n + unmapped, mapped=n, unmapped=unmapped, killed=fatal, serious=0, ksi=fatal, hurt=n + unmapped, wb_ksi=fatal,
-             wb_hurt=max(wb, fatal), ksi_crashes=fatal, dark=dark, dark_ksi=0, after=0, ped=wb, bike=0, kids_hurt=0, seniors_hurt=0,
+             wb_hurt=max(wb, fatal), ksi_crashes=fatal, dark=dark, dark_ksi=sum(r[2] == 0 and bool(r[3] & 64) for r in rows), after=0, ped=wb, bike=0, kids_hurt=0, seniors_hurt=0,
              by_year=by, years=years, by_hour=[0] * 16 + [n] + [0] * 7, first="Jan 2016", last="Jun 2026")
     return dict(name="El Monte", slug="el-monte", source="x", figures=f, rows=rows, who=["2 drivers"], places=["Oak St & Elm St", "Oak St & Pine St"],
                 boundary=[[-118.01, 33.99, -117.99, 33.99, -117.99, 34.01, -118.01, 34.01]], major=[], minor=[], freeway=[],
