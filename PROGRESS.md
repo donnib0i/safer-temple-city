@@ -18,10 +18,62 @@ Dante decides: (a) A/B/C, (b) Supabase access so a test feedback entry can be co
 "49 killed or seriously hurt" label on safer-temple-city.com (it counts crashes, not people).
 Watch out: `main` has a newer commit (e8cbf2b, tiktok_scripts); merge it in first. Merging to main redeploys safer-temple-city.com.
 
+## Dec 29 2026 (PC, evening): SGV data for every city + number fixes (branch `sgv-data-and-fixes`, nothing live changed)
+### Done
+- [x] Map data built for all 20 SGV cities (Temple City = TIMS, Mac only). NOT committed here: police locations can hold house
+      numbers and this repo is public. The cleaned copies are in `data/sgv/` on branch `sgv-design-a`.
+      Check any time: `python scripts/sgv_city_check.py <folder>`. 18 of 20 match the published page exactly:
+
+| City | All crashes in map file (2016-Jun 2026) | Dots on map | Map 2017-25 | Page 2017-25 | Match | Missing a location | Low years |
+|---|---|---|---|---|---|---|---|
+| Alhambra | 2,446 | 2,304 | 2,067 | 2,067 | yes | 5.8% | 2023, 2025 (page has *) |
+| Arcadia | 2,084 | 1,702 | 1,725 | 1,725 | yes | 18.3% | none |
+| Azusa | 1,357 | 1,228 | 1,046 | 1,046 | yes | 9.5% | 2023, 2024 (page has *) |
+| Baldwin Park | 1,862 | 1,564 | 1,615 | 1,615 | yes | 16.0% | none |
+| Covina | 1,125 | 1,102 | 955 | 955 | yes | 2.0% | none |
+| Duarte | 462 | 450 | 399 | 399 | yes | 2.6% | none |
+| El Monte | 3,696 | 3,621 | 3,253 | 3,252 | +1 | 2.0% | 2016 (page has *) |
+| Glendora | 1,519 | 1,323 | 1,266 | 1,266 | yes | 12.9% | none |
+| Irwindale | 750 | 555 | 613 | 613 | yes | 26.0% | none |
+| La Puente | 992 | 979 | 816 | 816 | yes | 1.3% | 2019, 2022, 2023 (page has *) |
+| Monrovia | 1,280 | 1,132 | 1,087 | 1,087 | yes | 11.6% | none |
+| Monterey Park | 2,128 | 1,864 | 1,808 | 1,808 | yes | 12.4% | none |
+| Pasadena | 6,518 | 5,891 | 5,588 | 5,591 | -3 | 9.6% | none |
+| Rosemead | 1,671 | 1,658 | 1,400 | 1,400 | yes | 0.8% | none |
+| San Gabriel | 1,357 | 1,291 | 1,124 | 1,124 | yes | 4.9% | 2022, 2023 (page has *) |
+| San Marino | 568 | 516 | 484 | 484 | yes | 9.2% | 2022, 2023 (page has *) |
+| Sierra Madre | 115 | 90 | 96 | 96 | yes | 21.7% | 2024 (page has *) |
+| South El Monte | 924 | 883 | 784 | 784 | yes | 4.4% | none |
+| South Pasadena | 680 | 604 | 583 | 583 | yes | 11.2% | none |
+| West Covina | 3,393 | 2,927 | 2,858 | 2,858 | yes | 13.7% | none |
+
+- [x] Why El Monte is +1 and Pasadena -3: almost certainly ties in the source data, NOT newly filed crashes (no 2017-25 crash used here was added or changed since Nov 1).
+      Some police report numbers have two entries with the same version, one with an injury and one without; the converter
+      (`ccrs.py`, safer-sgv branch) keeps "the last one" after a sort that doesn't settle ties, so two runs or machines can pick differently (old Mac files not checked).
+      Possible totals: El Monte 3,252-3,254, Pasadena 5,587-5,593. Both page and map numbers fall inside.
+- [x] Walk/bike crashes "5 of 4" at Sierra Madre Blvd & Auburn Ave: one 2026 crash hit a walker AND a biker and was added twice.
+      Now counted once (right answer: 4 of 4). It was the only top-25 corner on the site showing more than its total.
+- [x] Safer SGV labels: "49 that killed or seriously hurt someone" on the corridor cards, same fix on report tiles + descriptions
+      (they had the same mistake). Done in `build_sgv_site.py`, so `site/` and safer-temple-city.com are unchanged.
+- [x] Irwindale Arrow Hwy & Live Oak Ave: 3 entries -> 2. Really two junctions 1.7 mi apart ("west end" / "east end") plus a
+      leftover map node 499 ft from the east one, now joined to it. `merge_split_junctions` in the SGV configs; off for Temple City.
+- [x] Old links /sgv/* and /risk/* work live (307 -> 200, checked with plain GETs). The 404 was only the first deploy.
+### Next
+1. Rebuild `site/` so the walk/bike and Irwindale fixes reach the pages (needs `make site` on the Mac; also changes
+   safer-temple-city.com/sgv/). Then rerun `python scripts/build_sgv_site.py`.
+2. Make the tie rule fixed in `ccrs.py` on the safer-sgv branch (e.g. newest CreatedDate wins), then rerun El Monte + Pasadena.
+### Blockers / Dante decides
+- **Irwindale's published #1 corner (Arrow & Live Oak, 35 crashes) is shaky. Don't film it yet.** 31 of the 35 have no coordinates
+  and were put at the west end only because it's inside the city line. Where the police did log a point, it was the
+  east end about 2 to 1 (12 vs 6). Choice: show those crashes as "location unknown", or keep the guess and say so.
+- OK to fix the same label on safer-temple-city.com? In `site_src/risk/index.html.j2` change
+  `{{ c.h.ksi }} killed or seriously hurt` to `{{ c.h.ksi }} that killed or seriously hurt someone`.
+- Label on the map pages: Irwindale 26%, Sierra Madre 22%, Arcadia 18%, Baldwin Park 16% of crashes have no location.
+
 ## Dec 29 2026: Safer SGV redesign (branch vk/7a74-safer-sgv-deploy, nothing live changed)
 - [x] Audit. SGV crash data rebuilt on the PC from public CHP CCRS (`git archive origin/safer-sgv` -> ../safer-sgv-wt, then
       ccrs_fetch -> intersections -> ccrs -> load_data -> validate -> match). El Monte matches the live page: same 759 intersections;
-      1 newly filed crash since (3,253 vs 3,252 for 2017-25; Valley Blvd 613 vs 612).
+      1 extra crash (a tie in the source data, see above; not newly filed) (3,253 vs 3,252 for 2017-25; Valley Blvd 613 vs 612).
 - [x] `src/city_map_data.py`: one city's map data + every page figure (reuses build_map.crash_payload). El Monte 80 KB gzipped.
 - [x] 3 directions, El Monte, real data: open `mockups/index.html` (A Until Morning, B The Crossing, C Street Atlas).
       Checked phone + desktop: 6 filter counts = data, tap, paging, Escape, keyboard, full screen, reduced motion, no console errors.
