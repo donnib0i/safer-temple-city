@@ -5,6 +5,24 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 30 2026 (PC, night): Safer SGV in five languages, stage 1 (branch `sgv-languages`, not deployed, not merged)
+Everything is ready for translators. No translation is written yet, so the site still builds in English only.
+
+### Done
+- [x] Every sentence on the new pages (home, 21 cities, schools, commutes: 365 pages) comes from `site_src/sgv_i18n/en.json`, 393 strings.
+- [x] Language bar, hreflang, sitemap, dates and numbers per language, Vietnamese and Chinese fonts from the phone itself.
+- [x] Checker (`scripts/sgv_i18n_check.py`), `GLOSSARY.md`, tests, a fake language for testing. An unfinished language is skipped by the build.
+- [x] English pages unchanged, proved with `scripts/compare_builds.py`.
+- [x] Size with all four: about 89 MB. Vercel Hobby allows 100 MB per CLI upload, and the build stops above that. To fit, multi-language
+      builds share one style file per page type, and translated school pages share the map drawings (`/assets/maps/`).
+### Next
+1. Fill in `es.json`, `vi.json`, `zh-hant.json`, `zh-hans.json` (rules in `GLOSSARY.md`), one person or agent per file.
+2. Full build, then `node scripts/mockup_checks/langs.mjs <url> <shots> es vi zh-hant zh-hans`. A native speaker reads each language.
+### Blockers / Dante decides
+- Still English, and labelled so: about 1,400 corner and street reports, ranked corners, compare. Share images are English in every language.
+- No room for a sixth language or many more pages under 100 MB without another diet.
+- Needs Dante's OK to deploy.
+
 ## Dec 30 2026 (PC, late): visitor counting (branch `sgv-analytics`, not deployed, not merged)
 ### Done
 - [x] Cause, two halves: Web Analytics was never enabled on the `safer-sgv` Vercel project (script address = 404), and the redesign's
