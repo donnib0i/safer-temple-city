@@ -18,7 +18,7 @@
   function each(items) { return items.reduce(function (a, b) { return t('list', { items: a, next: b }); }); }
   function when(s) {  // 'Jan 2016 · 4 PM–5 PM'
     var m = /^(\w{3}) (\d{4}) · (\d+) ([AP])M/.exec(s), h = m && m[3] % 12 + (m[4] === 'P' ? 12 : 0);
-    return EN || !m ? t('card.time', { month: s.split(' · ')[0], hours: s.split(' · ')[1] }) : t('card.time', { month: fill(S.months[m[1]], { year: m[2] }), hours: S.hours[h] });
+    return EN || !m ? t('card.time', { month: s.split(' · ')[0], hours: s.split(' · ')[1] }) : t('card.time', { month: fill(S.months[m[1]], { year: m[2] }), hours: S.hours[h] }).replace(/^./, function (c) { return c.toUpperCase(); });   // Vietnamese months start lowercase
   }
   function where(s) {
     var m; if (EN) return s;

@@ -10,9 +10,9 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 - A build of this branch now includes those three languages. Don't deploy it while they're paused.
 - English edits + scoring write-up are on `sgv-credibility`. When merged: retranslate only the changed keys, then do es.
 ### Fix before the build
-- [ ] Extra spaces around 天普市 on Chinese pages (`finish_page()` in `scripts/sgv_i18n.py`).
-- [ ] Vietnamese crash card dates start with a lowercase letter (`js.card.time`).
-- [ ] `city.hurt`, `city.wb_share_people`: check if "hurt" includes people killed, and say so.
+- [x] Extra spaces around 天普市 on Chinese pages (`finish_page()` in `scripts/sgv_i18n.py`).
+- [x] Vietnamese crash card dates start with a lowercase letter (`js.card.time`).
+- [ ] `city.hurt`, `city.wb_share_people`: "hurt" DOES include people killed (`src/city_map_data.py:85`). Fix the English after `sgv-credibility` is merged.
 - [ ] `school.gap_temple`: "as counted for the printed brief in December" is unclear.
 - [ ] Glossary: add San Gabriel Valley, CHP, California Department of Education (the two Chinese files differ), freeway.
 

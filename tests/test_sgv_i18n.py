@@ -141,3 +141,10 @@ def test_language_links_are_checked_in_the_built_pages(tmp_path):
     (tmp_path / "ok/xx/pasadena/index.html").unlink()
     with pytest.raises(AssertionError, match="no translations"):
         I.check_alternates(tmp_path / "ok", "https://x.example", langs)
+
+
+def test_no_spaces_around_the_chinese_city_name():
+    zh = I.load("zh-hans")
+    assert zh.finish_page("在 <b>天普市</b> 的车祸，天普市 地图") == "在<b>天普市</b>的车祸，天普市地图"
+    assert zh.finish_page("在 <b>Alhambra</b> 的车祸") == "在 <b>Alhambra</b> 的车祸"      # Latin names keep theirs
+    assert zh.finish_page("天普市 | Safer SGV") == "天普市 | Safer SGV"
