@@ -53,7 +53,7 @@ def test_page_text_is_in_the_html_and_counts_are_labelled(tmp_path):
     assert "1 person was killed." in t and "Of those" not in t
     assert "1 crashNone hit someone walking or biking" in t                    # one crash, not "1 crashes"
     assert [c["name"] for c in C["corridors"]] == ["Oak St", "Elm St"] and "--w:100.0%" in page     # busiest street first, longest bar
-    assert "Near school" not in t and 'name="schools"' not in page              # no schools: no empty section, no dead switch
+    assert "After-school crashes near schools" not in t and 'name="schools"' not in page              # no schools: no empty section, no dead switch
     assert "<b>" not in C["say"]["dark_h"] and "%" not in t                     # 1 severe crash: counts, not percentages
 
 
@@ -74,7 +74,7 @@ def test_build_fails_when_a_figure_and_the_data_disagree(tmp_path):
     with pytest.raises(AssertionError, match="figures.crashes shows 63"):
         P.check_page(page.replace(">62<", ">63<", 1), C, "x")
     with pytest.raises(AssertionError, match="no source"):
-        P.check_page(page.replace("These are neighbors", "These 412 are neighbors"), C, "x")
+        P.check_page(page.replace("These streets can be", "These 412 streets can be"), C, "x")
 
 
 @pytest.mark.parametrize("key,by", [("crashes", 1), ("mapped", -1), ("dark", -1), ("ksi", 1), ("ksi_crashes", 5)])
