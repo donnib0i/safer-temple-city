@@ -20,11 +20,11 @@
     var m = /^(\w{3}) (\d{4}) · (\d+) ([AP])M/.exec(s), h = m && m[3] % 12 + (m[4] === 'P' ? 12 : 0);
     return EN || !m ? t('card.time', { month: s.split(' · ')[0], hours: s.split(' · ')[1] }) : t('card.time', { month: fill(S.months[m[1]], { year: m[2] }), hours: S.hours[h] });
   }
-  function place(s) {
+  function where(s) {
     var m; if (EN) return s;
     if ((m = /^(.+) \((west|east|north|south) end\)$/.exec(s))) return t('place.end_' + m[2], { corner: m[1] });
-    if ((m = /^(.+), (\d+) block$/.exec(s))) return t('place.block', { road: place(m[1]), block: m[2] });
-    if ((m = /^(.+), ([\d,]+) ft (?:([NSEW]) )?of (.+)$/.exec(s))) return t(m[3] ? 'place.offset' : 'place.offset_plain', { road: place(m[1]), feet: fmt(+m[2].replace(',', '')), direction: m[3] && t('place.' + m[3]), cross: m[4] });
+    if ((m = /^(.+), (\d+) block$/.exec(s))) return t('place.block', { road: where(m[1]), block: m[2] });
+    if ((m = /^(.+), ([\d,]+) ft (?:([NSEW]) )?of (.+)$/.exec(s))) return t(m[3] ? 'place.offset' : 'place.offset_plain', { road: where(m[1]), feet: fmt(+m[2].replace(',', '')), direction: m[3] && t('place.' + m[3]), cross: m[4] });
     if ((m = /^(\d+) block of (.+)$/.exec(s))) return t('place.block_of', { block: m[1], road: m[2] });
     return s;
   }
@@ -210,7 +210,7 @@
       if (r[7]) hurt.push(t('card.injured', { n: r[7] }, r[7]));
       return '<article class="cc s' + d.s + '" tabindex="-1" aria-label="' + esc(t('card.aria')) + '">' +
         '<p class="cc-sev"><i style="background:' + T.sev[d.s] + '"></i>' + t('sev.' + d.s) + '</p>' +
-        '<h3>' + esc(place(C.places[r[5]])) + '</h3>' +
+        '<h3>' + esc(where(C.places[r[5]])) + '</h3>' +
         '<dl><div><dt>' + t('card.when') + '</dt><dd>' + esc(when(r[4])) + '</dd></div>' +
         '<div><dt>' + t(C.who_label ? 'card.collision' : 'card.who') + '</dt><dd>' + esc(who(C.who[r[8]])) + '</dd></div>' +
         '<div><dt>' + t('card.outcome') + '</dt><dd>' + (hurt.length ? each(hurt) : '') + '</dd></div></dl>' +
@@ -234,7 +234,7 @@
     var row = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
     function openCorner(c, focus) {
       var o = c.o; sel = null;
-      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="' + esc(t('corner.aria')) + '"><p class="cc-sev"><b class="pin">' + o.rank + '</b>' + (o.score ? t('corner.score', { score: o.score }) : esc(towns(o.city))) + '</p><h3>' + esc(place(o.name)) + '</h3><dl>' +
+      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="' + esc(t('corner.aria')) + '"><p class="cc-sev"><b class="pin">' + o.rank + '</b>' + (o.score ? t('corner.score', { score: o.score }) : esc(towns(o.city))) + '</p><h3>' + esc(where(o.name)) + '</h3><dl>' +
         row(t('corner.crashes'), o.crashes) + row(t('corner.ksi'), t('corner.of_them', { n: o.ksi })) + row(t('corner.wb'), t('corner.of_them', { n: o.wb })) + '</dl>' +
         (o.url ? '<a class="cc-go" href="' + esc(o.url) + '">' + t('corner.report') + english + '</a>' : '') + '</article>', focus);
     }

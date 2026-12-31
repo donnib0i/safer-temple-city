@@ -165,7 +165,7 @@ class Lang:
         return {"zh-hant": f"{h}時", "zh-hans": f"{h}时", "vi": f"{h}h", "es": f"{h}\u00a0h"}[self.slug].translate(TO_STANDIN)
 
     def city(self, name: str) -> str:
-        return CITY_NAMES.get(self.slug, {}).get(name, name)
+        return f"⟦{name}⟧" if self.slug == PSEUDO else CITY_NAMES.get(self.slug, {}).get(name, name)
 
     def place(self, name: str) -> str:
         """A street or corner. Only '(west end)' is translated."""
@@ -305,6 +305,22 @@ def check_alternates(out: Path, base_url: str, langs: list[Lang]) -> int:
             n += 1
         assert len(heads) == 1
     return n
+
+
+def not_in_catalogue(page: str) -> list[str]:
+    """For a page in the pseudo-language: every word a visitor sees or hears that did NOT come from the catalogue. Street and school
+    names (marked lang="en"), the language bar and our own name may stand outside the brackets; nothing else may."""
+    said = re.findall(r'(?:aria-label|title|placeholder|alt)="([^"]*)"', re.sub(r'<nav class="langs".*?</nav>', "", page, flags=re.S))
+    said += re.findall(r'<meta (?:name="description"|property="og:(?:title|description)") content="([^"]*)"', page) + re.findall(r"<title>(.*?)</title>", page)
+    body = page[page.index("<body>"):]
+    said.append(re.sub(r"<[^>]+>", "|", re.sub(r'<nav class="langs".*?</nav>|<span lang="en">.*?</span>|<(script|style|path)\b.*?</\1>', "", body, flags=re.S)))
+    out = []
+    for s in said:
+        while (t := re.sub(r"⟦[^⟦⟧]*⟧", "", s)) != s:
+            s = t
+        s = re.sub(r"Safer SGV|El Monte|Payne Elementary", "", html.unescape(s))
+        out += re.findall(r".{0,20}[^\W\d_].{0,30}|[⟦⟧].{0,20}", s)
+    return out
 
 
 def esc(s: str) -> str:

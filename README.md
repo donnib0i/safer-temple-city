@@ -99,6 +99,17 @@ translated page says so in its footer; have a native speaker read it before prom
 Numbers are filled in from the data in every language, and the build fails if a translation is
 missing a number that the English page shows.
 
+**Safer SGV** (`scripts/build_sgv_site.py`) keeps every sentence of its new pages in `site_src/sgv_i18n/en.json`. Each language is one
+file next to it, and `GLOSSARY.md` there explains how to translate. The older corner and street reports are English only.
+
+```bash
+python scripts/sgv_i18n_check.py es               # check one translation (no name = all of them)
+python scripts/build_sgv_site.py                  # builds every language whose file is complete, skips the rest
+python scripts/build_sgv_site.py --pseudo         # adds a fake language to outputs/sgv-pseudo/: finds text that isn't in the catalogue
+python scripts/compare_builds.py <old> <new>      # proves a change left the English pages alone
+node scripts/mockup_checks/langs.mjs <url> <shots folder> es     # phone, keyboard, map cards, print, in a real browser
+```
+
 ## Reviews
 
 Visitors can leave a short note from the landing page (all five languages). Nothing appears on the

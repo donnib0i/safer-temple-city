@@ -8,7 +8,7 @@
 @media(max-width:340px){.langs a{padding:0 3px;font-size:13px}}
 @media(min-width:900px){.langs~main .hero{min-height:calc(100svh - 116px)}}
 @media print{.langs,.ai{display:none!important}}
-.eng{font-size:.86em;font-weight:400;white-space:nowrap}
+.eng{margin-left:.35em;font-size:.86em;font-weight:400;white-space:nowrap}
 /* our two fonts have no Vietnamese letters and no Chinese, so those come from the phone or computer */
 html:lang(vi){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--serif:var(--sans)}
 html:lang(zh-Hant){--sans:"Albert Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--serif:var(--sans)}

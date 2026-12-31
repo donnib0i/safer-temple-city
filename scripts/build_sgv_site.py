@@ -211,6 +211,12 @@ def main() -> None:
     if len(langs) > 1:
         print(f"languages: {', '.join(L.slug for L in langs)}; {sgv_i18n.check_alternates(OUT, local_pages.BASE_URL, langs)} pages link to each other correctly")
 
+    if PSEUDO:
+        for p in (OUT / sgv_i18n.PSEUDO).rglob("*.html"):
+            missed = sgv_i18n.not_in_catalogue(p.read_text(encoding="utf-8"))
+            assert not missed, f"{p}: words that aren't in the catalogue: {missed[:5]}"
+        print("pseudo-language: every word on its pages comes from the catalogue")
+
     # every internal link must land on a page in site-sgv/
     pages = {"/" + p.parent.relative_to(OUT).as_posix().strip(".") for p in OUT.rglob("index.html")}
     pages = {x.rstrip("/") + "/" for x in pages}

@@ -23,7 +23,7 @@ import sgv_i18n as I
 # names that stay in Latin letters in every language
 NAMES = ["Safer SGV", "Dante Fernandez", "San Gabriel Valley", "San Gabriel", "Temple City", "UC Berkeley", "Berkeley", "OpenStreetMap", "JavaScript",
          "California Highway Patrol", "California Department of Education", "Transportation Injury Mapping System", "Active Transportation Program",
-         "Safe Routes to School", "Vehicle Code", "City Council", "California", "CCRS", "TIMS", "SWITRS", "CHP", "PTA", "data.ca.gov", "mph", "ft", "QR", "K-12", "K–12", "Enter"]
+         "Safe Routes to School", "Vehicle Code", "City Council", "California", "CCRS", "TIMS", "SWITRS", "CHP", "PTA", "data.ca.gov", "mph", "ft", "QR", "K-12", "K–12", "Enter", "El Monte", "Payne Elementary", "AI"]
 # everyday English words that aren't also Spanish or Vietnamese words
 ENGLISH = set("the and of for with from this these that those they their are is was were it its you your our not no-one someone people crash crashes street streets "
               "school schools corner corners hurt killed injured city cities map road roads mile miles past every which when where how pick find see print walking biking "
