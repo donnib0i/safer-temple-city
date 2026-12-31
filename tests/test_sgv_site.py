@@ -74,6 +74,15 @@ def test_report_template_wording_is_covered_by_the_fix():
     assert "<b>7</b><span>crashes that killed" in B.ksi_labels(src.replace("{{ h.ksi }}", "7"))
 
 
+def test_every_new_page_counts_visits():
+    # Dec 30: the redesign's shared template had no script, so the home, city, school and commute pages counted nobody
+    e = Environment(loader=FileSystemLoader(ROOT / "site_src" / "sgv_city"), autoescape=True)
+    page = e.get_template("_base.html.j2").render(title="t", description="d", css="", scripts=["/assets/a.js"])
+    assert B.counts_visits(page)
+    tag = '<script defer src="/_vercel/insights/script.js"></script>'
+    assert not B.counts_visits(page.replace(tag, "")) and not B.counts_visits(page + tag)
+
+
 def test_old_links_redirect_with_a_trailing_slash():
     # trailingSlash rewrites /sgv/x to /sgv/x/ first; a source without the slash then 404s (first deploy, Dec 28)
     r = {x["source"]: x["destination"] for x in B.vercel_json(["el-monte", "temple-city"])["redirects"]}

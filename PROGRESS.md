@@ -5,6 +5,17 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 30 2026 (PC, late): visitor counting (branch `sgv-analytics`, not deployed, not merged)
+### Done
+- [x] Cause, two halves: Web Analytics was never enabled on the `safer-sgv` Vercel project (script address = 404), and the redesign's
+      shared template had no script tag, so 365 of 1,769 pages (home, cities, schools, commutes) couldn't count even with it on.
+- [x] Tag added in `site_src/sgv_city/_base.html.j2`. The build now fails if any page has no counting script, or two.
+### Next
+1. Dante: Vercel -> `safer-sgv` -> Analytics -> Enable. Do this BEFORE the deploy: the script address only appears on the next one.
+2. Build, link and deploy (steps in the Dec 28 entry), then `python scripts/check_visits_live.py`. It fails until both halves are live.
+### Blockers
+- Needs Dante's OK to deploy.
+
 ## Dec 30 2026 (PC): Irwindale settled, everything combined on `sgv-launch` (nothing live changed)
 ### Done
 - [x] Dante said yes: 34 crashes at Arrow Hwy & Live Oak Ave that don't say which of the two crossings count as location unknown
@@ -111,7 +122,7 @@ Nothing is deployed and nothing is merged. safer-temple-city.com (`site/`) is un
 1. Dante looks at it on his phone, then says go for the deploy (steps are in the Dec 28 entry).
 2. Feedback form: left out on purpose, Safer SGV has no storage yet.
 3. Share cards (og:image) per city, and Spanish + Chinese versions.
-4. Web Analytics is off on the safer-sgv Vercel project (its script is a 404 there). Turn it on, then add the script tag to `_base.html.j2`.
+4. Web Analytics: see the visitor counting entry at the top.
 
 ### Blockers / caveats
 - House numbers from police reports (about 70 locations, some already block numbers) are still in this PUBLIC repo's history: `mockups/el-monte.js` and commit
