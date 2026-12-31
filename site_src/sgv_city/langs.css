@@ -1,0 +1,18 @@
+/* Language bar + how each language is set. Only on the site once a second language is built. */
+.langs{background:#141b41;font-size:14.5px}
+.langs ul{display:flex;flex-wrap:wrap;justify-content:flex-end;padding:0 clamp(10px,4vw,46px)}
+.langs a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--dim);text-decoration:none;white-space:nowrap}
+.langs a:hover{color:var(--moon)}.langs a[aria-current]{color:var(--moon);font-weight:600;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.langs a:focus-visible{outline-offset:-3px}
+@media(max-width:480px){.langs ul{justify-content:space-between;padding:0 8px}.langs a{padding:0 5px;font-size:13.5px}}
+@media(max-width:340px){.langs a{padding:0 3px;font-size:13px}}
+@media(min-width:900px){.langs~main .hero{min-height:calc(100svh - 116px)}}
+@media print{.langs,.ai{display:none!important}}
+.eng{font-size:.86em;font-weight:400;white-space:nowrap}
+/* our two fonts have no Vietnamese letters and no Chinese, so those come from the phone or computer */
+html:lang(vi){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;--serif:var(--sans)}
+html:lang(zh-Hant){--sans:"Albert Sans","PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;--serif:var(--sans)}
+html:lang(zh-Hans){--sans:"Albert Sans","PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--serif:var(--sans)}
+html:lang(vi) h1,html:lang(vi) h2{line-height:1.2;letter-spacing:-.01em}
+html:lang(zh) h1,html:lang(zh) h2,html:lang(zh) .toll p.big{line-height:1.3;letter-spacing:0}
+html:lang(zh) h1{max-width:12em}html:lang(zh) h2{max-width:16em}html:lang(zh) .toll p.big{max-width:20em}

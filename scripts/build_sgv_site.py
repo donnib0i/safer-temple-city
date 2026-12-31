@@ -11,8 +11,10 @@ to SGV-first paths and rebrands them. Then sgv_city_pages.py adds the crash maps
     /schools/          every school: past crashes nearby, corners to watch, one page to print
     /commute/          main roads followed across city lines, mile by mile
     /elmonte, ...      short links to say on camera
+    /es/, /vi/, ...    the new pages again, in every language whose site_src/sgv_i18n/<lang>.json is complete
 
     python scripts/build_sgv_site.py        # then deploy site-sgv/ as its own Vercel project
+    python scripts/build_sgv_site.py --pseudo   # adds a fake language to test the plumbing, in outputs/sgv-pseudo/ (never site-sgv/)
 
 Temporary until saferSGV-style domain exists; then point a Vercel project's Git build at this script.
 """
@@ -28,10 +30,13 @@ import local_pages
 import near_miss_pages
 import old_pages_skin
 import sgv_city_pages
+import sgv_i18n
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-OUT = ROOT / "site-sgv"
+PSEUDO = "--pseudo" in sys.argv
+OUT = ROOT / "outputs" / "sgv-pseudo" if PSEUDO else ROOT / "site-sgv"
+UPLOAD_MB = 100        # Vercel Hobby: most a CLI deploy may upload (https://vercel.com/docs/limits). Over it, the deploy fails
 TC_SITE = "https://www.safer-temple-city.com"
 BRAND = "Safer SGV"
 
@@ -143,6 +148,10 @@ def vercel_json(slugs: list[str]) -> dict:
     caching = [h for h in src["headers"] if h["source"] in ("/(.*)\\.(svg|txt|xml|png|pdf)", "/fonts/(.*)\\.woff2")]
     forever = next(h for h in caching if h["source"].startswith("/fonts/"))["headers"]
     caching += [{"source": f"/{d}/(.*)\\.js", "headers": forever} for d in ("assets", "data")]    # hash in the name
+    caching += [{"source": f"/assets/(.*)\\.{ext}", "headers": forever} for ext in ("css", "svg")]                          # only translated pages use these
+    policy = next(h for h in common["headers"] if h["key"] == "Content-Security-Policy")       # translated pages share a style file from this site
+    assert "style-src 'unsafe-inline';" in policy["value"]
+    policy["value"] = policy["value"].replace("style-src 'unsafe-inline';", "style-src 'self' 'unsafe-inline';")
     redirects = []
     for slug in sorted(slugs):
         for name in sorted({slug, slug.replace("-", "")} - {slug}):     # /elmonte -> /el-monte/
@@ -157,7 +166,8 @@ def vercel_json(slugs: list[str]) -> dict:
 def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
-    OUT.mkdir()
+    OUT.mkdir(parents=True)
+    langs = sgv_i18n.site_languages(PSEUDO)
     slugs = sorted(p.name for p in (SITE / "sgv").iterdir() if (p / "index.html").exists())
     copies = [(SITE / "sgv" / s, OUT / s) for s in slugs] + [(SITE / "risk", OUT / "temple-city"),
                                                              (SITE / "schools", OUT / "schools"),
@@ -183,20 +193,23 @@ def main() -> None:
     (OUT / "compare" / "index.html").write_text(to_corners(landing(hub, "Compare San Gabriel Valley cities"), mapped), encoding="utf-8")
     (OUT / "404.html").write_text(to_corners(landing(hub, "That page isn't here. Pick your city."), mapped), encoding="utf-8")
     names = {s: s.replace("-", " ").title() for s in slugs + ["temple-city"]}
-    cities = sgv_city_pages.build(OUT, names)
+    cities = sgv_city_pages.build(OUT, names, langs=langs)
     chp = {s: c for s, c in cities.items() if not c["say"]["tims"]}     # school and road counts still leave Temple City's source out
-    schools, roads = local_pages.build(OUT, chp)            # replaces the copied /schools/ pages, adds /commute/
-    n += len(cities) + 1 + len(roads) + 1
+    schools, roads = local_pages.build(OUT, chp, langs)            # replaces the copied /schools/ pages, adds /commute/
+    n += len(cities) + 1 + len(roads) + 1 + (len(langs) - 1) * (len(cities) + 1 + len(schools) + 1 + len(roads) + 1)
     skinned = old_pages_skin.build(OUT, names)      # reports, ranked corners, compare and 404 in the new design
     print(f"{skinned} older pages restyled")
     near_miss = near_miss_pages.is_on()
     if near_miss:       # after the city pages exist: it adds a button to them. Before finish(), so /report/ gets its canonical link
         near_miss_pages.build(OUT)
         n += 1
-    seen = local_pages.finish(OUT, cities, schools, roads)   # canonical links, share images, sitemap.xml, robots.txt
+    seen = local_pages.finish(OUT, cities, schools, roads, langs)   # canonical links, share images, sitemap.xml, robots.txt
     print(f"sitemap.xml: {seen['urls']} pages; {seen['noindex']} school pages marked noindex; {seen['images']} share images")
     config = vercel_json(slugs + ["temple-city"])
     (OUT / "vercel.json").write_text(json.dumps(near_miss_pages.vercel(config) if near_miss else config, indent=2) + "\n")
+
+    if len(langs) > 1:
+        print(f"languages: {', '.join(L.slug for L in langs)}; {sgv_i18n.check_alternates(OUT, local_pages.BASE_URL, langs)} pages link to each other correctly")
 
     # every internal link must land on a page in site-sgv/
     pages = {"/" + p.parent.relative_to(OUT).as_posix().strip(".") for p in OUT.rglob("index.html")}
@@ -216,7 +229,9 @@ def main() -> None:
                 broken.add(h)
     assert not broken, f"broken internal links: {sorted(broken)[:10]}"
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
-    print(f"site-sgv/: {n + 2} pages, {size / 1e6:.1f} MB, {len(slugs) + 1} cities, 0 broken internal links")
+    files = sum(f.is_file() for f in OUT.rglob("*"))
+    assert size < UPLOAD_MB * 1e6, f"{size / 1e6:.1f} MB: over Vercel's {UPLOAD_MB} MB upload limit"
+    print(f"{OUT.name}/: {n + 2} pages, {files} files, {size / 1e6:.1f} MB of {UPLOAD_MB}, {len(slugs) + 1} cities, 0 broken internal links")
 
 
 if __name__ == "__main__":

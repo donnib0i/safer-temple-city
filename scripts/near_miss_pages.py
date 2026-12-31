@@ -22,6 +22,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
 import sgv_city_pages as pages
+import sgv_i18n
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site_src" / "sgv_near_miss"
@@ -71,6 +72,7 @@ def report_page(out: Path, places: dict, copy: dict, contacts: dict) -> None:
     js = pages.asset(out, "assets", "report", "js", (SRC / "report.js").read_text(encoding="utf-8"))
     p = copy["page"]
     env = Environment(loader=FileSystemLoader([SRC, pages.SRC]), autoescape=select_autoescape(["j2", "html"]))
+    env.globals.update(sgv_i18n.english().globals())       # the form is in English only
     page = env.get_template("report.html.j2").render(
         p=p, kinds=copy["kinds"], who=copy["who"], times=copy["times"], days=copy["days"], title=p["title"], description=p["description"],
         cities=[(s, c["name"]) for s, c in cities.items()], scripts=[leaflet, js],

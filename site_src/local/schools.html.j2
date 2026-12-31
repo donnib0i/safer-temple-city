@@ -2,15 +2,15 @@
 {% import "_parts.html.j2" as parts %}
 {% import "_nav.html.j2" as nav %}
 {% block body %}
-<a class="skip" href="#all">Skip to the list</a>
-{{ nav.head('Schools') }}
-<main class="finder"><section class="sec find"><div class="w"><h1>Find your kid's school</h1>
-  <p class="sub">See past crashes within half a mile, the corners to watch, and a page to print for the PTA.</p>
-  <form role="search" id="sf" hidden><div><label for="sq">School name</label><input id="sq" type="search" autocomplete="off" spellcheck="false" placeholder="Payne Elementary" enterkeyhint="search"></div><div><label for="sc">City</label><select id="sc"><option value="">All cities</option>{% for c in cities %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}</select></div></form>
-  <p id="sn" role="status">{{ n('total', 'b') }} schools in {{ n('n_cities') }} cities</p>
-  <p class="how big">Listed A to Z, not ranked. A higher number mostly means a busier road nearby, and big schools tend to sit on big roads. It says nothing about how a school is run.</p></div></section>
-<section class="sec picks" id="all"><div class="w">{% for c in cities %}<div class="town" id="{{ c.slug }}" data-city="{{ c.slug }}"><h2>{{ c.name }}</h2><ul>{% for s in c.schools %}<li data-name="{{ s.name | lower }}"><a href="/schools/{{ s.slug }}/"><b>{{ name(s.name) }}</b><span class="mt">{{ name(s.kind) }}</span><span class="ct">{{ n('schools.%d.near' % s.i) }}<small>{{ one(s.h.n, 'crash', 'crashes') }} within ½ mile</small></span></a></li>{% endfor %}</ul></div>{% endfor %}
-  <p id="none" hidden>No school by that name here. Try fewer letters, or set the city back to all cities.</p></div></section></main>
-<footer><div class="w">{{ nav.foot() }}<p><b>About the numbers.</b> Crashes police reported on city streets where someone was hurt, {{ n('first') }} to {{ n('last') }}, within a straight half mile of the school. Circles overlap, so don't add schools together. Freeway crashes are left out. Some cities' records are under-counted in some years, which makes schools in different cities hard to compare; each school's page says where that applies.</p>
-<p>Sources: California Highway Patrol (CCRS, data.ca.gov); UC Berkeley TIMS for Temple City; schools from the California Department of Education.</p><p>Built by Dante Fernandez. Not affiliated with any school, district or city.</p></div></footer>
+<a class="skip" href="#all">{{ t('schools.skip') }}</a>
+{{ nav.langs('/schools/') }}{{ nav.head('schools') }}
+<main class="finder"><section class="sec find"><div class="w"><h1>{{ t('schools.h1') }}</h1>
+  <p class="sub">{{ t('schools.sub') }}</p>
+  <form role="search" id="sf" hidden><div><label for="sq">{{ t('schools.name_label') }}</label><input id="sq" type="search" autocomplete="off" spellcheck="false" placeholder="Payne Elementary" enterkeyhint="search"></div><div><label for="sc">{{ t('schools.city_label') }}</label><select id="sc"><option value="">{{ t('schools.all_cities') }}</option>{% for c in cities %}<option value="{{ c.slug }}">{{ city(c.name) }}</option>{% endfor %}</select></div></form>
+  <p id="sn" role="status">{{ t('schools.total', schools=n('total', 'b'), cities=n('n_cities')) }}</p>
+  <p class="how big">{{ t('schools.list_note') }}</p></div></section>
+<section class="sec picks" id="all"><div class="w">{% for c in cities %}<div class="town" id="{{ c.slug }}" data-city="{{ c.slug }}"><h2>{{ city(c.name) }}</h2><ul>{% for s in c.schools %}<li data-name="{{ s.name | lower }}"><a href="{{ u('/schools/' ~ s.slug ~ '/') }}"><b>{{ name(s.name) }}</b><span class="mt">{{ kind(s.kind) }}</span><span class="ct">{{ t('schools.near', s.h.n, n=n('schools.%d.near' % s.i)) }}</span></a></li>{% endfor %}</ul></div>{% endfor %}
+  <p id="none" hidden>{{ t('schools.none') }}</p></div></section></main>
+<footer><div class="w">{{ nav.foot() }}<p>{{ t('schools.data', first=n('first'), last=n('last')) }}</p>
+<p>{{ t('schools.sources') }}</p><p>{{ t('schools.built') }}</p>{{ nav.translated('/schools/') }}</div></footer>
 {% endblock %}

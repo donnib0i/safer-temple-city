@@ -2,10 +2,10 @@
 {% import "_parts.html.j2" as parts %}
 {% import "_nav.html.j2" as nav %}
 {% block body %}
-<a class="skip" href="#roads">Skip to the list</a>
-{{ nav.head('Commutes') }}
-<main class="commute"><section class="sec find"><div class="w g"><div><h1>What happens on the road you drive</h1><p class="sub">{{ n('total', 'b') }} San Gabriel Valley roads, followed across city lines. Pick yours to see its crashes mile by mile and hour by hour, {{ n('first') }} to {{ n('last') }}.</p></div><div class="rmap">{{ svg }}</div></div></section>
-<section class="sec picks" id="roads"><div class="w"><ul>{% for r in roads %}<li><a href="/commute/{{ r.slug }}/" data-road="{{ r.slug }}"><b>{{ name(r.title) }}</b><span class="mt">{{ r.reach[0] }} to {{ r.reach[1] }}, {{ n('roads.%d.miles' % loop.index0) }} miles</span><span class="ct">{{ n('roads.%d.crashes' % loop.index0) }}<small>crashes</small></span></a></li>{% endfor %}</ul>
-  <p class="how">Most crashes first. A longer or busier road has more of them, so this isn't a ranking of the worst road to drive.</p></div></section></main>
-<footer><div class="w">{{ nav.foot() }}<p><b>Freeways are not in this data.</b> Only crashes on city streets where someone was hurt. Dashed stretches on the map have no records here: Temple City (a different source, not included yet), county areas, or cities we don't cover.</p><p>Source: California Highway Patrol crash records (CCRS, data.ca.gov). These are past crashes, not predictions. Map lines: OpenStreetMap contributors.</p><p>Built by Dante Fernandez. Not affiliated with any city.</p></div></footer>
+<a class="skip" href="#roads">{{ t('schools.skip') }}</a>
+{{ nav.langs('/commute/') }}{{ nav.head('commutes') }}
+<main class="commute"><section class="sec find"><div class="w g"><div><h1>{{ t('commute.h1') }}</h1><p class="sub">{{ t('commute.sub', n=n('total', 'b'), first=n('first'), last=n('last')) }}</p></div><div class="rmap">{{ svg }}</div></div></section>
+<section class="sec picks" id="roads"><div class="w"><ul>{% for r in roads %}<li><a href="{{ u('/commute/' ~ r.slug ~ '/') }}" data-road="{{ r.slug }}"><b>{{ name(r.title) }}</b><span class="mt">{{ t('commute.reach', from=city(r.reach[0]), to=city(r.reach[1]), miles=n('roads.%d.miles' % loop.index0)) }}</span><span class="ct">{{ t('commute.crashes', n=n('roads.%d.crashes' % loop.index0)) }}</span></a></li>{% endfor %}</ul>
+  <p class="how">{{ t('commute.how') }}</p></div></section></main>
+<footer><div class="w">{{ nav.foot() }}<p>{{ t('commute.data') }}</p><p>{{ t('data.source_chp') }} {{ t('foot.not_predictions') }} {{ t('foot.osm') }}</p><p>{{ t('foot.built_any') }}</p>{{ nav.translated('/commute/') }}</div></footer>
 {% endblock %}

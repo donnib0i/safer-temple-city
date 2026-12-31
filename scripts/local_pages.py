@@ -23,6 +23,7 @@ from markupsafe import Markup
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
 import sgv_city_pages as P
+import sgv_i18n as I
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "site_src" / "local"
@@ -144,7 +145,13 @@ def title_road(s: str) -> str:
 SIZE, R = 800, 372          # the drawing is 800 wide; half a mile = 372
 
 
-def school_map(s: dict, st: Streets, pts: np.ndarray) -> str:
+def rings_of(L: I.Lang) -> str:
+    """The two distance labels on the drawing: its only words. Translated pages put them over the shared drawing."""
+    c = SIZE / 2
+    return "".join(f'<text x="{c:.0f}" y="{y:.0f}" class="mi">{I.esc(L.a(k))}</text>' for k, y in (("school.quarter_mile", c - R / 2 - 9), ("school.half_mile", c - R - 9)))
+
+
+def school_map(s: dict, st: Streets, pts: np.ndarray, L: I.Lang) -> str:
     """The half-mile circle as one drawing: streets, a dot per spot with crashes (bigger = more), the corners to watch."""
     kx, ky = 111_320 * math.cos(math.radians(s["lat"])) * R / HMI_M, 110_922 * R / HMI_M
     c = SIZE / 2
@@ -197,8 +204,24 @@ def school_map(s: dict, st: Streets, pts: np.ndarray) -> str:
             f'<path class="s2" d="{paths[2]}"/><path class="s0" d="{paths[0]}"/><path class="s1" d="{paths[1]}"/>'
             + "".join(f'<path class="d{i}" d="{d}"/>' for i, d in enumerate(dots) if d) +
             f'</g><circle class="rg" cx="{c:.0f}" cy="{c:.0f}" r="{R}"/><circle class="rg" cx="{c:.0f}" cy="{c:.0f}" r="{R / 2:.0f}"/>'
-            f'<g class="lb">{"".join(labels)}<text x="{c:.0f}" y="{c - R / 2 - 9:.0f}" class="mi">¼ mile</text><text x="{c:.0f}" y="{c - R - 9:.0f}" class="mi">½ mile</text></g>'
+            f'<g class="lb">{"".join(labels)}{rings_of(L) if L.en else ""}</g>'
             f'{pins}<path class="sc" d="M{c:.0f} {c - 17:.0f}l17 17l-17 17l-17 -17z"/></symbol>')
+
+
+# local.css colors the drawing by class name. A file of its own can't see those rules, only the page's color variables (they pass
+# through <use>), so the same looks are written on the parts themselves.
+MAP_LOOK = {"ld": "fill:var(--ld)", "s0": "fill:none;stroke:var(--s0);stroke-width:2", "s1": "fill:none;stroke:var(--s1);stroke-width:5", "s2": "fill:none;stroke:var(--s2);stroke-width:14",
+            "d0": "fill:none;stroke:var(--d0);stroke-width:9", "d1": "fill:none;stroke:var(--d1);stroke-width:13", "d2": "fill:none;stroke:var(--d2);stroke-width:21",
+            "rg": "fill:none;stroke:var(--rg);stroke-width:1.6;stroke-dasharray:2 8", "sc": "fill:var(--sc);stroke:var(--ha);stroke-width:4",
+            "lb": "font:500 21px/1 var(--sans);fill:var(--tx);text-anchor:middle;paint-order:stroke;stroke:var(--ha);stroke-width:6px;stroke-linejoin:round",
+            "pn": "font:700 25px/1 var(--sans);text-anchor:middle"}
+
+
+def map_file(out: Path, slug: str, symbol: str) -> str:
+    """The drawing as a file every translated copy of the page points at, instead of four more copies of it."""
+    s = re.sub(r'class="(\w+)"', lambda m: f'style="{MAP_LOOK[m[1]]};stroke-linecap:round;stroke-linejoin:round"', symbol)
+    s = s.replace('<circle r="21"/>', '<circle r="21" style="fill:var(--pin);stroke:var(--ha);stroke-width:4"/>').replace('<text dy=".36em">', '<text dy=".36em" style="fill:var(--pt)">')
+    return P.asset(out, "assets/maps", slug, "svg", f'<svg xmlns="http://www.w3.org/2000/svg">{s}</svg>')
 
 
 def near_line(line: list[float], lat: float, lon: float) -> float:
@@ -218,34 +241,26 @@ class Compiled(BytecodeCache):
         self.kept[bucket.key + bucket.checksum] = bucket.bytecode_to_string()
 
 
-def env_for(ctx: dict) -> Environment:
-    e = P.env_for(ctx)
+def env_for(ctx: dict, L: I.Lang) -> Environment:
+    e = P.env_for(ctx, L)
     e.bytecode_cache = Compiled()
     e.loader = FileSystemLoader([str(SRC), str(P.SRC)])
-    e.globals["one"] = lambda k, a, b: a if k == 1 else b
     e.globals["base_url"] = BASE_URL
     return e
 
 
-def checked(page: str, ctx: dict, where: str) -> int:
-    for w in WORDS:
+def checked(page: str, ctx: dict, where: str, L: I.Lang) -> int:
+    for w in WORDS if L.en else ():
         page = re.sub(w, "", page)
-    return P.check_page(page, ctx, where)
+    return P.check_page(page, ctx, f"{L.slug}/{where}", L)
 
 
 def mi(feet: float) -> str:
-    m = round(feet / 5280, 1)
-    return f"{m:g} miles" if m > .15 else "0.1 miles" if m >= .1 else "less than 0.1 miles"
+    return I.Miles(feet)
 
 
 def and_list(xs: list[str]) -> str:
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1] if xs else ""
-
-
-def write(out: Path, path: str, page: str) -> None:
-    f = out / path.strip("/") / "index.html"
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(page, encoding="utf-8", newline="\n")
 
 
 def school_context(s: dict, period: dict, cities: dict[str, dict], roads: list[dict]) -> dict:
@@ -262,7 +277,7 @@ def school_context(s: dict, period: dict, cities: dict[str, dict], roads: list[d
     return s
 
 
-def school_pages(out: Path, data: dict, cities: dict[str, dict], roads: list[dict], js: str) -> tuple[list[dict], int]:
+def school_pages(out: Path, data: dict, cities: dict[str, dict], roads: list[dict], js: str, langs: list[I.Lang]) -> tuple[list[dict], int]:
     pts, st = city_points(cities), Streets(cities)
     tc = temple_city_points()
     period = dict(first=data["first"], last=data["last"])
@@ -274,15 +289,22 @@ def school_pages(out: Path, data: dict, cities: dict[str, dict], roads: list[dic
     for raw in data["schools"]:
         check_school(raw, pts)
         s = school_context(raw, period, cities, roads)
-        h = s["h"]
-        page = env_for(s).get_template("school.html.j2").render(
-            s=s, css=css, scripts=[js], map=Markup(school_map(s, st, np.vstack([pts, tc]))),
-            qr=Markup(segno.make(s["url"], error="m").svg_inline(scale=3, border=2, dark="#000", light="#fff")),
-            title=f"Crashes near {s['name']}, {s['city_name']} | Safer SGV",
-            description=f"{h['n']:,} {'crash' if h['n'] == 1 else 'crashes'} that hurt someone within half a mile of {s['name']} in {s['city_name']}, {s['first']} to {s['last']}{', from partial records' if s['cover'] < 0.9 else ''}. "
-                        "See the corners to watch and when crashes happened, on one page you can print.")
-        total += checked(page, s, s["slug"])
-        write(out, f"schools/{s['slug']}", page)
+        h, url = s["h"], ""
+        for L in langs:
+            if L.en:        # the drawing is part of the page; the translations share one file of it and add their own two labels
+                drawing = dict(map=Markup(school_map(s, st, np.vstack([pts, tc]), L)), map_url="", rings="")
+            else:
+                url = url or map_file(out, s["slug"], school_map(s, st, np.vstack([pts, tc]), L))
+                drawing = dict(map="", map_url=url, rings=Markup(f'<g class="lb">{rings_of(L)}</g>'))
+            town = L.city(s["city_name"])
+            page = env_for(s, L).get_template("school.html.j2").render(
+                s=s, **P.look_of(out, L, css), scripts=[P.strings(out, L), js], **drawing,
+                qr=Markup(segno.make(f"{BASE_URL}{L.prefix}/schools/{s['slug']}/", error="m").svg_inline(scale=3, border=2, dark="#000", light="#fff")),
+                title=L.a("school.title", school=s["name"], city=town),
+                description=L.a("school.description_partial" if s["cover"] < 0.9 else "school.description", h["n"], n=L.show(h["n"]), school=s["name"], city=town,
+                                first=L.show(s["first"]), last=L.show(s["last"])))
+            total += checked(page, s, s["slug"], L)
+            P.save(out, L, f"schools/{s['slug']}", page)
         done.append(s)
     return done, total
 
@@ -294,18 +316,21 @@ def temple_city_points() -> np.ndarray:
     return np.array([r[:4] for r in d["rows"] if int(re.search(r"\d{4}", r[4])[0]) >= 2016], float)
 
 
-def school_index(out: Path, schools: list[dict], js: str) -> int:
+def school_index(out: Path, schools: list[dict], js: str, langs: list[I.Lang]) -> int:
     by = {}
     for i, s in enumerate(schools):
         by.setdefault(s["city_name"], []).append(dict(s, i=i))
     ctx = dict(schools=[dict(near=s["h"]["n"], kid=s["h"]["after_kid"]) for s in schools], total=len(schools), n_cities=len(by),
                first=schools[0]["first"], last=schools[0]["last"], by_city={s[0]["city"]: len(s) for s in by.values()})
-    page = env_for(ctx).get_template("schools.html.j2").render(
-        cities=[dict(slug=v[0]["city"], name=k, schools=v) for k, v in sorted(by.items())], css=P.small_css("app.css") + small("local.css"), scripts=[js],
-        title="Find your school: crashes near San Gabriel Valley schools | Safer SGV",
-        description=f"Search {len(schools)} schools in {len(by)} San Gabriel Valley cities. See past crashes within half a mile, the corners to watch, and a page to print.")
-    write(out, "schools", page)
-    return checked(page, ctx, "schools")
+    total = 0
+    for L in langs:
+        page = env_for(ctx, L).get_template("schools.html.j2").render(
+            cities=[dict(slug=v[0]["city"], name=k, schools=v) for k, v in sorted(by.items())], **P.look_of(out, L, P.small_css("app.css") + small("local.css")),
+            scripts=[P.strings(out, L), js], title=L.a("schools.title"),
+            description=L.a("schools.description", schools=L.show(len(schools)), cities=L.show(len(by))))
+        total += checked(page, ctx, "schools", L)
+        P.save(out, L, "schools", page)
+    return total
 
 
 AREA = {"temple-city": "Temple City"}
@@ -319,7 +344,7 @@ def road_context(r: dict, cities: dict[str, dict], out: Path) -> dict:
     r["from"], r["to"] = name(ours[0]["area"]), name(ours[-1]["area"])
     ends = [r["legs"][0]["area"], r["legs"][-1]["area"]]
     r["reach"] = [name(a) for a in ends]
-    r["corners"] = [dict(k, rank=i, name=k["title"], score=None, city=and_list([cities[c]["name"] for c in k["cities"]]),
+    r["corners"] = [dict(k, rank=i, name=k["title"], score=None, city=and_list([cities[c]["name"] for c in k["cities"]]), towns=[cities[c]["name"] for c in k["cities"]],
                          url=k["url"] if k["url"] and (out / k["url"].strip("/") / "index.html").exists() else None) for i, k in enumerate(r["corners"], 1)]
     r["low"] = [dict(city=c["name"], years=P.years_text(c["low"]), many=len(c["low"]) > 1) for c in r["by_city"] if c["low"]]
     # how much of the road we have crash data for
@@ -382,7 +407,7 @@ def road_js(r: dict, cities: dict[str, dict]) -> dict:
                 corridors=[], schools=[], view=[round(float(v), 5) for v in (la0 + .003, lo0 + .003, la1 - .003, lo1 - .003)])
 
 
-def road_pages(out: Path, roads: list[dict], cities: dict[str, dict], schools: list[dict], libs: list[str], js: str) -> tuple[list[dict], int]:
+def road_pages(out: Path, roads: list[dict], cities: dict[str, dict], schools: list[dict], libs: list[str], js: str, langs: list[I.Lang]) -> tuple[list[dict], int]:
     total, done = 0, []
     for raw in roads:
         check_road(raw, cities)
@@ -392,26 +417,27 @@ def road_pages(out: Path, roads: list[dict], cities: dict[str, dict], schools: l
                                if not s["thin"] and any(near_line(g["line"], s["lat"], s["lon"]) <= QMI_M for g in r["legs"] if g["area"] in cities)),
                               key=lambda s: s["name"])
         data = P.asset(out, "data", f"road-{r['slug']}", "js", "window.CITY=" + json.dumps(road_js(r, cities), separators=(",", ":"), ensure_ascii=False) + ";\n")
-        page = env_for(r).get_template("road.html.j2").render(
-            r=r, F=f, css=P.small_css("vendor/leaflet.css", "app.css") + small("local.css"), scripts=[libs[0], data, libs[1], js],
-            title=f"{r['title']} crashes, {r['from']} to {r['to']}, mile by mile | Safer SGV",
-            description=f"{f['crashes']:,} crashes that hurt someone on {r['title']}, {r['first']} to {r['last']}. See them mile by mile across "
-                        f"{f['cities']} cities, the morning and evening commute, and the corners with the most.")
-        total += checked(page, r, r["slug"])
-        write(out, f"commute/{r['slug']}", page)
+        P.words_known(r)
+        for L in langs:
+            page = env_for(r, L).get_template("road.html.j2").render(
+                r=r, F=f, **P.look_of(out, L, P.small_css("vendor/leaflet.css", "app.css") + small("local.css")), scripts=[P.strings(out, L), libs[0], data, libs[1], js],
+                title=L.a("road.title", road=r["title"], **{"from": L.city(r["from"]), "to": L.city(r["to"])}),
+                description=L.a("road.description", crashes=L.show(f["crashes"]), road=r["title"], first=L.show(r["first"]), last=L.show(r["last"]), cities=L.show(f["cities"])))
+            total += checked(page, r, r["slug"], L)
+            P.save(out, L, f"commute/{r['slug']}", page)
         done.append(r)
     ctx = dict(roads=[dict(crashes=r["figures"]["crashes"], miles=r["figures"]["miles"], cities=r["figures"]["cities"], am=r["figures"]["am"], pm=r["figures"]["pm"])
                       for r in done], total=len(done), first=done[0]["first"], last=done[0]["last"])
-    page = env_for(ctx).get_template("commute.html.j2").render(
-        roads=done, svg=Markup(roads_map(done, cities)), css=P.small_css("app.css") + small("local.css"), scripts=[js],
-        title="Your commute: crashes on San Gabriel Valley roads, mile by mile | Safer SGV",
-        description=f"{len(done)} San Gabriel Valley roads followed across city lines: where crashes happened, mile by mile, and at what hours. " +
-                    and_list([r["title"] for r in done[:3]]) + " and more.")
-    write(out, "commute", page)
-    return done, total + checked(page, ctx, "commute")
+    for L in langs:
+        page = env_for(ctx, L).get_template("commute.html.j2").render(
+            roads=done, svg=Markup(roads_map(done, cities, L)), **P.look_of(out, L, P.small_css("app.css") + small("local.css")), scripts=[P.strings(out, L), js],
+            title=L.a("commute.title"), description=L.a("commute.description", n=L.show(len(done)), **dict(zip("abc", (r["title"] for r in done)))))
+        total += checked(page, ctx, "commute", L)
+        P.save(out, L, "commute", page)
+    return done, total
 
 
-def roads_map(roads: list[dict], cities: dict[str, dict]) -> str:
+def roads_map(roads: list[dict], cities: dict[str, dict], L: I.Lang) -> str:
     """All the roads over the city shapes. Each road is a link."""
     rings = [b for c in cities.values() for b in c["boundary"]] + P.temple_city_outline()
     pts = np.vstack([np.array(g["line"]).reshape(-1, 2) for r in roads for g in r["legs"]])
@@ -429,7 +455,8 @@ def roads_map(roads: list[dict], cities: dict[str, dict]) -> str:
     for r in roads:
         on = "".join(path(g["line"]) for g in r["legs"] if g["area"] in cities)
         off = "".join(path(g["line"]) for g in r["legs"] if g["area"] not in cities)
-        out.append(f'<a href="/commute/{r["slug"]}/" tabindex="-1" data-road="{r["slug"]}"><path class="hit" d="{on}"/><path class="off" d="{off or "M0 0"}"/><path class="on" d="{on}"/></a>')
+        href = L.u(f"/commute/{r['slug']}/")
+        out.append(f'<a href="{href}" tabindex="-1" data-road="{r["slug"]}"><path class="hit" d="{on}"/><path class="off" d="{off or "M0 0"}"/><path class="on" d="{on}"/></a>')
     return f'<svg viewBox="0 0 1000 {H}" aria-hidden="true" focusable="false"><g class="rl">{land}</g><g class="rr">{"".join(out)}</g></svg>'
 
 
@@ -439,8 +466,11 @@ def small(name: str) -> Markup:
 
 
 # ---------------------------------------------------------------- the whole site: canonical links, share images, sitemap
-def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[dict]) -> dict:
-    """Runs last, over every page: its canonical address, its share image, and which pages Google should skip."""
+def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[dict], langs: list[I.Lang] | None = None) -> dict:
+    """Runs last, over every page: its canonical address, its share image, the same page in other languages, and which pages Google
+    should skip. Translated pages use the English share image: no second set of pictures (upload limit), and no Chinese font needed."""
+    langs = langs or [I.english()]
+    locale = {L.slug: L.locale for L in langs}
     import share_cards as cards
     img: dict[str, str] = {}
 
@@ -465,6 +495,7 @@ def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[
     img["commute"] = card("commute", n(len(roads)), "San Gabriel Valley roads:", "Crashes on your commute", span)
     img[""] = card("home", n(sum(c["figures"]["crashes"] for c in chp)), "crashes that hurt someone in", "San Gabriel Valley", f"{len(chp)} cities, {span}")
     thin = {f"schools/{s['slug']}" for s in schools if s["thin"]}
+    both = {"", "schools", "commute", *cities, *(f"schools/{s['slug']}" for s in schools), *(f"commute/{r['slug']}" for r in roads)}      # pages in every language
     urls, titles = [], {}
     for p in sorted(out.rglob("*.html")):
         path = p.parent.relative_to(out).as_posix().strip(".") if p.name == "index.html" else None
@@ -474,28 +505,32 @@ def finish(out: Path, cities: dict[str, dict], schools: list[dict], roads: list[
             tags = '<meta name="robots" content="noindex">'
         else:
             url = f"{BASE_URL}/{path + '/' if path else ''}"
-            pic = img.get(path) or img.get(path.split("/")[0]) or img[""]
+            lang, page = I.split(path)
+            pic = img.get(page) or img.get(page.split("/")[0]) or img[""]
             tags = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}"><meta property="og:image" content="{pic}">'
                     '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">')
-            if path in thin:
+            if page in both:
+                tags += I.alternates(BASE_URL, page, langs) + (f'<meta property="og:locale" content="{locale[lang]}">' if lang != "en" else "")
+            if page in thin:
                 tags += '<meta name="robots" content="noindex">'
             else:
                 urls.append(url)
-            titles.setdefault(re.search(r"<title>(.*?)</title>", t, flags=re.S)[1], []).append(path)
+            titles.setdefault(re.search(r"<title>(.*?)</title>", t, flags=re.S)[1], []).append((lang, page))
             t = t.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">')
         assert t.count("</head>") == 1, p
         p.write_text(t.replace("</head>", tags + "</head>"), encoding="utf-8", newline="\n")
-    new = [v for v in titles.values() if len(v) > 1 and any(x.startswith(("schools", "commute")) for x in v)]
+    new = [v for v in titles.values() if len({x for x, _ in v}) < len(v) and any(x.startswith(("schools", "commute")) for _, x in v)]
     assert not new, f"two pages with one title: {new[:3]}"
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join(f"<url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8", newline="\n")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}/sitemap.xml\n", newline="\n")
-    return dict(urls=len(urls), noindex=len(thin), images=len(img))
+    return dict(urls=len(urls), noindex=len(thin) * len(langs), images=len(img))
 
 
-def build(out: Path, cities: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+def build(out: Path, cities: dict[str, dict], langs: list[I.Lang] | None = None) -> tuple[list[dict], list[dict]]:
     """cities: what sgv_city_pages.build() returned (their pages are written already), minus Temple City: these counts leave it out."""
     assert not any(c["say"]["tims"] for c in cities.values()), "Temple City's source doesn't mix with these counts"
+    langs = langs or [I.english()]
     data = json.loads((DATA / "schools.json").read_text(encoding="utf-8"))
     roads = sorted((json.loads(f.read_text(encoding="utf-8")) for f in (DATA / "roads").glob("*.json")), key=lambda r: -r["figures"]["crashes"])
     js = P.asset(out, "assets", "local", "js", (SRC / "local.js").read_text(encoding="utf-8"))
@@ -505,8 +540,8 @@ def build(out: Path, cities: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     assert kids == {s["slug"]: s["h"]["after_kid"] for s in data["schools"]}, "the city pages and the school pages disagree"
     old = {p.name for p in (P.SITE / "schools").iterdir() if p.is_dir()}
     assert old == set(kids), "a school page would disappear"
-    schools, a = school_pages(out, data, cities, roads, js)
-    b = school_index(out, schools, js)
-    roads, c = road_pages(out, roads, cities, schools, libs, js)
-    print(f"local pages: {len(schools)} schools ({sum(s['thin'] for s in schools)} noindex), {len(roads)} roads, {a + b + c} numbers on them match the data")
+    schools, a = school_pages(out, data, cities, roads, js, langs)
+    b = school_index(out, schools, js, langs)
+    roads, c = road_pages(out, roads, cities, schools, libs, js, langs)
+    print(f"local pages: {len(schools)} schools ({sum(s['thin'] for s in schools)} noindex), {len(roads)} roads, in {len(langs)} language(s), {a + b + c} numbers on them match the data")
     return schools, roads

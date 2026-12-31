@@ -3,6 +3,7 @@
 
    About half of a city's crashes share an exact point with others, because police reports name a corner.
    One dot per point would hide them, so crashes at the same point are fanned out and the card pages through them.
+   Every sentence comes from window.SGV, the strings file for the page's language (scripts/sgv_i18n.py).
    Every number in the page text is already in the HTML (scripts/sgv_city_pages.py); this file never writes one of its own. */
 (function () {
   'use strict';
@@ -10,7 +11,29 @@
   var COARSE = matchMedia('(pointer: coarse)').matches;
   var GOLD = 2.399963;
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-  var SEV = ['Someone was killed', 'Serious injury', 'Visible injury', 'Complaint of pain'];
+  // ---- words: SGV.t holds this language's sentences. English shows the data files' own words; other languages rebuild them.
+  var S = window.SGV, EN = S.lang === 'en', fmt = function (n) { return Number(n).toLocaleString(S.locale); };
+  var fill = function (s, v) { return s.replace(/\{(\w+)\}/g, function (_, k) { return v[k]; }); };
+  function t(key, v, n) { var s = S.t[key]; if (typeof s !== 'string') s = n === 0 && s.zero || n === 1 && s.one || s.other; return v ? fill(s, v) : s; }
+  function each(items) { return items.reduce(function (a, b) { return t('list', { items: a, next: b }); }); }
+  function when(s) {  // 'Jan 2016 · 4 PM–5 PM'
+    var m = /^(\w{3}) (\d{4}) · (\d+) ([AP])M/.exec(s), h = m && m[3] % 12 + (m[4] === 'P' ? 12 : 0);
+    return EN || !m ? t('card.time', { month: s.split(' · ')[0], hours: s.split(' · ')[1] }) : t('card.time', { month: fill(S.months[m[1]], { year: m[2] }), hours: S.hours[h] });
+  }
+  function place(s) {
+    var m; if (EN) return s;
+    if ((m = /^(.+) \((west|east|north|south) end\)$/.exec(s))) return t('place.end_' + m[2], { corner: m[1] });
+    if ((m = /^(.+), (\d+) block$/.exec(s))) return t('place.block', { road: place(m[1]), block: m[2] });
+    if ((m = /^(.+), ([\d,]+) ft (?:([NSEW]) )?of (.+)$/.exec(s))) return t(m[3] ? 'place.offset' : 'place.offset_plain', { road: place(m[1]), feet: fmt(+m[2].replace(',', '')), direction: m[3] && t('place.' + m[3]), cross: m[4] });
+    if ((m = /^(\d+) block of (.+)$/.exec(s))) return t('place.block_of', { block: m[1], road: m[2] });
+    return s;
+  }
+  function who(s) {  // '2 drivers, 1 parked vehicle', or a kind of collision
+    if (EN) return s; if (S.collisions[s]) return t('collision.' + S.collisions[s]);
+    return each(s.split(', ').map(function (w) { var m = /^(\d+) (.+)$/.exec(w); return t('party.' + S.parties[m[2]], { n: m[1] }, +m[1]); }));
+  }
+  function towns(s) { return EN ? s : s.split(/, | and /).map(function (c) { return S.cities[c] || c; }).join(', '); }
+  var english = EN ? '' : ' <span class="eng">' + esc(S.in_english) + '</span>';
   var HEAT = [[74, 63, 125], [176, 101, 127], [255, 138, 76], [255, 210, 138], [255, 250, 235]];
   var VIEWS = { all: 0, walkbike: 3, after: 32, kids: 8, seniors: 16, dark: 64, am: 128, pm: 256 };
 
@@ -20,7 +43,7 @@
     var proj = function (lat, lon) { var p = map.project([lat, lon], 0); return [p.x, p.y]; };
     var flat = function (a) { var o = new Float64Array(a.length); for (var i = 0; i < a.length; i += 2) { var p = proj(a[i + 1], a[i]); o[i] = p[0]; o[i + 1] = p[1]; } return o; };
     var minor = C.minor.map(flat), free = C.freeway.map(flat), bnd = C.boundary.map(flat);
-    var major = C.major.map(function (m) { return { n: m.n, c: m.c, l: m.l.map(flat) }; });
+    var major = C.major.map(function (m) { return { n: m.c === 'gap' ? t('gap.' + S.gaps[m.n]) : m.n, c: m.c, l: m.l.map(flat) }; });
     var bounds = L.latLngBounds([]);
     bounds.extend([C.view[0], C.view[1]]).extend([C.view[2], C.view[3]]);
     var place = function (o, i) { var p = proj(o.lat, o.lon); return { o: o, x: p[0], y: p[1], i: i }; };
@@ -183,22 +206,23 @@
     var pop = null, lastFocus = null;
     function card(d, group) {
       var r = d.r, n = group.length, j = group.indexOf(d), hurt = [];
-      if (r[6]) hurt.push(r[6] + (r[6] === 1 ? ' person killed' : ' people killed'));
-      if (r[7]) hurt.push(r[7] + (r[7] === 1 ? ' person injured' : ' people injured'));
-      return '<article class="cc s' + d.s + '" tabindex="-1" aria-label="Crash details">' +
-        '<p class="cc-sev"><i style="background:' + T.sev[d.s] + '"></i>' + SEV[d.s] + '</p>' +
-        '<h3>' + esc(C.places[r[5]]) + '</h3>' +
-        '<dl><div><dt>When</dt><dd>' + esc(r[4].replace(' · ', ', ')) + '</dd></div>' +
-        '<div><dt>' + (C.who_label || 'Who was involved') + '</dt><dd>' + esc(C.who[r[8]]) + '</dd></div>' +
-        '<div><dt>Outcome</dt><dd>' + hurt.join(', ') + '</dd></div></dl>' +
-        (n > 1 ? '<div class="cc-nav"><button type="button" data-d="-1" aria-label="Previous crash at this spot">&#8592;</button><span aria-live="polite">' + (j + 1) + ' of ' + n + ' at this spot</span><button type="button" data-d="1" aria-label="Next crash at this spot">&#8594;</button></div>' : '') +
+      if (r[6]) hurt.push(t('card.killed', { n: r[6] }, r[6]));
+      if (r[7]) hurt.push(t('card.injured', { n: r[7] }, r[7]));
+      return '<article class="cc s' + d.s + '" tabindex="-1" aria-label="' + esc(t('card.aria')) + '">' +
+        '<p class="cc-sev"><i style="background:' + T.sev[d.s] + '"></i>' + t('sev.' + d.s) + '</p>' +
+        '<h3>' + esc(place(C.places[r[5]])) + '</h3>' +
+        '<dl><div><dt>' + t('card.when') + '</dt><dd>' + esc(when(r[4])) + '</dd></div>' +
+        '<div><dt>' + t(C.who_label ? 'card.collision' : 'card.who') + '</dt><dd>' + esc(who(C.who[r[8]])) + '</dd></div>' +
+        '<div><dt>' + t('card.outcome') + '</dt><dd>' + (hurt.length ? each(hurt) : '') + '</dd></div></dl>' +
+        (n > 1 ? '<div class="cc-nav"><button type="button" data-d="-1" aria-label="' + esc(t('card.previous')) + '">&#8592;</button><span aria-live="polite">' + t('card.position', { i: j + 1, n: n }) + '</span><button type="button" data-d="1" aria-label="' + esc(t('card.next')) + '">&#8594;</button></div>' : '') +
         '</article>';
     }
     function popup(ll, html, focus) {
       var sz = map.getSize();
       if (!pop) pop = L.popup({ className: 'cc-pop', closeButton: true, autoPan: true, maxWidth: 300, minWidth: Math.min(270, sz.x - 40), autoPanPadding: [14, 14], offset: [0, -6], autoClose: false, closeOnClick: false });
       var was = map.hasLayer(pop); pop.setLatLng(ll).setContent(html); if (!was) pop.openOn(map); layer.draw();
-      var b = pop.getElement(); if (b && focus) { var a = b.querySelector('.cc'); a && a.focus({ preventScroll: true }); } return b;
+      var b = pop.getElement(), x = b && b.querySelector('.leaflet-popup-close-button'); if (x) x.setAttribute('aria-label', t('map.close'));
+      if (b && focus) { var a = b.querySelector('.cc'); a && a.focus({ preventScroll: true }); } return b;
     }
     function open(d, focus) {
       var group = d.spot.filter(function (x) { return x.on; }); sel = d;
@@ -210,14 +234,14 @@
     var row = function (a, b) { return '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>'; };
     function openCorner(c, focus) {
       var o = c.o; sel = null;
-      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="Corner details"><p class="cc-sev"><b class="pin">' + o.rank + '</b>' + (o.score ? 'Risk score ' + o.score + ' of 100' : esc(o.city)) + '</p><h3>' + esc(o.name) + '</h3><dl>' +
-        row('Crashes at this corner', o.crashes) + row('Killed or seriously hurt someone', o.ksi + ' of them') + row('Hit someone walking or biking', o.wb + ' of them') + '</dl>' +
-        (o.url ? '<a class="cc-go" href="' + esc(o.url) + '">Printable safety report</a>' : '') + '</article>', focus);
+      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="' + esc(t('corner.aria')) + '"><p class="cc-sev"><b class="pin">' + o.rank + '</b>' + (o.score ? t('corner.score', { score: o.score }) : esc(towns(o.city))) + '</p><h3>' + esc(place(o.name)) + '</h3><dl>' +
+        row(t('corner.crashes'), o.crashes) + row(t('corner.ksi'), t('corner.of_them', { n: o.ksi })) + row(t('corner.wb'), t('corner.of_them', { n: o.wb })) + '</dl>' +
+        (o.url ? '<a class="cc-go" href="' + esc(o.url) + '">' + t('corner.report') + english + '</a>' : '') + '</article>', focus);
     }
     function openSchool(s, focus) {
       var o = s.o; sel = null;
-      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="School details"><p class="cc-sev"><i class="dia"></i>School</p><h3>' + esc(o.name) + '</h3><dl>' +
-        row('Within half a mile, weekdays 2 to 6 PM', o.kids + (o.kids === 1 ? ' crash' : ' crashes') + ' hurt a kid') + '</dl><a class="cc-go" href="/schools/' + esc(o.slug) + '/">Printable school brief</a></article>', focus);
+      popup([o.lat, o.lon], '<article class="cc" tabindex="-1" aria-label="' + esc(t('school.aria')) + '"><p class="cc-sev"><i class="dia"></i>' + t('school.label') + '</p><h3>' + esc(o.name) + '</h3><dl>' +
+        row(t('school.near'), t('school.kids', { n: o.kids }, o.kids)) + '</dl><a class="cc-go" href="' + S.prefix + '/schools/' + esc(o.slug) + '/">' + t('school.link') + '</a></article>', focus);
     }
     function close() { if (pop && map.hasLayer(pop)) map.closePopup(pop); }
     map.on('popupclose', function () { sel = null; layer.draw(); });
@@ -268,7 +292,7 @@
 
   /* ---- page behaviour: count-up, ease-in, filters, layers, full-screen map ---- */
   function page(C, T) {
-    var fmt = function (n) { return Number(n).toLocaleString('en-US'); }, $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+    var $ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
     document.documentElement.classList.add('js');
     var app = CrashMap(document.getElementById('map'), C, T); window.app = app;
 
@@ -277,18 +301,17 @@
         if (!e.isIntersecting) return; io.unobserve(e.target); e.target.classList.add('in');
         if (RM) return;
         $('[data-count]', e.target).forEach(function (n) {
-          var end = n.textContent, v = +end.replace(/,/g, ''), t0 = performance.now(); if (!v) return;
+          var end = n.textContent, v = +end.replace(/[.,]/g, ''), t0 = performance.now(); if (!v) return;
           requestAnimationFrame(function f(t) { var p = Math.min(1, Math.max(0, (t - t0) / 1300)); n.textContent = p < 1 ? fmt(Math.round(v * (1 - Math.pow(1 - p, 4)))) : end; if (p < 1) requestAnimationFrame(f); });
         });
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
     $('.ease').forEach(function (e) { io.observe(e); });
 
-    var note = document.getElementById('count'), one = function (n, a, b) { return n === 1 ? a : b; };
-    var LBL = { am: ['crash on a weekday, 6 to 9 AM', 'crashes on weekdays, 6 to 9 AM'], pm: ['crash on a weekday, 3 to 7 PM', 'crashes on weekdays, 3 to 7 PM'], all: ['crash on the map', 'crashes on the map'], walkbike: ['crash hit someone walking or biking', 'crashes hit someone walking or biking'], after: ['crash on a weekday, 3 to 6 PM', 'crashes on weekdays, 3 to 6 PM'], kids: ['crash hurt someone 17 or younger', 'crashes hurt someone 17 or younger'], seniors: ['crash hurt someone 65 or older', 'crashes hurt someone 65 or older'], dark: ['crash happened after dark', 'crashes happened after dark'] };
+    var note = document.getElementById('count');
     $('[data-view]').forEach(function (b) { b.addEventListener('click', function () {
       var v = b.dataset.view, n = app.view(v); $('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.view === v)); });
-      note.innerHTML = '<b>' + fmt(n) + '</b> ' + LBL[v][one(n, 0, 1)];
+      note.innerHTML = t('count.' + v, { n: '<b>' + fmt(n) + '</b>' }, n);
       if (b.scrollIntoView && b.parentNode.scrollWidth > b.parentNode.clientWidth) b.parentNode.scrollTo({ left: b.offsetLeft - 60, behavior: RM ? 'auto' : 'smooth' });
     }); });
 
@@ -311,8 +334,8 @@
     $('[data-zoom]').forEach(function (b) { b.addEventListener('click', function () { app.map.setZoom(app.map.getZoom() + +b.dataset.zoom); }); });
 
     // phones: the page keeps scrolling over the map; "Explore" opens it full screen, where one finger moves it
-    var ex = document.getElementById('explore'), LABEL = COARSE ? 'Explore the map' : 'Full screen'; ex.textContent = LABEL;
-    function full(on) { document.body.classList.toggle('full', on); ex.textContent = on ? 'Done' : LABEL; ex.setAttribute('aria-pressed', String(on)); app.drag(on || !COARSE); requestAnimationFrame(function () { app.resize(true); }); }
+    var ex = document.getElementById('explore'), LABEL = t(COARSE ? 'map.explore' : 'map.full'); ex.textContent = LABEL;
+    function full(on) { document.body.classList.toggle('full', on); ex.textContent = on ? t('map.done') : LABEL; ex.setAttribute('aria-pressed', String(on)); app.drag(on || !COARSE); requestAnimationFrame(function () { app.resize(true); }); }
     ex.addEventListener('click', function () { full(!document.body.classList.contains('full')); });
     document.addEventListener('keydown', function (e) {
       if (e.key !== 'Escape') return;

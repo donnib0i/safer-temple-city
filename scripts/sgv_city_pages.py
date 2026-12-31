@@ -6,6 +6,7 @@ Data in:  data/sgv/<slug>.js  (src/city_map_data.py; same records as the ranked 
           data/sgv/temple-city.js  (src/temple_city_public.py; another source and date range, marked "tims". It gets the
           same page minus what its published data doesn't have, and is never added to the other cities' totals)
           site_src/sgv_city/schools.json (scripts/sgv_schools.py)
+Every sentence comes from site_src/sgv_i18n/ (scripts/sgv_i18n.py), so the same template makes every language.
 Every number on a page is printed by n('path.in.the.data'), which leaves a data-n="path" mark in the HTML.
 check_page() then reads the finished HTML back and fails the build if a marked number differs from the data, or if
 there's a number in the text with no mark (a typed one). check_data() recounts the figures from the crash rows first.
@@ -25,6 +26,7 @@ from jinja2 import Environment, FileSystemLoader, select_autoescape
 from markupsafe import Markup
 
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parent.parent / "src")]
+import sgv_i18n as I
 from public_place import public_place
 from sgv_city_check import low_years, page_rows
 
@@ -82,6 +84,12 @@ def check_tims(f: dict, rows: list) -> None:
     assert sum(f["by_year"]) == sum(f["by_hour"]) == f["mapped"], "a crash with no year or hour"
     assert f["killed_mapped"] <= f["killed"] and f["killed"] + f["serious"] == f["ksi"] >= f["ksi_crashes"], "people"
     assert "dark" not in f and not any(r[3] & DARK for r in rows), "Temple City has no after-dark record: don't show one"
+
+
+def words_known(d: dict) -> None:
+    """The crash cards translate who was in a crash word by word, in the browser: every word in the data must be in the catalogue."""
+    said = {re.sub(r"^\d+ ", "", w) for s in d["who"] for w in s.split(", ")}
+    assert said <= I.PARTIES.keys() | I.COLLISIONS.keys(), f"{d['slug']}: no translation key for {sorted(said - I.PARTIES.keys() - I.COLLISIONS.keys())}"
 
 
 def by_hour(rows: list) -> list[int]:
@@ -157,14 +165,7 @@ def under_counted(by_year: dict[int, int], starred: bool) -> list[int]:
 
 
 def years_text(ys: list[int]) -> str:
-    runs: list[list[int]] = []
-    for y in ys:
-        if runs and y == runs[-1][-1] + 1:
-            runs[-1].append(y)
-        else:
-            runs.append([y])
-    t = [x for r in runs for x in ([f"{r[0]} to {r[-1]}"] if len(r) > 2 else map(str, r))]
-    return t[0] if len(t) == 1 else ", ".join(t[:-1]) + " and " + t[-1]
+    return I.Years(ys)
 
 
 def context(d: dict, schools: dict, pages: dict) -> dict:
@@ -196,9 +197,9 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
     names = [c["name"] for c in C["corridors"]]
     share = sum(any(n in d["places"][r[5]] for n in names) for r in d["rows"]) / len(d["rows"])
     p = C["pct"]
-    streets_h = "A few streets carry most of it" if share > .5 else "These streets stand out"
+    streets_h = "city.streets_h_most" if share > .5 else "city.streets_h_some"      # catalogue keys: the headline in every language
     if tims:
-        C["say"] = dict(tims=True, low=bool(C["low"]), report_gap=gap, streets_h=streets_h, dark_h="When crashes happen",
+        C["say"] = dict(tims=True, low=bool(C["low"]), report_gap=gap, streets_h=streets_h, dark_h="city.dark_h_when",
                         wb_more=f["ksi_crashes"] >= SMALL and p["wb_ksi"] > p["wb"])
         return C
     C["say"] = dict(
@@ -207,9 +208,9 @@ def context(d: dict, schools: dict, pages: dict) -> dict:
         dark_pct=f["ksi_crashes"] >= SMALL, dark_more=p["dark_ksi"] > p["dark"],
         # headlines are claims too: only say what this city's numbers show
         streets_h=streets_h,
-        dark_h="Most of the worst crashes happen after dark" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] > 50
-        else "After dark, crashes do more harm" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] >= p["dark"] + 5
-        else "When crashes happen")
+        dark_h="city.dark_h_most" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] > 50
+        else "city.dark_h_harm" if f["ksi_crashes"] >= SMALL and p["dark_ksi"] >= p["dark"] + 5
+        else "city.dark_h_when")
     return C
 
 
@@ -221,31 +222,34 @@ def look(ctx: dict, path: str):
     return v
 
 
-def show(v) -> str:
-    return f"{v:,}" if isinstance(v, int) else str(v)
-
-
-def env_for(ctx: dict) -> Environment:
+def env_for(ctx: dict, L: I.Lang | None = None) -> Environment:
+    L = L or I.english()
     e = Environment(loader=FileSystemLoader(SRC), autoescape=select_autoescape(["j2", "html"]), trim_blocks=False)
     e.globals["n"] = lambda path, tag="span", count=0: Markup(
-        f'<{tag} data-n="{path}"{" data-count" if count else ""}>{html.escape(show(look(ctx, path)))}</{tag}>')
-    e.globals["name"] = lambda s: Markup(f"<span data-name>{html.escape(s)}</span>")
-    e.globals["hour"] = lambda h: f"{h % 12 or 12} {'AM' if h < 12 else 'PM'}"
+        f'<{tag} data-n="{path}"{" data-count" if count else ""}>{html.escape(L.show(look(ctx, path)))}</{tag}>')
+    # street, school and city names. Translated pages say they're English, so a screen reader reads them right
+    said = lambda s: "" if L.en or not s.isascii() else ' lang="en"'
+    e.globals["name"] = lambda s: Markup(f"<span data-name{said(s)}>{html.escape(L.place(s))}</span>")
+    e.globals["kind"] = lambda s: Markup(f"<span data-name>{html.escape(L.kind(s))}</span>")
+    e.globals["hours_list"] = lambda hours: L.many([L.a("school.hours_item", hour=L.hour(i + 6), n=L.show(v)) for i, v in enumerate(hours)], last=False)
+    e.globals.update(L.globals())
     return e
 
 
-def check_page(page: str, ctx: dict, where: str) -> int:
-    """Read the finished page back. Every marked number = the data; no unmarked numbers. Returns how many were checked."""
+def check_page(page: str, ctx: dict, where: str, L: I.Lang | None = None) -> int:
+    """Read the finished page back. Every marked number = the data; no unmarked numbers. Returns how many were checked.
+    Translated pages: digits from the catalogue are stand-ins here (sgv_i18n), so whatever digit is left has no source."""
+    L = L or I.english()
     marks = re.findall(r'<(\w+) data-n="([^"]+)"[^>]*>(.*?)</\1>', page, flags=re.S)
     assert len(marks) == page.count("data-n=") > 0, where
     for _, path, shown in marks:
-        assert html.unescape(shown) == show(look(ctx, path)), f"{where}: {path} shows {shown}, data says {look(ctx, path)}"
+        assert html.unescape(shown) == L.show(look(ctx, path)), f"{where}: {path} shows {shown}, data says {look(ctx, path)}"
     body = page[page.index("<body>"):]
     body = re.sub(r"<(svg|script|style)\b.*?</\1>", " ", body, flags=re.S)
     body = re.sub(r'<(\w+) data-n="[^"]+"[^>]*>.*?</\1>', " ", body, flags=re.S)
-    body = re.sub(r"<span data-name>.*?</span>|<span class=\"pin\"[^>]*>1</span>", " ", body, flags=re.S)
+    body = re.sub(r"<span data-name[^>]*>.*?</span>|<span class=\"pin\"[^>]*>1</span>", " ", body, flags=re.S)
     text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", body)))
-    for f in FIXED:
+    for f in FIXED if L.en else ():
         text = re.sub(f, " ", text)
     typed = re.findall(r".{0,30}\d.{0,20}", text)
     assert not typed, f"{where}: a number with no source in the data: {typed[:3]}"
@@ -265,17 +269,35 @@ def small_css(*files: str) -> Markup:
     return Markup(re.sub(r"\n\s*", "\n", re.sub(r"/\*.*?\*/", "", s, flags=re.S)).strip())
 
 
-def city_page(out: Path, C: dict, libs: list[str]) -> int:
-    f = C["figures"]
+def look_of(out: Path, L: I.Lang, css: str) -> dict:
+    """How a page gets its styles. English alone: inside the page. More languages: one shared file for all of them. Every page
+    carrying its own copy would take the site past Vercel's 100 MB upload limit."""
+    if len(L.built) == 1:
+        return dict(css=Markup(css))
+    return dict(css_url=asset(out, "assets", "style", "css", f"{css}\n{small_css('langs.css')}"))
+
+
+def strings(out: Path, L: I.Lang) -> str:
+    return asset(out, "assets", f"strings-{L.slug}", "js", L.js())
+
+
+def save(out: Path, L: I.Lang, path: str, page: str) -> None:
+    """path = the page's address without its language, no slashes around it."""
+    f = out / L.prefix.strip("/") / path / "index.html"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(L.finish_page(page), encoding="utf-8", newline="\n")
+
+
+def city_page(out: Path, C: dict, libs: list[str], L: I.Lang | None = None) -> int:
+    f, L = C["figures"], L or I.english()
     keep = ("name", "slug", *(["who_label"] if "who_label" in C else []), "rows", "who", "places", "boundary", "major", "minor", "freeway", "corners", "corridors", "schools", "view")
     js = asset(out, "data", C["slug"], "js", "window.CITY=" + json.dumps({k: C[k] for k in keep}, separators=(",", ":"), ensure_ascii=False) + ";\n")
-    page = env_for(C).get_template("city.html.j2").render(
-        C=C, F=f, S=C["say"], css=small_css("vendor/leaflet.css", "app.css"), top_schools=TOP_SCHOOLS, scripts=[libs[0], js, libs[1]],
-        title=f"{C['name']} crash map: every crash that hurt someone | Safer SGV",
-        description=f"{f['crashes']:,} crashes that hurt someone on {C['name']} streets, {f['first']} to {f['last']}. "
-                    "See the highest-risk corners, what happened and when. Free, no sign-up.")
-    checked = check_page(page, C, C["slug"])
-    (out / C["slug"] / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    page = env_for(C, L).get_template("city.html.j2").render(
+        C=C, F=f, S=C["say"], **look_of(out, L, small_css("vendor/leaflet.css", "app.css")), top_schools=TOP_SCHOOLS, scripts=[strings(out, L), libs[0], js, libs[1]],
+        title=L.a("city.title", city=L.city(C["name"])),
+        description=L.a("city.description", crashes=L.show(f["crashes"]), city=L.city(C["name"]), first=L.show(f["first"]), last=L.show(f["last"])))
+    checked = check_page(page, C, f"{L.slug}/{C['slug']}", L)
+    save(out, L, C["slug"], page)
     return checked
 
 
@@ -320,7 +342,7 @@ def home_map(cities: dict[str, dict], outlines: dict[str, list]) -> dict:
     return dict(w=W, h=H, cities=shapes, lights=lights)
 
 
-def home_page(out: Path, cities: dict[str, dict], names: dict[str, str], outlines: dict[str, list]) -> int:
+def home_page(out: Path, cities: dict[str, dict], names: dict[str, str], outlines: dict[str, list], langs: list[I.Lang] | None = None) -> int:
     soon = [names[s] for s in sorted(names) if s not in cities]
     apart = {s: c for s, c in cities.items() if c["say"]["tims"]}       # another source, another start: its own line, never in the total
     assert set(apart) <= {"temple-city"}, "only Temple City comes from another source"
@@ -334,16 +356,18 @@ def home_page(out: Path, cities: dict[str, dict], names: dict[str, str], outline
         t = apart["temple-city"]["figures"]
         ctx["temple"] = dict(crashes=t["crashes"], unmapped=t["unmapped"], first=t["first"], last=t["last"])
     H = home_map(cities, outlines)
-    H["n_soon"], H["soon"] = len(soon), soon[0] if len(soon) == 1 else ", ".join(soon[:-1]) + " and " + soon[-1] if soon else ""
     js = asset(out, "assets", "home", "js", (SRC / "home.js").read_text(encoding="utf-8"))
     t = ctx["total"]
-    page = env_for(ctx).get_template("home.html.j2").render(
-        H=H, cities=ctx["cities"], temple=ctx.get("temple"), css=small_css("app.css"), scripts=[js], cell_ft=round(CELL_M * 3.281 / 50) * 50,
-        title="Safer SGV: crash maps for San Gabriel Valley cities",
-        description=f"{t['crashes']:,} crashes that hurt someone in {t['cities']} San Gabriel Valley cities, {t['first']} to {t['last']}. "
-                    "Pick your city and see its highest-risk corners. Free, no sign-up.")
-    checked = check_page(page, ctx, "home")
-    (out / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    checked = 0
+    for L in langs or [I.english()]:
+        here = dict(H, soon=[L.city(s) for s in soon], cities=[dict(c, lines=[L.city(names[c["slug"]])]) if c["slug"] in names and L.city(names[c["slug"]]) != names[c["slug"]] else c
+                                                               for c in H["cities"]])
+        page = env_for(ctx, L).get_template("home.html.j2").render(
+            H=here, cities=ctx["cities"], temple=ctx.get("temple"), **look_of(out, L, small_css("app.css")), scripts=[strings(out, L), js], cell_ft=round(CELL_M * 3.281 / 50) * 50,
+            title=L.a("home.title"),
+            description=L.a("home.description", crashes=L.show(t["crashes"]), cities=L.show(t["cities"]), first=L.show(t["first"]), last=L.show(t["last"])))
+        checked += check_page(page, ctx, f"{L.slug}/home", L)
+        save(out, L, "", page)
     return checked
 
 
@@ -358,24 +382,26 @@ def temple_city_outline() -> list:
     return out
 
 
-def build(out: Path, names: dict[str, str], data: Path = DATA) -> dict[str, dict]:
-    """Write /<city>/ for every city with a data file, then /. Old ranked lists must already be at /<city>/corners/."""
+def build(out: Path, names: dict[str, str], data: Path = DATA, langs: list[I.Lang] | None = None) -> dict[str, dict]:
+    """Write /<city>/ for every city with a data file, then /, in every language of langs. Old ranked lists must already be at /<city>/corners/."""
     schools = json.loads((SRC / "schools.json").read_text(encoding="utf-8"))
     pages = page_rows()
     for f in (SRC / "fonts").glob("*.woff2"):
         (out / "fonts" / f.name).write_bytes(f.read_bytes())
     libs = [asset(out, "assets", "leaflet", "js", re.sub(r"\n//# sourceMappingURL=.*", "", (SRC / "vendor/leaflet.js").read_text(encoding="utf-8"))),
             asset(out, "assets", "crashmap", "js", (SRC / "crashmap.js").read_text(encoding="utf-8"))]
+    langs = langs or [I.english()]
     cities, checked = {}, 0
     for js in sorted(data.glob("*.js")):
         d = load(js)
         assert d["slug"] == js.stem and js.stem in names, js
         check_data(d)
         cities[js.stem] = C = context(d, schools, pages)
-        checked += city_page(out, C, libs)
+        words_known(d)
+        checked += sum(city_page(out, C, libs, L) for L in langs)
         off = [c["name"] for c in C["corners"] if not c["lat"]] + [f"{c['name']} (no report page)" for c in C["corners"] if not c["url"]]
         if off:
             print(f"  {C['name']}: not placed or no report: {', '.join(off)}")
-    checked += home_page(out, cities, names, {"temple-city": temple_city_outline()})
-    print(f"design A: {len(cities)} city pages + home, {checked} numbers on them match the data")
+    checked += home_page(out, cities, names, {"temple-city": temple_city_outline()}, langs)
+    print(f"design A: {len(cities)} city pages + home in {len(langs)} language(s), {checked} numbers on them match the data")
     return cities

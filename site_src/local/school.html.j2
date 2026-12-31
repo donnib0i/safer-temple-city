@@ -2,52 +2,52 @@
 {% import "_parts.html.j2" as parts %}
 {% import "_nav.html.j2" as nav %}
 {% set q = s.q %}{% set h = s.h %}
-{% macro cell(z, k) %}{% if k in s[z] %}{{ n(z ~ '.' ~ k) }}{% else %}<span class="na">not split out</span>{% endif %}{% endmacro %}
-{% macro table() %}<table class="near"><thead><tr><th scope="col">Crashes, {{ n('first') }} to {{ n('last') }}</th><th scope="col"><span class="sr">Within </span>¼ mile</th><th scope="col"><span class="sr">Within </span>½ mile</th></tr></thead><tbody>
-  <tr class="hi"><th scope="row">Getting to school, weekdays 7 to 9 AM</th><td>{{ cell('q', 'arrive') }}</td><td>{{ cell('h', 'arrive') }}</td></tr>
-  <tr><th scope="row" class="in">Hurt someone 17 or younger</th><td>{{ cell('q', 'arrive_kid') }}</td><td>{{ cell('h', 'arrive_kid') }}</td></tr>
-  <tr class="hi"><th scope="row">Going home, weekdays 2 to 6 PM</th><td>{{ cell('q', 'after') }}</td><td>{{ cell('h', 'after') }}</td></tr>
-  <tr><th scope="row" class="in">Hurt someone 17 or younger</th><td>{{ cell('q', 'after_kid') }}</td><td>{{ cell('h', 'after_kid') }}</td></tr>
-  <tr class="hi"><th scope="row">All hours, every day</th><td>{{ cell('q', 'n') }}</td><td>{{ cell('h', 'n') }}</td></tr>
-  <tr><th scope="row" class="in">Hurt someone 17 or younger</th><td>{{ cell('q', 'kid') }}</td><td>{{ cell('h', 'kid') }}</td></tr>
-  <tr><th scope="row" class="in">Killed or seriously hurt someone</th><td>{{ cell('q', 'ksi') }}</td><td>{{ cell('h', 'ksi') }}</td></tr></tbody></table>{% endmacro %}
-{% macro far(k, i) %}{{ n('corners.%d.far' % i) }}{{ ' on foot along the streets' if k.walk else ' in a straight line' }}{% endmacro %}
-{% macro did(k, i) %}{{ n('corners.%d.crashes' % i, 'b') }} {{ one(k.crashes, 'crash', 'crashes') }}. {{ n('corners.%d.wb' % i) if k.wb else 'None' }} hit someone walking or biking{% if k.kid %}, {{ n('corners.%d.kid' % i) }} hurt someone 17 or younger{% endif %}{% if k.ksi %}, {{ n('corners.%d.ksi' % i) }} killed or seriously hurt someone{% endif %}.{% endmacro %}
-{% macro gaps() %}{% if s.published %}Part of this circle is in Temple City, whose records come from a different source: UC Berkeley's TIMS. The numbers here add both sources, as counted for the printed brief in December.{% endif %}{% if s.cover < 0.9 %} Only {{ n('cover_pct') }}% of the half-mile circle is inside a city we have records for, so the real numbers are likely higher.{% endif %}{% for m in s.missing %} In {{ m.city }}, {{ n('missing.%d.none' % loop.index0) }} of {{ n('missing.%d.all' % loop.index0) }} crashes have no usable location, so they can't be counted near any school.{% endfor %}{% for l in s.low_list %} {{ l.city }}'s records look under-counted in {{ n('low_list.%d.years' % loop.index0) }}.{% endfor %}{% endmacro %}
+{% macro cell(z, k) %}{% if k in s[z] %}{{ n(z ~ '.' ~ k) }}{% else %}<span class="na">{{ t('school.not_split') }}</span>{% endif %}{% endmacro %}
+{% macro table() %}<table class="near"><thead><tr><th scope="col">{{ t('school.table_head', first=n('first'), last=n('last')) }}</th><th scope="col">{{ t('school.table_quarter') }}</th><th scope="col">{{ t('school.table_half') }}</th></tr></thead><tbody>
+  <tr class="hi"><th scope="row">{{ t('school.row_arrive') }}</th><td>{{ cell('q', 'arrive') }}</td><td>{{ cell('h', 'arrive') }}</td></tr>
+  <tr><th scope="row" class="in">{{ t('school.row_kid') }}</th><td>{{ cell('q', 'arrive_kid') }}</td><td>{{ cell('h', 'arrive_kid') }}</td></tr>
+  <tr class="hi"><th scope="row">{{ t('school.row_leave') }}</th><td>{{ cell('q', 'after') }}</td><td>{{ cell('h', 'after') }}</td></tr>
+  <tr><th scope="row" class="in">{{ t('school.row_kid') }}</th><td>{{ cell('q', 'after_kid') }}</td><td>{{ cell('h', 'after_kid') }}</td></tr>
+  <tr class="hi"><th scope="row">{{ t('school.row_all') }}</th><td>{{ cell('q', 'n') }}</td><td>{{ cell('h', 'n') }}</td></tr>
+  <tr><th scope="row" class="in">{{ t('school.row_kid') }}</th><td>{{ cell('q', 'kid') }}</td><td>{{ cell('h', 'kid') }}</td></tr>
+  <tr><th scope="row" class="in">{{ t('school.row_ksi') }}</th><td>{{ cell('q', 'ksi') }}</td><td>{{ cell('h', 'ksi') }}</td></tr></tbody></table>{% endmacro %}
+{% macro far(k, i) %}{{ t('school.far_walk' if k.walk else 'school.far_straight', distance=n('corners.%d.far' % i)) }}{% endmacro %}
+{% macro did(k, i) %}{% set facts = t('count.wb', k.wb, n=n('corners.%d.wb' % i)) %}{% if k.kid %}{% set facts = t('list.more', items=facts, next=t('school.corner_kids', k.kid, n=n('corners.%d.kid' % i))) %}{% endif %}{% if k.ksi %}{% set facts = t('list.more', items=facts, next=t('school.corner_ksi', k.ksi, n=n('corners.%d.ksi' % i))) %}{% endif %}{{ t('school.corner_facts', crashes=t('count.crashes', k.crashes, n=n('corners.%d.crashes' % i, 'b')), details=facts) }}{% endmacro %}
+{% macro gaps() %}{% if s.published %}{{ t('school.gap_temple') }}{% endif %}{% if s.cover < 0.9 %} {{ t('school.gap_cover', share=n('cover_pct')) }}{% endif %}{% for m in s.missing %} {{ t('school.gap_unmapped', city=city(m.city), n=n('missing.%d.none' % loop.index0), all=n('missing.%d.all' % loop.index0)) }}{% endfor %}{% for l in s.low_list %} {{ t('school.gap_low', city=city(l.city), years=n('low_list.%d.years' % loop.index0)) }}{% endfor %}{% endmacro %}
 {% block body %}
-<a class="skip" href="#corners-h">Skip the map</a>
-{{ nav.head('Schools') }}
+<a class="skip" href="#corners-h">{{ t('map.skip') }}</a>
+{{ nav.langs('/schools/' ~ s.slug ~ '/') }}{{ nav.head('schools') }}
 <main class="school">
-<section class="top"><div class="t"><h1>Crashes near {{ name(s.name) }}</h1>
-  <p class="sub">{{ n('h.n', 'b') }} {{ one(h.n, 'crash', 'crashes') }} hurt someone within half a mile, {{ n('first') }} to {{ n('last') }}.{% if s.corners %} {{ 'This is the corner' if s.corners | length == 1 else 'These are the corners' }} to watch on the way there.{% endif %}{% if s.cover < 0.9 %} We only have records for part of this area, so the real number is likely higher.{% endif %}</p></div>
-  <figure class="hmap"><svg viewBox="0 0 800 800" role="img" aria-label="Map of the streets within half a mile of the school. Each dot is a spot with past crashes. {% if s.corners %}The corners to watch are numbered and listed next.{% endif %}">{{ map }}<use href="#hmap"/></svg>
-  <figcaption><span><i class="k sc"></i>School</span><span><i class="k d0"></i>Past crash</span><span><i class="k d1"></i>A few at one spot</span><span><i class="k d2"></i>Many crashes at one spot</span></figcaption></figure>
-  <div class="watch"><h2 id="corners-h">{% if s.corners %}{{ {1: 'One corner', 2: 'Two corners', 3: 'Three corners'}[s.corners | length] }} to watch{% else %}No corner stands out{% endif %}</h2>
-  {% if s.corners %}<ol>{% for k in s.corners %}<li><span class="pin">{{ n('corners.%d.rank' % loop.index0) }}</span><div><h3>{{ name(k.title) }}</h3><p class="far">{{ far(k, loop.index0) }}{% if k.city != s.city_name %}, in {{ k.city }}{% endif %}</p><p>{{ did(k, loop.index0) }}</p>{% if k.url %}<a href="{{ k.url }}">Printable report<span class="sr"> for {{ name(k.title) }}</span></a>{% endif %}</div></li>{% endfor %}</ol>
-  <p class="how">Picked by past crashes that hit someone walking or biking, then by all crashes within 250 feet of the corner. We don't know where there are sidewalks, crossing guards or heavy traffic, so walk it yourself too.</p>
-  {% else %}<p class="how">No corner within half a mile has more than one crash on record. That isn't a promise about the next one: these are only past crashes that police reported.</p>{% endif %}</div>
+<section class="top"><div class="t"><h1>{{ t('school.h1', school=name(s.name)) }}</h1>
+  <p class="sub">{{ t('school.sub', h.n, n=n('h.n', 'b'), first=n('first'), last=n('last')) }}{% if s.corners %} {{ t('school.sub_corners', s.corners | length) }}{% endif %}{% if s.cover < 0.9 %} {{ t('school.sub_partial') }}{% endif %}</p></div>
+  <figure class="hmap"><svg viewBox="0 0 800 800" role="img" aria-label="{{ a('school.map_aria') }} {% if s.corners %}{{ a('school.map_aria_corners') }}{% endif %}">{{ map }}<use href="{{ map_url }}#hmap"/>{{ rings }}</svg>
+  <figcaption><span><i class="k sc"></i>{{ t('map.key.school') }}</span><span><i class="k d0"></i>{{ t('school.key_past') }}</span><span><i class="k d1"></i>{{ t('school.key_few') }}</span><span><i class="k d2"></i>{{ t('school.key_many') }}</span></figcaption></figure>
+  <div class="watch"><h2 id="corners-h">{{ t('school.watch_h_%d' % (s.corners | length)) }}</h2>
+  {% if s.corners %}<ol>{% for k in s.corners %}<li><span class="pin">{{ n('corners.%d.rank' % loop.index0) }}</span><div><h3>{{ name(k.title) }}</h3><p class="far">{% if k.city != s.city_name %}{{ t('school.far_in_city', where=far(k, loop.index0), city=city(k.city)) }}{% else %}{{ far(k, loop.index0) }}{% endif %}</p><p>{{ did(k, loop.index0) }}</p>{% if k.url %}<a href="{{ k.url }}">{{ t('report.link', corner=name(k.title)) }}{{ L.in_english(k.url) }}</a>{% endif %}</div></li>{% endfor %}</ol>
+  <p class="how">{{ t('school.how_picked') }}</p>
+  {% else %}<p class="how">{{ t('school.none_stand_out') }}</p>{% endif %}</div>
 </section>
-<section class="sec bell"><div class="w g"><div><h2>Getting there and going home</h2><div class="scroll">{{ table() }}</div>
-  <p class="how">Every line counts crashes, not people. Weekdays include summer and holidays, because the records don't say which days had school.</p></div>
-  <div><h3>Weekday crashes by hour, within half a mile</h3>{% if s.hours | sum >= 20 %}<div class="hrs" role="img" aria-label="Weekday crashes by hour from 6 AM to 9 PM: {% for v in s.hours %}{{ hour(loop.index0 + 6) }} {{ v }}{{ '' if loop.last else ', ' }}{% endfor %}.">{% for v in s.hours %}<i class="{{ 'go' if loop.index0 in (1, 2) else 'home' if 8 <= loop.index0 < 12 else '' }}" style="--h:{{ (100 * v / s.top_hour) | round(1) }}%"></i>{% endfor %}</div><div class="ax" aria-hidden="true"><span>6 AM</span><span>Noon</span><span>9 PM</span></div>
-  <p class="lg"><span><i class="go"></i>7 to 9 AM</span><span><i class="home"></i>2 to 6 PM</span></p>{% else %}<p class="how">Too few weekday crashes here to show a pattern by hour.</p>{% endif %}</div></div></section>
-<section class="sec morning"><div class="w g"><div><h2>Before the next school day</h2><ul class="check">
-  <li>Walk the route with your kid once, at the time they'll really walk it.</li>
-  {% if s.corners %}<li>Stop at {{ 'the corner' if s.corners | length == 1 else 'each corner' }} above and agree on how to cross there.</li>{% else %}<li>Pick the crossings together and agree on how to use them.</li>{% endif %}
-  <li>Practice waiting until every lane has stopped, even with a walk signal.</li>
-  <li>Driving? Drop off on the school's side of the street so nobody has to cross.</li>
-  <li>See a faded crosswalk or a broken signal? Report it to {{ s.city_name }} and tell the school.</li></ul></div>
-  <div class="act"><h3>Take it to the PTA</h3><p>The print version fits on one page and has a code that opens this page.</p><p class="row"><button type="button" class="btn" data-print hidden>Print one page</button> {{ parts.share('Share this page') }}</p>
-  <p class="more-l"><a href="/schools/#{{ s.city }}">Other schools in {{ s.city_name }}</a><a href="/{{ s.city }}/">{{ s.city_name }} crash map</a>{% for r in s.roads %}<a href="/commute/{{ r.slug }}/">{{ name(r.title) }}, mile by mile</a>{% endfor %}</p></div></div></section>
+<section class="sec bell"><div class="w g"><div><h2>{{ t('school.times_h') }}</h2><div class="scroll">{{ table() }}</div>
+  <p class="how">{{ t('school.table_note') }}</p></div>
+  <div><h3>{{ t('school.hours_h') }}</h3>{% if s.hours | sum >= 20 %}<div class="hrs" role="img" aria-label="{{ a('school.hours_aria', list=hours_list(s.hours)) }}">{% for v in s.hours %}<i class="{{ 'go' if loop.index0 in (1, 2) else 'home' if 8 <= loop.index0 < 12 else '' }}" style="--h:{{ (100 * v / s.top_hour) | round(1) }}%"></i>{% endfor %}</div><div class="ax" aria-hidden="true"><span>{{ tick(6) }}</span><span>{{ tick(12) }}</span><span>{{ tick(21) }}</span></div>
+  <p class="lg"><span><i class="go"></i>{{ t('chart.am_7_9') }}</span><span><i class="home"></i>{{ t('chart.pm_2_6') }}</span></p>{% else %}<p class="how">{{ t('school.hours_few') }}</p>{% endif %}</div></div></section>
+<section class="sec morning"><div class="w g"><div><h2>{{ t('school.check_h') }}</h2><ul class="check">
+  <li>{{ t('school.check_walk') }}</li>
+  {% if s.corners %}<li>{{ t('school.check_stop', s.corners | length) }}</li>{% else %}<li>{{ t('school.check_pick') }}</li>{% endif %}
+  <li>{{ t('school.check_wait') }}</li>
+  <li>{{ t('school.check_drive') }}</li>
+  <li>{{ t('school.check_report', city=city(s.city_name)) }}</li></ul></div>
+  <div class="act"><h3>{{ t('school.pta_h') }}</h3><p>{{ t('school.pta_p') }}</p><p class="row"><button type="button" class="btn" data-print hidden>{{ t('school.print') }}</button> {{ parts.share(t('school.share')) }}</p>
+  <p class="more-l"><a href="{{ u('/schools/') }}#{{ s.city }}">{{ t('school.others', city=city(s.city_name)) }}</a><a href="{{ u('/' ~ s.city ~ '/') }}">{{ t('school.city_map', city=city(s.city_name)) }}</a>{% for r in s.roads %}<a href="{{ u('/commute/' ~ r.slug ~ '/') }}">{{ t('school.road_link', road=name(r.title)) }}</a>{% endfor %}</p></div></div></section>
 </main>
-<footer><div class="w">{{ nav.foot([('/' ~ s.city ~ '/', s.city_name)]) }}<p><b>What this can and can't tell you.</b> These are past crashes that police reported, not predictions and not a grade for the school. A school next to a busy road has more crashes nearby because of the road, whatever the school does.</p>
-<p><b>How it's counted.</b> Crashes on city streets where someone was hurt, within a straight line of the school's point on the state's school list. That point can be the front office, not the gate your kid uses. When a police report has no map point, the crash is placed at the two streets it names. Freeway crashes are left out. {{ gaps() }}</p>
-<p><b>Source.</b> {% if s.published %}California Highway Patrol (CCRS, data.ca.gov) and UC Berkeley TIMS (Temple City){% else %}California Highway Patrol crash records (CCRS, data.ca.gov){% endif %}, {{ n('first') }} to {{ n('last') }}. Schools: California Department of Education. Map lines: OpenStreetMap contributors. We never show dates or anything about the people involved.</p>
-<p>Built by Dante Fernandez. Not affiliated with {{ name(s.name) }}, any school district or any city.</p></div></footer>
-<article class="sheet"><div class="sh"><div><p class="nm">Crashes near {{ name(s.name) }}</p><p>{{ name(s.address) }}. {{ n('h.n', 'b') }} {{ one(h.n, 'crash', 'crashes') }} hurt someone within half a mile, {{ n('first') }} to {{ n('last') }}.</p></div><div class="qr">{{ qr }}<span>This page, with updates</span></div></div>
- <div class="sg"><div><svg class="pm" viewBox="0 0 800 800"><use href="#hmap"/></svg></div><div><p class="st">{{ {0: 'No corner has more than one crash', 1: 'The corner to watch', 2: 'Two corners to watch', 3: 'Three corners to watch'}[s.corners | length] }}</p><ol>{% for k in s.corners %}<li><span class="pin">{{ n('corners.%d.rank' % loop.index0) }}</span><span><b>{{ name(k.title) }}</b><br>{{ far(k, loop.index0) }}. {{ did(k, loop.index0) }}</span></li>{% endfor %}</ol></div></div>
+<footer><div class="w">{{ nav.foot([(u('/' ~ s.city ~ '/'), city(s.city_name))]) }}<p>{{ t('school.can_cant') }}</p>
+<p>{{ t('school.how_counted') }} {{ gaps() }}</p>
+<p>{{ t('school.source_both' if s.published else 'school.source_chp', first=n('first'), last=n('last')) }}</p>
+<p>{{ t('school.built', school=name(s.name)) }}</p>{{ nav.translated('/schools/' ~ s.slug ~ '/') }}</div></footer>
+<article class="sheet"><div class="sh"><div><p class="nm">{{ t('school.h1', school=name(s.name)) }}</p><p>{{ t('print.sub', h.n, address=name(s.address), n=n('h.n', 'b'), first=n('first'), last=n('last')) }}</p></div><div class="qr">{{ qr }}<span>{{ t('print.code') }}</span></div></div>
+ <div class="sg"><div><svg class="pm" viewBox="0 0 800 800"><use href="{{ map_url }}#hmap"/>{{ rings }}</svg></div><div><p class="st">{{ t('print.watch_%d' % (s.corners | length)) }}</p><ol>{% for k in s.corners %}<li><span class="pin">{{ n('corners.%d.rank' % loop.index0) }}</span><span><b>{{ name(k.title) }}</b><br>{{ t('print.corner', where=far(k, loop.index0), facts=did(k, loop.index0)) }}</span></li>{% endfor %}</ol></div></div>
  {{ table() }}
- <div class="sg two"><div><p class="st">For parents</p><ul><li>Walk the route together once, at the real time.</li><li>Agree on how to cross at each numbered corner.</li><li>Wait until every lane has stopped, even with a walk signal.</li><li>Drop off on the school's side of the street.</li></ul></div>
- <div><p class="st">To ask the city</p><ul>{% if s.corners %}<li>What is planned at {{ name(s.corners[0].title) }}?</li>{% endif %}<li>Do the streets next to campus have a 15 mph school zone (Vehicle Code 22358.4)?</li><li>Has the city applied for Safe Routes to School money from the state's Active Transportation Program?</li></ul></div></div>
- <p class="fine">Every number counts crashes, not people. Past crashes that police reported on city streets, measured in a straight line from the school's point on the state list. Busy roads drive these counts, not the school. {{ gaps() }} Source: CHP CCRS{% if s.published %} and UC Berkeley TIMS{% endif %}. Safer SGV is a personal project by Dante Fernandez, not affiliated with any school or city.</p></article>
+ <div class="sg two"><div><p class="st">{{ t('print.parents_h') }}</p><ul><li>{{ t('print.parents_walk') }}</li><li>{{ t('print.parents_cross') }}</li><li>{{ t('print.parents_wait') }}</li><li>{{ t('print.parents_drop') }}</li></ul></div>
+ <div><p class="st">{{ t('print.ask_h') }}</p><ul>{% if s.corners %}<li>{{ t('print.ask_plan', corner=name(s.corners[0].title)) }}</li>{% endif %}<li>{{ t('print.ask_zone') }}</li><li>{{ t('print.ask_srts') }}</li></ul></div></div>
+ <p class="fine">{{ t('print.fine') }} {{ gaps() }} {{ t('print.source_both' if s.published else 'print.source_chp') }}</p></article>
 {% endblock %}

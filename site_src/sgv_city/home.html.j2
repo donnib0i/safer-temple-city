@@ -1,30 +1,30 @@
 {% extends "_base.html.j2" %}
 {% import "_nav.html.j2" as nav %}
 {% block body %}
-<a class="skip" href="#cities">Skip to the city list</a>
-{{ nav.head('Cities') }}
+<a class="skip" href="#cities">{{ t('home.skip') }}</a>
+{{ nav.langs('/') }}{{ nav.head('cities') }}
 <main>
 <section class="hero home"><div class="t">
-  <h1>Every light is a spot where a crash hurt someone.</h1>
-  <p class="sub">{{ n('total.crashes', 'b') }} crashes in {{ n('total.cities') }} San Gabriel Valley cities, {{ n('total.first') }} to {{ n('total.last') }}. Pick your city to see its corners.{% if temple %} Temple City has {{ n('temple.crashes', 'b') }} more since {{ n('temple.first') }}, counted from a different source.{% endif %}</p>
-  <form id="find" role="search" action="#cities"><label for="q">Find your city</label><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="El Monte" enterkeyhint="go"></form><p id="found" class="sr" aria-live="polite"></p></div>
+  <h1>{{ t('home.h1') }}</h1>
+  <p class="sub">{{ t('home.sub', crashes=n('total.crashes', 'b'), cities=n('total.cities'), first=n('total.first'), last=n('total.last')) }}{% if temple %} {{ t('home.sub_temple', n=n('temple.crashes', 'b'), first=n('temple.first')) }}{% endif %}</p>
+  <form id="find" role="search" action="#cities"><label for="q">{{ t('home.find') }}</label><input id="q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="El Monte" enterkeyhint="go"></form><p id="found" class="sr" aria-live="polite"></p></div>
   <div id="valley"><svg viewBox="0 0 {{ H.w }} {{ H.h }}" aria-hidden="true" focusable="false">
-    <g class="land">{% for c in H.cities %}<a href="/{{ c.slug }}/" tabindex="-1" data-slug="{{ c.slug }}"{% if not c.crashes %} class="soon"{% endif %}><path d="{{ c.d }}"/></a>{% endfor %}</g>
+    <g class="land">{% for c in H.cities %}<a href="{{ u('/' ~ c.slug ~ '/') }}" tabindex="-1" data-slug="{{ c.slug }}"{% if not c.crashes %} class="soon"{% endif %}><path d="{{ c.d }}"/></a>{% endfor %}</g>
     <g class="lights">{% for d in H.lights %}<path class="l{{ loop.index }}" d="{{ d }}"/>{% endfor %}</g>
     <g class="names">{% for c in H.cities %}<text x="{{ c.x }}" y="{{ c.y }}" data-slug="{{ c.slug }}">{% for w in c.lines %}<tspan x="{{ c.x }}"{% if not loop.first %} dy="1.05em"{% endif %}>{{ w }}</tspan>{% endfor %}</text>{% endfor %}</g></svg>
-    <a id="pick" class="btn" href="#cities" hidden></a><p class="cap">Brighter spots had more crashes. Each covers about {{ cell_ft }} feet.</p></div>
+    <a id="pick" class="btn" href="#cities" hidden></a><p class="cap">{{ t('home.cell_note', feet=typed(cell_ft)) }}</p></div>
 </section>
-<section class="sec pickcity" id="cities"><div class="w"><h2>Pick your city</h2>
-  <ul id="list">{% for c in cities %}<li data-name="{{ c.name | lower }}"><a href="/{{ c.slug }}/"><b>{{ name(c.name) }}</b>{% if c.crashes %}<span class="mt">{{ n('cities.%d.crashes' % loop.index0) }} crashes{% if c.apart %} since {{ n('cities.%d.first' % loop.index0) }}{% endif %}</span><span class="mt">{{ n('cities.%d.ksi' % loop.index0) }} people killed or seriously hurt</span>{% if c.low %}<span class="mt lowtag">Under-counted in some years</span>{% endif %}{% if c.apart %}<span class="mt lowtag">Different source and dates</span>{% endif %}{% else %}<span class="mt">Map coming</span><span class="mt">Ranked corners and reports are ready</span>{% endif %}</a></li>{% endfor %}</ul>
-  <p id="none" hidden>No city by that name here. Safer SGV covers the cities listed above when the search is empty.</p>
-  <p class="listnote">Listed A to Z, not ranked. Bigger cities have more people and more crashes, so totals don't show which city is safer. <a href="/compare/">Compare cities by population</a></p></div></section>
+<section class="sec pickcity" id="cities"><div class="w"><h2>{{ t('home.pick_h') }}</h2>
+  <ul id="list">{% for c in cities %}<li data-name="{{ c.name | lower }}{% if city(c.name) != c.name %} {{ city(c.name) }}{% endif %}"><a href="{{ u('/' ~ c.slug ~ '/') }}"><b>{{ name(city(c.name)) }}</b>{% if c.crashes %}<span class="mt">{% if c.apart %}{{ t('count.crashes_since', n=n('cities.%d.crashes' % loop.index0), first=n('cities.%d.first' % loop.index0)) }}{% else %}{{ t('count.crashes', c.crashes, n=n('cities.%d.crashes' % loop.index0)) }}{% endif %}</span><span class="mt">{{ t('count.ksi_people', n=n('cities.%d.ksi' % loop.index0)) }}</span>{% if c.low %}<span class="mt lowtag">{{ t('home.low') }}</span>{% endif %}{% if c.apart %}<span class="mt lowtag">{{ t('home.apart') }}</span>{% endif %}{% else %}<span class="mt">{{ t('home.coming') }}</span><span class="mt">{{ t('home.coming_reports') }}</span>{% endif %}</a></li>{% endfor %}</ul>
+  <p id="none" hidden>{{ t('home.none') }}</p>
+  <p class="listnote">{{ t('home.list_note') }} <a href="/compare/">{{ t('home.compare_link') }}{{ L.in_english('/compare/') }}</a></p></div></section>
 <div class="dawn">{% include "_dawn.svg.j2" %}</div>
-<section class="sec morning"><div class="w"><h2>What you can do here</h2><div class="g3">
-  <div><h3>See your corners</h3><p>Open your city's map and tap a light to see when a crash happened and how bad it was.</p><a class="more" href="#cities">Pick a city</a></div>
-  <div><h3>Check your school</h3><p>See the crashes within half a mile of any school and the corners to watch. Prints on one page.</p><a class="more" href="/schools/">Find a school</a></div>
-  <div><h3>Bring it to the city</h3><p>Print the report for a corner and ask the City Council what the plan is.</p><a class="more" href="/compare/">Compare cities</a></div></div></div></section>
+<section class="sec morning"><div class="w"><h2>{{ t('home.do_h') }}</h2><div class="g3">
+  <div><h3>{{ t('home.do_corners_h') }}</h3><p>{{ t('home.do_corners_p') }}</p><a class="more" href="#cities">{{ t('home.do_corners_link') }}</a></div>
+  <div><h3>{{ t('home.do_school_h') }}</h3><p>{{ t('home.do_school_p') }}</p><a class="more" href="{{ u('/schools/') }}">{{ t('home.do_school_link') }}</a></div>
+  <div><h3>{{ t('home.do_city_h') }}</h3><p>{{ t('home.do_city_p') }}</p><a class="more" href="/compare/">{{ t('nav.compare') }}{{ L.in_english('/compare/') }}</a></div></div></div></section>
 </main>
-<footer><div class="w">{{ nav.foot() }}<p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov), {{ n('total.first') }} to {{ n('total.last') }}: crashes police reported on city streets where someone was hurt. Freeway crashes are left out. {{ n('total.unmapped') }} of {{ n('total.crashes') }} crashes have no usable location and aren't on the map. {% if H.soon %}{{ H.soon }} {{ 'is' if H.n_soon == 1 else 'are' }} not in these totals yet.{% endif %}</p>
-{% if temple %}<p>Temple City is not in those totals. Its {{ n('temple.crashes') }} crashes come from UC Berkeley's TIMS, {{ n('temple.first') }} to {{ n('temple.last') }}. {{ n('temple.unmapped') }} of them were recorded far outside the city and aren't on the map. Don't compare its count with the other cities.</p>{% endif %}
-<p>These are past crashes, not predictions.</p><p>Built by Dante Fernandez. Not affiliated with any city.</p></div></footer>
+<footer><div class="w">{{ nav.foot() }}<p>{{ t('data.about_chp', first=n('total.first'), last=n('total.last')) }} {{ t('home.data_unmapped', n=n('total.unmapped'), all=n('total.crashes')) }} {% if H.soon %}{{ t('home.data_soon', H.soon | length, cities=many(H.soon)) }}{% endif %}</p>
+{% if temple %}<p>{{ t('home.data_temple', crashes=n('temple.crashes'), first=n('temple.first'), last=n('temple.last'), n=n('temple.unmapped')) }}</p>{% endif %}
+<p>{{ t('foot.not_predictions') }}</p><p>{{ t('foot.built_any') }}</p>{{ nav.translated('/') }}</div></footer>
 {% endblock %}

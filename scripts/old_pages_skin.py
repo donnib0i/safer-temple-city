@@ -11,6 +11,8 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+import sgv_i18n
+
 SRC = Path(__file__).resolve().parent.parent / "site_src" / "sgv_city"
 OLD_HEADER = re.compile(r'<header class="top">.*?</header>', re.S)
 PRINT_TIP = "and “Save as PDF”."
@@ -20,7 +22,9 @@ COMPARE = [None, None, "Killed or seriously hurt per 10k residents / yr", "Kille
 
 
 def header() -> str:
-    nav = Environment(loader=FileSystemLoader(SRC), autoescape=True).get_template("_nav.html.j2").module
+    env = Environment(loader=FileSystemLoader(SRC), autoescape=True)
+    env.globals.update(sgv_i18n.english().globals())        # these pages exist in English only
+    nav = env.get_template("_nav.html.j2").module
     return str(nav.head()).replace("<header>", '<header class="site">', 1)
 
 
