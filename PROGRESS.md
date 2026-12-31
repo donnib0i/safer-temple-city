@@ -5,6 +5,17 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 31 2026 (PC): translations PAUSED until the English is final (branch `sgv-languages`, not deployed)
+- vi, zh-hant, zh-hans: all 393 strings filled, checker clean, not read by a native speaker, not seen on a built page. es: still empty.
+- A build of this branch now includes those three languages. Don't deploy it while they're paused.
+- English edits + scoring write-up are on `sgv-credibility`. When merged: retranslate only the changed keys, then do es.
+### Fix before the build
+- [ ] Extra spaces around 天普市 on Chinese pages (`finish_page()` in `scripts/sgv_i18n.py`).
+- [ ] Vietnamese crash card dates start with a lowercase letter (`js.card.time`).
+- [ ] `city.hurt`, `city.wb_share_people`: check if "hurt" includes people killed, and say so.
+- [ ] `school.gap_temple`: "as counted for the printed brief in December" is unclear.
+- [ ] Glossary: add San Gabriel Valley, CHP, California Department of Education (the two Chinese files differ), freeway.
+
 ## Dec 30 2026 (PC, night): Safer SGV in five languages, stage 1 (branch `sgv-languages`, not deployed, not merged)
 Everything is ready for translators. No translation is written yet, so the site still builds in English only.
 
