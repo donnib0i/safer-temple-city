@@ -26,6 +26,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import local_pages
 import near_miss_pages
+import route_pages
 import sgv_city_pages
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -185,9 +186,14 @@ def main() -> None:
     if near_miss:       # after the city pages exist: it adds a button to them. Before finish(), so /report/ gets its canonical link
         near_miss_pages.build(OUT)
         n += 1
+    route = route_pages.is_on()
+    if route:           # config/route.json, off by default
+        route_pages.build(OUT)
+        n += 1
     seen = local_pages.finish(OUT, cities, schools, roads)   # canonical links, share images, sitemap.xml, robots.txt
     print(f"sitemap.xml: {seen['urls']} pages; {seen['noindex']} school pages marked noindex; {seen['images']} share images")
     config = vercel_json(slugs + ["temple-city"])
+    config = route_pages.vercel(config) if route else config
     (OUT / "vercel.json").write_text(json.dumps(near_miss_pages.vercel(config) if near_miss else config, indent=2) + "\n")
 
     # every internal link must land on a page in site-sgv/

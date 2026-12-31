@@ -1,0 +1,46 @@
+{# /route/ : fastest vs lower-crash streets. Switched on in config/route.json. Never call a route "safe" or "safest" here. #}
+{% extends "_base.html.j2" %}
+{% block body %}
+<a class="skip" href="#ends">Skip to the trip form</a>
+{% import "_nav.html.j2" as nav %}{{ nav.head() }}
+<main class="rt">
+<div class="top"><h1>Take the street with fewer past crashes</h1>
+<p class="sub">Pick a start and an end. See the fastest streets next to a lower-crash route, and what it costs in minutes. For planning a drive before you go, not for use while driving.</p></div>
+<noscript><p class="shut">This page finds the route on your device, so it needs JavaScript. The <a href="/">city maps</a> list the corners without it.</p></noscript>
+<div class="two">
+<div class="side">
+<form id="ends" autocomplete="off">
+  {% for k, t, ph in [('from', 'Start', 'Street corner or school'), ('to', 'End', 'Street corner or school')] %}<div class="end"><label for="{{ k }}"><i class="dot {{ k }}" aria-hidden="true"></i>{{ t }}</label>
+    <input id="{{ k }}" type="text" role="combobox" aria-expanded="false" aria-controls="{{ k }}-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="{{ ph }}" enterkeyhint="search" disabled>
+    <ul id="{{ k }}-list" role="listbox" aria-label="{{ t }}: matches" hidden></ul></div>
+  {% endfor %}<div class="acts"><button type="button" id="swap" class="ghost" disabled>Swap</button><button type="button" id="clear" class="ghost" disabled>Clear</button></div>
+</form>
+<p id="say" role="status">Loading the streets of 21 cities (about 1 MB)...</p>
+<section id="result" hidden aria-label="Your two routes">
+  <h2 id="head"></h2>
+  <ul class="cards"><li class="less"><h3><i class="ln" aria-hidden="true"></i>Lower-crash route</h3><p class="big" id="low-min"></p><p id="low-n"></p></li>
+  <li class="fast"><h3><i class="ln" aria-hidden="true"></i>Fastest streets</h3><p class="big" id="fast-min"></p><p id="fast-n"></p></li></ul>
+  <p id="est"></p>
+  <div id="skips"><h3>Corners it skips</h3><ol></ol></div>
+  <div id="still"><h3>Corners to watch, still on it</h3><ul></ul></div>
+  <p id="tc" hidden>Part of this trip is in Temple City, whose crash counts come from a different source (TIMS), so they don't compare exactly with the rest.</p>
+</section>
+</div>
+<div id="mapbox"><div id="map" tabindex="0" role="application" aria-label="Map of the San Gabriel Valley. Tap to set the start, then the end. With a keyboard, move with the arrow keys and press Enter to use the middle of the map. The two search boxes do the same job."></div>
+  <p id="tap" aria-hidden="true"></p><i id="cross" aria-hidden="true"></i>
+  <div class="zoom"><button type="button" data-zoom="1" aria-label="Zoom in">+</button><button type="button" data-zoom="-1" aria-label="Zoom out">&minus;</button></div></div>
+</div>
+<section class="know"><h2>What this can and can't tell you</h2><ul>
+  <li><b>It counts past police reports. It isn't a prediction or a promise.</b> Crashes that hurt someone, January 2016 to June 2026. About 1 in 10 reports has no usable location and isn't counted.</li>
+  <li><b>It doesn't know about today.</b> No closures, construction, weather or live traffic. Minutes come from usual speeds and average waits at lights.</li>
+  <li><b>No freeways.</b> Freeway crashes aren't in this data, so freeways and their ramps are never used. On a longer trip a freeway may well be quicker than both routes.</li>
+  <li><b>It weighs crashes by traffic.</b> A busy road has more crashes partly because more people drive it. We compare crashes per trip, using federal traffic counts where they exist and a typical number for that kind of street everywhere else, so treat the percentage as rough.</li>
+  <li><b>It keeps the detour short:</b> at most 20% and at most 4 minutes longer than the fastest.</li>
+  <li><b>It uses more side streets.</b> In our test about {{ t.side_low }}% of the distance was on small neighborhood streets, against {{ t.side_fast }}% for the fastest. People live, walk and play there, so go slow.</li>
+  <li><b>Driving only.</b> We tested a walking version too. It didn't clearly beat just avoiding big roads, so it isn't here.</li>
+  <li><b>Your trip stays on your device.</b> The route is worked out in your browser. Where you start and end isn't sent or saved anywhere.</li></ul>
+  <details><summary>How we checked it</summary><p>We built the routes from {{ t.fit[0] }} to {{ t.fit[1] }} crashes only, then looked at where crashes happened in {{ t.check[0] }} to {{ t.check[1] }}. Over {{ '{:,}'.format(t.trips) }} made-up trips, the lower-crash route had {{ t.fewer }}% fewer crashes per trip than the fastest streets (likely range {{ t.lo }} to {{ t.hi }}%) and took {{ t.seconds }} seconds longer on average. With rougher traffic numbers the gain was {{ t.least }} to {{ t.most }}%. Some of it could still come from errors in the traffic numbers. It also beat simple rules like avoiding big roads. It doesn't win every time: it came out better on {{ t.better }}% of trips, the same on {{ t.same }}% and worse on {{ t.worse }}%.</p></details></section>
+</main>
+<footer><div class="w">{{ nav.foot() }}<p><b>About the data.</b> California Highway Patrol crash records (CCRS, data.ca.gov) for 20 cities; Temple City from UC Berkeley's TIMS. Streets &copy; OpenStreetMap contributors. Traffic counts: Federal Highway Administration, 2020.</p><p>Built by Dante Fernandez. Not affiliated with any city.</p></div></footer>
+<script type="application/json" id="rt-data">{{ data }}</script>
+{% endblock %}
