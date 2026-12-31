@@ -5,14 +5,23 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## PAUSED Dec 30 2026 (PC): Safer route (branch `sgv-safer-route`), Phase 1 nearly done
-Brief: `~/D/prompts/sgv-safer-route.md`. Results so far, unreviewed: `outputs/safer_route_final.json` (driving), `outputs/safer_route_walk_final.json` (walking), PC only.
+## Safer route (branch `sgv-safer-route`, Dec 30 2026, PC): tested, audited, page built, OFF
+Write-up: `docs/safer_route.md`. Nothing deployed or merged.
+### Done
+- [x] Driving passes its pre-written test on 2022-2026: 23% fewer crashes per trip than the fastest streets (17 to 29%), same vs the best simple rule,
+      +47 seconds. With rougher traffic numbers 13 to 26%. Part of it may be errors in the traffic numbers.
+- [x] Walking fails (-6%, interval touches zero), so there is no walk mode. Its 11:53 result came after the weight fix; 2022-2026 wasn't used for walking before that.
+- [x] Independent audit, its follow-up checks (`src/safer_route_audit.py`), prior art ("nobody has this" is false).
+- [x] `/route/`: search or tap, two routes, minutes, corners it skips. Runs in the browser, 1.1 MB street file, no outside service.
+      Off in `config/route.json`; off = no trace in the build.
+- Look at it: `../safer-temple-city/.venv/Scripts/python.exe -X utf8 scripts/build_sgv_site.py --route`, then
+  `../safer-temple-city/.venv/Scripts/python.exe scripts/serve.py 8141 site-sgv` -> http://127.0.0.1:8141/route/
 ### Next
-1. Check the driving result with fresh eyes (quant-checker) before anyone repeats a number, then write the results table into `docs/safer_route.md`.
-2. Walking: the agent said its crash weight was set too weak (+0.05 min) and wanted to fix it and "run the final once". But a walking final file from
-   11:53 already exists. Find out whether it came before or after that fix. If 2022-2026 was looked at before the fix, say so in the write-up; don't call the rerun a clean test.
-3. The brief's prior-art check ("nobody has this") has no write-up on this branch yet.
-4. Only then Phase 2: the `/route/` page, off by default. Nothing of it is built.
+1. Dante tries 5 drives he knows and says if the routes make sense.
+2. Real traffic counts on side streets (ask a city or LA County) would settle how big the gain is.
+### Blockers / Dante decides
+- OK with sending drivers onto neighborhood streets? 25% of the distance vs 11% for the fastest. A limit is a new rule and needs its own test.
+- Turn it on or not (`config/route.json`).
 
 ## Dec 30 2026 (PC): Irwindale settled, everything combined on `sgv-launch` (nothing live changed)
 ### Done
