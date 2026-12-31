@@ -1,0 +1,22 @@
+{
+ "trips": 2500,
+ "fit": [
+  2016,
+  2021
+ ],
+ "check": [
+  2022,
+  2026
+ ],
+ "fewer": 23,
+ "lo": 17,
+ "hi": 29,
+ "least": 13,
+ "most": 26,
+ "seconds": 47,
+ "worse": 18,
+ "better": 61,
+ "same": 21,
+ "side_fast": 11,
+ "side_low": 25
+}
