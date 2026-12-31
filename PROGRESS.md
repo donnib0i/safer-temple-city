@@ -5,6 +5,17 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
+## Dec 31 2026 (PC): credibility pass (branch `sgv-credibility`, not deployed, not merged)
+### Done
+- [x] `docs/scoring_method.md`: how the score works, one El Monte corner traced to its published number, hard questions, ranked fixes, routing.
+- [x] `docs/how_the_score_works_draft.md`: text for a public page. Not wired in.
+- [x] 13 strings in `en.json` reworded (slogans, one wrong description of the score). 153 tests pass. Not built or looked at in a browser.
+### Next
+1. Dante reads "Recommended changes" in `docs/scoring_method.md` and picks. Suggested first: the freeway-ramp mistake (100 corners in 15 cities).
+2. Translations use the new English for the 13 strings (`git diff sgv-languages sgv-credibility -- site_src/sgv_i18n/en.json`).
+### Blockers / Dante decides
+- Live ranked lists and reports say a corner's own record counts more "the more crashes it has". That's wrong (see the doc). Older templates, not edited.
+
 ## Dec 30 2026 (PC, night): Safer SGV in five languages, stage 1 (branch `sgv-languages`, not deployed, not merged)
 Everything is ready for translators. No translation is written yet, so the site still builds in English only.
 
