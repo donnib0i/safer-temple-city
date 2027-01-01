@@ -226,6 +226,8 @@ def main() -> None:
         assert "safer-temple-city.com/sgv" not in t and 'href="/sgv/' not in t and 'href="/risk/' not in t, p
         assert ksi_labels(t) == t, f"{p}: a crash count is still worded as people"
         assert counts_visits(t), f"{p}: needs the visitor-counting script exactly once"
+        # a report rebuilt on a computer without the schools file says this: run scripts there or restore the section
+        assert "School layer not available" not in t, f"{p}: lost its list of nearby schools"
         for h in re.findall(r'(?:href|src)="(/(?!_vercel/)[^"#?]*)', t):
             if "." in h.rsplit("/", 1)[-1]:           # a file, not a page
                 if not (OUT / h.lstrip("/")).is_file():

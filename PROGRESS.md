@@ -5,7 +5,7 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## Dec 31 2026 (PC): five languages + scoring fix, READY, not deployed (branch `sgv-languages`) - START HERE
+## Dec 31 2026 (PC): five languages + scoring fix, LIVE (branch `sgv-languages`) - START HERE
 ### Done
 - [x] Scoring bug: 100 corners in 15 cities touch a freeway ramp and were scored like home streets. They now use their biggest city street
       (`city_street_class` in `src/risk_model.py`). 20 cities rebuilt: same crash counts, same #1 corners, AUC still beats a plain count in 18 of 20.
@@ -15,8 +15,11 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 - [x] Checks: 156 tests; `langs.mjs` ok in all four; 180 school handouts fit one page (`onepage.mjs`); 22 filming scripts, 0 problems.
       Build: 3,249 pages, 88.1 of 100 MB, 0 broken links.
 - [x] `docs/scoring_method.md`: the method and 15 hard questions. `docs/how_the_score_works_draft.md`: public page text, not wired in.
+- [x] Deployed Dec 31 to safer-sgv.vercel.app. Roll back to before all this: `vercel rollback https://safer-ndoznvfad-donnys-projects-67cc244e.vercel.app --scope donnys-projects-67cc244e`
+- [x] The first deploy had lost "Schools within 1/4 mile" on ~1,000 corner reports: they were rebuilt on the PC, which has no `reference/schools.geojson`.
+      Put back from git (24 corners without a usable old list use `data/local/schools.json`). The build now stops if a report says "School layer not available".
+      **Rebuilding site/sgv on the PC will drop it again: rebuild on the Mac, or copy the reference folders over first.**
 ### Next
-1. Dante looks at the preview and says deploy. Build, then preview: `scripts/serve.py 8123 site-sgv`.
 2. One native speaker per language reads home, one city and one school page.
 3. Scoring changes still open, ranked in `docs/scoring_method.md`: rank range next to the score, freeze today's scores, traffic volume, severity list.
 ### Blockers / Dante decides
