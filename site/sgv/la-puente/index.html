@@ -4,109 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Intersection Risk Scores · La Puente</title>
-<style>@font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-@font-face {
-  font-family: 'Overpass';
-  font-style: normal;
-  font-weight: 800;
-  font-display: swap;
-  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}</style>
-
 <meta name="description" content="Every intersection in La Puente scored 0–100 for injury-crash risk, with a printable one-page safety report for each. Built from Jan 2016 – Jun 2026 crash records.">
 <meta name="author" content="Dante Fernandez">
+
+<meta property="og:site_name" content="Safer Temple City">
+<meta property="og:title" content="Intersection Risk Scores · La Puente">
+<meta property="og:description" content="Every intersection in La Puente scored 0–100 for injury-crash risk, with a printable one-page safety report for each. Built from Jan 2016 – Jun 2026 crash records.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#2b2e33">
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-2679bfd9.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/fonts/literata-87bf0650.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-9feae428.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+@font-face {
+  font-family: 'Overpass';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(/fonts/overpass-c7b3c1f5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root{
   --concrete:#e7e8e3; --concrete-2:#d6d8d2; --paint:#ffffff; --asphalt:#2b2e33; --asphalt-2:#3a3e44;
   --zone:#c9dc00; --sign:#0f6b47; --sign-2:#0b5638; --ink:#1c1f23; --muted:#565c63; --alert:#7a0019;
@@ -169,13 +175,13 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
 <div class="wrap">
   <div class="hero">
     <p class="kicker">Intersection Risk Score</p>
-    <h1>Which corners in La Puente need fixing first?</h1>
+    <h1>La Puente corners with the highest risk scores</h1>
     <p class="lede">Every intersection gets a score from 0 to 100 and a one-page safety report you can print: crash history,
       who got hurt, when, nearby schools and bus stops, and why the score is what it is.
       Built for grant applications, school safety committees, reporters and anyone asking the city for a fix.</p>
     
     <div class="proof num">
-      <div><b>0.75</b><span>ROC-AUC predicting where people were killed or seriously hurt in 2022–2026, using only 2016–2021 data (1.0 = perfect, 0.5 = coin flip)</span></div>
+      <div><b>0.74</b><span>ROC-AUC predicting where people were killed or seriously hurt in 2022–2026, using only 2016–2021 data (1.0 = perfect, 0.5 = coin flip)</span></div>
       <div><b>0.75</b><span>the same test for simply sorting corners by past crash count</span></div>
       
     </div>
@@ -197,8 +203,8 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
         <tr><td class="s">98</td><td><a href="/sgv/la-puente/valley-blvd-and-ferrero-ln/">Valley Blvd &amp; Ferrero Ln</a></td><td class="n">1.7</td><td class="n hide-s">19</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
         <tr><td class="s">98</td><td><a href="/sgv/la-puente/temple-ave-and-orange-ave/">Temple Ave &amp; Orange Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
         <tr><td class="s">97</td><td><a href="/sgv/la-puente/amar-rd-and-orange-ave/">Amar Rd &amp; Orange Ave</a></td><td class="n">1.6</td><td class="n hide-s">18</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-        <tr><td class="s">97</td><td><a href="/sgv/la-puente/amar-rd-and-willow-ave/">Amar Rd &amp; Willow Ave</a></td><td class="n">1.5</td><td class="n hide-s">17</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">97</td><td><a href="/sgv/la-puente/hacienda-blvd-and-glendora-ave/">Hacienda Blvd &amp; Glendora Ave</a></td><td class="n">1.5</td><td class="n hide-s">17</td><td class="n hide-s">3</td><td class="n hide-s">3</td></tr>
+        <tr><td class="s">97</td><td><a href="/sgv/la-puente/amar-rd-and-willow-ave/">Amar Rd &amp; Willow Ave</a></td><td class="n">1.5</td><td class="n hide-s">17</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">97</td><td><a href="/sgv/la-puente/azusa-ave-and-azusa-way-and-main-st-and-salais-st-and-azusa-avenue-frontage-rd/">Azusa Ave &amp; Azusa Way &amp; Main St &amp; Salais St &amp; Azusa Avenue Frontage Rd</a></td><td class="n">1.5</td><td class="n hide-s">15</td><td class="n hide-s">4</td><td class="n hide-s">6</td></tr>
         <tr><td class="s">96</td><td><a href="/sgv/la-puente/hacienda-blvd-and-unruh-ave-and-fairgrove-ave/">Hacienda Blvd &amp; Unruh Ave &amp; Fairgrove Ave</a></td><td class="n">1.5</td><td class="n hide-s">15</td><td class="n hide-s">1</td><td class="n hide-s">3</td></tr>
         <tr><td class="s">96</td><td><a href="/sgv/la-puente/temple-ave-and-del-valle-ave/">Temple Ave &amp; Del Valle Ave</a></td><td class="n">1.4</td><td class="n hide-s">16</td><td class="n hide-s">0</td><td class="n hide-s">2</td></tr>
@@ -216,82 +222,81 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
     </table>
     
     <details>
-      <summary>All 205 intersections with a reported injury crash</summary>
+      <summary>All 204 intersections with a reported injury crash</summary>
       <table class="rank num">
         <thead><tr><th scope="col">Score</th><th scope="col">Intersection</th><th scope="col" class="n">Expected / yr</th><th scope="col" class="n hide-s">Crashes</th><th scope="col" class="n hide-s">Severe (KSI) crashes</th></tr></thead>
         <tbody>
           <tr><td class="s">94</td><td><a href="/sgv/la-puente/azusa-way-and-valley-blvd/">Azusa Way &amp; Valley Blvd</a></td><td class="n">0.85</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">93</td><td><a href="/sgv/la-puente/hacienda-blvd-and-nelson-ave-and-hudson-ave/">Hacienda Blvd &amp; Nelson Ave &amp; Hudson Ave</a></td><td class="n">0.83</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">93</td><td><a href="/sgv/la-puente/nelson-ave-and-orange-ave/">Nelson Ave &amp; Orange Ave</a></td><td class="n">0.81</td><td class="n hide-s">12</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/la-puente/nelson-ave-and-orange-ave/">Nelson Ave &amp; Orange Ave</a></td><td class="n">0.80</td><td class="n hide-s">12</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">93</td><td><a href="/sgv/la-puente/temple-ave-and-unruh-ave/">Temple Ave &amp; Unruh Ave</a></td><td class="n">0.75</td><td class="n hide-s">7</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">93</td><td><a href="/sgv/la-puente/hacienda-blvd-and-maplegrove-st-and-sandy-hook-ave/">Hacienda Blvd &amp; Maplegrove St &amp; Sandy Hook Ave</a></td><td class="n">0.74</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">93</td><td><a href="/sgv/la-puente/sunset-ave-and-prichard-st/">Sunset Ave &amp; Prichard St</a></td><td class="n">0.73</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">92</td><td><a href="/sgv/la-puente/sunset-ave-and-nelson-ave/">Sunset Ave &amp; Nelson Ave</a></td><td class="n">0.71</td><td class="n hide-s">8</td><td class="n hide-s">3</td></tr>
-          <tr><td class="s">92</td><td><a href="/sgv/la-puente/hacienda-blvd-and-hayland-st/">Hacienda Blvd &amp; Hayland St</a></td><td class="n">0.71</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">92</td><td><a href="/sgv/la-puente/valley-blvd-and-dora-guzman-ave/">Valley Blvd &amp; Dora Guzman Ave</a></td><td class="n">0.68</td><td class="n hide-s">9</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">93</td><td><a href="/sgv/la-puente/sunset-ave-and-prichard-st/">Sunset Ave &amp; Prichard St</a></td><td class="n">0.74</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/la-puente/sunset-ave-and-nelson-ave/">Sunset Ave &amp; Nelson Ave</a></td><td class="n">0.72</td><td class="n hide-s">8</td><td class="n hide-s">3</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/la-puente/hacienda-blvd-and-hayland-st/">Hacienda Blvd &amp; Hayland St</a></td><td class="n">0.72</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">92</td><td><a href="/sgv/la-puente/valley-blvd-and-dora-guzman-ave/">Valley Blvd &amp; Dora Guzman Ave</a></td><td class="n">0.69</td><td class="n hide-s">9</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">91</td><td><a href="/sgv/la-puente/puente-ave-and-nelson-ave/">Puente Ave &amp; Nelson Ave</a></td><td class="n">0.67</td><td class="n hide-s">6</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">91</td><td><a href="/sgv/la-puente/temple-ave-and-california-ave/">Temple Ave &amp; California Ave</a></td><td class="n">0.67</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">91</td><td><a href="/sgv/la-puente/amar-rd-and-molinar-ave/">Amar Rd &amp; Molinar Ave</a></td><td class="n">0.64</td><td class="n hide-s">9</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">91</td><td><a href="/sgv/la-puente/valley-blvd-and-wickford-ave/">Valley Blvd &amp; Wickford Ave</a></td><td class="n">0.62</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">91</td><td><a href="/sgv/la-puente/hacienda-blvd-and-loukelton-st/">Hacienda Blvd &amp; Loukelton St</a></td><td class="n">0.54</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">90</td><td><a href="/sgv/la-puente/glendora-ave-and-hacienda-blvd-and-francisquito-ave/">Glendora Ave &amp; Hacienda Blvd &amp; Francisquito Ave</a></td><td class="n">0.52</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">90</td><td><a href="/sgv/la-puente/amar-rd-and-tonopah-ave/">Amar Rd &amp; Tonopah Ave</a></td><td class="n">0.52</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/la-puente/valley-blvd-and-wickford-ave/">Valley Blvd &amp; Wickford Ave</a></td><td class="n">0.64</td><td class="n hide-s">8</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">91</td><td><a href="/sgv/la-puente/valley-blvd-and-central-ave/">Valley Blvd &amp; Central Ave</a></td><td class="n">0.57</td><td class="n hide-s">7</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/la-puente/hacienda-blvd-and-loukelton-st/">Hacienda Blvd &amp; Loukelton St</a></td><td class="n">0.55</td><td class="n hide-s">7</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/la-puente/glendora-ave-and-hacienda-blvd-and-francisquito-ave/">Glendora Ave &amp; Hacienda Blvd &amp; Francisquito Ave</a></td><td class="n">0.53</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/la-puente/amar-rd-and-tonopah-ave/">Amar Rd &amp; Tonopah Ave</a></td><td class="n">0.51</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">90</td><td><a href="/sgv/la-puente/amar-rd-and-fickewirth-ave/">Amar Rd &amp; Fickewirth Ave</a></td><td class="n">0.47</td><td class="n hide-s">6</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">90</td><td><a href="/sgv/la-puente/valley-blvd-and-hofgaarden-st/">Valley Blvd &amp; Hofgaarden St</a></td><td class="n">0.45</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">90</td><td><a href="/sgv/la-puente/valley-blvd-and-central-ave/">Valley Blvd &amp; Central Ave</a></td><td class="n">0.44</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">90</td><td><a href="/sgv/la-puente/valley-blvd-and-hofgaarden-st/">Valley Blvd &amp; Hofgaarden St</a></td><td class="n">0.46</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">89</td><td><a href="/sgv/la-puente/temple-ave-and-perth-ave/">Temple Ave &amp; Perth Ave</a></td><td class="n">0.44</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">89</td><td><a href="/sgv/la-puente/temple-ave-and-5th-st-and-victoria-ave/">Temple Ave &amp; 5th St &amp; Victoria Ave</a></td><td class="n">0.44</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
-          <tr><td class="s">89</td><td><a href="/sgv/la-puente/amar-rd-and-cadwell-st/">Amar Rd &amp; Cadwell St</a></td><td class="n">0.42</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">89</td><td><a href="/sgv/la-puente/hacienda-blvd-and-elliott-ave/">Hacienda Blvd &amp; Elliott Ave</a></td><td class="n">0.42</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/la-puente/amar-rd-and-cadwell-st/">Amar Rd &amp; Cadwell St</a></td><td class="n">0.43</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">89</td><td><a href="/sgv/la-puente/hacienda-blvd-and-elliott-ave/">Hacienda Blvd &amp; Elliott Ave</a></td><td class="n">0.43</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">88</td><td><a href="/sgv/la-puente/azusa-ave-and-hurley-st/">Azusa Ave &amp; Hurley St</a></td><td class="n">0.41</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">88</td><td><a href="/sgv/la-puente/azusa-way-and-hurley-st/">Azusa Way &amp; Hurley St</a></td><td class="n">0.40</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">88</td><td>Temple Ave &amp; Tonopah Ave</td><td class="n">0.38</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">88</td><td>Temple Ave &amp; Sunkist Ave</td><td class="n">0.37</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td>1st St &amp; Glendora Ave &amp; Nelson Ave</td><td class="n">0.36</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">87</td><td>Amar Rd &amp; Fickewirth Ave</td><td class="n">0.36</td><td class="n hide-s">4</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">87</td><td>1st St &amp; Glendora Ave &amp; Nelson Ave</td><td class="n">0.36</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">87</td><td>Temple Ave &amp; Greycliff Ave</td><td class="n">0.34</td><td class="n hide-s">5</td><td class="n hide-s">2</td></tr>
           <tr><td class="s">87</td><td>Hacienda Blvd &amp; Prichard St</td><td class="n">0.33</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">87</td><td>Temple Ave &amp; Ivanell Ave &amp; Lassalette St &amp; Nantes Ave</td><td class="n">0.33</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">86</td><td>Temple Ave &amp; Ivanell Ave &amp; Lassalette St &amp; Nantes Ave</td><td class="n">0.33</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">86</td><td>Amar Rd &amp; Aileron Ave</td><td class="n">0.32</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">86</td><td>Amar Rd &amp; Sunkist Ave</td><td class="n">0.29</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">86</td><td>California Ave &amp; Francisquito Ave</td><td class="n">0.28</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">86</td><td>California Ave &amp; Nelson Ave</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">85</td><td>Sunset Ave &amp; Homeward St &amp; Sunset Avenue Frontage Rd</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
-          <tr><td class="s">85</td><td>Valley Blvd &amp; Central Ave</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">86</td><td>Sunset Ave &amp; Homeward St &amp; Sunset Avenue Frontage Rd</td><td class="n">0.28</td><td class="n hide-s">2</td><td class="n hide-s">2</td></tr>
+          <tr><td class="s">85</td><td>California Ave &amp; Nelson Ave</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">85</td><td>Hacienda Blvd &amp; Klamath St</td><td class="n">0.27</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">85</td><td>Hacienda Blvd &amp; Santo Oro Ave</td><td class="n">0.26</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">84</td><td>Glendora Ave &amp; Main St &amp; Mayor Dave Way &amp; Old Valley Blvd</td><td class="n">0.26</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">85</td><td>Glendora Ave &amp; Main St &amp; Mayor Dave Way &amp; Old Valley Blvd</td><td class="n">0.26</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">84</td><td>Temple Ave &amp; League Ave</td><td class="n">0.25</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">84</td><td>Temple Ave &amp; Duff Ave</td><td class="n">0.25</td><td class="n hide-s">3</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">84</td><td>Nelson Ave &amp; Willow Ave</td><td class="n">0.24</td><td class="n hide-s">5</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">83</td><td>Glendora Ave &amp; Hill St</td><td class="n">0.23</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">83</td><td>Nelson Ave &amp; Stafford St &amp; Unruh Ave</td><td class="n">0.22</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Glendora Ave &amp; Hill St</td><td class="n">0.23</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">84</td><td>Nelson Ave &amp; Stafford St &amp; Unruh Ave</td><td class="n">0.22</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">83</td><td>Willow Ave &amp; Homeward St</td><td class="n">0.22</td><td class="n hide-s">4</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">83</td><td>Hacienda Blvd &amp; Sierra Vista Ct</td><td class="n">0.21</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">83</td><td>Hacienda Blvd &amp; Ector St &amp; Hacienda Boulevard Frontage Rd</td><td class="n">0.21</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">82</td><td>Temple Ave &amp; Broadmoor Ave &amp; Evanwood Ave &amp; Shadydale Ave</td><td class="n">0.21</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Temple Ave &amp; Broadmoor Ave &amp; Evanwood Ave &amp; Shadydale Ave</td><td class="n">0.21</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Temple Ave &amp; Duff Ave</td><td class="n">0.21</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">83</td><td>Temple Ave &amp; Duff Ave</td><td class="n">0.21</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">82</td><td>Temple Ave &amp; Evanwood Ave</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">82</td><td>Puente Ave &amp; Sunkist Dr</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">82</td><td>Glendora Ave &amp; Las Vecinas Dr</td><td class="n">0.20</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">81</td><td>Main St &amp; Northam St &amp; Villa Park St</td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">82</td><td>Puente Ave &amp; Sunkist Dr</td><td class="n">0.20</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">81</td><td>Glendora Ave &amp; Mentz St</td><td class="n">0.18</td><td class="n hide-s">5</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">81</td><td>Main St &amp; Northam St &amp; Villa Park St</td><td class="n">0.18</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">81</td><td>Puente Ave &amp; Sauder St</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">80</td><td>Temple Ave &amp; Santo Oro Ave</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">80</td><td>Temple Ave &amp; Gaylawn Ct</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">80</td><td>Temple Ave &amp; Clintwood Ave</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">80</td><td>Temple Ave &amp; Duff Ave</td><td class="n">0.17</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">80</td><td>Unruh Ave &amp; Cadbrook Dr &amp; Melham Ave &amp; Prichard St</td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">80</td><td>Unruh Ave &amp; Cadbrook Dr &amp; Melham Ave &amp; Prichard St</td><td class="n">0.17</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">79</td><td>Main St &amp; Albert St &amp; Stimson Ave</td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">79</td><td>Old Valley Blvd &amp; 2nd St &amp; Stimson Ave</td><td class="n">0.16</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td>Central Ave &amp; Main St &amp; 2nd St</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td>Orange Ave &amp; Homeward St</td><td class="n">0.15</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td>Del Valle Ave &amp; Sierra Vista Ct</td><td class="n">0.13</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">78</td><td>Main St &amp; Dora Guzman Ave &amp; Laura Ave</td><td class="n">0.13</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">77</td><td>Del Valle Ave &amp; Loukelton St</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">78</td><td>Del Valle Ave &amp; Loukelton St</td><td class="n">0.12</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">77</td><td>Nelson Ave &amp; Perth Ave</td><td class="n">0.12</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">77</td><td>Glendora Ave &amp; Sierra Vista Ct</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">77</td><td>1st St &amp; Glendora Ave &amp; Rowland St</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">76</td><td>Glendora Ave &amp; San Jose Ave</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">77</td><td>Glendora Ave &amp; San Jose Ave</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">76</td><td>1st St &amp; Glendora Ave &amp; Rowland St</td><td class="n">0.12</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">76</td><td>Old Valley Blvd &amp; Hofgaarden St</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">76</td><td>Nelson Ave &amp; Ardilla Ave</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">76</td><td>Old Valley Blvd &amp; Common St</td><td class="n">0.11</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
@@ -300,17 +305,17 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
           <tr><td class="s">75</td><td>Main St &amp; Marston Ave</td><td class="n">0.10</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">75</td><td>Main St &amp; 5th St</td><td class="n">0.10</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">74</td><td>Glendora Ave &amp; Workman St</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">74</td><td>Glendora Ave &amp; Sierra Vista Ct</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">74</td><td>Glendora Ave &amp; Hudson Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Glendora Ave &amp; Sierra Vista Ct</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Glendora Ave &amp; Hudson Ave</td><td class="n">0.10</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Glendora Ave &amp; Sotro St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">74</td><td>Glendora Ave &amp; Montana Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">73</td><td>Fairgrove Ave &amp; Stimson Ave</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">73</td><td>San Jose Ave &amp; Stimson Ave</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">2</td></tr>
-          <tr><td class="s">72</td><td>Glendora Ave &amp; Sotro St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">72</td><td>Glendora Ave &amp; Montana Ave</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">71</td><td>Ferrero Ln &amp; Inyo St</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">71</td><td>Clintwood Ave &amp; Lassalette St</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">70</td><td>Willow Ave &amp; Nevers St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
-          <tr><td class="s">70</td><td>Unruh Ave &amp; Goodson Dr</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">70</td><td>Unruh Ave &amp; Flynn St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">72</td><td>Ferrero Ln &amp; Inyo St</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">72</td><td>Clintwood Ave &amp; Lassalette St</td><td class="n">0.09</td><td class="n hide-s">3</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Willow Ave &amp; Nevers St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">71</td><td>Unruh Ave &amp; Goodson Dr</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">71</td><td>Unruh Ave &amp; Flynn St</td><td class="n">0.09</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">70</td><td>Nelson Ave &amp; Sunkist Ave</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">70</td><td>Del Valle Ave &amp; Mentz St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">70</td><td>Del Valle Ave &amp; Cambay St</td><td class="n">0.08</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
@@ -359,6 +364,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
           <tr><td class="s">51</td><td>Greenberry Dr &amp; Las Vecinas Dr</td><td class="n">0.05</td><td class="n hide-s">2</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">51</td><td>Cadwell St &amp; Larimore Ave</td><td class="n">0.05</td><td class="n hide-s">2</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">43</td><td>Hurley St &amp; Leverett Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
+          <tr><td class="s">43</td><td>Meeker Ave &amp; Tamar Dr (north end)</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">42</td><td>Aldgate Ave &amp; Fairgrove Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">42</td><td>Ballista Ave &amp; Loukelton St &amp; Mulvane St &amp; Stimson Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">42</td><td>Ardilla Ave &amp; Moccasin St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
@@ -369,8 +375,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
           <tr><td class="s">42</td><td>Ardilla Ave &amp; Flagstaff St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">42</td><td>Rama Dr &amp; Sunkist Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">42</td><td>Ardilla Ave &amp; Flynn St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">42</td><td>Meeker Ave &amp; Tamar Dr</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
-          <tr><td class="s">42</td><td>Meeker Ave &amp; Tamar Dr</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
+          <tr><td class="s">42</td><td>Meeker Ave &amp; Tamar Dr (south end)</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">37</td><td>Flagstaff St &amp; Mayland Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">1</td></tr>
           <tr><td class="s">37</td><td>Mayland Ave &amp; Prichard St</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
           <tr><td class="s">37</td><td>Abbey St &amp; Stimson Ave</td><td class="n">0.04</td><td class="n hide-s">1</td><td class="n hide-s">0</td></tr>
@@ -415,9 +420,9 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
       <li><a href="/sgv/la-puente/corridor/hacienda-blvd/"><b>Hacienda Blvd</b><span>16 intersections · 148 crashes · 13 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/unruh-ave/"><b>Unruh Ave</b><span>8 intersections · 72 crashes · 5 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/sunset-ave/"><b>Sunset Ave</b><span>5 intersections · 68 crashes · 8 killed or seriously hurt</span></a></li>
-      <li><a href="/sgv/la-puente/corridor/valley-blvd/"><b>Valley Blvd</b><span>8 intersections · 66 crashes · 8 killed or seriously hurt</span></a></li>
-      <li><a href="/sgv/la-puente/corridor/nelson-ave/"><b>Nelson Ave</b><span>27 intersections · 57 crashes · 7 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/la-puente/corridor/valley-blvd/"><b>Valley Blvd</b><span>7 intersections · 66 crashes · 8 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/glendora-ave/"><b>Glendora Ave</b><span>17 intersections · 66 crashes · 6 killed or seriously hurt</span></a></li>
+      <li><a href="/sgv/la-puente/corridor/nelson-ave/"><b>Nelson Ave</b><span>27 intersections · 57 crashes · 7 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/willow-ave/"><b>Willow Ave</b><span>10 intersections · 52 crashes · 4 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/orange-ave/"><b>Orange Ave</b><span>8 intersections · 54 crashes · 4 killed or seriously hurt</span></a></li>
       <li><a href="/sgv/la-puente/corridor/main-st/"><b>Main St</b><span>24 intersections · 38 crashes · 5 killed or seriously hurt</span></a></li>
@@ -427,15 +432,17 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
   
 
   <section class="block" aria-labelledby="m-h">
-    <h2 id="m-h">How it works, and what it can't tell you</h2>
+    <h2 id="m-h">How the score works</h2>
     <div class="method">
-      <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
-        can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
+      <p>One bad year can put a quiet corner at the top of a plain crash count. To even that out, this score combines each corner's
+        record with what's typical for similar corners. The method is called empirical Bayes, and it's based on the Highway Safety Manual.
         First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
-        signal, lanes, marked crosswalks). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+        signal, lanes, marked crosswalks). Then each intersection's own record is blended in. The more crashes are typical for that kind of intersection, the more its own record counts.</p>
       <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of La Puente's intersections.
-        It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
-        because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
+        It's based on past crashes and doesn't say why they happened. There are no traffic counts in this data, so busy corners score higher partly
+        because more people pass through them. All injury crashes count the same, whether someone died or was in pain. Near the top, the order
+        is close to a plain crash count. A city's traffic engineer can look at the traffic, the signals and the street itself.</p>
+      
     </div>
   </section>
 </div>
@@ -446,8 +453,8 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of La Puente's 431 intersections. Tested honestly: fit on 2016–2021 only,
-  it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.75
+  of La Puente's 430 intersections. How it was tested: fit on 2016–2021 only,
+  it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.74
   (sorting by past crash count: 0.75).</p>
   <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
   and there are no traffic counts here, so a busy corner scores high partly because more people use it. Years and hours only, never exact dates or report numbers.</p>

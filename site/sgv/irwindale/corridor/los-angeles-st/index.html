@@ -216,11 +216,11 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <div class="why">
     
     <p>The intersections along Los Angeles St had <b>24</b> injury crashes in 10.5 years.
-      The model expects about <b>1.5</b> a year across them, against <b>0.6</b> for a typical set of
-      intersections with the same road layout (2.5×).
+      The model expects about <b>1.8</b> a year across them, against <b>1.2</b> for a typical set of
+      intersections with the same road layout (1.5×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
-      <tr><td><a href="/sgv/irwindale/los-angeles-st-and-lower-azusa-rd-and-rivergrade-rd/">Los Angeles St &amp; Lower Azusa Rd &amp; Rivergrade Rd</a></td><td class="n">87</td></tr><tr><td><a href="/sgv/irwindale/azusa-canyon-rd-and-los-angeles-st/">Azusa Canyon Rd &amp; Los Angeles St</a></td><td class="n">86</td></tr><tr><td>Los Angeles St &amp; Park Ave</td><td class="n">55</td></tr><tr><td>Los Angeles St &amp; Littlejohn St</td><td class="n">49</td></tr><tr><td>Los Angeles St &amp; Alderson Ave</td><td class="n">38</td></tr>
+      <tr><td><a href="/sgv/irwindale/los-angeles-st-and-lower-azusa-rd-and-rivergrade-rd/">Los Angeles St &amp; Lower Azusa Rd &amp; Rivergrade Rd</a></td><td class="n">90</td></tr><tr><td><a href="/sgv/irwindale/azusa-canyon-rd-and-los-angeles-st/">Azusa Canyon Rd &amp; Los Angeles St</a></td><td class="n">86</td></tr><tr><td>Los Angeles St &amp; Park Ave</td><td class="n">55</td></tr><tr><td>Los Angeles St &amp; Littlejohn St</td><td class="n">53</td></tr><tr><td>Los Angeles St &amp; Alderson Ave</td><td class="n">40</td></tr>
     </table>
     
   </div>
@@ -274,7 +274,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of Irwindale's 130 intersections. Tested honestly: fit on 2016–2021 only,
+  of Irwindale's 130 intersections. How it was tested: fit on 2016–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.84
   (sorting by past crash count: 0.78).</p>
   <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,

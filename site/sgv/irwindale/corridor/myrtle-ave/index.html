@@ -216,11 +216,11 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <div class="why">
     
     <p>The intersections along Myrtle Ave had <b>17</b> injury crashes in 10.5 years.
-      The model expects about <b>1.6</b> a year across them, against <b>2.3</b> for a typical set of
-      intersections with the same road layout (0.7×).
+      The model expects about <b>1.7</b> a year across them, against <b>2.2</b> for a typical set of
+      intersections with the same road layout (0.8×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
-      <tr><td><a href="/sgv/irwindale/myrtle-ave-and-longden-ave/">Myrtle Ave &amp; Longden Ave</a></td><td class="n">93</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-myrtle-ave-and-peck-rd/">Live Oak Ave &amp; Myrtle Ave &amp; Peck Rd</a></td><td class="n">72</td></tr><tr><td>Myrtle Ave &amp; California Ave</td><td class="n">56</td></tr><tr><td>Myrtle Ave &amp; California Ave</td><td class="n">40</td></tr>
+      <tr><td><a href="/sgv/irwindale/myrtle-ave-and-longden-ave/">Myrtle Ave &amp; Longden Ave</a></td><td class="n">93</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-myrtle-ave-and-peck-rd/">Live Oak Ave &amp; Myrtle Ave &amp; Peck Rd</a></td><td class="n">73</td></tr><tr><td>Myrtle Ave &amp; California Ave</td><td class="n">57</td></tr><tr><td>Myrtle Ave &amp; California Ave</td><td class="n">50</td></tr>
     </table>
     
   </div>
@@ -274,7 +274,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of Irwindale's 130 intersections. Tested honestly: fit on 2016–2021 only,
+  of Irwindale's 130 intersections. How it was tested: fit on 2016–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.84
   (sorting by past crash count: 0.78).</p>
   <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,

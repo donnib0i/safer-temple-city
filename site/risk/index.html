@@ -169,7 +169,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
 <div class="wrap">
   <div class="hero">
     <p class="kicker">Intersection Risk Score</p>
-    <h1>Which corners in Temple City need fixing first?</h1>
+    <h1>Temple City corners with the highest risk scores</h1>
     <p class="lede">Every intersection gets a score from 0 to 100 and a one-page safety report you can print: crash history,
       who got hurt, when, nearby schools and bus stops, and why the score is what it is.
       Built for grant applications, school safety committees, reporters and anyone asking the city for a fix.</p>
@@ -414,15 +414,16 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
   
 
   <section class="block" aria-labelledby="m-h">
-    <h2 id="m-h">How it works, and what it can't tell you</h2>
+    <h2 id="m-h">How the score works</h2>
     <div class="method">
-      <p>Raw crash counts are a noisy way to rank corners: one bad year can put a quiet street on top, and a corner that got lucky
-        can look safe. Traffic engineers fix this with the Highway Safety Manual's empirical Bayes method, and so does this score.
+      <p>One bad year can put a quiet corner at the top of a plain crash count. To even that out, this score combines each corner's
+        record with what's typical for similar corners. The method is called empirical Bayes, and it's based on the Highway Safety Manual.
         First, a model learns how many injury crashes a typical intersection has given its layout (road class, number of legs,
-        signal, lanes, marked crosswalks, and how many schools and bus stops are within ¼ mile, a stand-in for people on foot). Then each intersection's own record is blended in, trusted more the more crashes it has.</p>
+        signal, lanes, marked crosswalks, and how many schools and bus stops are within ¼ mile, a stand-in for people on foot). Then each intersection's own record is blended in. The more crashes are typical for that kind of intersection, the more its own record counts.</p>
       <p>The score is the result, as a percentile: 90 means more expected crashes than 90% of Temple City's intersections.
-        It ranks where crashes are likely, not why. There are no traffic counts in this data, so busy corners score higher partly
-        because more people pass through them. Use a report to start a conversation with the city's traffic engineer, not to end one.</p>
+        It's based on past crashes and doesn't say why they happened. There are no traffic counts in this data, so busy corners score higher partly
+        because more people pass through them. All injury crashes count the same, whether someone died or was in pain. Near the top, the order
+        is close to a plain crash count. A city's traffic engineer can look at the traffic, the signals and the street itself.</p>
     </div>
   </section>
 </div>
@@ -433,7 +434,7 @@ summary{cursor:pointer;font-weight:700;padding:8px 0}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap, plus schools and bus stops within ¼ mile) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of Temple City's 432 intersections. Tested honestly: fit on 2015–2021 only,
+  of Temple City's 432 intersections. How it was tested: fit on 2015–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.88
   (sorting by past crash count: 0.85), and beat that baseline in 19 of 21 San Gabriel Valley cities.</p>
   <p><b>Data.</b> UC Berkeley TIMS (SWITRS), injury crashes, Jan 2015 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,

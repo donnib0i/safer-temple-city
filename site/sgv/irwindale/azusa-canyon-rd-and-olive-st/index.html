@@ -223,10 +223,10 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
     
     <p>Over 10.5 years this intersection had <b>3</b> injury crashes.
       Blending that record with what's typical for an intersection built like this one, the model expects about
-      <b>0.27</b> injury crashes a year here, <b>1.2×</b> the
-      <b>0.23</b> a year that's typical for its type.
-      The score is 22% “typical for its type” and 78% “its own record”:
-      the more crashes a place has, the more its own record counts. Its expected rate is higher than 73% of the city's other intersections.</p>
+      <b>0.28</b> injury crashes a year here, <b>1.1×</b> the
+      <b>0.26</b> a year that's typical for its type.
+      The score is 25% “typical for its type” and 75% “its own record”:
+      the more crashes are typical for a kind of intersection, the more its own record counts. Its expected rate is higher than 73% of the city's other intersections.</p>
     <ul aria-label="What the typical rate is based on">
       <li>Busiest road here is a collector street</li><li>Traffic signal</li><li>3-way intersection</li><li>1 marked crosswalk mapped</li>
     </ul>
@@ -296,7 +296,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of Irwindale's 130 intersections. Tested honestly: fit on 2016–2021 only,
+  of Irwindale's 130 intersections. How it was tested: fit on 2016–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.84
   (sorting by past crash count: 0.78).</p>
   <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
