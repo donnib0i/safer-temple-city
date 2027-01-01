@@ -52,6 +52,15 @@ The language stays off the site until the check says `complete, 0 problem(s)`.
 | half a mile * | media milla | nửa dặm | 半英里 | 半英里 |
 | ft | ft | ft | 英尺 | 英尺 |
 
+**Names of places and agencies**
+
+| English | es | vi | zh-hant | zh-hans |
+|---|---|---|---|---|
+| San Gabriel Valley * | Valle de San Gabriel | Thung lũng San Gabriel | 聖蓋博谷 | 圣盖博谷 |
+| California Department of Education (names from its own translated documents; es and zh-hant follow) | Departamento de Educación de California | Sở Giáo dục California | 加州教育部 | 加州教育部 |
+| California Highway Patrol (no official translation found) * | Patrulla de Caminos de California | Sở Tuần tra Xa lộ California | 加州公路巡警 | 加州公路巡警 |
+| hurt or killed (people) | resultaron heridas o murieron | bị thương hoặc tử vong | 受傷或死亡 | 受伤或死亡 |
+
 **How bad the injury was**
 
 | English | es | vi | zh-hant | zh-hans |
