@@ -129,7 +129,7 @@ def landing(hub: str, h1: str) -> str:
     s = re.sub(r"<h1>.*?</h1>", f"<h1>{h1}</h1>", s, count=1, flags=re.S)
     s = re.sub(r'<p class="lede">.*?</p>',
                '<p class="lede">I mapped every reported injury crash in 21 San Gabriel Valley cities. Pick yours to see '
-               'which corners need fixing first, who gets hurt there, and when. Free, no sign-up.</p>'
+               'which corners have the highest risk scores, who gets hurt there, and when. Free, no sign-up.</p>'
                '\n    <nav class="pick" aria-label="Cities"><div class="cities">\n' + city_cards(s) +
                "\n    </div></nav>", s, count=1, flags=re.S)
     assert s.count('class="city"') == 21

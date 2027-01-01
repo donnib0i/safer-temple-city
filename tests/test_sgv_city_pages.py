@@ -59,7 +59,7 @@ def test_page_text_is_in_the_html_and_counts_are_labelled(tmp_path):
 
 def test_plural_people(tmp_path):
     _, page = render(tmp_path, city(fatal=3))
-    assert "Of those 3 people, 3 were walking or on a bike." in words(page) and "3 people were hurt in 3 crashes." in words(page)
+    assert "Of those 3 people, 3 were walking or on a bike." in words(page) and "3 people were in 3 crashes." in words(page)
 
 
 def test_no_deaths_and_nothing_unmapped(tmp_path):
