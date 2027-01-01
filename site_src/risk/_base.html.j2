@@ -61,7 +61,7 @@ footer p{margin:0 0 6px;max-width:72em}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap{% if city.exposure %}, plus schools and bus stops within ¼ mile{% endif %}) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of {{ city.name }}'s {{ N | n }} intersections.{% if validation %} Tested honestly: fit on {{ validation.train[0][:4] }}–{{ validation.train[1][:4] }} only,
+  of {{ city.name }}'s {{ N | n }} intersections.{% if validation %} How it was tested: fit on {{ validation.train[0][:4] }}–{{ validation.train[1][:4] }} only,
   it ranked where killed-or-seriously-injured crashes happened in {{ validation.test[0][:4] }}–{{ validation.test[1][:4] }} with ROC-AUC {{ validation.auc | r2 }}
   (sorting by past crash count: {{ validation.auc_naive | r2 }}){% if validation.cities %}, and beat that baseline in {{ validation.wins }} of {{ validation.cities }} San Gabriel Valley cities{% endif %}.{% endif %}</p>
   <p><b>Data.</b> {{ city.source }}, {{ period }}. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,

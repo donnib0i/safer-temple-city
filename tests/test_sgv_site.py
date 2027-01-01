@@ -111,7 +111,7 @@ def test_only_the_leftover_node_of_a_merge_is_joined():
 
 
 def test_merge_moves_crashes_and_is_off_for_temple_city(tmp_path):
-    _nodes().assign(geometry=None).to_parquet(tmp_path / "intersections.parquet")
+    _nodes().assign(geometry=None, highest_class="primary").to_parquet(tmp_path / "intersections.parquet")
     _nodes()[["intersection_id"]].assign(match_eligible=True).to_parquet(tmp_path / "intersection_crash_counts.parquet")
     ids = ["WEST", "EAST", "LEFTOVER", "LEFTOVER", None]
     cr = pd.DataFrame({"CASE_ID": range(5)})

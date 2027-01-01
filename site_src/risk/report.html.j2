@@ -88,7 +88,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
       <b>{{ r.eb_per_yr | r2 }}</b> injury crashes a year here, {% if ratio == ratio %}<b>{{ ratio | r1 }}×</b> the
       <b>{{ r.spf_per_yr | r2 }}</b> a year that's typical for its type{% endif %}.
       The score is {{ (100 * r.weight_spf) | round | int }}% “typical for its type” and {{ (100 - 100 * r.weight_spf) | round | int }}% “its own record”:
-      the more crashes a place has, the more its own record counts. Its expected rate is higher than {{ pct_above }}% of the city's other intersections.</p>
+      the more crashes are typical for a kind of intersection, the more its own record counts. Its expected rate is higher than {{ pct_above }}% of the city's other intersections.</p>
     <ul aria-label="What the typical rate is based on">
       {% for d in drivers %}<li>{{ d }}</li>{% endfor %}
     </ul>

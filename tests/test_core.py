@@ -104,3 +104,12 @@ def test_fit_nb_recovers_known_coefficients():
     b, a = R.fit_nb(X, y, offset)
     assert b == pytest.approx(beta, abs=0.06)
     assert a == pytest.approx(alpha, abs=0.06)
+
+
+def test_ramp_corner_takes_its_biggest_city_street():
+    import pandas as pd
+    import risk_model as rm
+    inters = pd.DataFrame({"highest_class": ["motorway", "motorway", "tertiary"], "osm_node_ids": [[1, 2], [9], [5]]})
+    streets = pd.DataFrame({"u": [1, 2, 9, 5], "v": [7, 8, 10, 6], "highway": ["residential", "primary", "motorway", "primary"]})
+    # ramp + Peck Rd -> primary; freeway meeting freeway stays; corners without a freeway aren't touched
+    assert rm.city_street_class(inters, streets).tolist() == ["primary", "motorway", "tertiary"]
