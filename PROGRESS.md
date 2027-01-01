@@ -19,7 +19,7 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 - [x] The first deploy had lost "Schools within 1/4 mile" on ~1,000 corner reports: they were rebuilt on the PC, which has no `reference/schools.geojson`.
       Put back from git (24 corners without a usable old list use `data/local/schools.json`). The build now stops if a report says "School layer not available".
       **Rebuilding site/sgv on the PC will drop it again: rebuild on the Mac, or copy the reference folders over first.**
-- [x] Mouse wheel zooms the crash maps (it only worked full screen before). At the whole-city view, scrolling down moves the page. Test: `mockup_checks/wheel.mjs`. Built, NOT deployed yet.
+- [x] Mouse wheel zooms the crash maps (it only worked full screen before). At the whole-city view, scrolling down moves the page. Test: `mockup_checks/wheel.mjs`. Deployed Dec 31. Undo only this: `vercel rollback https://safer-dni6ltx08-donnys-projects-67cc244e.vercel.app --scope donnys-projects-67cc244e`
 ### Next
 2. One native speaker per language reads home, one city and one school page.
 3. Scoring changes still open, ranked in `docs/scoring_method.md`: rank range next to the score, freeze today's scores, traffic volume, severity list.
