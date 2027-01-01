@@ -39,7 +39,12 @@
 
   function CrashMap(el, C, T) {
     var map = L.map(el, { zoomControl: false, attributionControl: false, zoomSnap: 0.25, zoomDelta: 0.75, minZoom: 10, maxZoom: 18,
-      dragging: !COARSE, scrollWheelZoom: false, tap: false, zoomAnimation: !RM, fadeAnimation: !RM, inertia: !RM });
+      dragging: !COARSE, scrollWheelZoom: !COARSE, tap: false, zoomAnimation: !RM, fadeAnimation: !RM, inertia: !RM });
+    // The wheel zooms the map. Scrolling down when the whole city already shows moves the page instead, so nobody gets stuck here.
+    el.addEventListener('wheel', function (e) {
+      var p = pad();
+      if (e.deltaY > 0 && !e.ctrlKey && !document.body.classList.contains('full') && map.getZoom() <= map.getBoundsZoom(bounds, false, L.point(p[1] + p[3], p[0] + p[2])) + 0.01) e.stopImmediatePropagation();
+    }, true);
     var proj = function (lat, lon) { var p = map.project([lat, lon], 0); return [p.x, p.y]; };
     var flat = function (a) { var o = new Float64Array(a.length); for (var i = 0; i < a.length; i += 2) { var p = proj(a[i + 1], a[i]); o[i] = p[0]; o[i + 1] = p[1]; } return o; };
     var minor = C.minor.map(flat), free = C.freeway.map(flat), bnd = C.boundary.map(flat);
