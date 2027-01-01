@@ -120,6 +120,33 @@ def split_junctions(inters: pd.DataFrame) -> dict[str, str]:
     return out
 
 
+# city street types, most major first. Freeways are left out on purpose: see city_street_class
+CITY_STREETS = ["trunk", "primary", "secondary", "tertiary", "unclassified", "residential", "living_street"]
+
+
+def city_street_class(inters: pd.DataFrame, streets: pd.DataFrame) -> pd.Series:
+    """Street type per corner, ignoring freeways. Where a ramp lands on a city street, OpenStreetMap's biggest road there
+    is the freeway ("motorway"). The SPF has no such type, so those corners were scored like a home street. Use the biggest
+    city street meeting the corner instead. Corners where only freeways meet keep "motorway"."""
+    cls = inters["highest_class"].copy()
+    ramp = cls[cls == "motorway"].index
+    if len(ramp):
+        st = streets[streets["highway"].isin(CITY_STREETS)]
+        rank = st["highway"].map(CITY_STREETS.index)
+        best = pd.concat([pd.Series(rank.to_numpy(), st["u"]), pd.Series(rank.to_numpy(), st["v"])]).groupby(level=0).min()
+        for i in ramp:
+            here = best.reindex([int(n) for n in inters.at[i, "osm_node_ids"]]).dropna()
+            if len(here):
+                cls[i] = CITY_STREETS[int(here.min())]
+    return cls
+
+
+def load_streets(city: City) -> pd.DataFrame:
+    """Street pieces from src/intersections.py, without the shapes."""
+    f = json.loads((city.processed / "streets.geojson").read_text(encoding="utf-8"))["features"]
+    return pd.DataFrame([{k: x["properties"][k] for k in ("u", "v", "highway")} for x in f])
+
+
 def load_frames(city: City) -> dict[str, pd.DataFrame]:
     P = city.processed
     crashes = pd.read_parquet(P / "crashes.parquet")
@@ -135,6 +162,8 @@ def load_frames(city: City) -> dict[str, pd.DataFrame]:
         same = split_junctions(inters)
         crashes["intersection_id"] = crashes["intersection_id"].replace(same)
         inters = inters[~inters["intersection_id"].isin(same)].reset_index(drop=True)
+    if (inters["highest_class"] == "motorway").any():
+        inters["highest_class"] = city_street_class(inters, load_streets(city))
     if city.exposure:
         inters = pd.concat([inters, exposure_features(city, inters)], axis=1)
     return {"crashes": crashes, "inters": inters, "victims": victims}
