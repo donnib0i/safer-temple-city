@@ -200,10 +200,10 @@ class Lang:
         page = page.translate(FROM_STANDIN)
         page = re.sub(r' data-n="[^"]*"|(?<=<span) data-name(?=[ >])', "", page)     # the build has read these marks already; they'd be 10% of the page
         if self.slug.startswith("zh"):      # Chinese puts no space after its own punctuation; the templates put one between sentences
-            page = re.sub(r"([。！？，、：；）])((?:</?\w+[^>]*>)*) +(?=\S)", r"\1\2", page)
+            page = re.sub(r"([。！？，、：；）])((?:</?\w[^>]*>)*) +(?=\S)", r"\1\2", page)
             # translators leave spaces around {city} for English names; the one city name in Chinese shouldn't have them
-            page = re.sub(r"(?<=[\u4e00-\u9fff]) +((?:<\w+[^>]*>)*天普市)", r"\1", page)
-            page = re.sub(r"(天普市(?:</\w+>)*) +(?=(?:<\w+[^>]*>)*[\u4e00-\u9fff])", r"\1", page)
+            page = re.sub(r"(?<=[\u4e00-\u9fff]) +((?:<\w[^>]*>)*天普市)", r"\1", page)
+            page = re.sub(r"(天普市(?:</\w+>)*) +(?=(?:<\w[^>]*>)*[\u4e00-\u9fff])", r"\1", page)
         return page
 
     def js(self) -> str:

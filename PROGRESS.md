@@ -5,26 +5,23 @@ Live: https://safer-sgv.vercel.app (Safer SGV, separate Vercel project, built by
 
 
 
-## Dec 31 2026 (PC): translations PAUSED until the English is final (branch `sgv-languages`, not deployed)
-- vi, zh-hant, zh-hans: all 393 strings filled, checker clean, not read by a native speaker, not seen on a built page. es: still empty.
-- A build of this branch now includes those three languages. Don't deploy it while they're paused.
-- English edits + scoring write-up are on `sgv-credibility`. When merged: retranslate only the changed keys, then do es.
-### Fix before the build
-- [x] Extra spaces around 天普市 on Chinese pages (`finish_page()` in `scripts/sgv_i18n.py`).
-- [x] Vietnamese crash card dates start with a lowercase letter (`js.card.time`).
-- [ ] `city.hurt`, `city.wb_share_people`: "hurt" DOES include people killed (`src/city_map_data.py:85`). Fix the English after `sgv-credibility` is merged.
-- [ ] `school.gap_temple`: "as counted for the printed brief in December" is unclear.
-- [ ] Glossary: add San Gabriel Valley, CHP, California Department of Education (the two Chinese files differ), freeway.
-## Dec 31 2026 (PC): credibility pass (branch `sgv-credibility`, not deployed, not merged)
+## Dec 31 2026 (PC): five languages + scoring fix, READY, not deployed (branch `sgv-languages`) - START HERE
 ### Done
-- [x] `docs/scoring_method.md`: how the score works, one El Monte corner traced to its published number, hard questions, ranked fixes, routing.
-- [x] `docs/how_the_score_works_draft.md`: text for a public page. Not wired in.
-- [x] 13 strings in `en.json` reworded (slogans, one wrong description of the score). 153 tests pass. Not built or looked at in a browser.
+- [x] Scoring bug: 100 corners in 15 cities touch a freeway ramp and were scored like home streets. They now use their biggest city street
+      (`city_street_class` in `src/risk_model.py`). 20 cities rebuilt: same crash counts, same #1 corners, AUC still beats a plain count in 18 of 20.
+- [x] Wording: "hurt or killed", how a corner's own record is weighed, slogans and "need fixing first" gone. Temple City's pages fixed by hand (raw data is on the Mac).
+- [x] es, vi, zh-hant, zh-hans: 393 strings each, checker clean, match the final English. Agency names are in `GLOSSARY.md`.
+- [x] The build hung on Chinese pages (regex backtracking in `finish_page()`); fixed, with a test.
+- [x] Checks: 156 tests; `langs.mjs` ok in all four; 180 school handouts fit one page (`onepage.mjs`); 22 filming scripts, 0 problems.
+      Build: 3,249 pages, 88.1 of 100 MB, 0 broken links.
+- [x] `docs/scoring_method.md`: the method and 15 hard questions. `docs/how_the_score_works_draft.md`: public page text, not wired in.
 ### Next
-1. Dante reads "Recommended changes" in `docs/scoring_method.md` and picks. Suggested first: the freeway-ramp mistake (100 corners in 15 cities).
-2. Translations use the new English for the 13 strings (`git diff sgv-languages sgv-credibility -- site_src/sgv_i18n/en.json`).
+1. Dante looks at the preview and says deploy. Build, then preview: `scripts/serve.py 8123 site-sgv`.
+2. One native speaker per language reads home, one city and one school page.
+3. Scoring changes still open, ranked in `docs/scoring_method.md`: rank range next to the score, freeze today's scores, traffic volume, severity list.
 ### Blockers / Dante decides
-- Live ranked lists and reports say a corner's own record counts more "the more crashes it has". That's wrong (see the doc). Older templates, not edited.
+- safer-temple-city.com gets these fixes only when this is merged to main.
+- Temple City itself wasn't rescored: run `src/risk_model.py` on the Mac to see if any corner there touches a freeway ramp.
 
 ## Dec 30 2026 (PC, night): Safer SGV in five languages, stage 1 (branch `sgv-languages`, not deployed, not merged)
 Everything is ready for translators. No translation is written yet, so the site still builds in English only.

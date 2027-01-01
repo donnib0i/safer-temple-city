@@ -148,3 +148,12 @@ def test_no_spaces_around_the_chinese_city_name():
     assert zh.finish_page("在 <b>天普市</b> 的车祸，天普市 地图") == "在<b>天普市</b>的车祸，天普市地图"
     assert zh.finish_page("在 <b>Alhambra</b> 的车祸") == "在 <b>Alhambra</b> 的车祸"      # Latin names keep theirs
     assert zh.finish_page("天普市 | Safer SGV") == "天普市 | Safer SGV"
+
+
+def test_chinese_cleanup_is_fast_on_long_runs_of_tags():
+    import time
+    zh = I.load("zh-hans")
+    page = "天普市。" + '<td class="n">' * 60 + "x"       # "\w+[^>]*" tried every split of every tag: the Dec 31 build never finished
+    t = time.perf_counter()
+    assert zh.finish_page(page) == page and time.perf_counter() - t < 1
+    assert zh.finish_page("好。</b> <i>好") == "好。</b><i>好"

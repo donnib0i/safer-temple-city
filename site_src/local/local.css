@@ -80,4 +80,7 @@
   .sheet ul li{padding:2pt 0 2pt 15pt;position:relative}.sheet ul li::before{content:"";position:absolute;left:0;top:4.5pt;width:7pt;height:7pt;border:1pt solid #000}
   .near{margin-top:9pt}.near th,.near td,.near thead th,.near thead th+th{color:#000;border-color:#bbb;padding-top:2.5pt;padding-bottom:2.5pt}.near .hi td{font-size:11.5pt}.near .in,.near thead th{font-size:9.5pt;color:#222}
   .sheet .fine{font-size:7.8pt;line-height:1.3;margin-top:9pt;border-top:1pt solid #000;padding-top:5pt}
+  /* Spanish and Vietnamese run about a quarter longer: smaller type keeps the handout on one sheet */
+  :lang(es) body,:lang(vi) body{font-size:9.4pt;line-height:1.24}:is(:lang(es),:lang(vi)) .sheet .fine{font-size:7.2pt;line-height:1.22;margin-top:6pt}
+  :is(:lang(es),:lang(vi)) .sheet ol li{padding:2.5pt 0}:is(:lang(es),:lang(vi)) .sheet ul li{padding-top:1.2pt;padding-bottom:1.2pt}:is(:lang(es),:lang(vi)) .near,:is(:lang(es),:lang(vi)) .sg{margin-top:6pt}
 }
