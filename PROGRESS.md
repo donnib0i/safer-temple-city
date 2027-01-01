@@ -18,7 +18,9 @@ Write-up: `docs/safer_route.md`. Nothing deployed or merged.
   `../safer-temple-city/.venv/Scripts/python.exe scripts/serve.py 8141 site-sgv` -> http://127.0.0.1:8141/route/
 ### Next
 1. Dante tries 5 drives he knows and says if the routes make sense.
-2. Real traffic counts on side streets (ask a city or LA County) would settle how big the gain is.
+2. Cap neighborhood streets (Dante picks the limit), rerun the test, then move this onto `sgv-languages` (5 languages). State Farm 10,989,556 looked at before promoting.
+   Checked Jan 1: the Dec 31 freeway-ramp scoring bug does not apply here (freeways are not in this street map). Finder = Dijkstra (`core.js`, SciPy for the test).
+3. Real traffic counts on side streets (ask a city or LA County) would settle how big the gain is.
 ### Blockers / Dante decides
 - OK with sending drivers onto neighborhood streets? 25% of the distance vs 11% for the fastest. A limit is a new rule and needs its own test.
 - Turn it on or not (`config/route.json`).
