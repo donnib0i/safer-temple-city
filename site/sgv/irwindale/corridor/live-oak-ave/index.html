@@ -216,11 +216,11 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <div class="why">
     
     <p>The intersections along Live Oak Ave had <b>58</b> injury crashes in 10.5 years.
-      The model expects about <b>5.6</b> a year across them, against <b>6.8</b> for a typical set of
-      intersections with the same road layout (0.8×).
+      The model expects about <b>5.4</b> a year across them, against <b>5.0</b> for a typical set of
+      intersections with the same road layout (1.1×).
       Crashes between intersections (more than 250 ft from one) aren't counted here.</p>
     <table class="t num" aria-label="Intersections on this corridor, highest score first">
-      <tr><td><a href="/sgv/irwindale/live-oak-ave-and-rivergrade-rd/">Live Oak Ave &amp; Rivergrade Rd</a></td><td class="n">96</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-longden-ave/">Live Oak Ave &amp; Longden Ave</a></td><td class="n">96</td></tr><tr><td><a href="/sgv/irwindale/arrow-hwy-and-live-oak-ave/">Arrow Hwy &amp; Live Oak Ave (east end)</a></td><td class="n">94</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-baldwin-park-blvd/">Live Oak Ave &amp; Baldwin Park Blvd</a></td><td class="n">85</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-myrtle-ave-and-peck-rd/">Live Oak Ave &amp; Myrtle Ave &amp; Peck Rd</a></td><td class="n">72</td></tr><tr><td><a href="/sgv/irwindale/arrow-hwy-and-live-oak-ave-ir-343825097/">Arrow Hwy &amp; Live Oak Ave (west end)</a></td><td class="n">69</td></tr><tr><td>Live Oak Ave &amp; Budmark Rd</td><td class="n">51</td></tr>
+      <tr><td><a href="/sgv/irwindale/live-oak-ave-and-rivergrade-rd/">Live Oak Ave &amp; Rivergrade Rd</a></td><td class="n">96</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-longden-ave/">Live Oak Ave &amp; Longden Ave</a></td><td class="n">95</td></tr><tr><td><a href="/sgv/irwindale/arrow-hwy-and-live-oak-ave/">Arrow Hwy &amp; Live Oak Ave (east end)</a></td><td class="n">94</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-baldwin-park-blvd/">Live Oak Ave &amp; Baldwin Park Blvd</a></td><td class="n">83</td></tr><tr><td><a href="/sgv/irwindale/live-oak-ave-and-myrtle-ave-and-peck-rd/">Live Oak Ave &amp; Myrtle Ave &amp; Peck Rd</a></td><td class="n">73</td></tr><tr><td><a href="/sgv/irwindale/arrow-hwy-and-live-oak-ave-ir-343825097/">Arrow Hwy &amp; Live Oak Ave (west end)</a></td><td class="n">72</td></tr><tr><td>Live Oak Ave &amp; Budmark Rd</td><td class="n">51</td></tr>
     </table>
     
   </div>
@@ -274,7 +274,7 @@ svg.yrs text.v{fill:var(--ink);font-weight:800}
   <p><b>How the score works.</b> A safety performance function (negative binomial regression on road class, legs, signal,
   lanes and marked crosswalks from OpenStreetMap) gives the typical crash rate for an intersection like this one; empirical Bayes
   blends it with the intersection's own record (Highway Safety Manual method). The score is that expected rate as a percentile
-  of Irwindale's 130 intersections. Tested honestly: fit on 2016–2021 only,
+  of Irwindale's 130 intersections. How it was tested: fit on 2016–2021 only,
   it ranked where killed-or-seriously-injured crashes happened in 2022–2026 with ROC-AUC 0.84
   (sorting by past crash count: 0.78).</p>
   <p><b>Data.</b> CHP CCRS (data.ca.gov), injury crashes, freeways dropped, Jan 2016 – Jun 2026. Injury crashes only, matched to the nearest intersection within 250 ft. Police reports miss some crashes,
